@@ -49,15 +49,15 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 
 ### 3.1.1. Contexto da Indústria (sprint 1)
 
-#### O Cenário Competitivo: Um Mercado em Franca Expansão
-
+#### O Cenário Competitivo:
+  
 O projeto de monitoramento de caldeiras se insere em um mercado Business-to-Business (B2B) que experimenta crescimento acelerado. Segundo a Grand View Research, o mercado global de Internet das Coisas (IoT) para Utilities foi avaliado em US$ 47,1 bilhões em 2024 e deve atingir US$ 94,8 bilhões até 2031, com taxa de crescimento anual composta (CAGR, do inglês Compound Annual Growth Rate) de 10,5% [Fonte: Grand View Research, 2024].
 
 No Brasil, os números são ainda mais expressivos: o mercado de IoT em Utilities apresenta CAGR de 9,5%, evoluindo de US$ 1.658,4 milhões em 2024 para US$ 2.975,3 milhões projetados em 2030 [Fonte: MundoGEO, 2024]. O país fechou 2024 com 47,3 milhões de acessos de Internet das Coisas via redes celulares, crescimento de 9,9% em relação a 2023 [Fonte: TELETIME, 2025]. Como avalia o diretor da Globalsat Group, "quando o mercado praticamente dobra de tamanho em menos de uma década, isso sinaliza que as concessionárias já entenderam o retorno do investimento, seja na redução de perdas, na automação de processos ou na melhoria do atendimento ao consumidor" [Fonte: MundoGEO, 2024].
 
 Este crescimento reflete a maturação do setor: o mercado brasileiro de IoT evoluiu significativamente desde a publicação do Plano Nacional de IoT em junho de 2019, com a gestão e monitoramento de ativos passando a ser comum em telecomunicações, agronegócio, medicina, logística e processos fabris [Fonte: MundoGEO, 2024].
 
-No cenário competitivo direto, destacam-se empresas como a Viridi , a CAS Tecnologia (com sua Plataforma Hemera para concessionárias), a Metam (especializada em individualização de água e gás para condomínios) e a XRIOT (entrante no espaço de telemetria para utilities). Estas empresas oferecem soluções verticalizadas que combinam hardware, conectividade e software para gestão de utilities (gás, água e energia).
+No cenário competitivo direto, a concorrência é formada por empresas que já oferecem soluções verticalizadas (hardware + software) que se sobrepõem diretamente ao escopo deste projeto. Elas são concorrentes por atacarem o mesmo problema (telemetria de gás) e o mesmo público-alvo (gestores de edifícios/condomínios). A Viridi é a concorrente mais direta, sendo explicitamente citada no TAPI como o "modelo de referência do que atualmente é ofertado por esse mercado". A CAS Tecnologia compete no nível da concessionária, oferecendo a "Plataforma Hemera" para concessionárias de gás, água e energia, alinhando-se ao objetivo da Comgás de desenvolver uma "plataforma de análise remota" ; além disso, seu aplicativo "MOBii Minha Conta" já visa o usuário final para monitorar o consumo de gás, espelhando o objetivo do TAPI de fornecer visões para condôminos. A Metam ataca exatamente o mesmo nicho de cliente e aplicação definidos no projeto (monitoramento em "prédios residenciais" ), oferecendo uma "Plataforma de Telemetria em Nuvem" focada na "individualização de água e gás" para a vertical de "condomínios". Por fim, a XRIOT oferece uma "PLATAFORMA de SENSORIAMENTO" que monitora explicitamente o "Consumo de Energia, Água e Gás" e já inclui "Análise de Dados através da ferramenta de Inteligência Artificial (AI)".
 
 #### Modelo de Negócio: SaaS como Padrão do Setor
 
