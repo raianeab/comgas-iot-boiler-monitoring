@@ -35,7 +35,21 @@ Atualmente, a Comgás enfrenta dificuldades no monitoramento de caldeiras de vap
 
 ## 1.1 Objetivos
 
-_Descreva os objetivos gerais e específicos do seu parceiro de negócios, sem entrar em méritos técnicos ou especificações de tecnologia. Aqui importa o objetivo em si, não os meios para se chegar até lá._
+O projeto em parceria com a Comgás surge da necessidade de aprimorar essa gestão e o acompanhamento de sistemas que utilizam gás natural. A seguir, estão descritos os objetivos gerais e específicos que orientam essa iniciativa.
+
+### 1.1.1 Objetivo geral
+O objetivo geral do projeto é desenvolver uma solução inteligente baseada em IoT para o monitoramento e análise de desempenho de caldeiras a gás, com a finalidade de otimizar o consumo energético, reduzir custos operacionais e aumentar a eficiência dos sistemas de aquecimento em condomínios e instalações comerciais. Essa solução permitirá à Comgás acompanhar indicadores em tempo real, antecipar falhas operacionais e propor estratégias preventivas, fortalecendo seu compromisso com a sustentabilidade, a inovação e a transparência com seus clientes.
+
+### 1.1.2 Objetivo Específico
+- Análise de Desempenho e Eficiência: Estabelecer métricas e parâmetros para avaliar o funcionamento das caldeiras, identificando padrões de consumo, desvios e oportunidades de melhoria operacional.
+- Apoio à Tomada de Decisão: Desenvolver relatórios e visualizações em dashboards que auxiliem gestores, síndicos e equipes técnicas na interpretação dos dados e na adoção de ações preventivas baseadas em evidências.
+- Melhoria da Experiência do Cliente: Proporcionar uma interface intuitiva e acessível que permita a clientes e gestores acompanhar de forma clara os dados de consumo e eficiência, fortalecendo a confiança na marca Comgás.
+- Sustentabilidade e Transparência: Contribuir para o uso responsável do gás natural, apoiando os compromissos da Comgás com a eficiência energética e a sustentabilidade ambiental, ao mesmo tempo em que amplia a transparência com os clientes sobre o consumo e desempenho dos equipamentos.
+- Centralização e Acompanhamento de Dados: Criar um sistema que integre informações de múltiplas caldeiras, permitindo a visualização e o acompanhamento contínuo de indicadores de desempenho energético e consumo de gás.
+- Prevenção de Falhas e Otimização de Custos: Aplicar análises preditivas para detectar anomalias e prevenir falhas nos sistemas de aquecimento, reduzindo gastos com manutenção corretiva e interrupções no serviço.
+
+
+
 
 ## 1.2 Proposta da solução
 
@@ -266,8 +280,10 @@ _Escreva, de forma resumida, sobre os principais resultados do seu projeto e fa�
 
 ## <a name="c5"></a>5. Referências
 
-_Incluir as principais referências de seu projeto, para que seu parceiro possa consultar caso ele se interessar em aprofundar. Um exemplo de referência de livro e de site: <br>
-LUCK, Heloisa. Liderança em gestão escolar. 4. ed. Petrópolis: Vozes, 2010. <br>
-SOBRENOME, Nome. Título do livro: subtítulo do livro. Edição. Cidade de publicação: Nome da editora, Ano de publicação. <br>
-Disponível em: https://adalove.inteli.edu.br/feed. Acesso em: 1 out. 2023 <br>
-Disponível em: LINK DO SITE. Acesso em: Dia Mês Ano_
+[1] COMGÁS. Perfil corporativo. Disponível em: https://ri.comgas.com.br/a-companhia/perfil-corporativo/
+. Acesso em: 22 out. 2025.
+
+[2] COMGÁS. Nosso negócio. Disponível em: https://ri.comgas.com.br/a-companhia/nosso-negocio/
+. Acesso em: 22 out. 2025.
+
+
