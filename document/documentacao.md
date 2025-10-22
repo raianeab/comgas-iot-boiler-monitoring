@@ -111,8 +111,27 @@ _A Política de privacidade para o projeto de acordo com a LGPD deve ser escrita
 
 
 ### 3.1.7. Bill of Material (BOM) (sprint 1)
-_BOM (Bill of Material) pode ser definido como uma lista completa de materiais, que detalha todos os itens necessários para construir, fabricar ou reparar um produto. Deve-se preencher o template fornecido.
 
+ A tabela a seguir detalha os componentes de hardware necessários para a construção do protótipo físico do MVP, refletindo a arquitetura validada na simulação Wokwi ("Bancada Virtual").
+
+| Item | Qtd | Ref. Designator (Ex.) | Descrição / Part Number | Fabricante (Ex.) | Custo Unit. (Est.) | Custo Total (Est.) |
+|------|-----|-----------------------|-------------------------|------------------|--------------------|--------------------|
+| 1    | 1   | U1                    | ESP32 DevKitC V4 WROOM-32E | Espressif        | R$ 45,00           | R$ 45,00           |
+| 2    | 1   | SENS1                 | Sensor de Vazão de Água YF-S201 (1/2") | Seeed Studio/Gen | R$ 30,00           | R$ 30,00           |
+| 3    | 2   | SENS2, SENS3          | Sensor de Temperatura DS18B20 (à prova d'água) | Maxim/Gen | R$ 15,00           | R$ 30,00           |
+| 4    | 1   | DISP1                 | Display TFT ILI9341 2.4" SPI | Adafruit/Gen | R$ 60,00           | R$ 60,00           |
+| 5    | 1   | LED1                  | LED RGB 5mm (Cátodo Comum) | Genérico | R$ 2,00            | R$ 2,00            |
+| 6    | 1   | BZ1                   | Buzzer Ativo 5V         | Genérico | R$ 3,00            | R$ 3,00            |
+| 7    | 1   | SW1                   | Push Button (Botão Táctil) 6x6mm | Genérico | R$ 0,50            | R$ 0,50            |
+| 8    | 3   | R1, R2, R3            | Resistor 220 Ohm (1/4W) | Genérico | R$ 0,10            | R$ 0,30            |
+| 9    | 1   | R4                    | Resistor 4.7 kOhm (1/4W) | Genérico | R$ 0,10            | R$ 0,10            |
+| 10   | 1   | RELAY1                | Módulo Relé 1 Canal 5V  | Genérico | R$ 10,00           | R$ 10,00           |
+| 11   | 1   | PUMP1                 | Mini Bomba D'água Submersível 5V/12V | Genérico | R$ 25,00           | R$ 25,00           |
+| 12   | 1   | BB1                   | Protoboard 830 pontos   | Genérico | R$ 20,00           | R$ 20,00           |
+| 13   | 1   | JMP1                  | Kit Jumpers Macho-Macho/Macho-Fêmea | Genérico | R$ 15,00           | R$ 15,00           |
+| 14   | 1   | PWR1                  | Fonte 5V ou 12V (depende da bomba) | Genérico | R$ 20,00           | R$ 20,00           |
+| 15   | 2   | TUBE1, TUBE2          | Mangueira Cristal (ex: 1/2", 1 metro) | Genérico | R$ 5,00            | R$ 10,00           |
+| **TOTAL ESTIMADO** |     |                       |                         |          |                    | **R$ 270,90**      |
 
 
 
