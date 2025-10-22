@@ -73,7 +73,18 @@ _A entrega deve ser realizada no formato de quadrante (template), semelhante ao 
 	
 ### 3.1.4. Value Proposition Canvas (sprint 1)	
 
-_O Canvas da proposta de valor deve ser feito considerando a solução que vocês estão desenvolvendo. Usar o template disponível no drive da turma._     
+O Canvas Proposta de Valor é uma metodologia que organiza, de forma visual, as tarefas, dores e ganhos do cliente, diretamente relacionados aos produtos/serviços, analgésicos e criadores de ganhos da solução, ajudando a manter foco e alinhamento estratégico no desenvolvimento do produto (SOMOS TERRA, 2025).
+
+No contexto da Comgás, essa metodologia conecta necessidades operacionais de monitoramento de caldeiras a entregas concretas do projeto IoT, garantindo o alinhamento dos sensores do dispositivo, com o cálculo de energia térmica, o compartilhamento em nuvem e a visualização de alertas. Na imagem abaixo são apresentadas tais conexões entre a proposta de valor desenvolvida e segmento do cliente.
+
+<div align="center"> 
+
+*FIGURA X - Canvas Proposta de Valor* 
+![Canvas Proposta de Valor](../assets/canvas-proposta-valor.png)  
+<sub>Fonte: autoria própria, 2025</sub>
+</div>
+
+O canvas acima evidencia a relação solução–cliente em que a tarefa de monitorar é atendida por um dispositivo IoT que envia leituras à nuvem, as dores de telemetria e confiabilidade são mitigadas por salvamento local e alertas contínuos, e os ganhos de análise em tempo real, eficiência e economia são impulsionados por KPIs e insights comparativos. Esse modelo reforça que a proposta IoT para a Comgás transforma dados consistentes em ações preventivas, reduzindo custos e elevando a confiabilidade operacional das caldeiras em ambiente real.
 
 ### 3.1.5. Matriz de Riscos (sprint 1)	
 
