@@ -57,6 +57,33 @@ A análise de 5 forças deve ser feita considerando também o parceiro, o aluno 
 
 ### 3.1.2. Análise SWOT (sprint 1)	
 
+<div align="center"> 
+
+*FIGURA X - Template Análise SWOT* 
+![Análise SWOT](../assets/swot.png)  
+<sub>Fonte: autoria própria, 2025</sub>
+</div>
+
+
+A análise SWOT é uma ferramenta simples para mapear o contexto de uma empresa em quatro frentes: Forças e Fraquezas (internas), Oportunidades. e Ameaças (externas). Nesta leitura externa sobre a empresa parceira, a SWOT nos ajuda a entender onde ela é mais forte, onde enfrenta limitações, o que o mercado oferece e o que pode pressioná-la. Usamos a SWOT para orientar decisões do projeto, priorizar iniciativas que gerem mais valor ao parceiro e alinhar expectativas de forma objetiva.
+
+
+### Forças
+O setor conta com malha de distribuição extensa e confiável, capaz de atender com regularidade diferentes perfis de consumidores. A liderança de mercado e o relacionamento sólido com órgãos reguladores reforçam a credibilidade das empresas, favorecendo estabilidade operacional e previsibilidade no planejamento. Além disso, a marca consolidada e a experiência em segurança do fornecimento funcionam como diferenciais competitivos na atração e retenção de clientes.
+
+### Fraquezas
+
+A expansão e a modernização da rede demandam CAPEX elevado, o que torna os ciclos de investimento mais longos e sensíveis ao cenário macroeconômico. Há barreiras na conversão de clientes que usam outras fontes (elétrica ou GLP), seja por custos de adaptação ou por inércia regulatória/comercial. Some-se a isso a complexidade regulatória (ex.: regras estaduais distintas) e a dependência de infraestrutura e suprimento upstream, fatores que podem impor limitações de velocidade e flexibilidade na tomada de decisão.
+
+### Oportunidades
+
+O contexto de transição energética favorece o gás natural e seus substitutos de baixo carbono como biometano, enquanto programas ESG/ODS e políticas de eficiência abrem espaço para novos serviços e modelos tarifários. A digitalização (IoT, medição inteligente e analytics) permite reduzir perdas, otimizar operação e melhorar a experiência do cliente. Há, ainda, crescimento potencial da demanda em residencial/comercial/industrial e em Data Centers espalhados pelo Brasil, onde o gás pode apoiar resiliência energética e cogeração com ganhos de custo e disponibilidade.
+
+### Ameaças
+
+A eletrificação e a expansão de renováveis (solar/eólica + armazenamento) podem substituir parte da demanda por gás no longo prazo. Volatilidade de preços do gás e do câmbio, somada a riscos regulatórios/políticos, pressiona margens e previsibilidade. Por fim, a aceleração de novas tecnologias energéticas (ex.: baterias de alta capacidade e hidrogênio verde) pode redefinir o mix de soluções, exigindo adaptação rápida para preservar a relevância do gás em determinados segmentos.
+
+
 _A entrega deve ser realizada no formato de quadrante (template), semelhante ao template disponibilizado. Em forças e fraquezas considerar aspectos internos e em oportunidades e ameaças, aspectos externos. Essa análise deve ser feita com relação ao parceiro, por exemplo a Rede Gazeta._   
 
 ### 3.1.3. Descrição da Solução a ser Desenvolvida (sprint 1)	
