@@ -143,6 +143,10 @@ void calculatePower() {
     potenciaKW = vazaoLPS * deltaT * 4.184;
     hmiMonitor.setState(WARNING);
   }
+  else if (vazaoLPM==0){
+    potenciaKW = 0.0;
+    hmiMonitor.setState(ERROR);
+  }
   else {
     potenciaKW = vazaoLPS * deltaT * 4.184;
     hmiMonitor.setState(NORMAL);
