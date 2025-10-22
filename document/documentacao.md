@@ -216,7 +216,7 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 ### 3.4.1. Protótipo Inicial do Projeto usando o Simulador Wokwi (sprint 1)
 
 **Link para o Protótipo no Wokwi:** [https://wokwi.com/projects/445460269805454337]
-
+**Para o desenvolvimento do protótito online,foi criada uam conta no gmail para o membros do grupo conseguirem trabalhar em conjunto**:
 #### Arquitetura do Protótipo de Simulação ("Bancada Virtual")
 
 Este protótipo avançado no Wokwi simula o núcleo funcional do dispositivo de monitoramento, demonstrando a leitura de sensores, o cálculo de energia e a interface homem-máquina (HMI) planejada. Ele representa uma "Bancada de Teste Virtual da Caldeira".
