@@ -121,7 +121,7 @@ _BOM (Bill of Material) pode ser definido como uma lista completa de materiais, 
 
 ### 3.2.1. Personas
 
-&emsp; As personas são representações fictícias e detalhadas de usuários, baseadas em dados reais, usadas para entender suas necessidades, comportamentos e desafios. Elas ajudam a equipe a focar em um público-alvo específico, guiando decisões de design e desenvolvimento (Nielsen Norman Group, 2023). No projeto, personas como as representadas abaixo demonstram profissionais responsáveis pela gestão e manutenção de sistemas prediais — neste caso, síndicos e zeladores —, o que orienta a criação de uma aplicação que atenda melhor às suas necessidades no dia a dia, especialmente no monitoramento de caldeiras a gás.
+&emsp; As personas são representações fictícias e detalhadas de usuários, baseadas em dados reais, usadas para entender suas necessidades, comportamentos e desafios. Elas ajudam a equipe a focar em um público-alvo específico, guiando decisões de design e desenvolvimento. No projeto, personas como as representadas abaixo demonstram profissionais responsáveis pela gestão e manutenção de sistemas prediais — neste caso, síndicos e zeladores —, o que orienta a criação de uma aplicação que atenda melhor às suas necessidades no dia a dia, especialmente no monitoramento de caldeiras a gás.
 
 ---
 
