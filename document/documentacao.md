@@ -45,9 +45,6 @@ O objetivo geral do projeto é desenvolver uma solução inteligente baseada em 
 - Centralização e Acompanhamento de Dados: Criar um sistema que integre informações de múltiplas caldeiras, permitindo a visualização e o acompanhamento contínuo de indicadores de desempenho energético e consumo de gás.
 - Prevenção de Falhas e Otimização de Custos: Aplicar análises preditivas para detectar anomalias e prevenir falhas nos sistemas de aquecimento, reduzindo gastos com manutenção corretiva e interrupções no serviço.
 
-
-
-
 ## 1.2 Proposta da solução
 
 _Descreva resumidamente sua proposta de solução (em alto nível) e como essa solução pretende resolver o problema, atendendo os objetivos listados na seção anterior._
@@ -64,13 +61,72 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 
 ## 3.1. Domínio de Fundamentos de Negócio
 
-_Link para os templates de negócios: https://drive.google.com/drive/folders/1lTqisJ_gxxtc5J5aXM8ula2kQ4MsII_M?usp=sharing_
-
 ### 3.1.1. Contexto da Indústria (sprint 1)
 
-_O aluno deve fornecer informações sobre a concorrência (mínimo 3 competidores - 1 parágrafo; modelo de negócio - 1 parágrafo, e tendências - 1 parágrafo). Considere o setor do parceiro. Por exemplo, se o parceiro for a Rede Gazeta, o setor de Televisão.<br>
-<br>
-A análise de 5 forças deve ser feita considerando também o parceiro, o aluno deve preencher o template disponibilizado. No link a seguir há indicações de como avaliar as 5 forças: https://rockcontent.com/br/blog/5-forcas-de-porter/_
+#### Concorrência
+
+A Comgás é a maior distribuidora de gás natural canalizado do Brasil, operando sob concessão que abrange cerca de 180 municípios no estado de São Paulo, com uma rede de mais de 17 mil km de gasodutos e aproximadamente 2,6 milhões de clientes (ARSESP, 2025; Comgás, 2024). Inserida nesse território, a empresa detém cerca de 95% do *market share* nos segmentos residencial e comercial, funcionando como um monopólio natural regulado (ARSESP, 2025).
+
+Em âmbito nacional, outras distribuidoras regionais como Naturgy, Sulgás e Gasmig atuam em diferentes estados, enfrentando desafios regulatórios e tecnológicos similares, o que reforça a complexidade e dinamismo do setor brasileiro (FGV Energia, 2025; EPE, 2025).
+
+Essas transformações têm sido impulsionadas principalmente pelo Novo Mercado de Gás, o qual ampliou significativamente o número de comercializadores e transportadores a partir de 2021, gerando maior competição e diversificação no mercado (ANP, 2025).
+
+Importante destacar que, paralelamente a esse cenário, a energia elétrica, especialmente oriunda de fontes renováveis como solar e eólica, desponta como uma concorrente cada vez mais forte do gás natural. Essa fonte renovável não apenas cresce em capacidade instalada, mas também se torna mais competitiva em termos de custo e sustentabilidade ambiental. A eletricidade renovável tem sido adotada como alternativa para aquecimento, processos industriais e usos residenciais, representando uma ameaça real e contínua à demanda pelo gás natural (G1, 2025).
+
+Essa pressão é ampliada pelo custo do gás natural no Brasil, que é em média R$ 43 por milhão de BTUs superior ao custo vigente nos Estados Unidos, estimulando a busca por opções energéticas mais econômicas e sustentáveis (G1, 2025). Por isso, a Comgás precisa intensificar seus esforços de inovação, eficiência operacional e diversificação da matriz energética, investindo também em gases renováveis para manter sua relevância no mercado (Eixos, 2025; MME, 2025).
+
+#### Modelo de Negócio
+
+O modelo de negócio da Comgás assenta-se na operação de uma vasta rede de distribuição, com fornecimento médio diário em torno de 11,6 milhões m³ de gás natural (Relatório Comgás, 2024). A diversificação do portfólio de fornecedores, agora composto por empresas independentes e importadores além da Petrobras, resulta da abertura e regulação do Novo Mercado de Gás (ANP, 2025).
+
+Financeiramente, a empresa demonstrou saúde robusta ao reportar, em 2024, lucro líquido de R$ 1,79 bilhão (alta de 27%), receita líquida de R$ 15,4 bilhões e Ebitda de R$ 3,7 bilhões (Estadão, 2025; MZIQ, 2025). A estrutura de capital da companhia, com alavancagem controlada em 2,2 vezes dívidas brutas sobre EBITDA, garante capacidade para investimentos cripticamente planejados (MZIQ, 2025).
+
+Adicionalmente, a previsão regulatória indica que a totalidade da rede urbana será equipada com medidores inteligentes até 2026, o que deverá resultar em ganhos importantes de eficiência e qualidade no serviço prestado (ARSESP, 2025).
+
+#### Tendências
+
+O setor brasileiro de distribuição de gás natural encontra-se em plena expansão e modernização, orientado pelas políticas públicas do Plano Nacional Integrado das Infraestruturas de Gás Natural e Biometano e pelo programa Gás para Todos (EPE, 2025; MME, 2025). Em agosto de 2025, a produção nacional alcançou 188,9 milhões de m³/dia, crescendo 18,2% em relação ao ano anterior, com o pré-sal respondendo por 78% dessa produção (ANP, 2025).
+
+Porém, a pressão competitiva gerada pela eletricidade renovável e a contínua necessidade de sustentabilidade impõem desafios que demandam inovação e adaptação (G1, 2025). A adoção de soluções digitais, como sistemas de monitoramento remoto e análise de dados avançada, tornam-se indispensáveis para elevar o desempenho operacional e melhorar a experiência do consumidor (Megawhat Energy, 2025; ARSESP, 2025).
+
+Considerando esse contexto de mercado dinâmico, é fundamental examinar as pressões competitivas na indústria por meio da análise estruturada das Cinco Forças de Porter, que esclarece os desafios e oportunidades para a Comgás no atual cenário brasileiro.
+
+
+<div style="text-align: center;">
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura x</p>
+  <img src="../assets/5-forcas-porter.png" alt="Descrição da imagem" />
+  <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: grupo x</em></p>
+</div>
+
+
+**Rivalidade entre concorrentes existentes (Baixa)**:
+
+A Comgás domina o mercado de São Paulo com cerca de 95% de market share no segmento residencial e comercial na área de concessão (ARSESP, 2025). A rivalidade direta é praticamente inexistente, já que as demais empresas atuam em outras regiões do Brasil, como a Naturgy no Rio de Janeiro e a Sulgás no Rio Grande do Sul.
+
+**Ameaça de novos entrantes (Baixa)**:
+
+As barreiras de entrada são extremamente altas, com investimentos estimados em bilhões de reais, demandando infraestrutura de gasodutos, licenças governamentais de longo prazo e forte economia de escala (EPE, 2025). Esses custos tornam inviável a entrada de novos competidores na área da Comgás.
+
+**Ameaça de produtos substitutos (Alta)**:
+
+Fontes alternativas como eletricidade renovável, GLP e biomassa exercem pressão sobre a demanda por gás natural. O custo do gás no Brasil é cerca de R$ 43 por milhão de BTUs mais alto que nos EUA, o que intensifica o risco de substituição por outras fontes (G1, 2025).
+
+**Poder de barganha dos compradores (Baixa)**:
+
+Consumidores residenciais, comerciais e industriais têm baixo poder de barganha devido à regulação do mercado e à dependência da infraestrutura da Comgás. Pequenos consumidores são cativos, e os grandes têm pouca flexibilidade para migrações totais por causa de contratos e requisitos técnicos (ARSESP, 2025).
+
+**Poder de barganha dos fornecedores (Alto)**:
+
+O suprimento de gás é concentrado em poucos grandes players — principalmente Petrobras, Shell e importadores independentes — que detêm mais de 85% do fornecimento nacional (ANP, 2025). Essa concentração dá a eles alto poder de negociação, influenciando preços, contratos e os custos operacionais da Comgás.
+
+#### Conclusão
+
+A indústria de distribuição de gás natural no Brasil, liderada regionalmente pela Comgás em São Paulo, demonstra um equilíbrio entre uma estrutura de monopólio natural e as pressões competitivas trazidas pelo aumento da competição no mercado e pelas fontes energéticas substitutas.
+
+O domínio da Comgás, suportado por barreiras expressivas, precisão regulatória e forte base financeira, passa por desafios provocados pela expansão da eletricidade renovável e das demandas por descarbonização. Ainda assim, o setor oferece oportunidades de crescimento e inovação por meio das novas políticas públicas, digitalização e inserção de gases renováveis.
+
+Deste modo, a capacidade da Comgás de se adaptar às forças competitivas, gerar eficiência e investir em tecnologia será essencial para sua sustentabilidade e liderança futura, oferecendo segurança energética e contribuindo para a competitividade industrial do país.
+
 
 ### 3.1.2. Análise SWOT (sprint 1)
 
@@ -90,83 +146,11 @@ _A entrega deve ser realizada no formato de quadrante (template), semelhante ao 
 
 ### 3.1.4. Value Proposition Canvas (sprint 1)
 
-O Canvas Proposta de Valor é uma metodologia que organiza, de forma visual, as tarefas, dores e ganhos do cliente, diretamente relacionados aos produtos/serviços, analgésicos e criadores de ganhos da solução, ajudando a manter foco e alinhamento estratégico no desenvolvimento do produto (SOMOS TERRA, 2025).
+_O Canvas da proposta de valor deve ser feito considerando a solução que vocês estão desenvolvendo. Usar o template disponível no drive da turma._
 
-No contexto da Comgás, essa metodologia conecta necessidades operacionais de monitoramento de caldeiras a entregas concretas do projeto IoT, garantindo o alinhamento dos sensores do dispositivo, com o cálculo de energia térmica, o compartilhamento em nuvem e a visualização de alertas. Na imagem abaixo são apresentadas tais conexões entre a proposta de valor desenvolvida e o segmento do cliente.
+### 3.1.5. Matriz de Riscos (sprint 1)
 
-<div align="center">
-
-*FIGURA X - Canvas Proposta de Valor*  
-![Canvas Proposta de Valor](../assets/canvas-proposta-valor.png)  
-<sub>Fonte: autoria própria, 2025</sub>
-</div>
-
-O canvas acima evidencia a relação solução–cliente em que a tarefa de monitorar é atendida por um dispositivo IoT que envia leituras à nuvem, as dores de telemetria e confiabilidade são mitigadas por salvamento local e alertas contínuos, e os ganhos de análise em tempo real, eficiência e economia são impulsionados por KPIs e insights comparativos. Esse modelo reforça que a proposta IoT para a Comgás transforma dados consistentes em ações preventivas, reduzindo custos e elevando a confiabilidade operacional das caldeiras em ambiente real.
-
----
-
-### 3.1.5. Matriz de Riscos
-
-A Matriz de Risco é uma ferramenta essencial no gerenciamento de projetos, pois possibilita identificar, priorizar e monitorar riscos de acordo com a probabilidade de ocorrência e o impacto esperado.
-
-Por ser uma ferramenta visual e colaborativa, a matriz facilita a avaliação dos riscos e o engajamento da equipe, fatores que influenciam diretamente na efetividade do projeto.
-
-De acordo com o Guia PMBOK (PMI, 2013), sua aplicação orienta a alocação eficiente de recursos e aprimora a tomada de decisão, ao promover clareza e integração no processo de gestão de riscos. ¹
-
-Tudo isso contribui para a efetividade na entrega do projeto que está sendo realizado para a Comgás.
-
-![Matriz de Risco](../assets/matriz-de-risco.png)
-
-Cada número **sem colchetes (`[]`)** representa um **risco**, enquanto os números **entre colchetes** indicam **oportunidades diretamente correlacionadas**.  
-
-Essas relações permitem compreender como determinados riscos podem se transformar em pontos de melhoria e inovação.
-
-| Nº | Risco | Oportunidade |
-| --- | --- | --- |
-| `1` | Não conformidade com regulamentação de telecomunicações (ANATEL) | Fortalecimento da reputação da marca |
-| `2` | Instabilidade na transmissão de dados do microcontrolador para a nuvem | Realocação de serviços e rotas para maior resiliência |
-| `3` | Não conformidade com normas de segurança | Implementação de criptografia e boas práticas de cibersegurança |
-| `4` | Erro nos cálculos de energia térmica e processos de conversão | Redução no consumo e custo de gás |
-| `5` | Perda ou corrupção de dados durante o fluxo de hardware, software e visualização | Estrutura de dados mais robusta |
-| `6` | Falta de manutenção do sistema IoT | Otimização e atualização contínua do produto |
-| `7` | Concorrência com outras plataformas de monitoramento | Maior aceitação e diferenciação no mercado |
-| `8` | Não conformidade com regulamentações do INMETRO | Aumento da proposta de valor e credibilidade técnica |
-| `9` | Violação da Lei Geral de Proteção de Dados (LGPD) | Produto com governança e conformidade em dados |
-| `10` | Alto custo de implementação e manutenção | Maior qualidade, durabilidade e menor manutenção futura |
-| `11` | Leituras imprecisas em ambiente real devido a limitações dos sensores | Expansão da gama de testes e simulações de ambientes reais |
-
-#### Conformidade e Segurança
-Parte significativa dos riscos está relacionada ao **atendimento de normas e regulamentações** (como ANATEL, INMETRO e LGPD). Embora a não conformidade possa representar riscos operacionais e legais, na contrapartida abrem espaço para o **fortalecimento da reputação institucional**, uma vez que o cumprimento de padrões técnicos e jurídicos reforça a credibilidade da Comgás e demonstra comprometimento com boas práticas de governança. Da mesma forma, a adoção de **protocolos de segurança e criptografia de dados** são aspectos essenciais em soluções IoT conectadas à nuvem.
-
-#### Confiabilidade Operacional e Integridade dos Dados
-Instabilidades na comunicação entre microcontrolador e nuvem, bem como a perda ou corrupção de dados, trazem consigo a necessidade de uma **infraestrutura mais resiliente e redundante**. Nesse sentido, a adoção de **estruturas de dados robustas**, **realocação de serviços** e **testes simulados** permite melhorar a confiabilidade do sistema, reduzindo o tempo de inatividade e garantindo a consistência das medições em tempo real. Além disso, o risco de leituras imprecisas serve de estímulo para a **ampliação dos cenários de teste** e o **refinamento dos algoritmos de cálculo térmico**, assegurando maior precisão e eficiência energética.
-
-
----
-
-#### Sustentabilidade e Eficiência Técnica
-
-Os riscos associados a **falhas de cálculo e conversão de energia térmica**, **falta de manutenção** e **custos de implementação** refletem desafios técnicos e econômicos.
-
-Porém, esses fatores também impulsionam melhorias contínuas como o desenvolvimento de **sistemas de medição mais precisos**, **protocolos de manutenção preventiva** e **uso de componentes de maior qualidade**.  
-
-Essas ações resultam não apenas em um produto mais confiável, mas também em ganhos de **eficiência energética**, **redução de desperdícios** e **melhoria da sustentabilidade operacional**.
-
----
-
-#### Mercado e Estratégia
-
-Por fim, riscos relacionados à **concorrência de mercado** representam uma oportunidade de diferenciação.  
-
-A pressão competitiva estimula o desenvolvimento de uma **plataforma modular, adaptável e voltada às necessidades específicas da Comgás**, criando valor estratégico e fortalecendo a posição da empresa frente a soluções semelhantes já disponíveis no mercado.
-
----
-
-#### Conclusão
-
-De maneira geral, a análise mostra que os principais riscos do projeto não se limitam a ameaças, mas configuram **oportunidade de aprimoramento técnico, organizacional e estratégico**.  
-
-Assim, a matriz de riscos serve como um instrumento essencial para garantir **a integridade do produto e o alinhamento da equipe** com os objetivos da Comgás.
+_A Matriz de Risco deve ser desenhada considerando o projeto que os alunos estão criando. Deve ser entregue no template disponível no drive da turma. Os alunos devem enumerar os riscos, distribuí-los na matriz e justificar suas decisões._
 
 ### 3.1.6. Política de Privacidade de acordo com a LGPD (sprint 1)
 
@@ -349,10 +333,34 @@ _Escreva, de forma resumida, sobre os principais resultados do seu projeto e fa�
 
 ## <a name="c5"></a>5. Referências
 
-¹ PROJECT MANAGEMENT INSTITUTE (PMI). Um guia do conhecimento em gerenciamento de projetos (Guia PMBOK®). 6. ed. Pennsylvania: Project Management Institute, 2017.
+AGÊNCIA NACIONAL DO PETRÓLEO, GÁS NATURAL E BIOCOMBUSTÍVEIS (ANP). Agenda Regulatória 2025: Novo Mercado de Gás. Brasília: ANP, 2025.
+Disponível em: https://www.gov.br/anp/pt-br/acesso-a-informacao/acoes-e-programas/agenda-regulatoria. Acesso em: 22 out. 2025.
 
-_Incluir as principais referências de seu projeto, para que seu parceiro possa consultar caso ele se interessar em aprofundar. Um exemplo de referência de livro e de site: <br>
-LUCK, Heloisa. Liderança em gestão escolar. 4. ed. Petrópolis: Vozes, 2010. <br>
-SOBRENOME, Nome. Título do livro: subtítulo do livro. Edição. Cidade de publicação: Nome da editora, Ano de publicação. <br>
-Disponível em: https://adalove.inteli.edu.br/feed. Acesso em: 1 out. 2023 <br>
-Disponível em: LINK DO SITE. Acesso em: Dia Mês Ano_
+AGÊNCIA REGULADORA DE SÃO PAULO (ARSESP). Comgás - 2024/2025. São Paulo: ARSESP, 2025.
+Disponível em: https://www.arsesp.sp.gov.br/Documentosgerais/IMCG-2025-Comgas.pdf. Acesso em: 22 out. 2025.
+
+COMGÁS. Relatório de Sustentabilidade 2024. São Paulo: Comgás, 2024.
+Disponível em: https://www.comgas.com.br/media/ic2igszk/relatorio-de-sustentabilidade-2024.pdf. Acesso em: 22 out. 2025.
+
+COMGÁS. Resultados Financeiros e Dados Operacionais 2024/2025. São Paulo: Comgás, 2025.
+Disponível em: https://api.mziq.com/mzfilemanager/v2/d/14abe1c8-5911-4e94-a991-82f500120a89/fd821d24-bbfc-8d9b-7521-2f20004cd294?origin=1. Acesso em: 22 out. 2025.
+
+EMPRESA DE PESQUISA ENERGÉTICA (EPE). Plano Nacional Integrado das Infraestruturas de Gás Natural e Biometano – PNIIGB. Brasília: EPE, 2025.
+Disponível em: https://www.epe.gov.br/pt/publicacoes-dados-abertos/publicacoes/plano-nacional-integrado-das-infraestruturas-de-gas-natural-e-biometano-pniigb. Acesso em: 22 out. 2025.
+
+FUNDACÃO GETÚLIO VARGAS ENERGIA (FGV Energia). Informe de Óleo & Gás – Fevereiro/2025 e Maio/2025. Rio de Janeiro: FGV Energia, 2025.
+Disponível em: https://fgvenergia.fgv.br/publicacao/informe-de-oleo-gas-fevereiro2025. Acesso em: 22 out. 2025.
+
+G1. Gás Natural: custo no Brasil é R$ 43 por MM BTU mais alto que nos EUA e gera pressão por fontes alternativas. 2025.
+Disponível em: https://g1.globo.com/economia/noticia/2025/08/26/brasil-tem-mais-empresas-de-gas-natural-mas-infraestrutura-e-regulacao-inibem-queda-de-preco.ghtml. Acesso em: 22 out. 2025.
+
+MEGAWHAT ENERGY. Distribuição de energia no Brasil deve ser digitalizada em até dez anos. São Paulo: Megawhat, 2025.
+Disponível em: https://megawhat.energy/economia-e-politica/distribuicao-de-energia-no-brasil-deve-ser-digitalizada-em-ate-dez-anos/. Acesso em: 22 out. 2025.
+
+MINISTÉRIO DE MINAS E ENERGIA (MME). Programa Gás para Todos e estratégias para expansão do gás natural. Brasília: MME, 2025.
+Disponível em: https://www.gov.br/mme/pt-br/assuntos/noticias/gas-para-todos-vai-estimular-crescimento-da-demanda-por-glp-em-2025-projeta-estudo-da-epe. Acesso em: 22 out. 2025.
+
+PORTAL DA EPE. Balanço Energético Nacional 2025. Brasília: EPE, 2025.
+Disponível em: https://www.epe.gov.br/pt/publicacoes-dados-abertos/publicacoes/balanco-energetico-nacional-2025. Acesso em: 22 out. 2025.
+
+
