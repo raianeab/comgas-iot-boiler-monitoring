@@ -58,16 +58,45 @@ O projeto é uma plataforma digital centralizada para o monitoramento em tempo r
 
 ### Como a plataforma Resolve o Problema
 
-- *Medição:* Sensores de vazão e temperatura conectados a um microcontrolador (por exemplo, ESP32 ou similar) para calcular localmente a energia térmica instantânea (kWh térmicos).
+- **Medição:** Sensores de vazão e temperatura conectados a um microcontrolador (por exemplo, ESP32 ou similar) para calcular localmente a energia térmica instantânea (kWh térmicos).
 
-- *Transmissão de dados:* Envio periódico das medições para a nuvem via rede (Wi-Fi ou LoRa, dependendo da infraestrutura disponível).
+- **Transmissão de dados:** Envio periódico das medições para a nuvem via rede (Wi-Fi ou LoRa, dependendo da infraestrutura disponível).
 
-- *Visualização:* Painel web ou aplicativo simples apresentando os valores de energia térmica e uma estimativa do consumo de gás, com histórico de leituras em formato gráfico e alertas para níveis críticos.
+- **Visualização:** Painel web ou aplicativo simples apresentando os valores de energia térmica e uma estimativa do consumo de gás, com histórico de leituras em formato gráfico e alertas para níveis críticos.
 
 
 ## 1.3 Justificativa
 
-_Faça uma breve defesa de sua proposta de solução, escreva sobre seus potenciais, seus benefícios e como ela se diferencia._
+### Defesa da Proposta
+
+O sistema IoT proposto para o monitoramento de caldeiras representa um avanço essencial para a digitalização e eficiência energética no setor de gás. O atual processo de operação carece de visibilidade em tempo real, o que leva a desperdícios, falhas não detectadas e custos elevados. A criação de uma plataforma centralizada, capaz de coletar, analisar e exibir dados de temperatura e vazão, permitirá que a Comgás e seus clientes passem de uma postura reativa para uma **gestão preditiva e inteligente das caldeiras**, otimizando o consumo e prolongando a vida útil dos equipamentos.
+
+
+### Potenciais e Benefícios
+
+- **Eficiência energética e sustentabilidade**: Redução do consumo de gás natural ao ajustar as caldeiras conforme a demanda real, minimizando desperdícios e emissões de CO₂.  
+- **Previsibilidade de consumo**: Com medições contínuas, é possível estimar padrões de gasto e evitar picos inesperados nas faturas.  
+- **Gestão remota e em tempo real**: A centralização dos dados na nuvem permite que síndicos, zeladores e a própria Comgás acompanhem o desempenho das caldeiras em qualquer momento.  
+- **Redução de custos operacionais**: Menos manutenções emergenciais, maior eficiência térmica e melhor aproveitamento do gás.  
+- **Melhoria na experiência do cliente**: Alertas automáticos, histórico de consumo e insights personalizados fortalecem a transparência e a confiança dos condomínios.  
+- **Fidelização e modernização do portfólio Comgás**: Oferta de um serviço inovador que agrega valor ao fornecimento de gás, modernizando instalações antigas e reforçando o compromisso com o uso racional de energia.
+
+### Diferenciais da Solução
+
+- **Monitoramento contínuo e automatizado**: Sensores de vazão e temperatura capturam dados em tempo real, integrados a um microcontrolador IoT (como o ESP32).  
+- **Análise térmica inteligente**: Conversão da energia térmica (kWh) em estimativas de consumo de gás, com base no poder calorífico e na eficiência dos equipamentos.  
+- **Interface acessível e personalizada**: Painel digital com níveis de acesso diferenciados — síndico, zelador e morador —, mostrando consumo, custo estimado e alertas operacionais.  
+- **Integração climática**: Possibilidade de correlacionar temperatura ambiente e padrões sazonais com o consumo de gás, antecipando variações.  
+- **Base técnica confiável**: Construído com referência em padrões da própria Comgás e utilizando métricas como PCI e PCS do gás natural.  
+
+### Impacto Esperado
+
+A adoção do sistema IoT consolidará a *Comgás como referência em gestão energética inteligente* no setor residencial e comercial. Entre os principais impactos estão:
+
+- *Economia direta para condomínios*: Redução de até 20% nos custos de aquecimento, a partir da operação mais eficiente das caldeiras.  
+- *Transparência e confiança*: Clientes mais conscientes do seu consumo e do impacto de suas decisões no custo mensal.  
+- *Ação climática e sustentabilidade*: Menor emissão de gases de efeito estufa ao otimizar o uso do gás natural.  
+- *Base para novos serviços*: Plataforma escalável que pode evoluir para incluir predição de falhas, integração com painéis solares e novos tipos de consumo energético.
 
 # <a name="c2"></a>2. Metodologia (sprint 3)
 
