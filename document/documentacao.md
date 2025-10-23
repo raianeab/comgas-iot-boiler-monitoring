@@ -134,6 +134,9 @@ _A Política de privacidade para o projeto de acordo com a LGPD deve ser escrita
 | **TOTAL ESTIMADO** |     |                       |                         |          |                    | **R$ 270,90**      |
 
 
+**Observação Importante**: Os itens 11 (Bomba d'água) e 15 (Mangueiras), são utilizados exclusivamente para montar a bancada de testes que simula o fluxo de água. Eles não fazem parte do sistema eletrônico de monitoramento que constitui o protótipo do MVP.
+
+
 
 ## 3.2. Domínio de Fundamentos de Experiência de Usuário 
 
