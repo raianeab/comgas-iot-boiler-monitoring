@@ -49,9 +49,19 @@ O projeto é uma plataforma digital centralizada para o monitoramento em tempo r
 
 ## 1.3 Justificativa
 
-# Defesa da Proposta
+### Defesa da Proposta
 
 O sistema IoT proposto para o monitoramento de caldeiras representa um avanço essencial para a digitalização e eficiência energética no setor de gás. O atual processo de operação carece de visibilidade em tempo real, o que leva a desperdícios, falhas não detectadas e custos elevados. A criação de uma plataforma centralizada, capaz de coletar, analisar e exibir dados de temperatura e vazão, permitirá que a Comgás e seus clientes passem de uma postura reativa para uma *gestão preditiva e inteligente das caldeiras*, otimizando o consumo e prolongando a vida útil dos equipamentos.
+
+
+### Potenciais e Benefícios
+
+- *Eficiência energética e sustentabilidade*: Redução do consumo de gás natural ao ajustar as caldeiras conforme a demanda real, minimizando desperdícios e emissões de CO₂.  
+- *Previsibilidade de consumo*: Com medições contínuas, é possível estimar padrões de gasto e evitar picos inesperados nas faturas.  
+- *Gestão remota e em tempo real*: A centralização dos dados na nuvem permite que síndicos, zeladores e a própria Comgás acompanhem o desempenho das caldeiras em qualquer momento.  
+- *Redução de custos operacionais*: Menos manutenções emergenciais, maior eficiência térmica e melhor aproveitamento do gás.  
+- *Melhoria na experiência do cliente*: Alertas automáticos, histórico de consumo e insights personalizados fortalecem a transparência e a confiança dos condomínios.  
+- *Fidelização e modernização do portfólio Comgás*: Oferta de um serviço inovador que agrega valor ao fornecimento de gás, modernizando instalações antigas e reforçando o compromisso com o uso racional de energia.
 
 # <a name="c2"></a>2. Metodologia (sprint 3)
 
