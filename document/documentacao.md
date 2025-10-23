@@ -49,126 +49,70 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 
 ### 3.1.1. Contexto da Indústria (sprint 1)
 
-#### O Cenário Competitivo:
-  
-O projeto de monitoramento de caldeiras se insere em um mercado Business-to-Business (B2B) que experimenta crescimento acelerado. Segundo a Grand View Research, o mercado global de Internet das Coisas (IoT) para Utilities foi avaliado em US$ 47,1 bilhões em 2024 e deve atingir US$ 94,8 bilhões até 2031, com taxa de crescimento anual composta (CAGR, do inglês Compound Annual Growth Rate) de 10,5% [Fonte: Grand View Research, 2024].
+#### Concorrência
 
-No Brasil, os números são ainda mais expressivos: o mercado de IoT em Utilities apresenta CAGR de 9,5%, evoluindo de US$ 1.658,4 milhões em 2024 para US$ 2.975,3 milhões projetados em 2030 [Fonte: MundoGEO, 2024]. O país fechou 2024 com 47,3 milhões de acessos de Internet das Coisas via redes celulares, crescimento de 9,9% em relação a 2023 [Fonte: TELETIME, 2025]. Como avalia o diretor da Globalsat Group, "quando o mercado praticamente dobra de tamanho em menos de uma década, isso sinaliza que as concessionárias já entenderam o retorno do investimento, seja na redução de perdas, na automação de processos ou na melhoria do atendimento ao consumidor" [Fonte: MundoGEO, 2024].
+A Comgás é a maior distribuidora de gás natural canalizado do Brasil, operando sob concessão que abrange cerca de 180 municípios no estado de São Paulo, com uma rede de mais de 17 mil km de gasodutos e aproximadamente 2,6 milhões de clientes (ARSESP, 2025; Comgás, 2024). Inserida nesse território, a empresa detém cerca de 95% do *market share* nos segmentos residencial e comercial, funcionando como um monopólio natural regulado (ARSESP, 2025).
 
-Este crescimento reflete a maturação do setor: o mercado brasileiro de IoT evoluiu significativamente desde a publicação do Plano Nacional de IoT em junho de 2019, com a gestão e monitoramento de ativos passando a ser comum em telecomunicações, agronegócio, medicina, logística e processos fabris [Fonte: MundoGEO, 2024].
+Em âmbito nacional, outras distribuidoras regionais como Naturgy, Sulgás e Gasmig atuam em diferentes estados, enfrentando desafios regulatórios e tecnológicos similares, o que reforça a complexidade e dinamismo do setor brasileiro (FGV Energia, 2025; EPE, 2025).
 
-No cenário competitivo direto, a concorrência é formada por empresas que já oferecem soluções verticalizadas (hardware + software) que se sobrepõem diretamente ao escopo deste projeto. Elas são concorrentes por atacarem o mesmo problema (telemetria de gás) e o mesmo público-alvo (gestores de edifícios/condomínios). A Viridi é a concorrente mais direta, sendo explicitamente citada no TAPI como o "modelo de referência do que atualmente é ofertado por esse mercado". A CAS Tecnologia compete no nível da concessionária, oferecendo a "Plataforma Hemera" para concessionárias de gás, água e energia, alinhando-se ao objetivo da Comgás de desenvolver uma "plataforma de análise remota" ; além disso, seu aplicativo "MOBii Minha Conta" já visa o usuário final para monitorar o consumo de gás, espelhando o objetivo do TAPI de fornecer visões para condôminos. A Metam ataca exatamente o mesmo nicho de cliente e aplicação definidos no projeto (monitoramento em "prédios residenciais" ), oferecendo uma "Plataforma de Telemetria em Nuvem" focada na "individualização de água e gás" para a vertical de "condomínios". Por fim, a XRIOT oferece uma "PLATAFORMA de SENSORIAMENTO" que monitora explicitamente o "Consumo de Energia, Água e Gás" e já inclui "Análise de Dados através da ferramenta de Inteligência Artificial (AI)".
+Essas transformações têm sido impulsionadas principalmente pelo Novo Mercado de Gás, o qual ampliou significativamente o número de comercializadores e transportadores a partir de 2021, gerando maior competição e diversificação no mercado (ANP, 2025).
 
-#### Modelo de Negócio: SaaS como Padrão do Setor
+Importante destacar que, paralelamente a esse cenário, a energia elétrica, especialmente oriunda de fontes renováveis como solar e eólica, desponta como uma concorrente cada vez mais forte do gás natural. Essa fonte renovável não apenas cresce em capacidade instalada, mas também se torna mais competitiva em termos de custo e sustentabilidade ambiental. A eletricidade renovável tem sido adotada como alternativa para aquecimento, processos industriais e usos residenciais, representando uma ameaça real e contínua à demanda pelo gás natural (G1, 2025).
 
-O modelo Software as a Service (SaaS) predomina no setor, onde clientes pagam assinatura mensal por ponto monitorado em troca de acesso a dashboards e análise de dados em tempo real. Este modelo transforma investimento de capital (CAPEX, do inglês Capital Expenditure) em custo operacional (OPEX, do inglês Operational Expenditure) previsível — uma proposta atraente para síndicos e gestores prediais que buscam flexibilidade financeira.
+Essa pressão é ampliada pelo custo do gás natural no Brasil, que é em média R$ 43 por milhão de BTUs superior ao custo vigente nos Estados Unidos, estimulando a busca por opções energéticas mais econômicas e sustentáveis (G1, 2025). Por isso, a Comgás precisa intensificar seus esforços de inovação, eficiência operacional e diversificação da matriz energética, investindo também em gases renováveis para manter sua relevância no mercado (Eixos, 2025; MME, 2025).
 
-A receita recorrente mensal (MRR, do inglês Monthly Recurring Revenue) oferece escalabilidade e previsibilidade de fluxo de caixa para as empresas fornecedoras, enquanto reduz a barreira de entrada para os clientes, que evitam grandes desembolsos iniciais com aquisição de hardware proprietário. Este modelo consolidou-se como padrão do setor por alinhar os incentivos de ambas as partes: o fornecedor garante receita estável e o cliente mantém flexibilidade operacional.
+#### Modelo de Negócio
 
-#### Tendências Tecnológicas: Conectividade LPWAN e Inteligência Embarcada
+O modelo de negócio da Comgás assenta-se na operação de uma vasta rede de distribuição, com fornecimento médio diário em torno de 11,6 milhões m³ de gás natural (Relatório Comgás, 2024). A diversificação do portfólio de fornecedores, agora composto por empresas independentes e importadores além da Petrobras, resulta da abertura e regulação do Novo Mercado de Gás (ANP, 2025).
 
-As tendências tecnológicas do setor convergem para três eixos principais:
+Financeiramente, a empresa demonstrou saúde robusta ao reportar, em 2024, lucro líquido de R$ 1,79 bilhão (alta de 27%), receita líquida de R$ 15,4 bilhões e Ebitda de R$ 3,7 bilhões (Estadão, 2025; MZIQ, 2025). A estrutura de capital da companhia, com alavancagem controlada em 2,2 vezes dívidas brutas sobre EBITDA, garante capacidade para investimentos cripticamente planejados (MZIQ, 2025).
 
-**1. Conectividade de Baixo Consumo e Longo Alcance (LPWAN)**
+Adicionalmente, a previsão regulatória indica que a totalidade da rede urbana será equipada com medidores inteligentes até 2026, o que deverá resultar em ganhos importantes de eficiência e qualidade no serviço prestado (ARSESP, 2025).
 
-Para o caso de uso específico deste projeto — sensores estáticos em subsolos e casas de máquinas com conectividade limitada — a tecnologia crítica não é o 4G ou 5G, mas sim redes Low Power Wide Area Network (LPWAN), como LoRaWAN. Estas redes são projetadas especificamente para:
+#### Tendências
 
-- Alcance de vários quilômetros mesmo em ambientes confinados
-- Consumo energético extremamente baixo (baterias com duração de anos)
-- Baixo custo de conectividade (sem dependência de operadoras celulares)
-- Penetração em ambientes com paredes espessas e estruturas metálicas
+O setor brasileiro de distribuição de gás natural encontra-se em plena expansão e modernização, orientado pelas políticas públicas do Plano Nacional Integrado das Infraestruturas de Gás Natural e Biometano e pelo programa Gás para Todos (EPE, 2025; MME, 2025). Em agosto de 2025, a produção nacional alcançou 188,9 milhões de m³/dia, crescendo 18,2% em relação ao ano anterior, com o pré-sal respondendo por 78% dessa produção (ANP, 2025).
 
-A LPWAN resolve o problema prático de instalação em locais de difícil acesso, onde cabos de rede são inviáveis e sinal celular é fraco — exatamente o cenário de casas de máquinas de condomínios. A escolha da tecnologia de conectividade (ex: LoRaWAN) impacta diretamente o custo de instalação e a viabilidade do modelo de negócio, sendo uma decisão de arquitetura fundamental para a escalabilidade da solução.
+Porém, a pressão competitiva gerada pela eletricidade renovável e a contínua necessidade de sustentabilidade impõem desafios que demandam inovação e adaptação (G1, 2025). A adoção de soluções digitais, como sistemas de monitoramento remoto e análise de dados avançada, tornam-se indispensáveis para elevar o desempenho operacional e melhorar a experiência do consumidor (Megawhat Energy, 2025; ARSESP, 2025).
 
-**2. Inteligência Artificial Embarcada (AIoT)**
+Considerando esse contexto de mercado dinâmico, é fundamental examinar as pressões competitivas na indústria por meio da análise estruturada das Cinco Forças de Porter, que esclarece os desafios e oportunidades para a Comgás no atual cenário brasileiro.
 
-A Artificial Intelligence of Things (AIoT) envolve a integração de Inteligência Artificial em dispositivos de IoT, permitindo operações automatizadas e manutenção preditiva. Microprocessadores com aceleração de IA embarcada estão se tornando catalisadores para adoção da IoT nos setores empresarial e de consumo [Fonte: MundoGEO, 2024]. O mercado está migrando da simples coleta de dados para análise com inteligência artificial, com IA operando tanto na nuvem quanto diretamente nos dispositivos.
 
-**3. Conformidade ESG e Contabilização de Carbono**
+<div style="text-align: center;">
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura x</p>
+  <img src="../assets/5-forcas-porter.png" alt="Descrição da imagem" />
+  <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: grupo x</em></p>
+</div>
 
-Uma tendência silenciosa mas poderosa está transformando o setor. No Brasil, o número de empresas que relatam emissões de carbono dobrou nos últimos três anos: 305 companhias publicaram inventário de gases de efeito estufa em 2021, crescimento de 108% em relação às 146 de 2018 [Fonte: Sistema de Registro Nacional de Emissões, 2022].
 
-A pressão regulatória está se intensificando globalmente. A nova legislação ESG europeia (CSRD, do inglês Corporate Sustainability Reporting Directive) obriga grandes empresas a divulgar anualmente resultados de práticas de sustentabilidade, informações sobre emissões de CO2 e estratégias para cumprir a meta de 1,5ºC do Acordo de Paris [Fonte: Legale Educacional, 2024].
+**Rivalidade entre concorrentes existentes (Baixa)**:
 
-No mercado financeiro, os investimentos em ESG no Brasil registraram crescimento explosivo: o número de fundos sustentáveis subiu de 134 para 257 em 2024, com captação de R$ 10,9 bilhões (mais de 10 vezes o valor de 2023), e emissão de títulos verdes atingindo volume recorde de R$ 94,5 bilhões em 2024 [Fonte: Anbima, 2024].
+A Comgás domina o mercado de São Paulo com cerca de 95% de market share no segmento residencial e comercial na área de concessão (ARSESP, 2025). A rivalidade direta é praticamente inexistente, já que as demais empresas atuam em outras regiões do Brasil, como a Naturgy no Rio de Janeiro e a Sulgás no Rio Grande do Sul.
 
-#### Análise das Forças Disruptivas do Mercado
+**Ameaça de novos entrantes (Baixa)**:
 
-Uma análise estratégica revela que as ameaças existenciais não vêm dos players listados acima. Três forças disruptivas operam além da concorrência imediata:
+As barreiras de entrada são extremamente altas, com investimentos estimados em bilhões de reais, demandando infraestrutura de gasodutos, licenças governamentais de longo prazo e forte economia de escala (EPE, 2025). Esses custos tornam inviável a entrada de novos competidores na área da Comgás.
 
-**1. A Integração Silenciosa dos Fabricantes de Equipamentos Originais (OEMs)**
+**Ameaça de produtos substitutos (Alta)**:
 
-A Bosch já possui caldeiras industriais conectadas com sistema de monitoramento remoto MEC (Master Energy Control) conectado à internet, permitindo controle inteligente e completamente automático da caldeira [Fonte: Bosch Industrial, 2024]. A extensão dessa tecnologia para a linha residencial é uma questão de tempo, não de viabilidade técnica.
+Fontes alternativas como eletricidade renovável, GLP e biomassa exercem pressão sobre a demanda por gás natural. O custo do gás no Brasil é cerca de R$ 43 por milhão de BTUs mais alto que nos EUA, o que intensifica o risco de substituição por outras fontes (G1, 2025).
 
-Quando fabricantes como Bosch e Siemens embarcarem sensores nativos em caldeiras residenciais — extensão natural de suas linhas industriais já conectadas — soluções de hardware "add-on" de terceiros se tornarão obsoletas instantaneamente, como os GPS automotivos após o Google Maps.
+**Poder de barganha dos compradores (Baixa)**:
 
-**Implicação estratégica:** Qualquer vantagem competitiva baseada em hardware proprietário tem prazo de validade limitado. A única defesa sustentável é controlar a camada de software e dados, não o dispositivo físico.
+Consumidores residenciais, comerciais e industriais têm baixo poder de barganha devido à regulação do mercado e à dependência da infraestrutura da Comgás. Pequenos consumidores são cativos, e os grandes têm pouca flexibilidade para migrações totais por causa de contratos e requisitos técnicos (ARSESP, 2025).
 
-**2. A Comoditização da Infraestrutura de Nuvem (PaaS)**
+**Poder de barganha dos fornecedores (Alto)**:
 
-Gigantes como AWS IoT Core, Azure IoT Hub e Google Cloud IoT estão democratizando os serviços de backend de IoT através de Platform as a Service (PaaS). O mercado brasileiro de Tecnologia da Informação (TI) registrou crescimento de 13,9% em 2024, atingindo US$ 58,6 bilhões, com destaque para digitalização empresarial e modernização de infraestruturas de nuvem [Fonte: IDC Brasil, 2024].
+O suprimento de gás é concentrado em poucos grandes players — principalmente Petrobras, Shell e importadores independentes — que detêm mais de 85% do fornecimento nacional (ANP, 2025). Essa concentração dá a eles alto poder de negociação, influenciando preços, contratos e os custos operacionais da Comgás.
 
-O diferencial técnico de construir plataformas proprietárias de ingestão de dados está evaporando rapidamente, comprimindo margens e eliminando vantagens competitivas baseadas apenas em tecnologia de backend.
+#### Conclusão
 
-**Implicação estratégica:** O valor não está na infraestrutura de nuvem (que se tornou commodity), mas na inteligência aplicada aos dados e na proposta de valor entregue ao cliente final.
+A indústria de distribuição de gás natural no Brasil, liderada regionalmente pela Comgás em São Paulo, demonstra um equilíbrio entre uma estrutura de monopólio natural e as pressões competitivas trazidas pelo aumento da competição no mercado e pelas fontes energéticas substitutas.
 
-**3. A Convergência dos Mercados Adjacentes**
+O domínio da Comgás, suportado por barreiras expressivas, precisão regulatória e forte base financeira, passa por desafios provocados pela expansão da eletricidade renovável e das demandas por descarbonização. Ainda assim, o setor oferece oportunidades de crescimento e inovação por meio das novas políticas públicas, digitalização e inserção de gases renováveis.
 
-Empresas de eficiência energética já monitoram energia elétrica e veem o gás como expansão natural. Sua proposta de "gestão unificada de utilities" (água + energia + gás) é mais atraente que soluções pontuais — clientes corporativos preferem um único fornecedor a múltiplos dashboards desconectados.
+Deste modo, a capacidade da Comgás de se adaptar às forças competitivas, gerar eficiência e investir em tecnologia será essencial para sua sustentabilidade e liderança futura, oferecendo segurança energética e contribuindo para a competitividade industrial do país.
 
-Pesquisa da Associação Brasileira da Infraestrutura para Cidades Inteligentes (Abinc) com 55 profissionais de utilities brasileiras identificou desafios estruturais que favorecem fornecedores consolidados: 65% das companhias têm como prioridade a melhora na qualidade de serviço, 59% o combate às perdas e furtos, e 57% apontam redução de custos operacionais. Contudo, mais da metade das utilities consultadas ainda não têm sistemas de treinamento adequados para implementação de IoT [Fonte: MundoGEO, 2024].
-
-**Implicação estratégica:** A ausência de expertise interna cria demanda por fornecedores que ofereçam soluções "chave na mão" para múltiplas utilities simultaneamente. Soluções verticais isoladas (apenas gás) perderão mercado para plataformas horizontais que resolvem a lacuna de treinamento e oferecem visão consolidada. A estratégia de produto deve considerar extensibilidade futura para outras utilities.
-
-#### A Transição para o Modelo Energy as a Service
-
-Há uma tendência de negócio ainda mais disruptiva que a IA: a transição de "venda de commodity" para "Energy as a Service" (EaaS). Este modelo transforma fundamentalmente a proposta de valor: em vez de vender metros cúbicos de gás, a concessionária vende o resultado final — "água quente garantida" ou "conforto térmico por preço fixo mensal".
-
-O mercado global de Energy as a Service foi estimado em US$ 74,43 bilhões em 2024 e deve atingir US$ 145,18 bilhões até 2030, crescendo a CAGR de 12,3% [Fonte: Future Market Insights, 2024]. Utilities estão mudando de fornecedoras tradicionais de energia para provedoras orientadas a serviços através do EaaS, usando produtos como painéis solares, armazenamento em baterias e sistemas de gestão energética [Fonte: Future Market Insights, 2024].
-
-No Brasil, essa transição já se materializa:
-
-- **Primeira subestação EaaS do país:** Minas Gerais recebeu em outubro de 2024 a primeira subestação Energy as a Service do Brasil, com investimento de R$ 11 milhões, transformando investimentos de capital em custos operacionais mensais [Fonte: Sices, 2024]
-- **Revo Energia:** Fechou 720 contratos de telhados solares em menos de um ano usando o modelo EaaS [Fonte: Época Negócios, 2024]
-- **GreenYellow:** Pioneira no modelo "Utilities as a Service", já possui mais de mil projetos implantados no Brasil [Fonte: GreenYellow Brasil, 2024]
-
-O modelo EaaS permite que empresas direcionem recursos para atividades principais com mais flexibilidade financeira e previsibilidade, enquanto a concessionária assume o risco de eficiência operacional dos equipamentos.
-
-Este projeto não é apenas operacional — é a tecnologia habilitadora para a transformação estratégica do core business da Comgás. Para viabilizar o modelo EaaS, a concessionária precisa monitorar eficiência em tempo real e assumir o risco de performance dos equipamentos. Sem dados precisos de consumo, o modelo EaaS é inviável. A empresa que dominar os dados de consumo estará posicionada para liderar essa transição.
-
-#### Análise das 5 Forças de Porter
-
-Para validar a estratégia proposta, é fundamental aplicar o modelo das Cinco Forças de Porter. Esta análise disseca a estrutura de poder do setor e demonstra por que as táticas "API-First", "Efeito de Rede de Dados" e "Conformidade de Carbono" são respostas estratégicas às forças competitivas do mercado.
-
-**1. Rivalidade entre Concorrentes Existentes (Força: Alta)**
-
-**Análise:** A rivalidade entre os players estabelecidos (Viridi, CAS Tecnologia, Metam, XRIOT) é intensa. Embora o mercado esteja em crescimento, a diferenciação entre os produtos de software (dashboards, relatórios) é baixa. Isso inevitavelmente leva a uma competição focada em preço e custo de instalação, comprimindo as margens de todos os participantes.
-
-**Implicação estratégica:** Competir neste eixo (hardware mais barato, dashboard mais elaborado) é uma disputa de baixo valor agregado. A estratégia do projeto deve contornar essa rivalidade, focando em uma proposta de valor que os concorrentes, centrados em "economia de gás", não estão oferecendo: a conformidade de carbono como diferencial competitivo.
-
-**2. Ameaça de Produtos ou Serviços Substitutos (Força: Alta)**
-
-**Análise:** Esta é a força mais crítica e existencial. O "substituto" para um dispositivo "add-on" de telemetria é a caldeira com telemetria nativa de fábrica. Como documentado, Fabricantes de Equipamentos Originais (OEMs) como a Bosch já possuem soluções industriais conectadas e estão expandindo para o mercado residencial.
-
-**Implicação estratégica:** Esta força torna qualquer estratégia baseada em hardware proprietário insustentável a longo prazo. A única resposta viável é a arquitetura "API-First". Ao se posicionar como uma plataforma compatível com múltiplas fontes que pode ingerir dados do substituto (caldeiras Bosch conectadas), o projeto transforma a maior ameaça em um parceiro de dados.
-
-**3. Ameaça de Novos Entrantes (Força: Alta)**
-
-**Análise:** As barreiras de entrada para este mercado estão em declínio. A barreira de hardware é praticamente nula (componentes commoditizados). A barreira de software está sendo reduzida pelos gigantes de Platform as a Service (PaaS) como AWS IoT Core e Azure IoT Hub, que democratizam infraestrutura de backend. Concorrentes adjacentes (empresas de eficiência energética) podem entrar facilmente no mercado.
-
-**Implicação estratégica:** Se a barreira de entrada é baixa, a vantagem competitiva deve ser construída através de ativos intangíveis. Um novo entrante pode replicar hardware e software, mas não pode replicar instantaneamente a base de dados acumulada. Isso justifica o efeito de rede através de benchmarking: um novo entrante começa com zero instalações e não pode oferecer comparações significativas, tornando seu produto inerentemente menos valioso.
-
-**4. Poder de Barganha dos Compradores (Força: Alta)**
-
-**Análise:** Os compradores (condomínios, administradoras, clientes industriais) detêm alto poder de barganha. Com produtos de SaaS similares no mercado, o custo de trocar um provedor por outro é relativamente baixo. Clientes podem facilmente comparar ofertas em busca do menor preço, pressionando as margens de todos os concorrentes.
-
-**Implicação estratégica:** A única forma de reduzir o poder do comprador é criando custos de mudança (switching costs) elevados. A "economia de gás" não cria aprisionamento do cliente (lock-in). O que cria dependência estratégica é a conformidade de carbono: se a plataforma da Comgás se torna o sistema de registro oficial para auditoria de emissões (ESG), trocar de provedor significa perder histórico certificado e ter que recertificar auditorias — um risco estratégico, legal e de conformidade que poucos clientes estarão dispostos a assumir.
-
-**5. Poder de Barganha dos Fornecedores (Força: Alta)**
-
-**Análise:** O poder dos fornecedores de hardware (sensores, microcontroladores) é baixo devido à disponibilidade de múltiplos fabricantes. No entanto, o poder dos fornecedores estratégicos — as plataformas de nuvem PaaS (AWS, Google Cloud, Microsoft Azure) — é alto. Eles ditam os preços da infraestrutura essencial para operação e escalabilidade da solução de software.
-
-**Implicação estratégica:** Esta força reforça a tese de construir valor sobre a infraestrutura de nuvem, não competir com ela. A estratégia deve se concentrar na lógica de negócios (API, benchmarking, conformidade de carbono) que opera nessa nuvem, pois é onde o valor real e defensável reside. A infraestrutura é custo operacional; a inteligência aplicada aos dados é ativo estratégico.
 
 ### 3.1.2. Análise SWOT (sprint 1)
 
@@ -375,26 +319,34 @@ _Escreva, de forma resumida, sobre os principais resultados do seu projeto e fa�
 
 ## <a name="c5"></a>5. Referências
 
-GRAND VIEW RESEARCH. IoT In Utilities Market Size, Share And Growth Report, 2030. Disponível em: https://www.grandviewresearch.com/industry-analysis/iot-utilities-market-report. Acesso em: 20 out. 2025.
+AGÊNCIA NACIONAL DO PETRÓLEO, GÁS NATURAL E BIOCOMBUSTÍVEIS (ANP). Agenda Regulatória 2025: Novo Mercado de Gás. Brasília: ANP, 2025.
+Disponível em: https://www.gov.br/anp/pt-br/acesso-a-informacao/acoes-e-programas/agenda-regulatoria. Acesso em: 22 out. 2025.
 
-MUNDOGEO. IoT e conectividade avançada fortalecem a gestão de infraestrutura no setor de Utilities. Disponível em: https://mundogeo.com/2025/09/10/iot-e-conectividade-avancada-fortalecem-a-gestao-de-infraestrutura-no-setor-de-utilities/. Acesso em: 20 out. 2025.
+AGÊNCIA REGULADORA DE SÃO PAULO (ARSESP). Comgás - 2024/2025. São Paulo: ARSESP, 2025.
+Disponível em: https://www.arsesp.sp.gov.br/Documentosgerais/IMCG-2025-Comgas.pdf. Acesso em: 22 out. 2025.
 
-TELETIME. Internet das Coisas na rede móvel avança quase 10% no Brasil em 2024. Disponível em: https://teletime.com.br/04/02/2025/mercado-movel-cresce-7-milhoes-de-acessos-em-2024-iot-puxa-alta/. Acesso em: 20 out. 2025.
+COMGÁS. Relatório de Sustentabilidade 2024. São Paulo: Comgás, 2024.
+Disponível em: https://www.comgas.com.br/media/ic2igszk/relatorio-de-sustentabilidade-2024.pdf. Acesso em: 22 out. 2025.
 
-SISTEMA DE REGISTRO NACIONAL DE EMISSÕES. Estimativas Anuais De Emissões De Gases De Efeito Estufa, 2022. Disponível em: https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/sirene/publicacoes/estimativas-anuais-de-emissoes-gee. Acesso em: 20 out. 2025.
+COMGÁS. Resultados Financeiros e Dados Operacionais 2024/2025. São Paulo: Comgás, 2025.
+Disponível em: https://api.mziq.com/mzfilemanager/v2/d/14abe1c8-5911-4e94-a991-82f500120a89/fd821d24-bbfc-8d9b-7521-2f20004cd294?origin=1. Acesso em: 22 out. 2025.
 
-LEGALE EDUCACIONAL. Corporate sustainability reporting - Finance (European Commission), 2024. Disponível em: https://finance.ec.europa.eu/capital-markets-union-and-financial-markets/company-reporting-and-auditing/company-reporting/corporate-sustainability-reporting_en. Acesso em: 20 out. 2025.
+EMPRESA DE PESQUISA ENERGÉTICA (EPE). Plano Nacional Integrado das Infraestruturas de Gás Natural e Biometano – PNIIGB. Brasília: EPE, 2025.
+Disponível em: https://www.epe.gov.br/pt/publicacoes-dados-abertos/publicacoes/plano-nacional-integrado-das-infraestruturas-de-gas-natural-e-biometano-pniigb. Acesso em: 22 out. 2025.
 
-ANBIMA. Fundos ESG ganham novo fôlego com renda fixa e Selic nas alturas (Capital Reset citando Anbima), 2024. Disponível em: https://capitalreset.uol.com.br/financas/investimentos/fundos-esg-ganham-novo-folego-com-renda-fixa-e-selic-nas-alturas/. Acesso em: 20 out. 2025.
+FUNDACÃO GETÚLIO VARGAS ENERGIA (FGV Energia). Informe de Óleo & Gás – Fevereiro/2025 e Maio/2025. Rio de Janeiro: FGV Energia, 2025.
+Disponível em: https://fgvenergia.fgv.br/publicacao/informe-de-oleo-gas-fevereiro2025. Acesso em: 22 out. 2025.
 
-BOSCH INDUSTRIAL. Caldeiras Industriais Bosch, 2024. Disponível em: https://www.bosch.com.br/noticias-e-historias/mineracao-na-era-digital/caldeiras-industriais/. Acesso em: 20 out. 2025.
+G1. Gás Natural: custo no Brasil é R$ 43 por MM BTU mais alto que nos EUA e gera pressão por fontes alternativas. 2025.
+Disponível em: https://g1.globo.com/economia/noticia/2025/08/26/brasil-tem-mais-empresas-de-gas-natural-mas-infraestrutura-e-regulacao-inibem-queda-de-preco.ghtml. Acesso em: 22 out. 2025.
 
-IT FORUM. IT Forum - Mercado de TI cresce 13,9% em 2024, 2024. Disponível em: https://itforum.com.br/noticias/investimentos-ti-crescem-brasil-2024/. Acesso em: 20 out. 2025.
+MEGAWHAT ENERGY. Distribuição de energia no Brasil deve ser digitalizada em até dez anos. São Paulo: Megawhat, 2025.
+Disponível em: https://megawhat.energy/economia-e-politica/distribuicao-de-energia-no-brasil-deve-ser-digitalizada-em-ate-dez-anos/. Acesso em: 22 out. 2025.
 
-FUTURE MARKET INSIGHTS. Top Trends Shaping the Future of the Energy-as-a-Service (EaaS) Market (LinkedIn Pulse citando FMI), 2024. Disponível em: https://www.linkedin.com/pulse/top-trends-shaping-future-energy-as-a-service-eaas-market-cmfe-gvr-wblcf. Acesso em: 20 out. 2025.
+MINISTÉRIO DE MINAS E ENERGIA (MME). Programa Gás para Todos e estratégias para expansão do gás natural. Brasília: MME, 2025.
+Disponível em: https://www.gov.br/mme/pt-br/assuntos/noticias/gas-para-todos-vai-estimular-crescimento-da-demanda-por-glp-em-2025-projeta-estudo-da-epe. Acesso em: 22 out. 2025.
 
-SICES. EaaS Em Minas: A Nova Subestação Que Promete Revolucionar O Fornecimento De Energia (Cenário Energia mencionando a subestação), 2024. Disponível em: https://cenarioenergia.com.br/2024/10/16/eaas-em-minas-a-nova-subestacao-que-promete-revolucionar-o-fornecimento-de-energia/. Acesso em: 20 out. 2025.
+PORTAL DA EPE. Balanço Energético Nacional 2025. Brasília: EPE, 2025.
+Disponível em: https://www.epe.gov.br/pt/publicacoes-dados-abertos/publicacoes/balanco-energetico-nacional-2025. Acesso em: 22 out. 2025.
 
-ÉPOCA NEGÓCIOS. Revo mira 500 mil telhados solares no modelo de serviço em 5 anos (Brasil Energia, como fonte alternativa), 2024. Disponível em: https://brasilenergia.com.br/energia/solar/revo-mira-500-mil-telhados-solares-no-modelo-de-servico-em-5-anos. Acesso em: 20 out. 2025.
 
-GREENYELLOW BRASIL. GreenYellow Brasil - Quem Somos, 2024. Disponível em: https://www.greenyellow.com.br/sobre-nos/. Acesso em: 20 out. 2025.
