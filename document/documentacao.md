@@ -1,5 +1,7 @@
 # Documentação IoTDoc - Módulo 4 - Inteli
 
+**_Os trechos em itálico servem apenas como guia para o preenchimento da seção. Por esse motivo, não devem fazer parte da documentação final_**
+
 ## Nome do Grupo
 
 #### Nomes dos integrantes do grupo
@@ -20,7 +22,9 @@
 
 <br>
 
+
 # <a name="c1"></a>1. Introdução (sprint 1)
+
 
 A Companhia de Gás de São Paulo (Comgás) é uma das principais empresas brasileiras de energia e a maior distribuidora de gás natural do país, segundo a Associação Brasileira das Empresas Distribuidoras de Gás Canalizado (Abegás). A empresa atende mais de 2,5 milhões de consumidores nos segmentos residencial, comercial, industrial, automotivo (gás natural veicular - GNV), de cogeração e termogeração, garantindo fornecimento seguro e contínuo de gás canalizado [1].
 
@@ -47,7 +51,19 @@ O objetivo geral do projeto é desenvolver uma solução inteligente baseada em 
 
 ## 1.2 Proposta da solução
 
-_Descreva resumidamente sua proposta de solução (em alto nível) e como essa solução pretende resolver o problema, atendendo os objetivos listados na seção anterior._
+### Descrição da Solução
+
+O projeto é uma plataforma digital centralizada para o monitoramento em tempo real das caldeiras de vapor a gás que compõem a estrutura de distribuição da Comgás atraves de sensores de temperatura(confirmar com o professor/equipe). Seu objetivo é medir continuamente a vazão de água quente e as temperaturas de ida e retorno, a fim de estimar a energia térmica fornecida (em kWh térmicos) e, a partir dessa estimativa, calcular o consumo de gás da caldeira — convertendo a energia térmica em volume de gás, com visualizações adaptadas a diferentes níveis de acesso, incluindo visões detalhadas e alertas avançados.
+
+
+### Como a plataforma Resolve o Problema
+
+- *Medição:* Sensores de vazão e temperatura conectados a um microcontrolador (por exemplo, ESP32 ou similar) para calcular localmente a energia térmica instantânea (kWh térmicos).
+
+- *Transmissão de dados:* Envio periódico das medições para a nuvem via rede (Wi-Fi ou LoRa, dependendo da infraestrutura disponível).
+
+- *Visualização:* Painel web ou aplicativo simples apresentando os valores de energia térmica e uma estimativa do consumo de gás, com histórico de leituras em formato gráfico e alertas para níveis críticos.
+
 
 ## 1.3 Justificativa
 
@@ -57,9 +73,10 @@ _Faça uma breve defesa de sua proposta de solução, escreva sobre seus potenci
 
 _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvimento, citando o referencial teórico. Você deve apenas enunciar os métodos, sem dizer ainda como ele foi aplicado e quais resultados obtidos._
 
-# <a name="c3"></a>3. Desenvolvimento e Resultados
+# <a name="c3"></a>3. Desenvolvimento e Resultados 
 
 ## 3.1. Domínio de Fundamentos de Negócio
+
 
 ### 3.1.1. Contexto da Indústria (sprint 1)
 
@@ -128,11 +145,11 @@ O domínio da Comgás, suportado por barreiras expressivas, precisão regulatór
 Deste modo, a capacidade da Comgás de se adaptar às forças competitivas, gerar eficiência e investir em tecnologia será essencial para sua sustentabilidade e liderança futura, oferecendo segurança energética e contribuindo para a competitividade industrial do país.
 
 
-### 3.1.2. Análise SWOT (sprint 1)
+### 3.1.2. Análise SWOT (sprint 1)	
 
-_A entrega deve ser realizada no formato de quadrante (template), semelhante ao template disponibilizado. Em forças e fraquezas considerar aspectos internos e em oportunidades e ameaças, aspectos externos. Essa análise deve ser feita com relação ao parceiro, por exemplo a Rede Gazeta._
+_A entrega deve ser realizada no formato de quadrante (template), semelhante ao template disponibilizado. Em forças e fraquezas considerar aspectos internos e em oportunidades e ameaças, aspectos externos. Essa análise deve ser feita com relação ao parceiro, por exemplo a Rede Gazeta._   
 
-### 3.1.3. Descrição da Solução a ser Desenvolvida (sprint 1)
+### 3.1.3. Descrição da Solução a ser Desenvolvida (sprint 1)	
 
 #### 3.1.3.1 Qual é o problema a ser resolvido
 
@@ -143,10 +160,10 @@ _A entrega deve ser realizada no formato de quadrante (template), semelhante ao 
 #### 3.1.3.4 Quais os benefícios trazidos pela solução proposta
 
 #### 3.1.3.5 Qual será o critério de sucesso e qual medida será utilizada para o avaliar
+	
+### 3.1.4. Value Proposition Canvas (sprint 1)	
 
-### 3.1.4. Value Proposition Canvas (sprint 1)
-
-_O Canvas da proposta de valor deve ser feito considerando a solução que vocês estão desenvolvendo. Usar o template disponível no drive da turma._
+_O Canvas da proposta de valor deve ser feito considerando a solução que vocês estão desenvolvendo. Usar o template disponível no drive da turma._     
 
 ### 3.1.5. Matriz de Riscos (sprint 1)
 
@@ -162,11 +179,11 @@ _A Política de privacidade para o projeto de acordo com a LGPD deve ser escrita
 
 #### 3.1.6.3 Quais são os dados coletados
 
-#### 3.1.6.4 Onde os dados são coletados
+#### 3.1.6.4 Onde os dados são coletados 
 
 #### 3.1.6.5 Para quais finalidades os dados serão utilizadas
 
-#### 3.1.6.6 Onde os dados ficam armazenados
+#### 3.1.6.6 Onde os dados ficam armazenados 
 
 #### 3.1.6.7 Qual o período de armazenamento dos dados (retenção)
 
@@ -182,71 +199,70 @@ _A Política de privacidade para o projeto de acordo com a LGPD deve ser escrita
 
 #### 3.1.6.13 Informações de contato do Data Protection Officer (DPO) ou encarregado de proteção de dados da organização
 
+
 ### 3.1.7. Bill of Material (BOM) (sprint 1)
+_BOM (Bill of Material) pode ser definido como uma lista completa de materiais, que detalha todos os itens necessários para construir, fabricar ou reparar um produto. Deve-se preencher o template fornecido.
 
-\_BOM (Bill of Material) pode ser definido como uma lista completa de materiais, que detalha todos os itens necessários para construir, fabricar ou reparar um produto. Deve-se preencher o template fornecido.
 
-## 3.2. Domínio de Fundamentos de Experiência de Usuário
 
-### 3.2.1. Personas (sprint 1)
+
+## 3.2. Domínio de Fundamentos de Experiência de Usuário 
+
+### 3.2.1. Personas (sprint 1)	
 
 _Coloque aqui suas Personas:_
-
 - _Representação fictícia do público-alvo._
 - _Baseada em dados reais e pesquisas._
 - _Humaniza o público, facilitando decisões centradas no usuário._
 - _Trabalhar na criação de pelo menos uma Persona_
 
-### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)
+### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)	
 
 _Coloque aqui seu Mapa de Jornada do Usuário:_
-
 - _Ferramenta visual da sequência de interações do usuário._
 - _Retrata sentimentos, obstáculos e satisfação ao longo de um processo._
 - _Identifica oportunidades de melhoria na experiência._
 - _Fazer pelo menos um mapa de jornada do usuário_
 
 _Coloque aqui seu Storyboard:_
-
 - _Ilustração sequencial da interação do usuário com a solução._
 - _Enfatiza fluxo, interações e narrativa visual._
 - _Destaca pontos de atrito ou oportunidades na experiência._
 - _Criar ao menos um storyboard._
 
-## 3.3. Solução Técnica
+## 3.3. Solução Técnica	
 
 _Nesta seção, detalhe a especificação da solução, de acordo com o disposto nas subseções._
 
-### 3.3.1. Requisitos Funcionais (sprint 1)
+### 3.3.1. Requisitos Funcionais (sprint 1)	
 
 _Descreva quais são os requisitos funcionais e sua relação com as demandas e problemas de negócios (visão de funcionalidades). Evolua estes requisitos conforme o desenvolvimento do projeto._
 
 _Atente-se as regras de negócios. Caso necessário, as aponte nos cenários dos requisitos funcionais._
 
-| **RF#** | **Descrição**                                                        | **Regra de negócio**                                               |
-| ------- | -------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| RF01    | Ex. O dispositivo deve permitir acionamento por botão liga e desliga | Ex. A solução deve funcionar apenas durante seu uso por operadores |
-| RF02    | Preencha aqui seus requisitos                                        | Preencha aqui as regras de negócio relacionadas                    |
+| **RF#** | **Descrição** | **Regra de negócio** | 
+|----------|----------|----------|
+|RF01|Ex. O dispositivo deve permitir acionamento por botão liga e desliga|Ex. A solução deve funcionar apenas durante seu uso por operadores|
+|RF02|Preencha aqui seus requisitos|Preencha aqui as regras de negócio relacionadas|
 
-### 3.3.2. Requisitos Não Funcionais (sprint 2)
+### 3.3.2. Requisitos Não Funcionais (sprint 2)	
 
 _Descreva quais são os requisitos não funcionais e sua relação com aspectos de qualidade seguindo a norma ISO25010 (visão de aspectos de qualidade). Evolua estes requisitos conforme o desenvolvimento do projeto._
 
-| **RNF#** | **Descrição**                                             | **Aspecto de qualidade**             |
-| -------- | --------------------------------------------------------- | ------------------------------------ |
-| RNF01    | Ex. O painel dashboard deve estar disponível 99% do tempo | Ex. Disponibilidade                  |
-| RNF02    | Preencha aqui seus requisitos                             | Preencha aqui o aspecto de qualidade |
+| **RNF#** | **Descrição** | **Aspecto de qualidade** | 
+|----------|----------|----------|
+|RNF01|Ex. O painel dashboard deve estar disponível 99% do tempo|Ex. Disponibilidade|
+|RNF02|Preencha aqui seus requisitos|Preencha aqui o aspecto de qualidade|
 
 ### 3.3.3. Arquitetura da Solução (sprint 3)
 
 _Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link do vídeo)_
 
-\_Descreva a arquitetura técnica da solução de forma detalhada (visão de arquitetura).
+_Descreva a arquitetura técnica da solução de forma detalhada (visão de arquitetura).
 
 Justifique como a arquitetura suporta os requisitos funcionais e não funcionais.
 
-O diagrama de arquitetura deve:\_
-
+O diagrama de arquitetura deve:_
 - _Mostrar microcontroladores, incluindo descrições de sua função no sistema (por exemplo: "Irá processar o sinal dos sensores a cada X minutos")_
 - _Mostrar sensores, incluindo descrição de função e especificações técnicas do tipo de informação que será coletada_
 - _Mostrar apresentadores de informação (displays), incluindo descrição de que tipo de informação será apresentada (por exemplo, "Mostrar temperatura dos sensores")_
@@ -254,36 +270,37 @@ O diagrama de arquitetura deve:\_
 - _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
 - _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros_
 
-### 3.3.4. Arquitetura do Protótipo(sprint 4)
+
+### 3.3.4. Arquitetura do Protótipo(sprint 4)	
 
 _Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui o link do vídeo)_
 
-\_Descreva as tecnologias utilizadas de forma detalhada (visão de tecnologia).
+_Descreva as tecnologias utilizadas de forma detalhada (visão de tecnologia).
 
-Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, porém especificando as tecnologias utilizadas. O diagrama de arquitetura deve:\_
-
+Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, porém especificando as tecnologias utilizadas. O diagrama de arquitetura deve:_
 - _Mostrar microcontroladores, incluindo descrições de sua função no sistema (por exemplo: "Irá processar o sinal dos sensores a cada X minutos")_
 - _Mostrar sensores, incluindo descrição de função e especificações técnicas do tipo de informação que será coletada_
 - _Mostrar apresentadores de informação (displays), incluindo descrição de que tipo de informação será apresentada (por exemplo, "Mostrar temperatura dos sensores")_
 - _Mostrar atuadores, caso existam na solução, incluindo descrições do que irão acionar (por exemplo, "Ligar motor de irrigação durante x minutos")_
 - _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
 - _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros._
-  _Faça uma tabela dos possíveis componentes utilizados. Todos os componentes devem estar presentes na arquitetura._
+_Faça uma tabela dos possíveis componentes utilizados. Todos os componentes devem estar presentes na arquitetura._
 
-| **Componente**             | **Descrição**                                                                                                                                                               | **Tipo**              |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| E.g. ESP32 WROOM 32 Devkit | E.g. Trata-se de um microcontrolador amplamente usado na indústria e em projetos educacionais, que possui interfaces mais amigáveis para conexão de componentes diversos... | E.g. Microcontrolador |
-| E.g. sensor XPTO           | E.g. Este sensor mede o sinal de XYZ em unidades q/s, e possui tolerância de abcd...                                                                                        | E.g. Sensor           |
+| **Componente** | **Descrição** | **Tipo** | 
+|----------|----------|----------|
+|E.g. ESP32 WROOM 32 Devkit|E.g. Trata-se de um microcontrolador amplamente usado na indústria e em projetos educacionais, que possui interfaces mais amigáveis para conexão de componentes diversos...|E.g. Microcontrolador|
+|E.g. sensor XPTO|E.g. Este sensor mede o sinal de XYZ em unidades q/s, e possui tolerância de abcd...|E.g. Sensor|
 
-### 3.3.5. Arquitetura Refinada da Solução (sprint 5)
+### 3.3.5. Arquitetura Refinada da Solução (sprint 5)	
 
-\_Descreva a revisão da arquitetura técnica da solução de forma detalhada (visão de arquitetura). <br>
+_Descreva a revisão da arquitetura técnica da solução de forma detalhada (visão de arquitetura). <br>
 
 Justifique como a arquitetura suporta os requisitos funcionais e não funcionais. <br>
 
-A revisão deverá incluir comentários sobre cada ponto levantado, mostrando como os ajustes foram realizados, além da descrição da arquitetura revisada.\_
+A revisão deverá incluir comentários sobre cada ponto levantado, mostrando como os ajustes foram realizados, além da descrição da arquitetura revisada._
 
-## 3.4. Resultados
+
+## 3.4. Resultados	
 
 _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo com o disposto nas subseções._
 
@@ -411,31 +428,31 @@ A tabela a seguir detalha os testes realizados para validar a lógica do protót
 | 07    | Silenciar Erro               | 1. Pots em Erro (Teste 05)<br>2. Botão Silenciar (D25)    | 2. Pressionado (LOW)                                   | 1. Buzzer<br>2. LED RGB                   | 1. Silencia<br>2. Continua Vermelho Sólido                                           | Teste de Sucesso (Interação): Usuário pressiona o botão durante o estado de Erro. O alarme sonoro para, mas o alerta visual persiste.    |
 | 08    | Recuperação (Erro -> Normal) | 1. Pots em Erro<br>2. Pots ajustados para Normal          | 2. T_Ida > T_Retorno + 5°C                             | 1. LED RGB<br>2. Buzzer                   | 1. Muda para Verde Sólido<br>2. Silencia (e reseta flag buzzerMuted)                 | Teste de Sucesso (Recuperação): A condição de erro é corrigida. O sistema retorna ao estado Normal e reseta a lógica de silêncio.        |
 
-### 3.4.2. Protótipo Físico do Projeto (offline) (sprint 2)
+### 3.4.2. Protótipo Físico do Projeto (offline) (sprint 2)	
 
 _Aqui você deve registrar diversas situações de teste, indicando exemplos de leitura (entrada) e escrita (saída) apresentadas pelo seu sistema físico. Estes registros serão utilizados para testar seus componentes, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de possíveis falhas nas leituras de entradas e saídas. <br>
 Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e descrições dos testes realizados para ilustrar o funcionamento do protótipo. A tabela a seguir serve como exemplo._
 
-| **#** | **Descrição**                                    | **Pré-condição**                  | **Procedimento de teste**                                                                                                 | **Pós-condição/Resultado esperado**                                                                         | **Observações** (opcional) |
-| ----- | ------------------------------------------------ | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------- |
-| 01    | ex. Verificação de conexão de rede bem-sucedida. | ex. O dispositivo está desligado. | ex. Ligue o dispositivo, aguarde alguns segundos e verifique se ele estabelece uma conexão bem-sucedida com a rede Wi-Fi. | ex. O LED verde indicador de conexão acende de forma contínua, sinalizando uma conexão bem-sucedida à rede. |
+**#** | **Descrição** | **Pré-condição** | **Procedimento de teste** | **Pós-condição/Resultado esperado** | **Observações** (opcional)
+|----------|----------|----------|----------|----------|----------|
+|01|ex. Verificação de conexão de rede bem-sucedida. | ex. O dispositivo está desligado.| ex. Ligue o dispositivo, aguarde alguns segundos e verifique se ele estabelece uma conexão bem-sucedida com a rede Wi-Fi. | ex. O LED verde indicador de conexão acende de forma contínua, sinalizando uma conexão bem-sucedida à rede. |
 
-### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)
+### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)	
 
 _Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
 Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo. A tabela a seguir serve como exemplo._
 
-| **#** | **Configuração do ambiente**                                                                                                                   | **Ação do usuário**                                                                     | **Resposta esperada do sistema**                                                                                                                 |
-| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 01    | ex. precisa de um computador conectado na interface, dois ou mais dispositivos que simulem o posicionamento de um item X no espaço físico etc. | ex. usuário logado busca a localização do item X, que está ativo e operando normalmente | ex. interface do sistema acessa os dados da última localização registrada do item X e apresenta, constando local e horário de última atualização |
+**#** | **Configuração do ambiente** | **Ação do usuário** | **Resposta esperada do sistema** 
+|----------|----------|----------|----------|
+|01|ex. precisa de um computador conectado na interface, dois ou mais dispositivos que simulem o posicionamento de um item X no espaço físico etc. | ex. usuário logado busca a localização do item X, que está ativo e operando normalmente | ex. interface do sistema acessa os dados da última localização registrada do item X e apresenta, constando local e horário de última atualização | 
 
-### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
+### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)	
 
 _Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
 **Desta vez, utilize diagramas de sequência UML para descrever os fluxos de teste do sistema.** <br>
 Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
 
-### 3.4.5. Protótipo Final do Projeto (sprint 5)
+### 3.4.5. Protótipo Final do Projeto (sprint 5)	
 
 _Registre as situações de uso do sistema revisadas utilizando a modelagem UML para descrever os fluxos de teste. <br>
 Também inclua figuras da versão final do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
