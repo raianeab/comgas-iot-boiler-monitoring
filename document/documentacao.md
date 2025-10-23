@@ -40,16 +40,18 @@ O projeto é uma plataforma digital centralizada para o monitoramento em tempo r
 
 ### Como a plataforma Resolve o Problema
 
-- *Medição:* Sensores de vazão e temperatura conectados a um microcontrolador (por exemplo, ESP32 ou similar) para calcular localmente a energia térmica instantânea (kWh térmicos).
+- **Medição:** Sensores de vazão e temperatura conectados a um microcontrolador (por exemplo, ESP32 ou similar) para calcular localmente a energia térmica instantânea (kWh térmicos).
 
-- *Transmissão de dados:* Envio periódico das medições para a nuvem via rede (Wi-Fi ou LoRa, dependendo da infraestrutura disponível).
+- **Transmissão de dados:** Envio periódico das medições para a nuvem via rede (Wi-Fi ou LoRa, dependendo da infraestrutura disponível).
 
-- *Visualização:* Painel web ou aplicativo simples apresentando os valores de energia térmica e uma estimativa do consumo de gás, com histórico de leituras em formato gráfico e alertas para níveis críticos.
+- **Visualização:** Painel web ou aplicativo simples apresentando os valores de energia térmica e uma estimativa do consumo de gás, com histórico de leituras em formato gráfico e alertas para níveis críticos.
 
 
 ## 1.3 Justificativa
 
-_Faça uma breve defesa de sua proposta de solução, escreva sobre seus potenciais, seus benefícios e como ela se diferencia._
+# Defesa da Proposta
+
+O sistema IoT proposto para o monitoramento de caldeiras representa um avanço essencial para a digitalização e eficiência energética no setor de gás. O atual processo de operação carece de visibilidade em tempo real, o que leva a desperdícios, falhas não detectadas e custos elevados. A criação de uma plataforma centralizada, capaz de coletar, analisar e exibir dados de temperatura e vazão, permitirá que a Comgás e seus clientes passem de uma postura reativa para uma *gestão preditiva e inteligente das caldeiras*, otimizando o consumo e prolongando a vida útil dos equipamentos.
 
 # <a name="c2"></a>2. Metodologia (sprint 3)
 
