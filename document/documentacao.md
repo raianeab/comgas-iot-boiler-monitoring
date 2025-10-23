@@ -249,6 +249,8 @@ Segue abaixo a tabela comos requisitos funcionais e as regras de negócio:
 | **RF07** | O sistema deve permitir diferentes níveis de acesso: síndico e zelador com visão detalhada e alertas; condôminos com acesso às leituras e rateio de consumo. | O controle de acesso deve ser gerenciado por perfis de usuário (Administrador, Zelador, Morador). Cada perfil acessa apenas dados do seu condomínio. A autenticação deve usar login e senha criptografada|
 | **RF08** | O sistema deve possibilitar a exportação dos dados coletados e processados em formatos compatíveis com planilhas (CSV ou Excel).                             |  A exportação deve estar disponível apenas para usuários autorizados (Administrador/Síndico) e incluir registros dentro do período de retenção. |
 
+Essa estrutura orienta o alinhamento entre as equipes de hardware, software e stakeholders, garantindo que o sistema atenda aos objetivos técnicos e operacionais propostos, mantenha a rastreabilidade das informações e possibilite futuras evoluções de maneira estruturada e consistente.
+
 ### 3.3.2. Requisitos Não Funcionais (sprint 2)
 
 _Descreva quais são os requisitos não funcionais e sua relação com aspectos de qualidade seguindo a norma ISO25010 (visão de aspectos de qualidade). Evolua estes requisitos conforme o desenvolvimento do projeto._
