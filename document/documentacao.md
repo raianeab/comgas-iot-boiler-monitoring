@@ -119,7 +119,7 @@ _A Política de privacidade para o projeto de acordo com a LGPD deve ser escrita
 | 1    | 1   | U1                    | ESP32 DevKitC V4 WROOM-32E | Espressif        | R$ 45,00           | R$ 45,00           |
 | 2    | 1   | SENS1                 | Sensor de Vazão de Água YF-S201 (1/2") | Seeed Studio/Gen | R$ 30,00           | R$ 30,00           |
 | 3    | 2   | SENS2, SENS3          | Sensor de Temperatura DS18B20 (à prova d'água) | Maxim/Gen | R$ 15,00           | R$ 30,00           |
-| 4    | 1   | DISP1                 | Display TFT ILI9341 2.4" SPI | Adafruit/Gen | R$ 60,00           | R$ 60,00           |
+| 4    | 1   | DISP1                 | Display LCD 16x2 | Adafruit/Gen | R$ 60,00           | R$ 60,00           |
 | 5    | 1   | LED1                  | LED RGB 5mm (Cátodo Comum) | Genérico | R$ 2,00            | R$ 2,00            |
 | 6    | 1   | BZ1                   | Buzzer Ativo 5V         | Genérico | R$ 3,00            | R$ 3,00            |
 | 7    | 1   | SW1                   | Push Button (Botão Táctil) 6x6mm | Genérico | R$ 0,50            | R$ 0,50            |
