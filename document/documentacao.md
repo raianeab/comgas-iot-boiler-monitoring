@@ -287,16 +287,129 @@ A revisão deverá incluir comentários sobre cada ponto levantado, mostrando co
 
 _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo com o disposto nas subseções._
 
-### 3.4.1.Protótipo Inicial do Projeto usando o Simulador Wokwi (sprint 1)
+### 3.4.1. Protótipo Inicial do Projeto usando o Simulador Wokwi (sprint 1)
 
-_Preencha aqui o link para o protótipo inicial no Wokwi_
+O desenvolvimento do protótipo de simulação ocorreu inteiramente na plataforma **Wokwi**, acessível através do link:  
+[https://wokwi.com/projects/445534909201200129](https://wokwi.com/projects/445534909201200129)
 
-_Abaixo você deve registrar diversas situações de teste, indicando exemplos de leitura (entrada) e escrita (saída) apresentadas pelo seu sistema no simulador. Estes registros serão utilizados para testar seus componentes, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de possíveis falhas nas leituras de entradas e saídas. <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do simulador e descreva os testes realizados para ilustrar o funcionamento do protótipo simulado. A tabela a seguir serve como exemplo._
+Para facilitar o trabalho colaborativo entre os membros do grupo, foi criada uma conta compartilhada no Gmail (**grupo4modulo4inteli@gmail.com**), permitindo que todos pudessem contribuir simultaneamente no desenvolvimento do projeto.
 
-| **#** | **Bloco**                             | **Componente de entrada**    | **Leitura da entrada** | **Componente de saída** | **Leitura da saída**        | **Descrição**                                    |
-| ----- | ------------------------------------- | ---------------------------- | ---------------------- | ----------------------- | --------------------------- | ------------------------------------------------ |
-| 01    | ex. medidor de umidade relativa do ar | ex. “sensor de umidade XPTO” | < 100                  | ex. led amarelo         | piscante em intervalo de 1s | quando a umidade está baixa, o led amarelo pisca |
+---
+
+Visão Geral do Protótipo
+
+Este protótipo representa uma evolução significativa na concepção do dispositivo de monitoramento, funcionando como uma **“Bancada de Teste Virtual da Caldeira”**.  
+
+A arquitetura foi cuidadosamente planejada para simular o núcleo funcional do sistema, demonstrando não apenas a capacidade de leitura dos sensores, mas também o processamento de dados e a interface completa de interação com o usuário.
+
+A simulação utiliza **três potenciômetros** conectados às entradas analógicas do **ESP32** (pinos **D34**, **D35** e **D32**), representando os sensores reais de:
+
+- Vazão (0 a 100 litros por minuto)  
+- Temperatura de Ida (20°C a 90°C)  
+- Temperatura de Retorno (20°C a 90°C)
+
+---
+
+Firmware e Processamento
+
+O coração do sistema reside no **firmware desenvolvido para o ESP32**, que executa uma sequência precisa de operações.  
+
+Primeiramente, o microcontrolador realiza a **leitura contínua dos valores analógicos** provenientes dos potenciômetros. Esses valores brutos são então convertidos em **unidades de engenharia significativas**, permitindo que o sistema trabalhe com grandezas reais.
+
+O cálculo mais importante do sistema é a **determinação da potência térmica instantânea** (em quilowatts), obtida pela fórmula que relaciona:
+
+> Vazão (L/s) × ΔT (diferença entre temperaturas de ida e retorno) × 4.184  
+
+Este cálculo fornece uma medida precisa da energia térmica sendo transferida pela caldeira em tempo real.
+
+---
+
+Interface de Visualização
+
+Para a visualização das informações processadas, o protótipo incorpora um **display TFT ILI9341**, conectado ao ESP32 via interface **SPI** (pinos **D15**, **D2**, **D4**, **D23** e **D18**).
+
+O display apresenta continuamente todos os parâmetros relevantes:
+- Vazão atual do sistema  
+- Temperaturas de ida e retorno  
+- Potência térmica calculada  
+
+A interface foi projetada para oferecer **leitura clara e imediata** dos dados operacionais da caldeira.
+
+---
+
+Interface Homem-Máquina (IHM)
+
+A IHM foi desenvolvida com especial atenção à **usabilidade** e à **comunicação eficaz do estado operacional** do sistema.
+
+Indicadores Visuais – LED RGB
+
+Um **LED RGB de cátodo comum**, controlado pelos pinos **D12**, **D13** e **D14**, serve como indicador visual primário do status operacional:
+
+- **Verde sólido:** operação normal (ΔT ≥ 5°C)  
+- **Amarelo piscante:** estado de atenção (0°C < ΔT < 5°C)  
+- **Vermelho sólido:** erro crítico (ΔT ≤ 0°C)
+
+Alertas Sonoros – Buzzer
+
+Um **buzzer** conectado ao pino **D27** fornece alertas sonoros diferenciados:
+
+- **Atenção:** beeps curtos a cada 2 segundos  
+- **Erro crítico:** tom contínuo  
+
+Controle do Alarme – Botão
+
+Um **botão de ação** (pino **D25**, com resistor pull-up interno) permite ao usuário **silenciar o alarme sonoro** em qualquer estado, mantendo apenas a sinalização visual.
+
+---
+
+Estrutura de Software
+
+Toda a lógica de transição entre estados e controle da IHM foi encapsulada em uma classe denominada **StatusMonitor**.  
+
+Essa classe:
+- Gerencia os três estados operacionais (**NORMAL**, **WARNING**, **ERROR**)  
+- Controla o comportamento do LED RGB e do buzzer  
+- Mantém o registro do estado de silenciamento do alarme  
+
+Essa abordagem orientada a objetos torna o código **organizado, manutenível e expansível**.
+
+---
+
+Ilustração da Simulação
+
+A figura apresentada ilustra toda a configuração da simulação na plataforma Wokwi, mostrando o **ESP32 como elemento central**, rodeado pelos componentes periféricos:
+
+- Três potenciômetros (entradas dos sensores)  
+- Display TFT (dados em tempo real)  
+- LED RGB (status operacional)  
+- Buzzer (alertas sonoros)  
+- Botão (interação do usuário)
+
+Esta **“Bancada Virtual”** demonstra efetivamente todos os conceitos e funcionalidades que serão implementados no dispositivo físico final.
+
+<div align="center">
+  <sub>Figura X - Protótipo Wokwi - Bancada Virtual</sub>
+  <br>
+  <img src="../assets/prototipo-wokwi.png" alt="Protótipo Wokwi - Bancada Virtual">
+  <br>
+  <sup>Fonte: Grupo X</sup>
+</div>
+
+
+#### Casos de Teste e Registros de Simulação
+
+A tabela a seguir detalha os testes realizados para validar a lógica do protótipo e a HMI em diferentes cenários operacionais.
+
+| **#** | **Bloco**                    | **Componente de entrada**                                 | **Leitura da entrada**                                 | **Componente de saída**                   | **Leitura da saída**                                                                 | **Descrição**                                                                                                                            |
+| ----- | ---------------------------- | --------------------------------------------------------- | ------------------------------------------------------ | ----------------------------------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| 01    | Inicialização                | (Nenhum, apenas energização)                              | Sistema é energizado                                   | 1. Display TFT<br>2. LED RGB              | 1. Exibe "Inicializando..."<br>2. Verde Sólido (após init)                           | Teste de Sucesso (Boot): Confirma que o ESP32 iniciou, o display foi detectado e a HMI entrou no estado Normal padrão.                   |
+| 02    | Operação Normal              | Potenciômetros (D34, D35, D32)                            | Ajustados para Vazao > 0 e T_Ida > T_Retorno + 5°C     | 1. Display TFT<br>2. LED RGB<br>3. Buzzer | 1. Exibe valores e Potencia > 0<br>2. Verde Sólido<br>3. Silencioso                  | Teste de Sucesso (Normal): Simula operação padrão. O sistema calcula a potência e indica status normal.                                  |
+| 03    | Atenção (Baixo dT)           | Potenciômetros (D34, D35, D32)                            | Ajustados para Vazao > 0 e 0 < T_Ida - T_Retorno < 5°C | 1. Display TFT<br>2. LED RGB<br>3. Buzzer | 1. Exibe valores e Potencia baixa<br>2. Amarelo Piscante (0.5s)<br>3. Beep a cada 2s | Teste de Sucesso (Warning): Simula baixa eficiência. O sistema calcula a potência e ativa os alertas visual e sonoro de Atenção.         |
+| 04    | Silenciar Atenção            | 1. Pots em Atenção (Teste 03)<br>2. Botão Silenciar (D25) | 2. Pressionado (LOW)                                   | 1. Buzzer<br>2. LED RGB                   | 1. Silencia<br>2. Continua Amarelo Piscante                                          | Teste de Sucesso (Interação): Usuário pressiona o botão durante o estado de Atenção. O alarme sonoro para, mas o alerta visual persiste. |
+| 05    | Erro (dT <= 0)               | Potenciômetros (D34, D35, D32)                            | Ajustados para T_Retorno >= T_Ida                      | 1. Display TFT<br>2. LED RGB<br>3. Buzzer | 1. Exibe valores e Potencia = 0.0<br>2. Vermelho Sólido<br>3. Tom Contínuo           | Teste de Falha (Sucesso na Detecção): Simula leitura inválida. O sistema zera a potência e ativa os alertas visual e sonoro de Erro.     |
+|06|Erro (Vazão <= 0)|Potenciômetro Vazão (D34)|Ajustado para Zero (Vazao = 0)|1. Display TFT 2. LED RGB 3. Buzzer|1. Exibe Vazao: 0.0 e Potencia = 0.0 2. Vermelho Sólido 3. Tom Contínuo|Teste de Falha (Sucesso na Detecção - Vazão): Simula ausência de fluxo. Sistema entra em Erro e ativa alertas visual e sonoro.|
+| 07    | Silenciar Erro               | 1. Pots em Erro (Teste 05)<br>2. Botão Silenciar (D25)    | 2. Pressionado (LOW)                                   | 1. Buzzer<br>2. LED RGB                   | 1. Silencia<br>2. Continua Vermelho Sólido                                           | Teste de Sucesso (Interação): Usuário pressiona o botão durante o estado de Erro. O alarme sonoro para, mas o alerta visual persiste.    |
+| 08    | Recuperação (Erro -> Normal) | 1. Pots em Erro<br>2. Pots ajustados para Normal          | 2. T_Ida > T_Retorno + 5°C                             | 1. LED RGB<br>2. Buzzer                   | 1. Muda para Verde Sólido<br>2. Silencia (e reseta flag buzzerMuted)                 | Teste de Sucesso (Recuperação): A condição de erro é corrigida. O sistema retorna ao estado Normal e reseta a lógica de silêncio.        |
 
 ### 3.4.2. Protótipo Físico do Projeto (offline) (sprint 2)
 
