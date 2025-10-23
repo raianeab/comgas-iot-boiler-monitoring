@@ -47,14 +47,12 @@ O objetivo geral do projeto é desenvolver uma solução inteligente baseada em 
 
 
 
-
 ## 1.2 Proposta da solução
 
-_Descreva resumidamente sua proposta de solução (em alto nível) e como essa solução pretende resolver o problema, atendendo os objetivos listados na seção anterior._
+### Descrição da Solução
 
-## 1.3 Justificativa
+O projeto é uma plataforma digital centralizada para o monitoramento em tempo real das caldeiras a gás, utilizadas em sistemas de aquecimento central de condomínios residenciais, que compõem a estrutura de distribuição da Comgás atraves de sensores de temperatura(confirmar com o professor/equipe). Seu objetivo é medir continuamente a vazão de água quente e as temperaturas de ida e retorno, a fim de estimar a energia térmica fornecida (em kWh térmicos) e, a partir dessa estimativa, calcular o consumo de gás da caldeira — convertendo a energia térmica em volume de gás, com visualizações adaptadas a diferentes níveis de acesso, incluindo visões detalhadas e alertas avançados.
 
-_Faça uma breve defesa de sua proposta de solução, escreva sobre seus potenciais, seus benefícios e como ela se diferencia._
 
 # <a name="c2"></a>2. Metodologia (sprint 3)
 
