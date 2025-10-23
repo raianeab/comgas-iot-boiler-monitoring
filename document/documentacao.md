@@ -56,12 +56,21 @@ O sistema IoT proposto para o monitoramento de caldeiras representa um avanço e
 
 ### Potenciais e Benefícios
 
-- *Eficiência energética e sustentabilidade*: Redução do consumo de gás natural ao ajustar as caldeiras conforme a demanda real, minimizando desperdícios e emissões de CO₂.  
-- *Previsibilidade de consumo*: Com medições contínuas, é possível estimar padrões de gasto e evitar picos inesperados nas faturas.  
-- *Gestão remota e em tempo real*: A centralização dos dados na nuvem permite que síndicos, zeladores e a própria Comgás acompanhem o desempenho das caldeiras em qualquer momento.  
-- *Redução de custos operacionais*: Menos manutenções emergenciais, maior eficiência térmica e melhor aproveitamento do gás.  
-- *Melhoria na experiência do cliente*: Alertas automáticos, histórico de consumo e insights personalizados fortalecem a transparência e a confiança dos condomínios.  
-- *Fidelização e modernização do portfólio Comgás*: Oferta de um serviço inovador que agrega valor ao fornecimento de gás, modernizando instalações antigas e reforçando o compromisso com o uso racional de energia.
+- **Eficiência energética e sustentabilidade**: Redução do consumo de gás natural ao ajustar as caldeiras conforme a demanda real, minimizando desperdícios e emissões de CO₂.  
+- **Previsibilidade de consumo**: Com medições contínuas, é possível estimar padrões de gasto e evitar picos inesperados nas faturas.  
+- **Gestão remota e em tempo real**: A centralização dos dados na nuvem permite que síndicos, zeladores e a própria Comgás acompanhem o desempenho das caldeiras em qualquer momento.  
+- **Redução de custos operacionais**: Menos manutenções emergenciais, maior eficiência térmica e melhor aproveitamento do gás.  
+- **Melhoria na experiência do cliente**: Alertas automáticos, histórico de consumo e insights personalizados fortalecem a transparência e a confiança dos condomínios.  
+- **Fidelização e modernização do portfólio Comgás**: Oferta de um serviço inovador que agrega valor ao fornecimento de gás, modernizando instalações antigas e reforçando o compromisso com o uso racional de energia.
+
+### Diferenciais da Solução
+
+- **Monitoramento contínuo e automatizado**: Sensores de vazão e temperatura capturam dados em tempo real, integrados a um microcontrolador IoT (como o ESP32).  
+- **Análise térmica inteligente**: Conversão da energia térmica (kWh) em estimativas de consumo de gás, com base no poder calorífico e na eficiência dos equipamentos.  
+- **Interface acessível e personalizada**: Painel digital com níveis de acesso diferenciados — síndico, zelador e morador —, mostrando consumo, custo estimado e alertas operacionais.  
+- **Integração climática**: Possibilidade de correlacionar temperatura ambiente e padrões sazonais com o consumo de gás, antecipando variações.  
+- **Base técnica confiável**: Construído com referência em padrões da própria Comgás e utilizando métricas como PCI e PCS do gás natural.  
+
 
 # <a name="c2"></a>2. Metodologia (sprint 3)
 
