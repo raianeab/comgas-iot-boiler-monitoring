@@ -238,46 +238,19 @@ _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo c
 
 ### 3.4.1. Protótipo Inicial do Projeto usando o Simulador Wokwi (sprint 1)
 
-**Link para o Protótipo no Wokwi:** [https://wokwi.com/projects/445460269805454337]
-**Para o desenvolvimento do protótito online,foi criada uam conta no gmail para o membros do grupo conseguirem trabalhar em conjunto**:
-#### Arquitetura do Protótipo de Simulação ("Bancada Virtual")
 O desenvolvimento do protótipo de simulação ocorreu inteiramente na plataforma Wokwi, acessível através do link https://wokwi.com/projects/445534909201200129. Para facilitar o trabalho colaborativo entre os membros do grupo, foi criada uma conta compartilhada no Gmail (grupo4modulo4inteli@gmail.com), permitindo que todos pudessem contribuir simultaneamente no desenvolvimento do projeto.
 
-Este protótipo avançado no Wokwi simula o núcleo funcional do dispositivo de monitoramento, demonstrando a leitura de sensores, o cálculo de energia e a interface homem-máquina (HMI) planejada. Ele representa uma "Bancada de Teste Virtual da Caldeira".
-
-**Simulação de Sensores:** Utiliza três potenciômetros conectados às entradas analógicas do ESP32 (D34, D35, D32) para simular as leituras dos sensores de Vazão (0-100 L/min), Temperatura de Ida (20-90°C) e Temperatura de Retorno (20-90°C).
 Este protótipo representa uma evolução significativa na concepção do dispositivo de monitoramento, funcionando como uma "Bancada de Teste Virtual da Caldeira". A arquitetura foi cuidadosamente planejada para simular o núcleo funcional do sistema, demonstrando não apenas a capacidade de leitura dos sensores, mas também o processamento de dados e a interface completa de interação com o usuário. A simulação utiliza três potenciômetros conectados às entradas analógicas do ESP32, especificamente nos pinos D34, D35 e D32, representando os sensores reais de Vazão (com faixa de 0 a 100 litros por minuto), Temperatura de Ida e Temperatura de Retorno (ambas operando entre 20°C e 90°C).
 
-**Cálculo Central:** O firmware do ESP32 lê os valores analógicos, mapeia-os para unidades de engenharia e calcula a potência térmica instantânea (kW) com base na fórmula:
 O coração do sistema reside no firmware desenvolvido para o ESP32, que executa uma sequência precisa de operações. Primeiramente, o microcontrolador realiza a leitura contínua dos valores analógicos provenientes dos potenciômetros. Esses valores brutos são então convertidos em unidades de engenharia significativas, permitindo que o sistema trabalhe com grandezas reais. O cálculo mais importante do sistema é a determinação da potência térmica instantânea, expressa em quilowatts, obtida através da aplicação da fórmula que relaciona a vazão em litros por segundo, a diferença de temperatura (DeltaT) entre as linhas de ida e retorno, multiplicada pela constante de calor específico da água (4.184). Este cálculo fornece uma medida precisa da energia térmica sendo transferida pela caldeira em tempo real.
 
-```
-Potência = Vazão(L/s) × DeltaT(°C) × 4.184
-```
-
-**Display de Dados:** Um display TFT ILI9341 (conectado via SPI nos pinos D15, D2, D4, D23, D18) exibe em tempo real os valores lidos e calculados (Vazão, T_Ida, T_Retorno, Potência kW).
-
-**Interface Homem-Máquina (HMI):**
 Para a visualização das informações processadas, o protótipo incorpora um display TFT ILI9341, conectado ao ESP32 através da interface SPI utilizando os pinos D15, D2, D4, D23 e D18. Este display apresenta continuamente todos os parâmetros relevantes: a vazão atual do sistema, as temperaturas de ida e retorno, e a potência térmica calculada. A interface foi projetada para oferecer uma leitura clara e imediata dos dados operacionais da caldeira.
 
-Um LED RGB (Cátodo Comum nos pinos D12, D13, D14) indica o estado operacional:
-
-- **Verde Sólido:** Operação Normal (DeltaT >= 5°C)
-- **Amarelo Piscante:** Atenção (0 < DeltaT < 5°C), indica baixa eficiência
-- **Vermelho Sólido:** Erro Crítico (DeltaT <= 0), indica leitura inválida dos sensores
 A interface homem-máquina foi desenvolvida com especial atenção à usabilidade e à comunicação eficaz do estado operacional do sistema. Um LED RGB de cátodo comum, controlado através dos pinos D12, D13 e D14, serve como indicador visual primário do status operacional. Quando o sistema opera em condições normais, caracterizadas por uma diferença de temperatura igual ou superior a 5°C, o LED permanece aceso em verde sólido, transmitindo confiança de que tudo funciona adequadamente. Caso a eficiência comece a degradar, evidenciada por um DeltaT entre 0°C e 5°C, o LED passa a piscar em amarelo, sinalizando que a situação requer atenção, embora não seja crítica. Em situações de erro crítico, onde o DeltaT é menor ou igual a zero, indicando possível falha nos sensores ou operação anômala, o LED acende em vermelho sólido.
 
-Um Buzzer (no pino D27) fornece alertas sonoros:
-Complementando a sinalização visual, um buzzer conectado ao pino D27 fornece alertas sonoros diferenciados. Durante o estado de atenção, o buzzer emite beeps curtos em intervalos de dois segundos, suficientes para chamar a atenção do operador sem se tornar excessivamente perturbador. No estado de erro crítico, o dispositivo emite um tom contínuo, enfatizando a gravidade da situação e demandando ação imediata. Reconhecendo que situações de alarme podem se estender por períodos prolongados ou ocorrer em contextos onde o som não é desejável, foi incorporado um botão de ação conectado ao pino D25 com resistor pull-up interno. Este botão permite ao usuário silenciar o alarme sonoro tanto no estado de atenção quanto no de erro, mantendo apenas a indicação visual.
-
-- **Beep curto a cada 2s:** No estado de Atenção (se não silenciado)
-- **Tom contínuo:** No estado de Erro Crítico (se não silenciado)
 Toda a lógica de transição entre estados e controle da interface homem-máquina foi elegantemente encapsulada em uma classe denominada StatusMonitor. Esta classe gerencia as transições entre os três estados operacionais (NORMAL, WARNING e ERROR), controla o comportamento do LED RGB e do buzzer conforme o estado atual, e mantém o registro do estado de silenciamento do alarme. Esta abordagem orientada a objetos não apenas torna o código mais organizado e manutenível, mas também facilita futuras expansões e modificações do sistema.
 
-Um Botão de Ação (Pushbutton no pino D25, com pull-up interno) permite ao usuário silenciar o alarme sonoro nos estados de Atenção ou Erro.
 A figura apresentada ilustra toda a configuração da simulação na plataforma Wokwi, mostrando claramente o ESP32 como elemento central, rodeado pelos componentes periféricos: os três potenciômetros simulando as entradas dos sensores, o display TFT exibindo os dados em tempo real, o LED RGB indicando o status operacional, o buzzer pronto para emitir alertas sonoros, e o botão permitindo a interação do usuário com o sistema. Esta "Bancada Virtual" demonstra efetivamente todos os conceitos e funcionalidades que serão implementados no dispositivo físico final.
-
-**Gerenciamento de Estado:** Uma classe `StatusMonitor` encapsula a lógica de transição entre os estados (NORMAL, WARNING, ERROR) e o controle da HMI (LED e Buzzer), incluindo o estado "silenciado".
 
 ### 3.4.2. Protótipo Físico do Projeto (offline) (sprint 2)	
 
