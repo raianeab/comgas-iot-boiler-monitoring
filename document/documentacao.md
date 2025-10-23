@@ -51,7 +51,7 @@ O projeto é uma plataforma digital centralizada para o monitoramento em tempo r
 
 ### Defesa da Proposta
 
-O sistema IoT proposto para o monitoramento de caldeiras representa um avanço essencial para a digitalização e eficiência energética no setor de gás. O atual processo de operação carece de visibilidade em tempo real, o que leva a desperdícios, falhas não detectadas e custos elevados. A criação de uma plataforma centralizada, capaz de coletar, analisar e exibir dados de temperatura e vazão, permitirá que a Comgás e seus clientes passem de uma postura reativa para uma *gestão preditiva e inteligente das caldeiras*, otimizando o consumo e prolongando a vida útil dos equipamentos.
+O sistema IoT proposto para o monitoramento de caldeiras representa um avanço essencial para a digitalização e eficiência energética no setor de gás. O atual processo de operação carece de visibilidade em tempo real, o que leva a desperdícios, falhas não detectadas e custos elevados. A criação de uma plataforma centralizada, capaz de coletar, analisar e exibir dados de temperatura e vazão, permitirá que a Comgás e seus clientes passem de uma postura reativa para uma **gestão preditiva e inteligente das caldeiras**, otimizando o consumo e prolongando a vida útil dos equipamentos.
 
 
 ### Potenciais e Benefícios
@@ -71,6 +71,14 @@ O sistema IoT proposto para o monitoramento de caldeiras representa um avanço e
 - **Integração climática**: Possibilidade de correlacionar temperatura ambiente e padrões sazonais com o consumo de gás, antecipando variações.  
 - **Base técnica confiável**: Construído com referência em padrões da própria Comgás e utilizando métricas como PCI e PCS do gás natural.  
 
+### Impacto Esperado
+
+A adoção do sistema IoT consolidará a *Comgás como referência em gestão energética inteligente* no setor residencial e comercial. Entre os principais impactos estão:
+
+- *Economia direta para condomínios*: Redução de até 20% nos custos de aquecimento, a partir da operação mais eficiente das caldeiras.  
+- *Transparência e confiança*: Clientes mais conscientes do seu consumo e do impacto de suas decisões no custo mensal.  
+- *Ação climática e sustentabilidade*: Menor emissão de gases de efeito estufa ao otimizar o uso do gás natural.  
+- *Base para novos serviços*: Plataforma escalável que pode evoluir para incluir predição de falhas, integração com painéis solares e novos tipos de consumo energético.
 
 # <a name="c2"></a>2. Metodologia (sprint 3)
 
