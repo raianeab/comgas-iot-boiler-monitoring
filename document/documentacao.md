@@ -90,7 +90,20 @@ _A entrega deve ser realizada no formato de quadrante (template), semelhante ao 
 
 ### 3.1.4. Value Proposition Canvas (sprint 1)
 
-_O Canvas da proposta de valor deve ser feito considerando a solução que vocês estão desenvolvendo. Usar o template disponível no drive da turma._
+O Canvas Proposta de Valor é uma metodologia que organiza, de forma visual, as tarefas, dores e ganhos do cliente, diretamente relacionados aos produtos/serviços, analgésicos e criadores de ganhos da solução, ajudando a manter foco e alinhamento estratégico no desenvolvimento do produto (SOMOS TERRA, 2025).
+
+No contexto da Comgás, essa metodologia conecta necessidades operacionais de monitoramento de caldeiras a entregas concretas do projeto IoT, garantindo o alinhamento dos sensores do dispositivo, com o cálculo de energia térmica, o compartilhamento em nuvem e a visualização de alertas. Na imagem abaixo são apresentadas tais conexões entre a proposta de valor desenvolvida e o segmento do cliente.
+
+<div align="center">
+
+*FIGURA X - Canvas Proposta de Valor*  
+![Canvas Proposta de Valor](../assets/canvas-proposta-valor.png)  
+<sub>Fonte: autoria própria, 2025</sub>
+</div>
+
+O canvas acima evidencia a relação solução–cliente em que a tarefa de monitorar é atendida por um dispositivo IoT que envia leituras à nuvem, as dores de telemetria e confiabilidade são mitigadas por salvamento local e alertas contínuos, e os ganhos de análise em tempo real, eficiência e economia são impulsionados por KPIs e insights comparativos. Esse modelo reforça que a proposta IoT para a Comgás transforma dados consistentes em ações preventivas, reduzindo custos e elevando a confiabilidade operacional das caldeiras em ambiente real.
+
+---
 
 ### 3.1.5. Matriz de Riscos
 
@@ -122,25 +135,12 @@ Essas relações permitem compreender como determinados riscos podem se transfor
 | `10` | Alto custo de implementação e manutenção | Maior qualidade, durabilidade e menor manutenção futura |
 | `11` | Leituras imprecisas em ambiente real devido a limitações dos sensores | Expansão da gama de testes e simulações de ambientes reais |
 
----
-
 #### Conformidade e Segurança
-
-Parte significativa dos riscos está relacionada ao **atendimento de normas e regulamentações** (como ANATEL, INMETRO e LGPD).  
-
-Embora a não conformidade possa representar riscos operacionais e legais, na contrapartida abrem espaço para o **fortalecimento da reputação institucional**, uma vez que o cumprimento de padrões técnicos e jurídicos reforça a credibilidade da Comgás e demonstra comprometimento com boas práticas de governança.  
-
-Da mesma forma, a adoção de **protocolos de segurança e criptografia de dados** são aspectos essenciais em soluções IoT conectadas à nuvem.
-
----
+Parte significativa dos riscos está relacionada ao **atendimento de normas e regulamentações** (como ANATEL, INMETRO e LGPD). Embora a não conformidade possa representar riscos operacionais e legais, na contrapartida abrem espaço para o **fortalecimento da reputação institucional**, uma vez que o cumprimento de padrões técnicos e jurídicos reforça a credibilidade da Comgás e demonstra comprometimento com boas práticas de governança. Da mesma forma, a adoção de **protocolos de segurança e criptografia de dados** são aspectos essenciais em soluções IoT conectadas à nuvem.
 
 #### Confiabilidade Operacional e Integridade dos Dados
+Instabilidades na comunicação entre microcontrolador e nuvem, bem como a perda ou corrupção de dados, trazem consigo a necessidade de uma **infraestrutura mais resiliente e redundante**. Nesse sentido, a adoção de **estruturas de dados robustas**, **realocação de serviços** e **testes simulados** permite melhorar a confiabilidade do sistema, reduzindo o tempo de inatividade e garantindo a consistência das medições em tempo real. Além disso, o risco de leituras imprecisas serve de estímulo para a **ampliação dos cenários de teste** e o **refinamento dos algoritmos de cálculo térmico**, assegurando maior precisão e eficiência energética.
 
-Instabilidades na comunicação entre microcontrolador e nuvem, bem como a perda ou corrupção de dados, trazem consigo a necessidade de uma **infraestrutura mais resiliente e redundante**.  
-
-Nesse sentido, a adoção de **estruturas de dados robustas**, **realocação de serviços** e **testes simulados** permite melhorar a confiabilidade do sistema, reduzindo o tempo de inatividade e garantindo a consistência das medições em tempo real.  
-
-Além disso, o risco de leituras imprecisas serve de estímulo para a **ampliação dos cenários de teste** e o **refinamento dos algoritmos de cálculo térmico**, assegurando maior precisão e eficiência energética.
 
 ---
 
@@ -234,15 +234,20 @@ _Coloque aqui seu Storyboard:_
 _Nesta seção, detalhe a especificação da solução, de acordo com o disposto nas subseções._
 
 ### 3.3.1. Requisitos Funcionais (sprint 1)
+Esta seção descreve os requisitos funcionais e as regras de negócio que orientam o desenvolvimento da solução IoT. Os requisitos funcionais definem as funções e comportamentos esperados do sistema, abrangendo desde a coleta de dados via sensores até a visualização e análise dos indicadores na plataforma digital. Já as regras de negócio estabelecem as condições, restrições e lógicas operacionais que garantem o correto funcionamento do sistema dentro do contexto da Comgás e dos usuários finais. A definição clara desses elementos é essencial para assegurar que o sistema atenda aos objetivos do parceiro.
 
-_Descreva quais são os requisitos funcionais e sua relação com as demandas e problemas de negócios (visão de funcionalidades). Evolua estes requisitos conforme o desenvolvimento do projeto._
+Segue abaixo a tabela comos requisitos funcionais e as regras de negócio:
 
-_Atente-se as regras de negócios. Caso necessário, as aponte nos cenários dos requisitos funcionais._
-
-| **RF#** | **Descrição**                                                        | **Regra de negócio**                                               |
-| ------- | -------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| RF01    | Ex. O dispositivo deve permitir acionamento por botão liga e desliga | Ex. A solução deve funcionar apenas durante seu uso por operadores |
-| RF02    | Preencha aqui seus requisitos                                        | Preencha aqui as regras de negócio relacionadas                    |
+|  **RF#** | **Descrição (Requisito Funcional)**                                                                                                                          | **Regra(s) de Negócio Relacionada(s)**                                                                                                                                                                                              |
+| :------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **RF01** | O sistema deve realizar a leitura contínua dos sensores de temperatura (ida e retorno) e de vazão de água quente instalados na caldeira.                     | O sistema deve coletar dados de vazão e temperatura a cada 10 segundos. Caso uma leitura falhe, deve registrar o erro e reenviar a próxima medição sem interromper o ciclo      |
+| **RF02** | O microcontrolador deve calcular a energia térmica instantânea (em kWh térmicos) a partir das medições coletadas.                                           | O cálculo deve usar a diferença de temperatura (ida e retorno) e o fluxo de vazão, convertendo o resultado em volume estimado de gás consumido com base no poder calorífico e na eficiência da caldeira.   |
+| **RF03** |O sistema deve enviar periodicamente os dados processados para a nuvem utilizando o protocolo MQTT, via conexão Wi-Fi ou LoRa.                     | O envio deve ocorrer a cada 60 segundos, com buffer local para até 10 ciclos de dados caso a conexão seja interrompida. Após reconexão, os dados pendentes devem ser reenviados automaticamente.              |
+| **RF04** | Cada dispositivo IoT deve possuir uma chave única de identificação, permitindo associar os dados transmitidos ao equipamento correto                     | Cada dispositivo deve possuir um UUIDv4 criptográfico para autenticação. Tentativas de comunicação sem chave válida devem ser bloqueadas e registradas em log.                                                                      |
+| **RF05** | Os dados enviados devem ser armazenados em uma base na nuvem, garantindo histórico de medições e rastreabilidade.                                            |  A plataforma deve armazenar as leituras em um banco de dados estruturado, com registro completo de consumo térmico e energético. Os dados devem poder ser consultados por período, dispositivo e usuário.                |
+| **RF06** | O sistema deve disponibilizar uma interface visual (painel web ou aplicativo) com gráficos, leituras em tempo real e histórico de consumo de gás estimado.   | A plataforma deve apresentar dados em tempo real e históricos com atualização automática a cada 30 segundos. Os dados históricos devem ser armazenados por no mínimo 12 meses, com backups automáticos semanais.       |
+| **RF07** | O sistema deve permitir diferentes níveis de acesso: síndico e zelador com visão detalhada e alertas; condôminos com acesso às leituras e rateio de consumo. | O controle de acesso deve ser gerenciado por perfis de usuário (Administrador, Zelador, Morador). Cada perfil acessa apenas dados do seu condomínio. A autenticação deve usar login e senha criptografada|
+| **RF08** | O sistema deve possibilitar a exportação dos dados coletados e processados em formatos compatíveis com planilhas (CSV ou Excel).                             |  A exportação deve estar disponível apenas para usuários autorizados (Administrador/Síndico) e incluir registros dentro do período de retenção. |
 
 ### 3.3.2. Requisitos Não Funcionais (sprint 2)
 
