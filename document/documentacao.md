@@ -1,12 +1,19 @@
 # Documentação IoTDoc - Módulo 4 - Inteli
 
-**_Os trechos em itálico servem apenas como guia para o preenchimento da seção. Por esse motivo, não devem fazer parte da documentação final_**
+<img src="../assets/inteli.png">
 
-## Nome do Grupo
+## Thermo FLow
+
 
 #### Nomes dos integrantes do grupo
+- <a href="www.linkedin.com/in/joãocardosodias">João Cardoso Dias</a>
+- <a href="https://www.linkedin.com/in/leunam/">Leunam Sousa de Jesus</a>
+- - <a href="https://www.linkedin.com/in/nathaliafigueredo/">Nathalia Pires de Figueredo</a>
+- <a href="https://www.linkedin.com/in/pietro-alkmin/">Pietro Augusto Mota Alkmin</a>
+- <a href="https://www.linkedin.com/in/raianearaujobrandao/">Raiane Araujo Brandão</a> 
+- <a href="https://www.linkedin.com/in/sara-sbardelotto/">Sara Sbardelotto </a>
+- <a href="https://www.linkedin.com/in/vitor-ribeiro-ms/">Vitor Ribeiro de Mattos Silva</a> 
 
-<img src="../assets/inteli.png">
 
 ## Sumário
 
@@ -23,7 +30,7 @@
 <br>
 
 
-# <a name="c1"></a>1. Introdução (sprint 1)
+# <a name="c1"></a>1. Introdução 
 
 
 A Companhia de Gás de São Paulo (Comgás) é uma das principais empresas brasileiras de energia e a maior distribuidora de gás natural do país, segundo a Associação Brasileira das Empresas Distribuidoras de Gás Canalizado (Abegás). A empresa atende mais de 2,5 milhões de consumidores nos segmentos residencial, comercial, industrial, automotivo (gás natural veicular - GNV), de cogeração e termogeração, garantindo fornecimento seguro e contínuo de gás canalizado [1].
@@ -58,15 +65,14 @@ O projeto é uma plataforma digital centralizada para o monitoramento em tempo r
 
 ### Como a plataforma Resolve o Problema
 
-- *Medição:* Sensores de vazão e temperatura conectados a um microcontrolador (por exemplo, ESP32 ou similar) para calcular localmente a energia térmica instantânea (kWh térmicos).
+- **Medição:** Sensores de vazão e temperatura conectados a um microcontrolador (por exemplo, ESP32 ou similar) para calcular localmente a energia térmica instantânea (kWh térmicos).
 
-- *Transmissão de dados:* Envio periódico das medições para a nuvem via rede (Wi-Fi ou LoRa, dependendo da infraestrutura disponível).
+- **Transmissão de dados:** Envio periódico das medições para a nuvem via rede (Wi-Fi ou LoRa, dependendo da infraestrutura disponível).
 
-- *Visualização:* Painel web ou aplicativo simples apresentando os valores de energia térmica e uma estimativa do consumo de gás, com histórico de leituras em formato gráfico e alertas para níveis críticos.
+- **Visualização:** Painel web ou aplicativo simples apresentando os valores de energia térmica e uma estimativa do consumo de gás, com histórico de leituras em formato gráfico e alertas para níveis críticos.
 
 
 ## 1.3 Justificativa
-
 
 ### Defesa da Proposta
 
@@ -109,9 +115,9 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 ## 3.1. Domínio de Fundamentos de Negócio
 
 
-### 3.1.1. Contexto da Indústria (sprint 1)
+### 3.1.1. Contexto da Indústria
 
-#### Concorrência
+#### Concorrência:
 
 A Comgás é a maior distribuidora de gás natural canalizado do Brasil, operando sob concessão que abrange cerca de 180 municípios no estado de São Paulo, com uma rede de mais de 17 mil km de gasodutos e aproximadamente 2,6 milhões de clientes (ARSESP, 2025; Comgás, 2024). Inserida nesse território, a empresa detém cerca de 95% do *market share* nos segmentos residencial e comercial, funcionando como um monopólio natural regulado (ARSESP, 2025).
 
@@ -123,7 +129,7 @@ Importante destacar que, paralelamente a esse cenário, a energia elétrica, esp
 
 Essa pressão é ampliada pelo custo do gás natural no Brasil, que é em média R$ 43 por milhão de BTUs superior ao custo vigente nos Estados Unidos, estimulando a busca por opções energéticas mais econômicas e sustentáveis (G1, 2025). Por isso, a Comgás precisa intensificar seus esforços de inovação, eficiência operacional e diversificação da matriz energética, investindo também em gases renováveis para manter sua relevância no mercado (Eixos, 2025; MME, 2025).
 
-#### Modelo de Negócio
+#### Modelo de Negócio:
 
 O modelo de negócio da Comgás assenta-se na operação de uma vasta rede de distribuição, com fornecimento médio diário em torno de 11,6 milhões m³ de gás natural (Relatório Comgás, 2024). A diversificação do portfólio de fornecedores, agora composto por empresas independentes e importadores além da Petrobras, resulta da abertura e regulação do Novo Mercado de Gás (ANP, 2025).
 
@@ -131,7 +137,7 @@ Financeiramente, a empresa demonstrou saúde robusta ao reportar, em 2024, lucro
 
 Adicionalmente, a previsão regulatória indica que a totalidade da rede urbana será equipada com medidores inteligentes até 2026, o que deverá resultar em ganhos importantes de eficiência e qualidade no serviço prestado (ARSESP, 2025).
 
-#### Tendências
+#### Tendências:
 
 O setor brasileiro de distribuição de gás natural encontra-se em plena expansão e modernização, orientado pelas políticas públicas do Plano Nacional Integrado das Infraestruturas de Gás Natural e Biometano e pelo programa Gás para Todos (EPE, 2025; MME, 2025). Em agosto de 2025, a produção nacional alcançou 188,9 milhões de m³/dia, crescendo 18,2% em relação ao ano anterior, com o pré-sal respondendo por 78% dessa produção (ANP, 2025).
 
@@ -141,9 +147,9 @@ Considerando esse contexto de mercado dinâmico, é fundamental examinar as pres
 
 
 <div style="text-align: center;">
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura x</p>
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - 5 Forças de Porter</p>
   <img src="../assets/5-forcas-porter.png" alt="Descrição da imagem" />
-  <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: grupo x</em></p>
+  <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
 
@@ -167,7 +173,7 @@ Consumidores residenciais, comerciais e industriais têm baixo poder de barganha
 
 O suprimento de gás é concentrado em poucos grandes players — principalmente Petrobras, Shell e importadores independentes — que detêm mais de 85% do fornecimento nacional (ANP, 2025). Essa concentração dá a eles alto poder de negociação, influenciando preços, contratos e os custos operacionais da Comgás.
 
-#### Conclusão
+#### Conclusão:
 
 A indústria de distribuição de gás natural no Brasil, liderada regionalmente pela Comgás em São Paulo, demonstra um equilíbrio entre uma estrutura de monopólio natural e as pressões competitivas trazidas pelo aumento da competição no mercado e pelas fontes energéticas substitutas.
 
@@ -176,59 +182,359 @@ O domínio da Comgás, suportado por barreiras expressivas, precisão regulatór
 Deste modo, a capacidade da Comgás de se adaptar às forças competitivas, gerar eficiência e investir em tecnologia será essencial para sua sustentabilidade e liderança futura, oferecendo segurança energética e contribuindo para a competitividade industrial do país.
 
 
-### 3.1.2. Análise SWOT (sprint 1)	
+### 3.1.2. Análise SWOT 	
 
-_A entrega deve ser realizada no formato de quadrante (template), semelhante ao template disponibilizado. Em forças e fraquezas considerar aspectos internos e em oportunidades e ameaças, aspectos externos. Essa análise deve ser feita com relação ao parceiro, por exemplo a Rede Gazeta._   
+A análise SWOT é uma ferramenta simples para mapear o contexto de uma empresa em quatro frentes: **Forças** e **Fraquezas** (internas), **Oportunidades** e **Ameaças** (externas). Nesta leitura externa sobre a empresa parceira, a SWOT nos ajuda a entender onde ela é mais forte, onde enfrenta limitações, o que o mercado oferece e o que pode pressioná-la. Usamos a SWOT para orientar decisões do projeto, priorizar iniciativas que gerem mais valor ao parceiro e alinhar expectativas de forma objetiva. [^1][^2]
 
-### 3.1.3. Descrição da Solução a ser Desenvolvida (sprint 1)	
+### Forças
+O setor conta com **malha de distribuição extensa e confiável**, capaz de atender com regularidade diferentes perfis de consumidores. A **liderança de mercado** e o **relacionamento sólido com órgãos reguladores** reforçam a credibilidade das empresas, favorecendo **estabilidade operacional** e **previsibilidade** no planejamento. Além disso, a **marca consolidada** e a experiência em **segurança do fornecimento** funcionam como diferenciais competitivos na atração e retenção de clientes.
+
+### Fraquezas
+A **expansão e a modernização da rede** demandam **CAPEX elevado**, o que torna os ciclos de investimento mais longos e sensíveis ao cenário macroeconômico. Há **barreiras na conversão de clientes** que usam outras fontes (elétrica ou GLP), seja por **custos de adaptação** ou por **inércia regulatória/comercial**. Some-se a isso a **complexidade regulatória** (ex.: regras estaduais distintas) e a **dependência de infraestrutura e suprimento upstream**, fatores que podem impor **limitações de velocidade e flexibilidade** na tomada de decisão.
+
+### Oportunidades
+O contexto de **transição energética** favorece o gás natural e seus substitutos de baixo carbono como **biometano**, enquanto **programas ESG/ODS** e políticas de **eficiência** abrem espaço para novos serviços e modelos tarifários. A **digitalização** (IoT, medição inteligente e analytics) permite **reduzir perdas**, **otimizar operação** e **melhorar a experiência do cliente**. Há, ainda, **crescimento potencial da demanda** em **residencial/comercial/industrial** e em **Data Centers** espalhados pelo Brasil, onde o gás pode apoiar **resiliência energética** e **cogeração** com ganhos de custo e disponibilidade.
+
+### Ameaças
+A **eletrificação** e a expansão de **renováveis** (solar/eólica + armazenamento) podem **substituir parte da demanda** por gás no longo prazo. **Volatilidade de preços** do gás e do **câmbio**, somada a **riscos regulatórios/políticos**, pressiona **margens** e **previsibilidade**. Por fim, a aceleração de **novas tecnologias energéticas** (ex.: **baterias** de alta capacidade e **hidrogênio verde**) pode **redefinir o mix de soluções**, exigindo **adaptação rápida** para preservar a relevância do gás em determinados segmentos.
+
+
+<div align="center"> 
+
+*FIGURA X - Template Análise SWOT* 
+![Análise SWOT](../assets/swot.png)  
+<sub>Fonte: autoria própria, 2025</sub>
+</div>
+
+### 3.1.3. Descrição da Solução a ser Desenvolvida 
 
 #### 3.1.3.1 Qual é o problema a ser resolvido
+O problema principal é a falta de monitoramento eficiente das caldeiras de vapor a gás em edificações residenciais e comerciais, resultando em:
+- Ausência de visibilidade em tempo real do desempenho das caldeiras
+- Dificuldade na identificação precoce de falhas operacionais
+- Ineficiência no controle do consumo de gás
+- Dificuldade na tomada de decisões preventivas
+- Perda de eficiência energética
 
 #### 3.1.3.2 Qual a solução proposta (visão de negócios)
+A solução "Thermo Flow" é uma plataforma IoT que oferece:
+- Monitoramento em tempo real de caldeiras a gás
+- Cálculo automático de energia térmica fornecida
+- Estimativa precisa do consumo de gás
+- Visualizações personalizadas por perfil de usuário
+- Sistema de alertas para condições anormais
 
 #### 3.1.3.3 Como a solução proposta deverá ser utilizada
+1. **Coleta de Dados**: Sensores instalados nas caldeiras capturam dados de temperatura e vazão
+2. **Processamento**: Microcontrolador ESP32 processa os dados localmente
+3. **Transmissão**: Dados são enviados para a nuvem via Wi-Fi/LoRa
+4. **Visualização**: Painéis web mostram informações para diferentes perfis:
+   - Síndicos: Acompanhamento de consumo e custos
+   - Zeladores: Monitoramento operacional
+   - Técnicos: Dados detalhados para manutenção
+5. **Alertas**: Notificações em tempo real para condições críticas
 
 #### 3.1.3.4 Quais os benefícios trazidos pela solução proposta
+- Redução de até 10% no consumo de gás
+- Diminuição de 30% nos custos com manutenção corretiva
+- Maior eficiência energética das caldeiras
+- Prevenção de falhas através de monitoramento contínuo
+- Transparência no consumo de energia
+- Melhor experiência do usuário com interface intuitiva
+- Redução das emissões de CO₂
 
 #### 3.1.3.5 Qual será o critério de sucesso e qual medida será utilizada para o avaliar
+**Critérios de Sucesso**:
+1. **Precisão**:
+   - Taxa de erro < 2% nas medições
+   - Cálculo preciso da energia térmica
+
+2. **Desempenho**:
+   - Atualização em tempo real (até 5s de atraso)
+   - Notificação de alertas em até 1 minuto
+
+3. **Eficiência**:
+   - Redução de 10% no consumo de gás
+   - Diminuição de 30% nos custos de manutenção
+
+4. **Disponibilidade**:
+   - Uptime de 99,9% da plataforma
+   - Tempo de resposta a falhas < 1 hora
+
+5. **Satisfação do Usuário**:
+   - Índice de satisfação > 90%
+   - Redução de 50% nas chamadas de suporte
+
+6. **Sustentabilidade**:
+   - Redução de 15% nas emissões de CO₂
+   - Aumento de 20% na eficiência energética
+
+**Métricas de Avaliação**:
+- Análise mensal de consumo
+- Relatórios de desempenho
+- Pesquisas de satisfação
+- MTBF (Tempo Médio Entre Falhas)
+- MTTR (Tempo Médio para Reparo)
+- Número de alertas e falsos positivos
 	
-### 3.1.4. Value Proposition Canvas (sprint 1)	
+### 3.1.4. Value Proposition Canvas	
+O Canvas Proposta de Valor é uma metodologia que organiza, de forma visual, as tarefas, dores e ganhos do cliente, diretamente relacionados aos produtos/serviços, analgésicos e criadores de ganhos da solução, ajudando a manter foco e alinhamento estratégico no desenvolvimento do produto (SOMOS TERRA, 2025).
 
-_O Canvas da proposta de valor deve ser feito considerando a solução que vocês estão desenvolvendo. Usar o template disponível no drive da turma._     
+No contexto da Comgás, essa metodologia conecta necessidades operacionais de monitoramento de caldeiras a entregas concretas do projeto IoT, garantindo o alinhamento dos sensores do dispositivo, com o cálculo de energia térmica, o compartilhamento em nuvem e a visualização de alertas. Na imagem abaixo são apresentadas tais conexões entre a proposta de valor desenvolvida e o segmento do cliente.
 
-### 3.1.5. Matriz de Riscos (sprint 1)
+<div align="center">
 
-_A Matriz de Risco deve ser desenhada considerando o projeto que os alunos estão criando. Deve ser entregue no template disponível no drive da turma. Os alunos devem enumerar os riscos, distribuí-los na matriz e justificar suas decisões._
+*FIGURA X - Canvas Proposta de Valor*  
+![Canvas Proposta de Valor](../assets/canvas-proposta-valor.png)  
+<sub>Fonte: autoria própria (grupo: ComIoT), 2025</sub>
+</div>
+
+O canvas acima evidencia a relação solução–cliente em que a tarefa de monitorar é atendida por um dispositivo IoT que envia leituras à nuvem, as dores de telemetria e confiabilidade são mitigadas por salvamento local e alertas contínuos, e os ganhos de análise em tempo real, eficiência e economia são impulsionados por KPIs e insights comparativos. Esse modelo reforça que a proposta IoT para a Comgás transforma dados consistentes em ações preventivas, reduzindo custos e elevando a confiabilidade operacional das caldeiras em ambiente real.
+
+### 3.1.5. Matriz de Riscos
+
+A Matriz de Risco é uma ferramenta essencial no gerenciamento de projetos, pois possibilita identificar, priorizar e monitorar riscos de acordo com a probabilidade de ocorrência e o impacto esperado.
+
+Por ser uma ferramenta visual e colaborativa, a matriz facilita a avaliação dos riscos e o engajamento da equipe, fatores que influenciam diretamente na efetividade do projeto.
+
+De acordo com o Guia PMBOK (PMI, 2013), sua aplicação orienta a alocação eficiente de recursos e aprimora a tomada de decisão, ao promover clareza e integração no processo de gestão de riscos. ¹
+
+Tudo isso contribui para a efetividade na entrega do projeto que está sendo realizado para a Comgás.
+
+*FIGURA X - Matriz de Risco*  
+![Matriz de Risco](../assets/matriz-de-risco.png)
+sub>Fonte: autoria própria (grupo: ComIoT), 2025</sub>
+</div>
+
+Cada número **sem colchetes (`[]`)** representa um **risco**, enquanto os números **entre colchetes** indicam **oportunidades diretamente correlacionadas**.  
+
+Essas relações permitem compreender como determinados riscos podem se transformar em pontos de melhoria e inovação.
+
+| Nº | Risco | Oportunidade |
+| --- | --- | --- |
+| `1` | Não conformidade com regulamentação de telecomunicações (ANATEL) | Fortalecimento da reputação da marca |
+| `2` | Instabilidade na transmissão de dados do microcontrolador para a nuvem | Realocação de serviços e rotas para maior resiliência |
+| `3` | Não conformidade com normas de segurança | Implementação de criptografia e boas práticas de cibersegurança |
+| `4` | Erro nos cálculos de energia térmica e processos de conversão | Redução no consumo e custo de gás |
+| `5` | Perda ou corrupção de dados durante o fluxo de hardware, software e visualização | Estrutura de dados mais robusta |
+| `6` | Falta de manutenção do sistema IoT | Otimização e atualização contínua do produto |
+| `7` | Concorrência com outras plataformas de monitoramento | Maior aceitação e diferenciação no mercado |
+| `8` | Não conformidade com regulamentações do INMETRO | Aumento da proposta de valor e credibilidade técnica |
+| `9` | Violação da Lei Geral de Proteção de Dados (LGPD) | Produto com governança e conformidade em dados |
+| `10` | Alto custo de implementação e manutenção | Maior qualidade, durabilidade e menor manutenção futura |
+| `11` | Leituras imprecisas em ambiente real devido a limitações dos sensores | Expansão da gama de testes e simulações de ambientes reais |
+
+---
+
+#### Conformidade e Segurança
+
+Parte significativa dos riscos está relacionada ao **atendimento de normas e regulamentações** (como ANATEL, INMETRO e LGPD).  
+
+Embora a não conformidade possa representar riscos operacionais e legais, na contrapartida abrem espaço para o **fortalecimento da reputação institucional**, uma vez que o cumprimento de padrões técnicos e jurídicos reforça a credibilidade da Comgás e demonstra comprometimento com boas práticas de governança.  
+
+Da mesma forma, a adoção de **protocolos de segurança e criptografia de dados** são aspectos essenciais em soluções IoT conectadas à nuvem.
+
+---
+
+#### Confiabilidade Operacional e Integridade dos Dados
+
+Instabilidades na comunicação entre microcontrolador e nuvem, bem como a perda ou corrupção de dados, trazem consigo a necessidade de uma **infraestrutura mais resiliente e redundante**.  
+
+Nesse sentido, a adoção de **estruturas de dados robustas**, **realocação de serviços** e **testes simulados** permite melhorar a confiabilidade do sistema, reduzindo o tempo de inatividade e garantindo a consistência das medições em tempo real.  
+
+Além disso, o risco de leituras imprecisas serve de estímulo para a **ampliação dos cenários de teste** e o **refinamento dos algoritmos de cálculo térmico**, assegurando maior precisão e eficiência energética.
+
+---
+
+#### Sustentabilidade e Eficiência Técnica
+
+Os riscos associados a **falhas de cálculo e conversão de energia térmica**, **falta de manutenção** e **custos de implementação** refletem desafios técnicos e econômicos.
+
+Porém, esses fatores também impulsionam melhorias contínuas como o desenvolvimento de **sistemas de medição mais precisos**, **protocolos de manutenção preventiva** e **uso de componentes de maior qualidade**.  
+
+Essas ações resultam não apenas em um produto mais confiável, mas também em ganhos de **eficiência energética**, **redução de desperdícios** e **melhoria da sustentabilidade operacional**.
+
+---
+
+#### Mercado e Estratégia
+
+Por fim, riscos relacionados à **concorrência de mercado** representam uma oportunidade de diferenciação.  
+
+A pressão competitiva estimula o desenvolvimento de uma **plataforma modular, adaptável e voltada às necessidades específicas da Comgás**, criando valor estratégico e fortalecendo a posição da empresa frente a soluções semelhantes já disponíveis no mercado.
+
+---
+
+#### Conclusão
+
+De maneira geral, a análise mostra que os principais riscos do projeto não se limitam a ameaças, mas configuram **oportunidade de aprimoramento técnico, organizacional e estratégico**.  
+
+Assim, a matriz de riscos serve como um instrumento essencial para garantir **a integridade do produto e o alinhamento da equipe** com os objetivos da Comgás.
+
 
 ### 3.1.6. Política de Privacidade de acordo com a LGPD (sprint 1)
 
-_A Política de privacidade para o projeto de acordo com a LGPD deve ser escrita considerando o projeto que os alunos estão criando. Os pontos a seguir precisam ser apresentados. O aluno pode utilizar o Gerador de Política de Privacidade (https://www.nuvemshop.com.br/ferramentas/gerador-politica-de-privacidade), criado pela Nuvemshop e, de acordo com a empresa, já adaptado a LGPD para ter uma prévia e ajustar de acordo com o seu projeto._
+
+**POLÍTICA DE PRIVACIDADE — COMPANHIA DE GAS DE SAO PAULO COMGAS**
+
+Esta Política de Privacidade (“Política de Privacidade”) destina-se a informá-lo sobre o modo como nós utilizamos e divulgamos informações coletadas em suas visitas à nossa Loja e em mensagens que trocamos com você (“Comunicações”).
+
+AO ACESSAR A LOJA, ENVIAR COMUNICAÇÕES OU FORNECER QUALQUER TIPO DE DADO PESSOAL, VOCÊ DECLARA ESTAR CIENTE E DE ACORDO COM ESTA POLÍTICA DE PRIVACIDADE, A QUAL DESCREVE AS FINALIDADES E FORMAS DE TRATAMENTO DE SEUS DADOS PESSOAIS QUE VOCÊ DISPONIBILIZAR NA LOJA.
+
+Além disso, a Política de Privacidade não se aplica a quaisquer aplicativos, produtos, serviços, site ou recursos de mídia social de terceiros que possam ser oferecidos ou acessados por meio da Loja. O acesso a esses links fará com que você deixe a Loja e possa resultar na coleta ou compartilhamento de informações sobre você por terceiros. Nós não controlamos, endossamos ou fazemos quaisquer representações sobre esses sites de terceiros ou suas práticas de privacidade, que podem ser diferentes das nossas. Recomendamos que você revise a política de privacidade de qualquer site com o qual você interaja antes de permitir a coleta e o uso de seus Dados Pessoais.
+
+Caso você nos envie Dados Pessoais referentes a outras pessoas físicas, você declara ter a competência para fazê-lo e declara ter obtido o consentimento necessário para autorizar o uso de tais informações nos termos desta Política de Privacidade.
+
+
+#### _*Definições*_
+
+Para os fins desta Política de Privacidade:
+
+“Dados Pessoais” significa qualquer informação que, direta ou indiretamente, identifique ou possa identificar uma pessoa natural, como por exemplo, nome, CPF, data de nascimento, endereço IP, dentre outros;
+“Dados Pessoais Sensíveis” significa qualquer informação que revele, em relação a uma pessoa natural, origem racial ou étnica, convicção religiosa, opinião política, filiação a sindicato ou a organização de caráter religioso, filosófico ou político, dado referente à saúde ou à vida sexual, dado genético ou biométrico;
+“Tratamento de Dados Pessoais” significa qualquer operação efetuada no âmbito dos Dados Pessoais, por meio de meios automáticos ou não, tal como a recolha, gravação, organização, estruturação, armazenamento, adaptação ou alteração, recuperação, consulta, utilização, divulgação por transmissão, disseminação ou, alternativamente, disponibilização, harmonização ou associação, restrição, eliminação ou destruição. Também é considerado Tratamento de Dados Pessoais qualquer outra operação prevista nos termos da legislação aplicável;
+“Leis de Proteção de Dados” significa todas as disposições legais que regulem o Tratamento de Dados Pessoais, incluindo, porém sem se limitar, a Lei nº 13.709/18, Lei Geral de Proteção de Dados Pessoais (“LGPD”).
+
+
 
 #### 3.1.6.1 Informações gerais sobre a empresa / organização
 
+A COMPANHIA DE GAS DE SAO PAULO COMGAS, pessoa jurídica de direito privado, com sede na BRIG FARIA LIMA 3732 ANDAR 27 SALA 01 ITAIM BIBI SAO PAULO SP 04538132, inscrita no CNPJ/MF sob o nº 61856571000117 (“Lojista” ou “nós”) leva a sua privacidade a sério e zela pela segurança e proteção de dados de todos os seus clientes, parceiros, fornecedores e usuários (“Usuários” ou “você”) do site https://www.comgas.com.br/ e qualquer outro site, Loja, aplicativo operado pelo Lojista (aqui designados, simplesmente, “Loja”).
+
+
 #### 3.1.6.2 Informações sobre o tratamento de dados
+
+“Tratamento de Dados Pessoais” significa qualquer operação efetuada no âmbito dos Dados Pessoais, por meio de meios automáticos ou não, tal como a recolha, gravação, organização, estruturação, armazenamento, adaptação ou alteração, recuperação, consulta, utilização, divulgação por transmissão, disseminação ou, alternativamente, disponibilização, harmonização ou associação, restrição, eliminação ou destruição. Também é considerado Tratamento de Dados Pessoais qualquer outra operação prevista nos termos da legislação aplicável.
+
 
 #### 3.1.6.3 Quais são os dados coletados
 
+
+Quando você visita a Loja, ela pode armazenar ou recuperar informações em seu navegador, seja na forma de cookies e de outras tecnologias semelhantes. Essas informações podem ser sobre você, suas preferências ou seu dispositivo e são usadas principalmente para que a Loja funcione como você espera. As informações geralmente não o identificam diretamente, mas podem oferecer uma experiência na internet mais personalizada.
+
+De acordo com esta Política de Privacidade, nós e nossos prestadores de serviços terceirizados podemos coletar seus Dados Pessoais de diversas formas, incluindo, entre outros:
+
+Por meio do navegador ou do dispositivo: Algumas informações são coletadas pela maior parte dos navegadores ou automaticamente por meio de dispositivos de acesso à internet, como o tipo de computador, resolução da tela, nome e versão do sistema operacional, modelo e fabricante do dispositivo, idioma, tipo e versão do navegador de Internet que está utilizando. Podemos utilizar essas informações para assegurar que a Loja funcione adequadamente.
+Uso de cookies: Os cookies permitem a coleta de informações tais como o tipo de navegador, o tempo dispendido na Loja, as páginas visitadas, as preferências de idioma, e outros dados de tráfego anônimos. Nós e nossos prestadores de serviços podemos utilizar essas informações para, dentre outros, personalizar sua experiência ao utilizar a Loja, assim como para direcionar publicidade para você, de acordo com os seus interesses. Também coletamos informações estatísticas sobre o uso da Loja para aprimoramento contínuo do nosso design e funcionalidade.
+       
+
+Caso não deseje que suas informações sejam coletadas por meio de cookies, você pode configurar os cookies no menu "opções" ou "preferências" do seu browser. Nos links abaixo você encontra mais detalhes sobre como ajustar as preferências de cookies dos navegadores de internet mais populares:
+               
+
+- Google Chrome        
+- Mozilla Firefox
+- Safari
+- Internet Explorer
+- Microsoft Edge
+- Opera
+
+
+Caso deseje saber um pouco mais sobre os cookies de publicidade e remarketing, que servem para direcionarmos publicidade em função dos interesses de cada usuário e do número de visitas que realizou em nosso site e suas buscas na internet, acesse:
+- Facebook
+- Google
+- Bing
+
+
+Uso de pixel tags e outras tecnologias similares: Pixel tags (também conhecidos como Web beacons e GIFs invisíveis) podem ser utilizados para rastrear ações de usuários da Loja (incluindo destinatários de e-mails), medir o sucesso das nossas campanhas de marketing e coletar dados estatísticos sobre o uso da Loja e taxas de resposta. Em caso de ter ativa a personalização de anúncios em ferramentas como Facebook, Google ou Bing, a informação pode ser usada para mostrar anúncios em seus serviços. No caso de você não desejar ser rastreado pode pedir para cada um dos serviços:
+- Facebook
+- Google
+- Bing
+
+Podemos contratar empresas de publicidade comportamental, para obter relatórios sobre os anúncios da Loja em toda a internet. Para isso, essas empresas utilizam cookies, pixel tags e outras tecnologias para coletar informações sobre a sua utilização, ou sobre a utilização de outros usuários, da nossa Loja e de site de terceiros. Nós não somos responsáveis por pixel tags, cookies e outras tecnologias similares utilizadas por terceiros. Você pode configurar suas preferências no menu do seu browser. Esteja ciente de que se você mudar de computador ou navegador, ou usar vários computadores ou navegadores, você precisará repetir este processo para cada computador e cada navegador.
+
+O público em geral poderá navegar na Loja sem necessidade de qualquer cadastro e envio de Dados Pessoais. No entanto, algumas das funcionalidades da Loja poderão depender de cadastro e envio de Dados Pessoais como concluir a compra/contratação do serviço e/ou a viabilizar a entrega do produto/prestação do serviço por nós.
+
+No contato a Loja, nós podemos coletar:
+- Dados de contato: Nome, sobrenome, número de telefone, cidade, Estado e endereço de e-mail;
+- Informações que você envia via formulário;
+- Dados de localização, preferências, dados de navegação na Loja, dados anônimos ou agregados, e outras informações que possam ser coletadas.
+
+
 #### 3.1.6.4 Onde os dados são coletados 
+
+O público em geral poderá navegar na Loja sem necessidade de qualquer cadastro e envio de Dados Pessoais. No entanto, algumas das funcionalidades da Loja poderão depender de cadastro e envio de Dados Pessoais como concluir a compra/contratação do serviço e/ou a viabilizar a entrega do produto/prestação do serviço por nós.
+
+No contato a Loja, nós podemos coletar dados de contato como: Nome, sobrenome, número de telefone, cidade, Estado e endereço de e-mail. Além de Informações que você envia via formulário: dúvidas, reclamações, sugestões, críticas, elogios etc.
+
+Na navegação geral na Loja, nós poderemos coletar dados de localização de dados de geolocalização quando você acessa a Loja, bem como preferências, ou seja, informações sobre suas preferências e interesses em relação aos produtos/serviços (quando você nos diz o que eles são ou quando os deduzimos do que sabemos sobre você).
+
+Dados de navegação na Loja, como informações sobre suas visitas e atividades na Loja, incluindo o conteúdo (e quaisquer anúncios) com os quais você visualiza e interage, informações sobre o navegador e o dispositivo que você está usando, seu endereço IP, sua localização, o endereço do site a partir do qual você chegou. Algumas dessas informações são coletadas usando nossas Ferramentas de Coleta Automática de Dados, que incluem cookies, web beacons e links da web incorporados. Para saber mais, leia como nós usamos Ferramentas de Coleta Automática de Dados no item 7 abaixo.
+
+Dados de respostas anônimas para pesquisas ou informações anônimas e agregadas sobre como a Loja é usufruída. Durante nossas operações, em certos casos, aplicamos um processo de desidentificação ou pseudonimização aos seus dados para que seja razoavelmente improvável que você identifique você através do uso desses dados com a tecnologia disponível; e
+Outras informações que podemos coletar. Outras informações que não revelem especificamente a sua identidade ou que não são diretamente relacionadas a um indivíduo, tais como informações sobre navegador e dispositivo; dados de uso da Loja; e informações coletadas por meio de cookies, pixel tags e outras tecnologias.
+
+Ao menos que você informe em algum formulário livre preenchido por você, nós não coletamos Dados Pessoais Sensíveis.
+
 
 #### 3.1.6.5 Para quais finalidades os dados serão utilizadas
 
+Coletamos e usamos Dados Pessoais para gerenciar seu relacionamento conosco e melhor atendê-lo quando você estiver adquirindo produtos e/ou serviços na Loja, personalizando e melhorando sua experiência. Exemplos de como usamos os dados incluem:
+- Viabilizar que você adquira produtos e/ou serviços na Loja;
+- Para confirmar ou corrigir as informações que temos sobre você;
+- Para enviar informações que acreditamos ser do seu interesse;
+- Para personalizar sua experiência de uso da Loja;
+- Para personalizar o envio de publicidades para você, baseada em seu interesse em nossa Loja;
+- Para entrarmos em contato por um número de telefone e/ou endereço de e-mail fornecido. Podemos entrar em contato com você pessoalmente, por mensagem de voz, através de equipamentos de discagem automática, por mensagens de texto (SMS), por e-mail, ou por qualquer outro meio de comunicação que seu dispositivo seja capaz de receber, nos termos da lei e para fins comerciais razoáveis.
+
+Além disso, os Dados Pessoais fornecidos também podem ser utilizados na forma que julgarmos necessária ou adequada: (a) nos termos das Leis de Proteção de Dados; (b) para atender exigências de processo judicial; (c) para cumprir decisão judicial, decisão regulatória ou decisão de autoridades competentes, incluindo autoridades fora do país de residência; (d) para proteger nossas operações; (e) para proteger direitos, privacidade, segurança nossos, seus ou de terceiros; (f) para detectar e prevenir fraude; (g) permitir-nos usar as ações disponíveis ou limitar danos que venhamos a sofrer; (h) de outros modos permitidos por lei.
+
+A NOSSA LOJA NÃO SE DESTINA A PESSOAS COM MENOS DE 18 (DEZOITO) ANOS E PEDIMOS QUE TAIS PESSOAS NÃO NOS FORNEÇAM QUALQUER DADO PESSOAL
+
+
 #### 3.1.6.6 Onde os dados ficam armazenados 
+
+Os Dados Pessoais e informações de outras naturezas coletadas por nós podem ser transferidos ou acessados por entidades pertencentes ao grupo corporativo das empresas parceiras em todo o mundo de acordo com esta Política de Privacidade.
+
 
 #### 3.1.6.7 Qual o período de armazenamento dos dados (retenção)
 
+O período de armazenamento segue as disposições legais aplicáveis e as finalidades informadas. Os dados são mantidos enquanto forem necessários para o cumprimento de obrigações legais, contratuais ou legítimas.
+
+
 #### 3.1.6.8 Uso de cookies e/ou tecnologias semelhantes
+
+Quando você visita a Loja, ela pode armazenar ou recuperar informações em seu navegador, seja na forma de cookies e de outras tecnologias semelhantes. Essas informações são usadas para que a Loja funcione corretamente e para personalizar a experiência do usuário.
+
+São utilizados cookies, pixel tags, web beacons e tecnologias de rastreamento de terceiros (como Google, Facebook e Bing).
+
 
 #### 3.1.6.9 Com quem esses dados são compartilhados (parceiros, fornecedores, subcontratados)
 
+
+Nós poderemos compartilhar seus Dados Pessoais:
+
+Com a(s) empresa(s) parceira(s) que você selecionar ou optar em enviar os seus dados, dúvidas, perguntas etc., bem como com provedores de serviços ou parceiros para gerenciar ou suportar certos aspectos de nossas operações comerciais em nosso nome. Esses provedores de serviços ou parceiros podem estar localizados nos Estados Unidos, na Argentina, no Brasil ou em outros locais globais, incluindo servidores para homologação e produção, e prestadores de serviços de hospedagem e armazenamento de dados, gerenciamento de fraudes, suporte ao cliente, vendas em nosso nome, atendimento de pedidos, personalização de conteúdo, atividades de publicidade e marketing (incluindo publicidade digital e personalizada) e serviços de TI, por exemplo;
+Com terceiros, com o objetivo de nos ajudar a gerenciar a Loja; e
+Com terceiros, caso ocorra qualquer reorganização, fusão, venda, joint venture, cessão, transmissão ou transferência de toda ou parte da nossa empresa, ativo ou capital (incluindo os relativos à falência ou processos semelhantes).
+
+Dados Pessoais e informações de outras naturezas coletadas por nós podem ser transferidos ou acessados por entidades pertencentes ao grupo corporativo das empresas parceiras em todo o mundo de acordo com esta Política de Privacidade.
+
+
 #### 3.1.6.10 Informações sobre medidas de segurança adotadas pela empresa
+
+Buscamos adotar as medidas técnicas e organizacionais previstas pelas Leis de Proteção de Dados adequadas para proteção dos Dados Pessoais na nossa organização. Infelizmente, nenhuma transmissão ou sistema de armazenamento de dados tem a garantia de serem 100% seguros. Caso tenha motivos para acreditar que sua interação conosco tenha deixado de ser segura (por exemplo, caso acredite que a segurança de qualquer uma de suas contas foi comprometida), favor nos notificar imediatamente.
+
+A Loja poderá, de tempos a tempos, conter links de hipertexto que redirecionará você para sites das redes dos nossos parceiros, anunciantes, fornecedores etc. Se você clicar em um desses links para qualquer um desses sites, lembramos que cada site possui as suas próprias práticas de privacidade e que não somos responsáveis por essas políticas. Consulte as referidas políticas antes de enviar quaisquer Dados Pessoais para esses sites.
+
+Não nos responsabilizamos pelas políticas e práticas de coleta, uso e divulgação (incluindo práticas de proteção de dados) de outras organizações, tais como Facebook, Apple, Google, Microsoft, ou de qualquer outro desenvolvedor de software ou provedor de aplicativo, Loja de mídia social, sistema operacional, prestador de serviços de internet sem fio ou fabricante de dispositivos, incluindo todos os Dados Pessoais que divulgar para outras organizações por meio dos aplicativos, relacionadas a tais aplicativos, ou publicadas em nossas páginas em mídias sociais. Nós recomendamos que você se informe sobre a política de privacidade de cada site visitado ou de cada prestador de serviço utilizado.
+
 
 #### 3.1.6.11 Orientações sobre como a empresa/organização atende aos direitos dos usuários
 
+Você pode requerer confirmação de tratamento, acesso, correção, anonimização, bloqueio, portabilidade, eliminação, informações sobre compartilhamento, e revogação do consentimento. Os pedidos serão tratados com cuidado e podem depender de comprovação de identidade.
+
+
 #### 3.1.6.12 Informações sobre como o titular de dados pode solicitar e exercer os seus direitos
 
+Você pode, a qualquer momento, requerer: (i) confirmação de que seus Dados Pessoais estão sendo tratados; (ii) acesso aos seus Dados Pessoais; (iii) correções a dados incompletos, inexatos ou desatualizados; (iv) anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou tratados em desconformidade com o disposto em lei; (v) portabilidade de Dados Pessoais a outro prestador de serviços, contanto que isso não afete nossos segredos industriais e comerciais; (vi) eliminação de Dados Pessoais tratados com seu consentimento, na medida do permitido em lei; (vii) informações sobre as entidades às quais seus Dados Pessoais tenham sido compartilhados; (viii) informações sobre a possibilidade de não fornecer o consentimento e sobre as consequências da negativa; e (ix) revogação do consentimento. Os seus pedidos serão tratados com especial cuidado de forma a que possamos assegurar a eficácia dos seus direitos. Poderá lhe ser pedido que faça prova da sua identidade de modo a assegurar que a partilha dos Dados Pessoais é apenas feita com o seu titular.
+
+Você deverá ter em mente que, em certos casos (por exemplo, devido a requisitos legais), o seu pedido poderá não ser imediatamente satisfeito, além de que nós poderemos não conseguir atendê-lo por conta de cumprimento de obrigações legais.
+
+
 #### 3.1.6.13 Informações de contato do Data Protection Officer (DPO) ou encarregado de proteção de dados da organização
+
+Caso pretenda exercer qualquer um dos direitos previstos nesta Política de Privacidade e/ou nas Leis de Proteção de Dados, ou resolver quaisquer dúvidas relacionadas ao Tratamento de seus Dados Pessoais, favor contatar-nos através do e-mail raiane.brandao@sou.inteli.edu.br.
+
+Esta política de privacidade é válida a partir de outubro 2025.
 
 
 ### 3.1.7. Bill of Material (BOM) (sprint 1)
@@ -259,15 +565,125 @@ _A Política de privacidade para o projeto de acordo com a LGPD deve ser escrita
 
 
 
-## 3.2. Domínio de Fundamentos de Experiência de Usuário 
+### 3.2.1. Personas
 
-### 3.2.1. Personas (sprint 1)	
+&emsp; As personas são representações fictícias e detalhadas de usuários, baseadas em dados reais, usadas para entender suas necessidades, comportamentos e desafios. Elas ajudam a equipe a focar em um público-alvo específico, guiando decisões de design e desenvolvimento. No projeto, personas como as representadas abaixo demonstram profissionais responsáveis pela gestão e manutenção de sistemas prediais — neste caso, síndicos e zeladores —, o que orienta a criação de uma aplicação que atenda melhor às suas necessidades no dia a dia, especialmente no monitoramento de caldeiras a gás.
 
-_Coloque aqui suas Personas:_
-- _Representação fictícia do público-alvo._
-- _Baseada em dados reais e pesquisas._
-- _Humaniza o público, facilitando decisões centradas no usuário._
-- _Trabalhar na criação de pelo menos uma Persona_
+---
+
+
+<div align="center" style="margin-bottom: 1em;">
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - Persona 1 - Comgás</p>
+<img src="../assets/Georgepersona.png"><br />
+<p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
+    Font: Grupo 4, Faculdade Inteli 2025.
+</p>
+</div>
+
+### **Persona 1 – George Menezes (Síndico)** 
+
+
+- **Idade:** 46 anos  
+- **Profissão:** Síndico profissional  
+- **Localização:** São Paulo – SP  
+- **Perfil socioeconômico:** Classe média alta  
+- **Formação:** Bacharel em Administração de Empresas  
+- **Estado civil:** Casado, dois filhos adolescentes  
+
+### Background:
+George atua há mais de 10 anos como síndico profissional e administra três condomínios residenciais. É organizado, comunicativo e preocupado com a transparência da gestão. Gosta de acompanhar relatórios e indicadores que o ajudem a justificar gastos e otimizar o uso dos recursos do condomínio. Nos fins de semana, pratica tênis e aprecia leitura sobre gestão e finanças pessoais.  
+
+ ### Dores, necessidades e desejos:
+
+**Dores:**  
+- Falta de visibilidade em tempo real sobre o funcionamento das caldeiras.  
+- Dificuldade em justificar gastos de manutenção e consumo de gás aos moradores.  
+- Reclamações frequentes dos condôminos quando há falha no sistema de aquecimento.  
+
+**Necessidades:**  
+- Painel de controle intuitivo com dados consolidados e relatórios automáticos.  
+- Alertas antecipados sobre falhas ou consumo anormal.  
+- Histórico de consumo e desempenho acessível via web ou app.  
+
+**Desejos:**  
+- Reduzir custos operacionais e evitar surpresas financeiras.  
+- Melhorar a comunicação e a confiança com os condôminos.  
+- Adotar soluções tecnológicas que elevem a eficiência do condomínio.  
+
+ ### Cenários de interação:
+George utilizara o sistema no escritório do condomínio ou em casa, via notebook, para acompanhar os relatórios semanais de consumo e status das caldeiras. Também acessa o aplicativo no celular durante reuniões com condôminos ou quando recebe notificações de falhas.  
+
+
+
+###  Nível de letramento digital:
+ Médio – familiarizado com planilhas e aplicativos de gestão, mas prefere interfaces simples e objetivas.  
+
+###  Citação direta:
+> “Preciso de informações confiáveis e fáceis de entender para tomar decisões rápidas e mostrar transparência aos moradores.”  
+
+---
+
+---
+
+<div align="center" style="margin-bottom: 1em;">
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - Persona 2 - Comgás</p>
+<img src="../assets/Juvenalpersona.png"><br />
+<p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
+    Font: Grupo 4, Faculdade Inteli 2025.
+</p>
+</div>
+
+### **Persona 2 – Juvenal Silva (Zelador)**
+
+-  **Idade:** 46 anos  
+- **Profissão:** Zelador de condomínio  
+- **Localização:** São paulo – SP  
+- **Perfil socioeconômico:** Classe média baixa  
+- **Formação:** Ensino médio completo  
+- **Estado civil:** Casado
+
+###  Background:
+Juveal trabalha há mais de 8 anos no mesmo condomínio, cuidando da manutenção geral e acompanhando prestadores de serviço. Aprendeu na prática a lidar com equipamentos e sistemas prediais. É comprometido e atento, mas sente falta de ferramentas que facilitem seu dia a dia e evitem deslocamentos desnecessários até a casa de máquinas. Gosta de futebol e de mexer em eletrônicos simples nas horas vagas.  
+
+### Dores, necessidades e desejos:
+
+**Dores:**  
+- Precisa se deslocar várias vezes por dia para verificar o funcionamento das caldeiras.  
+- Não possui um sistema que informe quando há falhas ou vazamentos.  
+- Relatórios técnicos complexos são difíceis de entender.  
+
+**Necessidades:**  
+- Sistema com alertas visuais e notificações simples no celular.  
+- Acesso rápido ao status das caldeiras e consumo.  
+- Histórico de falhas que o ajude a identificar padrões de problemas.  
+
+**Desejos:**  
+- Ter mais autonomia para agir antes que ocorram reclamações.  
+- Evitar emergências e retrabalhos.  
+- Ser reconhecido pelo bom desempenho e cuidado preventivo.  
+
+### Cenários de interação:
+---
+Juveal acessa o sistema principalmente pelo celular enquanto faz suas rondas diárias. Recebe notificações instantâneas sobre falhas e consulta o histórico de consumo para reportar ao síndico.  
+
+
+###  Nível de letramento digital:
+Baixo a médio – sabe usar smartphone e aplicativos simples, mas tem dificuldade com sistemas complexos.  
+
+### Citação direta:
+> “Quero saber quando algo dá problema antes que o morador venha reclamar que ficou sem água quente.”  
+
+
+
+---
+
+&emsp; Observa-se, nas figuras x e x, a representação de personas com diferentes papéis e responsabilidades dentro do condomínio. Enquanto o **síndico** tem uma visão mais estratégica e busca dados para tomada de decisão e transparência com os condôminos, o **zelador** atua de forma mais operacional, precisando de ferramentas práticas que o auxiliem na manutenção preventiva.  
+&emsp; Dessa forma, a criação dessas personas permite que a equipe visualize de maneira mais próxima e empática as dores, necessidades e expectativas dos principais usuários, favorecendo o desenvolvimento de uma solução mais assertiva e alinhada à realidade do parceiro **Comgás** e dos condomínios atendidos.
+
+---
+
+
+
 
 ### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)	
 
@@ -287,16 +703,27 @@ _Coloque aqui seu Storyboard:_
 
 _Nesta seção, detalhe a especificação da solução, de acordo com o disposto nas subseções._
 
-### 3.3.1. Requisitos Funcionais (sprint 1)	
+### 3.3.1. Requisitos Funcionais (sprint 1)
+Esta seção descreve os requisitos funcionais e as regras de negócio que orientam o desenvolvimento da solução IoT. Os requisitos funcionais definem as funções e comportamentos esperados do sistema, abrangendo desde a coleta de dados via sensores até a visualização e análise dos indicadores na plataforma digital. Já as regras de negócio estabelecem as condições, restrições e lógicas operacionais que garantem o correto funcionamento do sistema dentro do contexto da Comgás e dos usuários finais. A definição clara desses elementos é essencial para assegurar que o sistema atenda aos objetivos do parceiro.
 
-_Descreva quais são os requisitos funcionais e sua relação com as demandas e problemas de negócios (visão de funcionalidades). Evolua estes requisitos conforme o desenvolvimento do projeto._
+Segue abaixo a tabela comos requisitos funcionais e as regras de negócio:
 
-_Atente-se as regras de negócios. Caso necessário, as aponte nos cenários dos requisitos funcionais._
 
-| **RF#** | **Descrição** | **Regra de negócio** | 
-|----------|----------|----------|
-|RF01|Ex. O dispositivo deve permitir acionamento por botão liga e desliga|Ex. A solução deve funcionar apenas durante seu uso por operadores|
-|RF02|Preencha aqui seus requisitos|Preencha aqui as regras de negócio relacionadas|
+| RF#  | Requisito Funcional | Regras de Negócio Relacionadas  |
+|------|----------------------|----------------------------------------------------------|
+| RF01 | O sistema deve realizar a leitura periódica dos sensores de temperatura (ida e retorno) e de vazão de água quente. | A leitura frequente (intervalo configurável) e precisa dos sensores é crucial para que o Síndico/Gestor possa confiar nos dados de operação em tempo real e para que o Engenheiro da Comgás realize análises de eficiência consistentes. |
+| RF02 | O microcontrolador deve calcular a energia térmica instantânea, em kWh térmicos, a partir das medições. | O cálculo local e padronizado da energia térmica (kWh) fornece ao Engenheiro da Comgás um indicador direto da performance da caldeira, permitindo comparações justas entre equipamentos e a identificação rápida de desvios de eficiência, independentemente da qualidade do gás. |
+| RF03 | O sistema deve estimar o consumo de gás com base na energia térmica calculada. | A estimativa do consumo de gás traduz a energia térmica em uma unidade familiar, permitindo que o Síndico acompanhe e preveja os custos operacionais e que os Moradores entendam a base de cálculo do rateio de forma transparente. |
+| RF04 | O sistema deve garantir a identificação única e autenticação segura de cada dispositivo IoT. | A identificação e autenticação seguras asseguram a todas as personas que os dados exibidos são confiáveis, pertencem ao equipamento correto e não foram adulterados, garantindo a integridade da informação para tomada de decisão. |
+| RF05 | A plataforma nuvem deve armazenar os dados de telemetria recebidos, garantindo histórico e rastreabilidade. | O armazenamento histórico permite ao Engenheiro da Comgás analisar tendências de longo prazo e ao Síndico auditar consumos passados, justificar variações de custo e cumprir eventuais exigências de registro. |
+| RF06 | O sistema deve disponibilizar uma interface visual exibindo dados, gráficos e histórico de consumo. | A interface visual traduz dados técnicos em informações acessíveis, permitindo que o Síndico/Gestor monitore a performance, o Zelador verifique a operação diária e o Morador consulte seu consumo, promovendo a gestão eficiente e a transparência. |
+| RF07 | O sistema deve indicar visualmente o estado operacional do dispositivo através do LED RGB. | O LED de status fornece um diagnóstico visual imediato para o Zelador ou Técnico no local, permitindo identificar rapidamente se o sistema opera normalmente (Verde), requer atenção (Amarelo) ou está em falha (Vermelho), agilizando a resposta a problemas. |
+| RF08 | O sistema deve fornecer alertas sonoros para indicar condições de Atenção ou Erro Crítico no dispositivo. | O alerta sonoro garante que o Zelador seja notificado imediatamente sobre condições que exigem atenção (Atenção/Erro), mesmo sem visualização direta do equipamento, possibilitando uma reação rápida a eventos críticos. |
+| RF09 | O sistema deve permitir que um usuário local silencie os alertas sonoros ativos através do Botão de Ação. | A função de silenciar o alarme permite que o Zelador/Técnico confirme o recebimento do alerta e investigue a causa sem o incômodo contínuo do som, melhorando a usabilidade e o foco durante a verificação ou manutenção. |
+| RF10 | O sistema deve implementar diferentes níveis de acesso à interface visual baseados em perfis de usuário. | Os níveis de acesso garantem que cada persona (Síndico, Zelador, Técnico) visualize apenas informações pertinentes à sua função e condomínio, protegendo dados sensíveis e a privacidade, ao mesmo tempo que oferece a transparência necessária a cada perfil. |
+| RF11 | O sistema deve permitir a exportação dos dados de consumo em formatos compatíveis com planilhas (CSV/Excel). | A exportação de dados oferece flexibilidade ao Síndico/Gestor e ao Engenheiro da Comgás para realizarem análises personalizadas, cruzarem informações com outros sistemas ou gerarem relatórios específicos para auditoria, planejamento ou apresentações. |
+| RF12 | A plataforma deve identificar e sinalizar condições anômalas com base em regras estatísticas básicas. | A sinalização automática de anomalias fornece insights proativos ao Síndico/Gestor e Engenheiro da Comgás, direcionando a atenção para possíveis problemas (baixa eficiência, consumo atípico) e habilitando ações preventivas antes que resultem em custos elevados. |
+
 
 ### 3.3.2. Requisitos Não Funcionais (sprint 2)	
 
@@ -357,7 +784,7 @@ A revisão deverá incluir comentários sobre cada ponto levantado, mostrando co
 
 _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo com o disposto nas subseções._
 
-### 3.4.1. Protótipo Inicial do Projeto usando o Simulador Wokwi (sprint 1)
+### 3.4.1. Protótipo Inicial do Projeto usando o Simulador Wokwi
 
 O desenvolvimento do protótipo de simulação ocorreu inteiramente na plataforma Wokwi, acessível através do link https://wokwi.com/projects/445534909201200129. Para facilitar o trabalho colaborativo entre os membros do grupo, foi criada uma conta compartilhada no Gmail (grupo4modulo4inteli@gmail.com), permitindo que todos pudessem contribuir simultaneamente no desenvolvimento do projeto.
 
@@ -408,6 +835,20 @@ _Escreva, de forma resumida, sobre os principais resultados do seu projeto e fa�
 
 ## <a name="c5"></a>5. Referências
 
+_Incluir as principais referências de seu projeto, para que seu parceiro possa consultar caso ele se interessar em aprofundar. Um exemplo de referência de livro e de site: <br>
+LUCK, Heloisa. Liderança em gestão escolar. 4. ed. Petrópolis: Vozes, 2010. <br>
+SOBRENOME, Nome. Título do livro: subtítulo do livro. Edição. Cidade de publicação: Nome da editora, Ano de publicação. <br>
+Disponível em: https://adalove.inteli.edu.br/feed. Acesso em: 1 out. 2023 <br>
+Disponível em: LINK DO SITE. Acesso em: Dia Mês Ano_
+
+<br><a name="ref1">[1]:</a> Investopedia. SWOT: What Is It, How It Works, and How to Perform an Analysis. Available from: [https://www.investopedia.com/terms/s/swot.asp](https://www.investopedia.com/terms/s/swot.asp). Accessed 2025 Oct 23. 
+<br><a name="ref2">[2]:</a> Harvard Business Review. Are You Doing the SWOT Analysis Backwards? Available from: [https://hbr.org/2021/02/are-you-doing-the-swot-analysis-backwards](https://hbr.org/2021/02/are-you-doing-the-swot-analysis-backwards). Accessed 2025 Oct 23.
+[1] COMPANHIA DE GÁS DE SÃO PAULO – COMGÁS. Perfil corporativo. Disponível em: https://ri.comgas.com.br/a-companhia/perfil-corporativo/
+. Acesso em: 24 out. 2025.
+
+[2] COMPANHIA DE GÁS DE SÃO PAULO – COMGÁS. Nosso negócio. Disponível em: https://ri.comgas.com.br/a-companhia/nosso-negocio/
+. Acesso em: 24 out. 2025.
+
 AGÊNCIA NACIONAL DO PETRÓLEO, GÁS NATURAL E BIOCOMBUSTÍVEIS (ANP). Agenda Regulatória 2025: Novo Mercado de Gás. Brasília: ANP, 2025.
 Disponível em: https://www.gov.br/anp/pt-br/acesso-a-informacao/acoes-e-programas/agenda-regulatoria. Acesso em: 22 out. 2025.
 
@@ -438,4 +879,6 @@ Disponível em: https://www.gov.br/mme/pt-br/assuntos/noticias/gas-para-todos-va
 PORTAL DA EPE. Balanço Energético Nacional 2025. Brasília: EPE, 2025.
 Disponível em: https://www.epe.gov.br/pt/publicacoes-dados-abertos/publicacoes/balanco-energetico-nacional-2025. Acesso em: 22 out. 2025.
 
+SOMOS TERA. Canvas de proposta de valor: o que é e como usar no seu produto. Disponível em: https://blog.somostera.com/product-management/canvas-de-proposta-de-valor
+. Acesso em: 20 out. 2025.
 
