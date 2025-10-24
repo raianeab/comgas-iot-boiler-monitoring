@@ -2,9 +2,18 @@
 
 **_Os trechos em itálico servem apenas como guia para o preenchimento da seção. Por esse motivo, não devem fazer parte da documentação final_**
 
-## Nome do Grupo
+## ComIoT
 
-#### Nomes dos integrantes do grupo
+#### ThermoFlow
+
+- <a href="https://github.com/joaocardosodias">João Dias</a>
+- <a href="https://github.com/leeunam">Leunam jesus</a>
+- <a href="https://github.com/Nathaliapfigueredo">Nathalia Figueredo</a>
+- <a href="https://github.com/PietroAlkmin">Pietro Alkimin</a>
+- <a href="https://github.com/raianeab">Raiane Brandão</a>
+- <a href="https://github.com/sarafarencena">Sara Sbardelotto</a>
+- <a href="https://github.com/Vitorribeiroms">Vitor Riberiro</a>
+
 
 <img src="../assets/inteli.png">
 
