@@ -231,11 +231,81 @@ No contexto da Comgás, essa metodologia conecta necessidades operacionais de mo
 
 O canvas acima evidencia a relação solução–cliente em que a tarefa de monitorar é atendida por um dispositivo IoT que envia leituras à nuvem, as dores de telemetria e confiabilidade são mitigadas por salvamento local e alertas contínuos, e os ganhos de análise em tempo real, eficiência e economia são impulsionados por KPIs e insights comparativos. Esse modelo reforça que a proposta IoT para a Comgás transforma dados consistentes em ações preventivas, reduzindo custos e elevando a confiabilidade operacional das caldeiras em ambiente real.
 
+### 3.1.5. Matriz de Riscos
 
+A Matriz de Risco é uma ferramenta essencial no gerenciamento de projetos, pois possibilita identificar, priorizar e monitorar riscos de acordo com a probabilidade de ocorrência e o impacto esperado.
 
-### 3.1.5. Matriz de Riscos (sprint 1)
+Por ser uma ferramenta visual e colaborativa, a matriz facilita a avaliação dos riscos e o engajamento da equipe, fatores que influenciam diretamente na efetividade do projeto.
 
-_A Matriz de Risco deve ser desenhada considerando o projeto que os alunos estão criando. Deve ser entregue no template disponível no drive da turma. Os alunos devem enumerar os riscos, distribuí-los na matriz e justificar suas decisões._
+De acordo com o Guia PMBOK (PMI, 2013), sua aplicação orienta a alocação eficiente de recursos e aprimora a tomada de decisão, ao promover clareza e integração no processo de gestão de riscos. ¹
+
+Tudo isso contribui para a efetividade na entrega do projeto que está sendo realizado para a Comgás.
+
+![Matriz de Risco](../assets/matriz-de-risco.png)
+
+Cada número **sem colchetes (`[]`)** representa um **risco**, enquanto os números **entre colchetes** indicam **oportunidades diretamente correlacionadas**.  
+
+Essas relações permitem compreender como determinados riscos podem se transformar em pontos de melhoria e inovação.
+
+| Nº | Risco | Oportunidade |
+| --- | --- | --- |
+| `1` | Não conformidade com regulamentação de telecomunicações (ANATEL) | Fortalecimento da reputação da marca |
+| `2` | Instabilidade na transmissão de dados do microcontrolador para a nuvem | Realocação de serviços e rotas para maior resiliência |
+| `3` | Não conformidade com normas de segurança | Implementação de criptografia e boas práticas de cibersegurança |
+| `4` | Erro nos cálculos de energia térmica e processos de conversão | Redução no consumo e custo de gás |
+| `5` | Perda ou corrupção de dados durante o fluxo de hardware, software e visualização | Estrutura de dados mais robusta |
+| `6` | Falta de manutenção do sistema IoT | Otimização e atualização contínua do produto |
+| `7` | Concorrência com outras plataformas de monitoramento | Maior aceitação e diferenciação no mercado |
+| `8` | Não conformidade com regulamentações do INMETRO | Aumento da proposta de valor e credibilidade técnica |
+| `9` | Violação da Lei Geral de Proteção de Dados (LGPD) | Produto com governança e conformidade em dados |
+| `10` | Alto custo de implementação e manutenção | Maior qualidade, durabilidade e menor manutenção futura |
+| `11` | Leituras imprecisas em ambiente real devido a limitações dos sensores | Expansão da gama de testes e simulações de ambientes reais |
+
+---
+
+#### Conformidade e Segurança
+
+Parte significativa dos riscos está relacionada ao **atendimento de normas e regulamentações** (como ANATEL, INMETRO e LGPD).  
+
+Embora a não conformidade possa representar riscos operacionais e legais, na contrapartida abrem espaço para o **fortalecimento da reputação institucional**, uma vez que o cumprimento de padrões técnicos e jurídicos reforça a credibilidade da Comgás e demonstra comprometimento com boas práticas de governança.  
+
+Da mesma forma, a adoção de **protocolos de segurança e criptografia de dados** são aspectos essenciais em soluções IoT conectadas à nuvem.
+
+---
+
+#### Confiabilidade Operacional e Integridade dos Dados
+
+Instabilidades na comunicação entre microcontrolador e nuvem, bem como a perda ou corrupção de dados, trazem consigo a necessidade de uma **infraestrutura mais resiliente e redundante**.  
+
+Nesse sentido, a adoção de **estruturas de dados robustas**, **realocação de serviços** e **testes simulados** permite melhorar a confiabilidade do sistema, reduzindo o tempo de inatividade e garantindo a consistência das medições em tempo real.  
+
+Além disso, o risco de leituras imprecisas serve de estímulo para a **ampliação dos cenários de teste** e o **refinamento dos algoritmos de cálculo térmico**, assegurando maior precisão e eficiência energética.
+
+---
+
+#### Sustentabilidade e Eficiência Técnica
+
+Os riscos associados a **falhas de cálculo e conversão de energia térmica**, **falta de manutenção** e **custos de implementação** refletem desafios técnicos e econômicos.
+
+Porém, esses fatores também impulsionam melhorias contínuas como o desenvolvimento de **sistemas de medição mais precisos**, **protocolos de manutenção preventiva** e **uso de componentes de maior qualidade**.  
+
+Essas ações resultam não apenas em um produto mais confiável, mas também em ganhos de **eficiência energética**, **redução de desperdícios** e **melhoria da sustentabilidade operacional**.
+
+---
+
+#### Mercado e Estratégia
+
+Por fim, riscos relacionados à **concorrência de mercado** representam uma oportunidade de diferenciação.  
+
+A pressão competitiva estimula o desenvolvimento de uma **plataforma modular, adaptável e voltada às necessidades específicas da Comgás**, criando valor estratégico e fortalecendo a posição da empresa frente a soluções semelhantes já disponíveis no mercado.
+
+---
+
+#### Conclusão
+
+De maneira geral, a análise mostra que os principais riscos do projeto não se limitam a ameaças, mas configuram **oportunidade de aprimoramento técnico, organizacional e estratégico**.  
+
+Assim, a matriz de riscos serve como um instrumento essencial para garantir **a integridade do produto e o alinhamento da equipe** com os objetivos da Comgás.
 
 
 ### 3.1.6. Política de Privacidade de acordo com a LGPD (sprint 1)
