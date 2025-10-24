@@ -1,5 +1,7 @@
 # Documentação IoTDoc - Módulo 4 - Inteli
 
+**_Os trechos em itálico servem apenas como guia para o preenchimento da seção. Por esse motivo, não devem fazer parte da documentação final_**
+
 ## Nome do Grupo
 
 #### Nomes dos integrantes do grupo
@@ -20,7 +22,9 @@
 
 <br>
 
+
 # <a name="c1"></a>1. Introdução (sprint 1)
+
 
 A Companhia de Gás de São Paulo (Comgás) é uma das principais empresas brasileiras de energia e a maior distribuidora de gás natural do país, segundo a Associação Brasileira das Empresas Distribuidoras de Gás Canalizado (Abegás). A empresa atende mais de 2,5 milhões de consumidores nos segmentos residencial, comercial, industrial, automotivo (gás natural veicular - GNV), de cogeração e termogeração, garantindo fornecimento seguro e contínuo de gás canalizado [1].
 
@@ -45,38 +49,136 @@ O objetivo geral do projeto é desenvolver uma solução inteligente baseada em 
 - Centralização e Acompanhamento de Dados: Criar um sistema que integre informações de múltiplas caldeiras, permitindo a visualização e o acompanhamento contínuo de indicadores de desempenho energético e consumo de gás.
 - Prevenção de Falhas e Otimização de Custos: Aplicar análises preditivas para detectar anomalias e prevenir falhas nos sistemas de aquecimento, reduzindo gastos com manutenção corretiva e interrupções no serviço.
 
-
-
-
 ## 1.2 Proposta da solução
 
-_Descreva resumidamente sua proposta de solução (em alto nível) e como essa solução pretende resolver o problema, atendendo os objetivos listados na seção anterior._
+### Descrição da Solução
+
+O projeto é uma plataforma digital centralizada para o monitoramento em tempo real das caldeiras de vapor a gás que compõem a estrutura de distribuição da Comgás atraves de sensores de temperatura(confirmar com o professor/equipe). Seu objetivo é medir continuamente a vazão de água quente e as temperaturas de ida e retorno, a fim de estimar a energia térmica fornecida (em kWh térmicos) e, a partir dessa estimativa, calcular o consumo de gás da caldeira — convertendo a energia térmica em volume de gás, com visualizações adaptadas a diferentes níveis de acesso, incluindo visões detalhadas e alertas avançados.
+
+
+### Como a plataforma Resolve o Problema
+
+- **Medição:** Sensores de vazão e temperatura conectados a um microcontrolador (por exemplo, ESP32 ou similar) para calcular localmente a energia térmica instantânea (kWh térmicos).
+
+- **Transmissão de dados:** Envio periódico das medições para a nuvem via rede (Wi-Fi ou LoRa, dependendo da infraestrutura disponível).
+
+- **Visualização:** Painel web ou aplicativo simples apresentando os valores de energia térmica e uma estimativa do consumo de gás, com histórico de leituras em formato gráfico e alertas para níveis críticos.
+
 
 ## 1.3 Justificativa
 
-_Faça uma breve defesa de sua proposta de solução, escreva sobre seus potenciais, seus benefícios e como ela se diferencia._
+### Defesa da Proposta
+
+O sistema IoT proposto para o monitoramento de caldeiras representa um avanço essencial para a digitalização e eficiência energética no setor de gás. O atual processo de operação carece de visibilidade em tempo real, o que leva a desperdícios, falhas não detectadas e custos elevados. A criação de uma plataforma centralizada, capaz de coletar, analisar e exibir dados de temperatura e vazão, permitirá que a Comgás e seus clientes passem de uma postura reativa para uma **gestão preditiva e inteligente das caldeiras**, otimizando o consumo e prolongando a vida útil dos equipamentos.
+
+
+### Potenciais e Benefícios
+
+- **Eficiência energética e sustentabilidade**: Redução do consumo de gás natural ao ajustar as caldeiras conforme a demanda real, minimizando desperdícios e emissões de CO₂.  
+- **Previsibilidade de consumo**: Com medições contínuas, é possível estimar padrões de gasto e evitar picos inesperados nas faturas.  
+- **Gestão remota e em tempo real**: A centralização dos dados na nuvem permite que síndicos, zeladores e a própria Comgás acompanhem o desempenho das caldeiras em qualquer momento.  
+- **Redução de custos operacionais**: Menos manutenções emergenciais, maior eficiência térmica e melhor aproveitamento do gás.  
+- **Melhoria na experiência do cliente**: Alertas automáticos, histórico de consumo e insights personalizados fortalecem a transparência e a confiança dos condomínios.  
+- **Fidelização e modernização do portfólio Comgás**: Oferta de um serviço inovador que agrega valor ao fornecimento de gás, modernizando instalações antigas e reforçando o compromisso com o uso racional de energia.
+
+### Diferenciais da Solução
+
+- **Monitoramento contínuo e automatizado**: Sensores de vazão e temperatura capturam dados em tempo real, integrados a um microcontrolador IoT (como o ESP32).  
+- **Análise térmica inteligente**: Conversão da energia térmica (kWh) em estimativas de consumo de gás, com base no poder calorífico e na eficiência dos equipamentos.  
+- **Interface acessível e personalizada**: Painel digital com níveis de acesso diferenciados — síndico, zelador e morador —, mostrando consumo, custo estimado e alertas operacionais.  
+- **Integração climática**: Possibilidade de correlacionar temperatura ambiente e padrões sazonais com o consumo de gás, antecipando variações.  
+- **Base técnica confiável**: Construído com referência em padrões da própria Comgás e utilizando métricas como PCI e PCS do gás natural.  
+
+### Impacto Esperado
+
+A adoção do sistema IoT consolidará a **Comgás como referência em gestão energética inteligente** no setor residencial e comercial. Entre os principais impactos estão:
+
+- **Economia direta para condomínios**: Redução de até 20% nos custos de aquecimento, a partir da operação mais eficiente das caldeiras.  
+- **Transparência e confiança**: Clientes mais conscientes do seu consumo e do impacto de suas decisões no custo mensal.  
+- **Ação climática e sustentabilidade**: Menor emissão de gases de efeito estufa ao otimizar o uso do gás natural.  
+- **Base para novos serviços**: Plataforma escalável que pode evoluir para incluir predição de falhas, integração com painéis solares e novos tipos de consumo energético.
 
 # <a name="c2"></a>2. Metodologia (sprint 3)
 
 _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvimento, citando o referencial teórico. Você deve apenas enunciar os métodos, sem dizer ainda como ele foi aplicado e quais resultados obtidos._
 
-# <a name="c3"></a>3. Desenvolvimento e Resultados
+# <a name="c3"></a>3. Desenvolvimento e Resultados 
 
 ## 3.1. Domínio de Fundamentos de Negócio
 
-_Link para os templates de negócios: https://drive.google.com/drive/folders/1lTqisJ_gxxtc5J5aXM8ula2kQ4MsII_M?usp=sharing_
 
 ### 3.1.1. Contexto da Indústria (sprint 1)
 
-_O aluno deve fornecer informações sobre a concorrência (mínimo 3 competidores - 1 parágrafo; modelo de negócio - 1 parágrafo, e tendências - 1 parágrafo). Considere o setor do parceiro. Por exemplo, se o parceiro for a Rede Gazeta, o setor de Televisão.<br>
-<br>
-A análise de 5 forças deve ser feita considerando também o parceiro, o aluno deve preencher o template disponibilizado. No link a seguir há indicações de como avaliar as 5 forças: https://rockcontent.com/br/blog/5-forcas-de-porter/_
+#### Concorrência
 
-### 3.1.2. Análise SWOT (sprint 1)
+A Comgás é a maior distribuidora de gás natural canalizado do Brasil, operando sob concessão que abrange cerca de 180 municípios no estado de São Paulo, com uma rede de mais de 17 mil km de gasodutos e aproximadamente 2,6 milhões de clientes (ARSESP, 2025; Comgás, 2024). Inserida nesse território, a empresa detém cerca de 95% do *market share* nos segmentos residencial e comercial, funcionando como um monopólio natural regulado (ARSESP, 2025).
 
-_A entrega deve ser realizada no formato de quadrante (template), semelhante ao template disponibilizado. Em forças e fraquezas considerar aspectos internos e em oportunidades e ameaças, aspectos externos. Essa análise deve ser feita com relação ao parceiro, por exemplo a Rede Gazeta._
+Em âmbito nacional, outras distribuidoras regionais como Naturgy, Sulgás e Gasmig atuam em diferentes estados, enfrentando desafios regulatórios e tecnológicos similares, o que reforça a complexidade e dinamismo do setor brasileiro (FGV Energia, 2025; EPE, 2025).
 
-### 3.1.3. Descrição da Solução a ser Desenvolvida (sprint 1)
+Essas transformações têm sido impulsionadas principalmente pelo Novo Mercado de Gás, o qual ampliou significativamente o número de comercializadores e transportadores a partir de 2021, gerando maior competição e diversificação no mercado (ANP, 2025).
+
+Importante destacar que, paralelamente a esse cenário, a energia elétrica, especialmente oriunda de fontes renováveis como solar e eólica, desponta como uma concorrente cada vez mais forte do gás natural. Essa fonte renovável não apenas cresce em capacidade instalada, mas também se torna mais competitiva em termos de custo e sustentabilidade ambiental. A eletricidade renovável tem sido adotada como alternativa para aquecimento, processos industriais e usos residenciais, representando uma ameaça real e contínua à demanda pelo gás natural (G1, 2025).
+
+Essa pressão é ampliada pelo custo do gás natural no Brasil, que é em média R$ 43 por milhão de BTUs superior ao custo vigente nos Estados Unidos, estimulando a busca por opções energéticas mais econômicas e sustentáveis (G1, 2025). Por isso, a Comgás precisa intensificar seus esforços de inovação, eficiência operacional e diversificação da matriz energética, investindo também em gases renováveis para manter sua relevância no mercado (Eixos, 2025; MME, 2025).
+
+#### Modelo de Negócio
+
+O modelo de negócio da Comgás assenta-se na operação de uma vasta rede de distribuição, com fornecimento médio diário em torno de 11,6 milhões m³ de gás natural (Relatório Comgás, 2024). A diversificação do portfólio de fornecedores, agora composto por empresas independentes e importadores além da Petrobras, resulta da abertura e regulação do Novo Mercado de Gás (ANP, 2025).
+
+Financeiramente, a empresa demonstrou saúde robusta ao reportar, em 2024, lucro líquido de R$ 1,79 bilhão (alta de 27%), receita líquida de R$ 15,4 bilhões e Ebitda de R$ 3,7 bilhões (Estadão, 2025; MZIQ, 2025). A estrutura de capital da companhia, com alavancagem controlada em 2,2 vezes dívidas brutas sobre EBITDA, garante capacidade para investimentos cripticamente planejados (MZIQ, 2025).
+
+Adicionalmente, a previsão regulatória indica que a totalidade da rede urbana será equipada com medidores inteligentes até 2026, o que deverá resultar em ganhos importantes de eficiência e qualidade no serviço prestado (ARSESP, 2025).
+
+#### Tendências
+
+O setor brasileiro de distribuição de gás natural encontra-se em plena expansão e modernização, orientado pelas políticas públicas do Plano Nacional Integrado das Infraestruturas de Gás Natural e Biometano e pelo programa Gás para Todos (EPE, 2025; MME, 2025). Em agosto de 2025, a produção nacional alcançou 188,9 milhões de m³/dia, crescendo 18,2% em relação ao ano anterior, com o pré-sal respondendo por 78% dessa produção (ANP, 2025).
+
+Porém, a pressão competitiva gerada pela eletricidade renovável e a contínua necessidade de sustentabilidade impõem desafios que demandam inovação e adaptação (G1, 2025). A adoção de soluções digitais, como sistemas de monitoramento remoto e análise de dados avançada, tornam-se indispensáveis para elevar o desempenho operacional e melhorar a experiência do consumidor (Megawhat Energy, 2025; ARSESP, 2025).
+
+Considerando esse contexto de mercado dinâmico, é fundamental examinar as pressões competitivas na indústria por meio da análise estruturada das Cinco Forças de Porter, que esclarece os desafios e oportunidades para a Comgás no atual cenário brasileiro.
+
+
+<div style="text-align: center;">
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura x</p>
+  <img src="../assets/5-forcas-porter.png" alt="Descrição da imagem" />
+  <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: grupo x</em></p>
+</div>
+
+
+**Rivalidade entre concorrentes existentes (Baixa)**:
+
+A Comgás domina o mercado de São Paulo com cerca de 95% de market share no segmento residencial e comercial na área de concessão (ARSESP, 2025). A rivalidade direta é praticamente inexistente, já que as demais empresas atuam em outras regiões do Brasil, como a Naturgy no Rio de Janeiro e a Sulgás no Rio Grande do Sul.
+
+**Ameaça de novos entrantes (Baixa)**:
+
+As barreiras de entrada são extremamente altas, com investimentos estimados em bilhões de reais, demandando infraestrutura de gasodutos, licenças governamentais de longo prazo e forte economia de escala (EPE, 2025). Esses custos tornam inviável a entrada de novos competidores na área da Comgás.
+
+**Ameaça de produtos substitutos (Alta)**:
+
+Fontes alternativas como eletricidade renovável, GLP e biomassa exercem pressão sobre a demanda por gás natural. O custo do gás no Brasil é cerca de R$ 43 por milhão de BTUs mais alto que nos EUA, o que intensifica o risco de substituição por outras fontes (G1, 2025).
+
+**Poder de barganha dos compradores (Baixa)**:
+
+Consumidores residenciais, comerciais e industriais têm baixo poder de barganha devido à regulação do mercado e à dependência da infraestrutura da Comgás. Pequenos consumidores são cativos, e os grandes têm pouca flexibilidade para migrações totais por causa de contratos e requisitos técnicos (ARSESP, 2025).
+
+**Poder de barganha dos fornecedores (Alto)**:
+
+O suprimento de gás é concentrado em poucos grandes players — principalmente Petrobras, Shell e importadores independentes — que detêm mais de 85% do fornecimento nacional (ANP, 2025). Essa concentração dá a eles alto poder de negociação, influenciando preços, contratos e os custos operacionais da Comgás.
+
+#### Conclusão
+
+A indústria de distribuição de gás natural no Brasil, liderada regionalmente pela Comgás em São Paulo, demonstra um equilíbrio entre uma estrutura de monopólio natural e as pressões competitivas trazidas pelo aumento da competição no mercado e pelas fontes energéticas substitutas.
+
+O domínio da Comgás, suportado por barreiras expressivas, precisão regulatória e forte base financeira, passa por desafios provocados pela expansão da eletricidade renovável e das demandas por descarbonização. Ainda assim, o setor oferece oportunidades de crescimento e inovação por meio das novas políticas públicas, digitalização e inserção de gases renováveis.
+
+Deste modo, a capacidade da Comgás de se adaptar às forças competitivas, gerar eficiência e investir em tecnologia será essencial para sua sustentabilidade e liderança futura, oferecendo segurança energética e contribuindo para a competitividade industrial do país.
+
+
+### 3.1.2. Análise SWOT (sprint 1)	
+
+_A entrega deve ser realizada no formato de quadrante (template), semelhante ao template disponibilizado. Em forças e fraquezas considerar aspectos internos e em oportunidades e ameaças, aspectos externos. Essa análise deve ser feita com relação ao parceiro, por exemplo a Rede Gazeta._   
+
+### 3.1.3. Descrição da Solução a ser Desenvolvida (sprint 1)	
 
 #### 3.1.3.1 Qual é o problema a ser resolvido
 
@@ -87,9 +189,8 @@ _A entrega deve ser realizada no formato de quadrante (template), semelhante ao 
 #### 3.1.3.4 Quais os benefícios trazidos pela solução proposta
 
 #### 3.1.3.5 Qual será o critério de sucesso e qual medida será utilizada para o avaliar
-
-### 3.1.4. Value Proposition Canvas (sprint 1)
-
+	
+### 3.1.4. Value Proposition Canvas (sprint 1)	
 O Canvas Proposta de Valor é uma metodologia que organiza, de forma visual, as tarefas, dores e ganhos do cliente, diretamente relacionados aos produtos/serviços, analgésicos e criadores de ganhos da solução, ajudando a manter foco e alinhamento estratégico no desenvolvimento do produto (SOMOS TERRA, 2025).
 
 No contexto da Comgás, essa metodologia conecta necessidades operacionais de monitoramento de caldeiras a entregas concretas do projeto IoT, garantindo o alinhamento dos sensores do dispositivo, com o cálculo de energia térmica, o compartilhamento em nuvem e a visualização de alertas. Na imagem abaixo são apresentadas tais conexões entre a proposta de valor desenvolvida e o segmento do cliente.
@@ -103,74 +204,143 @@ No contexto da Comgás, essa metodologia conecta necessidades operacionais de mo
 
 O canvas acima evidencia a relação solução–cliente em que a tarefa de monitorar é atendida por um dispositivo IoT que envia leituras à nuvem, as dores de telemetria e confiabilidade são mitigadas por salvamento local e alertas contínuos, e os ganhos de análise em tempo real, eficiência e economia são impulsionados por KPIs e insights comparativos. Esse modelo reforça que a proposta IoT para a Comgás transforma dados consistentes em ações preventivas, reduzindo custos e elevando a confiabilidade operacional das caldeiras em ambiente real.
 
----
-
-### 3.1.5. Matriz de Riscos
-
-A Matriz de Risco é uma ferramenta essencial no gerenciamento de projetos, pois possibilita identificar, priorizar e monitorar riscos de acordo com a probabilidade de ocorrência e o impacto esperado.
-
-Por ser uma ferramenta visual e colaborativa, a matriz facilita a avaliação dos riscos e o engajamento da equipe, fatores que influenciam diretamente na efetividade do projeto.
-
-De acordo com o Guia PMBOK (PMI, 2013), sua aplicação orienta a alocação eficiente de recursos e aprimora a tomada de decisão, ao promover clareza e integração no processo de gestão de riscos. ¹
-
-Tudo isso contribui para a efetividade na entrega do projeto que está sendo realizado para a Comgás.
-
-![Matriz de Risco](../assets/matriz-de-risco.png)
-
-Cada número **sem colchetes (`[]`)** representa um **risco**, enquanto os números **entre colchetes** indicam **oportunidades diretamente correlacionadas**.  
-
-Essas relações permitem compreender como determinados riscos podem se transformar em pontos de melhoria e inovação.
-
-| Nº | Risco | Oportunidade |
-| --- | --- | --- |
-| `1` | Não conformidade com regulamentação de telecomunicações (ANATEL) | Fortalecimento da reputação da marca |
-| `2` | Instabilidade na transmissão de dados do microcontrolador para a nuvem | Realocação de serviços e rotas para maior resiliência |
-| `3` | Não conformidade com normas de segurança | Implementação de criptografia e boas práticas de cibersegurança |
-| `4` | Erro nos cálculos de energia térmica e processos de conversão | Redução no consumo e custo de gás |
-| `5` | Perda ou corrupção de dados durante o fluxo de hardware, software e visualização | Estrutura de dados mais robusta |
-| `6` | Falta de manutenção do sistema IoT | Otimização e atualização contínua do produto |
-| `7` | Concorrência com outras plataformas de monitoramento | Maior aceitação e diferenciação no mercado |
-| `8` | Não conformidade com regulamentações do INMETRO | Aumento da proposta de valor e credibilidade técnica |
-| `9` | Violação da Lei Geral de Proteção de Dados (LGPD) | Produto com governança e conformidade em dados |
-| `10` | Alto custo de implementação e manutenção | Maior qualidade, durabilidade e menor manutenção futura |
-| `11` | Leituras imprecisas em ambiente real devido a limitações dos sensores | Expansão da gama de testes e simulações de ambientes reais |
-
-#### Conformidade e Segurança
-Parte significativa dos riscos está relacionada ao **atendimento de normas e regulamentações** (como ANATEL, INMETRO e LGPD). Embora a não conformidade possa representar riscos operacionais e legais, na contrapartida abrem espaço para o **fortalecimento da reputação institucional**, uma vez que o cumprimento de padrões técnicos e jurídicos reforça a credibilidade da Comgás e demonstra comprometimento com boas práticas de governança. Da mesma forma, a adoção de **protocolos de segurança e criptografia de dados** são aspectos essenciais em soluções IoT conectadas à nuvem.
-
-#### Confiabilidade Operacional e Integridade dos Dados
-Instabilidades na comunicação entre microcontrolador e nuvem, bem como a perda ou corrupção de dados, trazem consigo a necessidade de uma **infraestrutura mais resiliente e redundante**. Nesse sentido, a adoção de **estruturas de dados robustas**, **realocação de serviços** e **testes simulados** permite melhorar a confiabilidade do sistema, reduzindo o tempo de inatividade e garantindo a consistência das medições em tempo real. Além disso, o risco de leituras imprecisas serve de estímulo para a **ampliação dos cenários de teste** e o **refinamento dos algoritmos de cálculo térmico**, assegurando maior precisão e eficiência energética.
 
 
----
+### 3.1.5. Matriz de Riscos (sprint 1)
 
-#### Sustentabilidade e Eficiência Técnica
+_A Matriz de Risco deve ser desenhada considerando o projeto que os alunos estão criando. Deve ser entregue no template disponível no drive da turma. Os alunos devem enumerar os riscos, distribuí-los na matriz e justificar suas decisões._
 
-Os riscos associados a **falhas de cálculo e conversão de energia térmica**, **falta de manutenção** e **custos de implementação** refletem desafios técnicos e econômicos.
-
-Porém, esses fatores também impulsionam melhorias contínuas como o desenvolvimento de **sistemas de medição mais precisos**, **protocolos de manutenção preventiva** e **uso de componentes de maior qualidade**.  
-
-Essas ações resultam não apenas em um produto mais confiável, mas também em ganhos de **eficiência energética**, **redução de desperdícios** e **melhoria da sustentabilidade operacional**.
-
----
-
-#### Mercado e Estratégia
-
-Por fim, riscos relacionados à **concorrência de mercado** representam uma oportunidade de diferenciação.  
-
-A pressão competitiva estimula o desenvolvimento de uma **plataforma modular, adaptável e voltada às necessidades específicas da Comgás**, criando valor estratégico e fortalecendo a posição da empresa frente a soluções semelhantes já disponíveis no mercado.
-
----
-
-#### Conclusão
-
-De maneira geral, a análise mostra que os principais riscos do projeto não se limitam a ameaças, mas configuram **oportunidade de aprimoramento técnico, organizacional e estratégico**.  
-
-Assim, a matriz de riscos serve como um instrumento essencial para garantir **a integridade do produto e o alinhamento da equipe** com os objetivos da Comgás.
 
 ### 3.1.6. Política de Privacidade de acordo com a LGPD (sprint 1)
 
-_A Política de privacidade para o projeto de acordo com a LGPD deve ser escrita considerando o projeto que os alunos estão criando. Os pontos a seguir precisam ser apresentados. O aluno pode utilizar o Gerador de Política de Privacidade (https://www.nuvemshop.com.br/ferramentas/gerador-politica-de-privacidade), criado pela Nuvemshop e, de acordo com a empresa, já adaptado a LGPD para ter uma prévia e ajustar de acordo com o seu projeto._
+**POLÍTICA DE PRIVACIDADE — COMPANHIA DE GAS DE SAO PAULO COMGAS**
+
+A COMPANHIA DE GAS DE SAO PAULO COMGAS, pessoa jurídica de direito privado, com sede na BRIG FARIA LIMA 3732 ANDAR 27 SALA 01 ITAIM BIBI SAO PAULO SP 04538132, inscrita no CNPJ/MF sob o nº 61856571000117 (“Lojista” ou “nós”) leva a sua privacidade a sério e zela pela segurança e proteção de dados de todos os seus clientes, parceiros, fornecedores e usuários (“Usuários” ou “você”) do site https://www.comgas.com.br/ e qualquer outro site, Loja, aplicativo operado pelo Lojista (aqui designados, simplesmente, “Loja”).
+
+Esta Política de Privacidade (“Política de Privacidade”) destina-se a informá-lo sobre o modo como nós utilizamos e divulgamos informações coletadas em suas visitas à nossa Loja e em mensagens que trocamos com você (“Comunicações”).
+
+AO ACESSAR A LOJA, ENVIAR COMUNICAÇÕES OU FORNECER QUALQUER TIPO DE DADO PESSOAL, VOCÊ DECLARA ESTAR CIENTE E DE ACORDO COM ESTA POLÍTICA DE PRIVACIDADE, A QUAL DESCREVE AS FINALIDADES E FORMAS DE TRATAMENTO DE SEUS DADOS PESSOAIS QUE VOCÊ DISPONIBILIZAR NA LOJA.
+
+Esta Política de Privacidade fornece uma visão geral de nossas práticas de privacidade e das escolhas que você pode fazer, bem como direitos que você pode exercer em relação aos Dados Pessoais tratados por nós. Se você tiver alguma dúvida sobre o uso de Dados Pessoais, entre em contato com raiane.brandao@sou.inteli.edu.br.
+
+Além disso, a Política de Privacidade não se aplica a quaisquer aplicativos, produtos, serviços, site ou recursos de mídia social de terceiros que possam ser oferecidos ou acessados por meio da Loja. O acesso a esses links fará com que você deixe a Loja e possa resultar na coleta ou compartilhamento de informações sobre você por terceiros. Nós não controlamos, endossamos ou fazemos quaisquer representações sobre esses sites de terceiros ou suas práticas de privacidade, que podem ser diferentes das nossas. Recomendamos que você revise a política de privacidade de qualquer site com o qual você interaja antes de permitir a coleta e o uso de seus Dados Pessoais.
+
+Caso você nos envie Dados Pessoais referentes a outras pessoas físicas, você declara ter a competência para fazê-lo e declara ter obtido o consentimento necessário para autorizar o uso de tais informações nos termos desta Política de Privacidade.
+
+Definições
+
+Para os fins desta Política de Privacidade:
+
+“Dados Pessoais” significa qualquer informação que, direta ou indiretamente, identifique ou possa identificar uma pessoa natural, como por exemplo, nome, CPF, data de nascimento, endereço IP, dentre outros;
+“Dados Pessoais Sensíveis” significa qualquer informação que revele, em relação a uma pessoa natural, origem racial ou étnica, convicção religiosa, opinião política, filiação a sindicato ou a organização de caráter religioso, filosófico ou político, dado referente à saúde ou à vida sexual, dado genético ou biométrico;
+“Tratamento de Dados Pessoais” significa qualquer operação efetuada no âmbito dos Dados Pessoais, por meio de meios automáticos ou não, tal como a recolha, gravação, organização, estruturação, armazenamento, adaptação ou alteração, recuperação, consulta, utilização, divulgação por transmissão, disseminação ou, alternativamente, disponibilização, harmonização ou associação, restrição, eliminação ou destruição. Também é considerado Tratamento de Dados Pessoais qualquer outra operação prevista nos termos da legislação aplicável;
+“Leis de Proteção de Dados” significa todas as disposições legais que regulem o Tratamento de Dados Pessoais, incluindo, porém sem se limitar, a Lei nº 13.709/18, Lei Geral de Proteção de Dados Pessoais (“LGPD”).
+
+Uso de Dados Pessoais
+
+Coletamos e usamos Dados Pessoais para gerenciar seu relacionamento conosco e melhor atendê-lo quando você estiver adquirindo produtos e/ou serviços na Loja, personalizando e melhorando sua experiência. Exemplos de como usamos os dados incluem:
+
+Viabilizar que você adquira produtos e/ou serviços na Loja;
+Para confirmar ou corrigir as informações que temos sobre você;
+Para enviar informações que acreditamos ser do seu interesse;
+Para personalizar sua experiência de uso da Loja;
+Para personalizar o envio de publicidades para você, baseada em seu interesse em nossa Loja; e
+Para entrarmos em contato por um número de telefone e/ou endereço de e-mail fornecido. Podemos entrar em contato com você pessoalmente, por mensagem de voz, através de equipamentos de discagem automática, por mensagens de texto (SMS), por e-mail, ou por qualquer outro meio de comunicação que seu dispositivo seja capaz de receber, nos termos da lei e para fins comerciais razoáveis.
+
+Além disso, os Dados Pessoais fornecidos também podem ser utilizados na forma que julgarmos necessária ou adequada: (a) nos termos das Leis de Proteção de Dados; (b) para atender exigências de processo judicial; (c) para cumprir decisão judicial, decisão regulatória ou decisão de autoridades competentes, incluindo autoridades fora do país de residência; (d) para proteger nossas operações; (e) para proteger direitos, privacidade, segurança nossos, seus ou de terceiros; (f) para detectar e prevenir fraude; (g) permitir-nos usar as ações disponíveis ou limitar danos que venhamos a sofrer; (h) de outros modos permitidos por lei.
+
+A NOSSA LOJA NÃO SE DESTINA A PESSOAS COM MENOS DE 18 (DEZOITO) ANOS E PEDIMOS QUE TAIS PESSOAS NÃO NOS FORNEÇAM QUALQUER DADO PESSOAL
+
+Não fornecimento de Dados Pessoais
+
+Você não é obrigado a compartilhar os Dados Pessoais que solicitamos, no entanto, se você optar por não os compartilhar, em alguns casos, não poderemos fornecer a você acesso completo à Loja, alguns recursos especializados ou ser capaz de prestar a assistência necessária ou, ainda, viabilizar a entrega do produto ou prestar o serviço contratado por você.
+
+Dados coletados
+
+O público em geral poderá navegar na Loja sem necessidade de qualquer cadastro e envio de Dados Pessoais. No entanto, algumas das funcionalidades da Loja poderão depender de cadastro e envio de Dados Pessoais como concluir a compra/contratação do serviço e/ou a viabilizar a entrega do produto/prestação do serviço por nós.
+
+No contato a Loja, nós podemos coletar:
+
+Dados de contato. Nome, sobrenome, número de telefone, cidade, Estado e endereço de e-mail; e
+Informações que você envia. Informações que você envia via formulário (dúvidas, reclamações, sugestões, críticas, elogios etc.).
+
+Na navegação geral na Loja, nós poderemos coletar:
+
+Dados de localização. Dados de geolocalização quando você acessa a Loja;
+Preferências. Informações sobre suas preferências e interesses em relação aos produtos/serviços (quando você nos diz o que eles são ou quando os deduzimos do que sabemos sobre você);
+Dados de navegação na Loja. Informações sobre suas visitas e atividades na Loja, incluindo o conteúdo (e quaisquer anúncios) com os quais você visualiza e interage, informações sobre o navegador e o dispositivo que você está usando, seu endereço IP, sua localização, o endereço do site a partir do qual você chegou. Algumas dessas informações são coletadas usando nossas Ferramentas de Coleta Automática de Dados, que incluem cookies, web beacons e links da web incorporados. Para saber mais, leia como nós usamos Ferramentas de Coleta Automática de Dados no item 7 abaixo;
+Dados anônimos ou agregados. Respostas anônimas para pesquisas ou informações anônimas e agregadas sobre como a Loja é usufruída. Durante nossas operações, em certos casos, aplicamos um processo de desidentificação ou pseudonimização aos seus dados para que seja razoavelmente improvável que você identifique você através do uso desses dados com a tecnologia disponível; e
+Outras informações que podemos coletar. Outras informações que não revelem especificamente a sua identidade ou que não são diretamente relacionadas a um indivíduo, tais como informações sobre navegador e dispositivo; dados de uso da Loja; e informações coletadas por meio de cookies, pixel tags e outras tecnologias.
+
+Ao menos que você informe em algum formulário livre preenchido por você, nós não coletamos Dados Pessoais Sensíveis.
+
+Compartilhamento de Dados Pessoais com terceiros
+
+Nós poderemos compartilhar seus Dados Pessoais:
+
+Com a(s) empresa(s) parceira(s) que você selecionar ou optar em enviar os seus dados, dúvidas, perguntas etc., bem como com provedores de serviços ou parceiros para gerenciar ou suportar certos aspectos de nossas operações comerciais em nosso nome. Esses provedores de serviços ou parceiros podem estar localizados nos Estados Unidos, na Argentina, no Brasil ou em outros locais globais, incluindo servidores para homologação e produção, e prestadores de serviços de hospedagem e armazenamento de dados, gerenciamento de fraudes, suporte ao cliente, vendas em nosso nome, atendimento de pedidos, personalização de conteúdo, atividades de publicidade e marketing (incluindo publicidade digital e personalizada) e serviços de TI, por exemplo;
+Com terceiros, com o objetivo de nos ajudar a gerenciar a Loja; e
+Com terceiros, caso ocorra qualquer reorganização, fusão, venda, joint venture, cessão, transmissão ou transferência de toda ou parte da nossa empresa, ativo ou capital (incluindo os relativos à falência ou processos semelhantes).
+
+Transferências internacionais de Dados
+
+Dados Pessoais e informações de outras naturezas coletadas por nós podem ser transferidos ou acessados por entidades pertencentes ao grupo corporativo das empresas parceiras em todo o mundo de acordo com esta Política de Privacidade.
+
+Forma de coleta automática de Dados Pessoais
+
+Quando você visita a Loja, ela pode armazenar ou recuperar informações em seu navegador, seja na forma de cookies e de outras tecnologias semelhantes. Essas informações podem ser sobre você, suas preferências ou seu dispositivo e são usadas principalmente para que a Loja funcione como você espera. As informações geralmente não o identificam diretamente, mas podem oferecer uma experiência na internet mais personalizada.
+
+De acordo com esta Política de Privacidade, nós e nossos prestadores de serviços terceirizados podemos coletar seus Dados Pessoais de diversas formas, incluindo, entre outros:
+
+Por meio do navegador ou do dispositivo: Algumas informações são coletadas pela maior parte dos navegadores ou automaticamente por meio de dispositivos de acesso à internet, como o tipo de computador, resolução da tela, nome e versão do sistema operacional, modelo e fabricante do dispositivo, idioma, tipo e versão do navegador de Internet que está utilizando. Podemos utilizar essas informações para assegurar que a Loja funcione adequadamente.
+Uso de cookies: Os cookies permitem a coleta de informações tais como o tipo de navegador, o tempo dispendido na Loja, as páginas visitadas, as preferências de idioma, e outros dados de tráfego anônimos. Nós e nossos prestadores de serviços podemos utilizar essas informações para, dentre outros, personalizar sua experiência ao utilizar a Loja, assim como para direcionar publicidade para você, de acordo com os seus interesses. Também coletamos informações estatísticas sobre o uso da Loja para aprimoramento contínuo do nosso design e funcionalidade.
+        - Caso não deseje que suas informações sejam coletadas por meio de cookies, você pode configurar os cookies no menu "opções" ou "preferências" do seu browser. Nos links abaixo você encontra mais detalhes sobre como ajustar as preferências de cookies dos navegadores de internet mais populares:
+                - Google Chrome
+                - Mozilla Firefox
+                - Safari
+                - Internet Explorer
+                - Microsoft Edge
+                - Opera
+        - Caso deseje saber um pouco mais sobre os cookies de publicidade e remarketing, que servem para direcionarmos publicidade em função dos interesses de cada usuário e do número de visitas que realizou em nosso site e suas buscas na internet, acesse:
+                - Facebook
+                - Google
+                - Bing
+Uso de pixel tags e outras tecnologias similares: Pixel tags (também conhecidos como Web beacons e GIFs invisíveis) podem ser utilizados para rastrear ações de usuários da Loja (incluindo destinatários de e-mails), medir o sucesso das nossas campanhas de marketing e coletar dados estatísticos sobre o uso da Loja e taxas de resposta. Em caso de ter ativa a personalização de anúncios em ferramentas como Facebook, Google ou Bing, a informação pode ser usada para mostrar anúncios em seus serviços.No caso de você não desejar ser rastreado pode pedir para cada um dos serviços:
+        - Facebook
+        - Google
+        - Bing
+
+Podemos contratar empresas de publicidade comportamental, para obter relatórios sobre os anúncios da Loja em toda a internet. Para isso, essas empresas utilizam cookies, pixel tags e outras tecnologias para coletar informações sobre a sua utilização, ou sobre a utilização de outros usuários, da nossa Loja e de site de terceiros. Nós não somos responsáveis por pixel tags, cookies e outras tecnologias similares utilizadas por terceiros. Você pode configurar suas preferências no menu do seu browser. Esteja ciente de que se você mudar de computador ou navegador, ou usar vários computadores ou navegadores, você precisará repetir este processo para cada computador e cada navegador.
+
+Direitos do Usuário
+
+Você pode, a qualquer momento, requerer: (i) confirmação de que seus Dados Pessoais estão sendo tratados; (ii) acesso aos seus Dados Pessoais; (iii) correções a dados incompletos, inexatos ou desatualizados; (iv) anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou tratados em desconformidade com o disposto em lei; (v) portabilidade de Dados Pessoais a outro prestador de serviços, contanto que isso não afete nossos segredos industriais e comerciais; (vi) eliminação de Dados Pessoais tratados com seu consentimento, na medida do permitido em lei; (vii) informações sobre as entidades às quais seus Dados Pessoais tenham sido compartilhados; (viii) informações sobre a possibilidade de não fornecer o consentimento e sobre as consequências da negativa; e (ix) revogação do consentimento. Os seus pedidos serão tratados com especial cuidado de forma a que possamos assegurar a eficácia dos seus direitos. Poderá lhe ser pedido que faça prova da sua identidade de modo a assegurar que a partilha dos Dados Pessoais é apenas feita com o seu titular.
+
+Você deverá ter em mente que, em certos casos (por exemplo, devido a requisitos legais), o seu pedido poderá não ser imediatamente satisfeito, além de que nós poderemos não conseguir atendê-lo por conta de cumprimento de obrigações legais.
+
+Segurança dos Dados Pessoais
+
+Buscamos adotar as medidas técnicas e organizacionais previstas pelas Leis de Proteção de Dados adequadas para proteção dos Dados Pessoais na nossa organização. Infelizmente, nenhuma transmissão ou sistema de armazenamento de dados tem a garantia de serem 100% seguros. Caso tenha motivos para acreditar que sua interação conosco tenha deixado de ser segura (por exemplo, caso acredite que a segurança de qualquer uma de suas contas foi comprometida), favor nos notificar imediatamente.
+
+Links de hipertexto para outros sites e redes sociais
+
+A Loja poderá, de tempos a tempos, conter links de hipertexto que redirecionará você para sites das redes dos nossos parceiros, anunciantes, fornecedores etc. Se você clicar em um desses links para qualquer um desses sites, lembramos que cada site possui as suas próprias práticas de privacidade e que não somos responsáveis por essas políticas. Consulte as referidas políticas antes de enviar quaisquer Dados Pessoais para esses sites.
+
+Não nos responsabilizamos pelas políticas e práticas de coleta, uso e divulgação (incluindo práticas de proteção de dados) de outras organizações, tais como Facebook, Apple, Google, Microsoft, ou de qualquer outro desenvolvedor de software ou provedor de aplicativo, Loja de mídia social, sistema operacional, prestador de serviços de internet sem fio ou fabricante de dispositivos, incluindo todos os Dados Pessoais que divulgar para outras organizações por meio dos aplicativos, relacionadas a tais aplicativos, ou publicadas em nossas páginas em mídias sociais. Nós recomendamos que você se informe sobre a política de privacidade de cada site visitado ou de cada prestador de serviço utilizado.
+
+Atualizações desta Política de Privacidade
+
+Se modificarmos nossa Política de Privacidade, publicaremos o novo texto na Loja, com a data de revisão atualizada. Podemos alterar esta Política de Privacidade a qualquer momento. Caso haja alteração significativa nos termos dessa Política de Privacidade, podemos informá-lo por meio das informações de contato que tivermos em nosso banco de dados ou por meio de notificação em nossa Loja.
+
+Recordamos que nós temos como compromisso não tratar os seus Dados Pessoais de forma incompatível com os objetivos descritos acima, exceto se de outra forma requerido por lei ou ordem judicial.
+
+Sua utilização da Loja após as alterações significa que aceitou as Políticas de Privacidade revisadas. Caso, após a leitura da versão revisada, você não esteja de acordo com seus termos, favor encerrar o acesso à Loja.
+
+Pessoa responsável do tratamento dos Dados Pessoais
+
+Caso pretenda exercer qualquer um dos direitos previstos nesta Política de Privacidade e/ou nas Leis de Proteção de Dados, ou resolver quaisquer dúvidas relacionadas ao Tratamento de seus Dados Pessoais, favor contatar-nos através do e-mail raiane.brandao@sou.inteli.edu.br.
+
+Esta política de privacidade é válida a partir de outubro 2025.
 
 #### 3.1.6.1 Informações gerais sobre a empresa / organização
 
@@ -178,11 +348,11 @@ _A Política de privacidade para o projeto de acordo com a LGPD deve ser escrita
 
 #### 3.1.6.3 Quais são os dados coletados
 
-#### 3.1.6.4 Onde os dados são coletados
+#### 3.1.6.4 Onde os dados são coletados 
 
 #### 3.1.6.5 Para quais finalidades os dados serão utilizadas
 
-#### 3.1.6.6 Onde os dados ficam armazenados
+#### 3.1.6.6 Onde os dados ficam armazenados 
 
 #### 3.1.6.7 Qual o período de armazenamento dos dados (retenção)
 
@@ -198,38 +368,38 @@ _A Política de privacidade para o projeto de acordo com a LGPD deve ser escrita
 
 #### 3.1.6.13 Informações de contato do Data Protection Officer (DPO) ou encarregado de proteção de dados da organização
 
+
 ### 3.1.7. Bill of Material (BOM) (sprint 1)
+_BOM (Bill of Material) pode ser definido como uma lista completa de materiais, que detalha todos os itens necessários para construir, fabricar ou reparar um produto. Deve-se preencher o template fornecido.
 
-\_BOM (Bill of Material) pode ser definido como uma lista completa de materiais, que detalha todos os itens necessários para construir, fabricar ou reparar um produto. Deve-se preencher o template fornecido.
 
-## 3.2. Domínio de Fundamentos de Experiência de Usuário
 
-### 3.2.1. Personas (sprint 1)
+
+## 3.2. Domínio de Fundamentos de Experiência de Usuário 
+
+### 3.2.1. Personas (sprint 1)	
 
 _Coloque aqui suas Personas:_
-
 - _Representação fictícia do público-alvo._
 - _Baseada em dados reais e pesquisas._
 - _Humaniza o público, facilitando decisões centradas no usuário._
 - _Trabalhar na criação de pelo menos uma Persona_
 
-### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)
+### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)	
 
 _Coloque aqui seu Mapa de Jornada do Usuário:_
-
 - _Ferramenta visual da sequência de interações do usuário._
 - _Retrata sentimentos, obstáculos e satisfação ao longo de um processo._
 - _Identifica oportunidades de melhoria na experiência._
 - _Fazer pelo menos um mapa de jornada do usuário_
 
 _Coloque aqui seu Storyboard:_
-
 - _Ilustração sequencial da interação do usuário com a solução._
 - _Enfatiza fluxo, interações e narrativa visual._
 - _Destaca pontos de atrito ou oportunidades na experiência._
 - _Criar ao menos um storyboard._
 
-## 3.3. Solução Técnica
+## 3.3. Solução Técnica	
 
 _Nesta seção, detalhe a especificação da solução, de acordo com o disposto nas subseções._
 
@@ -237,7 +407,6 @@ _Nesta seção, detalhe a especificação da solução, de acordo com o disposto
 Esta seção descreve os requisitos funcionais e as regras de negócio que orientam o desenvolvimento da solução IoT. Os requisitos funcionais definem as funções e comportamentos esperados do sistema, abrangendo desde a coleta de dados via sensores até a visualização e análise dos indicadores na plataforma digital. Já as regras de negócio estabelecem as condições, restrições e lógicas operacionais que garantem o correto funcionamento do sistema dentro do contexto da Comgás e dos usuários finais. A definição clara desses elementos é essencial para assegurar que o sistema atenda aos objetivos do parceiro.
 
 Segue abaixo a tabela comos requisitos funcionais e as regras de negócio:
-
 
 
 | RF#  | Requisito Funcional | Regras de Negócio Relacionadas  |
@@ -257,27 +426,24 @@ Segue abaixo a tabela comos requisitos funcionais e as regras de negócio:
 | RF13 | A plataforma nuvem deve identificar e sinalizar condições anômalas com base em regras estatísticas básicas. | A sinalização automática de anomalias fornece insights proativos ao Síndico/Gestor e Engenheiro da Comgás, direcionando a atenção para possíveis problemas (baixa eficiência, consumo atípico) e habilitando ações preventivas antes que resultem em custos elevados. |
 
 
-Essa estrutura orienta o alinhamento entre as equipes de hardware, software e stakeholders, garantindo que o sistema atenda aos objetivos técnicos e operacionais propostos, mantenha a rastreabilidade das informações e possibilite futuras evoluções de maneira estruturada e consistente.
-
-### 3.3.2. Requisitos Não Funcionais (sprint 2)
+### 3.3.2. Requisitos Não Funcionais (sprint 2)	
 
 _Descreva quais são os requisitos não funcionais e sua relação com aspectos de qualidade seguindo a norma ISO25010 (visão de aspectos de qualidade). Evolua estes requisitos conforme o desenvolvimento do projeto._
 
-| **RNF#** | **Descrição**                                             | **Aspecto de qualidade**             |
-| -------- | --------------------------------------------------------- | ------------------------------------ |
-| RNF01    | Ex. O painel dashboard deve estar disponível 99% do tempo | Ex. Disponibilidade                  |
-| RNF02    | Preencha aqui seus requisitos                             | Preencha aqui o aspecto de qualidade |
+| **RNF#** | **Descrição** | **Aspecto de qualidade** | 
+|----------|----------|----------|
+|RNF01|Ex. O painel dashboard deve estar disponível 99% do tempo|Ex. Disponibilidade|
+|RNF02|Preencha aqui seus requisitos|Preencha aqui o aspecto de qualidade|
 
 ### 3.3.3. Arquitetura da Solução (sprint 3)
 
 _Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link do vídeo)_
 
-\_Descreva a arquitetura técnica da solução de forma detalhada (visão de arquitetura).
+_Descreva a arquitetura técnica da solução de forma detalhada (visão de arquitetura).
 
 Justifique como a arquitetura suporta os requisitos funcionais e não funcionais.
 
-O diagrama de arquitetura deve:\_
-
+O diagrama de arquitetura deve:_
 - _Mostrar microcontroladores, incluindo descrições de sua função no sistema (por exemplo: "Irá processar o sinal dos sensores a cada X minutos")_
 - _Mostrar sensores, incluindo descrição de função e especificações técnicas do tipo de informação que será coletada_
 - _Mostrar apresentadores de informação (displays), incluindo descrição de que tipo de informação será apresentada (por exemplo, "Mostrar temperatura dos sensores")_
@@ -285,75 +451,189 @@ O diagrama de arquitetura deve:\_
 - _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
 - _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros_
 
-### 3.3.4. Arquitetura do Protótipo(sprint 4)
+
+### 3.3.4. Arquitetura do Protótipo(sprint 4)	
 
 _Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui o link do vídeo)_
 
-\_Descreva as tecnologias utilizadas de forma detalhada (visão de tecnologia).
+_Descreva as tecnologias utilizadas de forma detalhada (visão de tecnologia).
 
-Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, porém especificando as tecnologias utilizadas. O diagrama de arquitetura deve:\_
-
+Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, porém especificando as tecnologias utilizadas. O diagrama de arquitetura deve:_
 - _Mostrar microcontroladores, incluindo descrições de sua função no sistema (por exemplo: "Irá processar o sinal dos sensores a cada X minutos")_
 - _Mostrar sensores, incluindo descrição de função e especificações técnicas do tipo de informação que será coletada_
 - _Mostrar apresentadores de informação (displays), incluindo descrição de que tipo de informação será apresentada (por exemplo, "Mostrar temperatura dos sensores")_
 - _Mostrar atuadores, caso existam na solução, incluindo descrições do que irão acionar (por exemplo, "Ligar motor de irrigação durante x minutos")_
 - _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
 - _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros._
-  _Faça uma tabela dos possíveis componentes utilizados. Todos os componentes devem estar presentes na arquitetura._
+_Faça uma tabela dos possíveis componentes utilizados. Todos os componentes devem estar presentes na arquitetura._
 
-| **Componente**             | **Descrição**                                                                                                                                                               | **Tipo**              |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| E.g. ESP32 WROOM 32 Devkit | E.g. Trata-se de um microcontrolador amplamente usado na indústria e em projetos educacionais, que possui interfaces mais amigáveis para conexão de componentes diversos... | E.g. Microcontrolador |
-| E.g. sensor XPTO           | E.g. Este sensor mede o sinal de XYZ em unidades q/s, e possui tolerância de abcd...                                                                                        | E.g. Sensor           |
+| **Componente** | **Descrição** | **Tipo** | 
+|----------|----------|----------|
+|E.g. ESP32 WROOM 32 Devkit|E.g. Trata-se de um microcontrolador amplamente usado na indústria e em projetos educacionais, que possui interfaces mais amigáveis para conexão de componentes diversos...|E.g. Microcontrolador|
+|E.g. sensor XPTO|E.g. Este sensor mede o sinal de XYZ em unidades q/s, e possui tolerância de abcd...|E.g. Sensor|
 
-### 3.3.5. Arquitetura Refinada da Solução (sprint 5)
+### 3.3.5. Arquitetura Refinada da Solução (sprint 5)	
 
-\_Descreva a revisão da arquitetura técnica da solução de forma detalhada (visão de arquitetura). <br>
+_Descreva a revisão da arquitetura técnica da solução de forma detalhada (visão de arquitetura). <br>
 
 Justifique como a arquitetura suporta os requisitos funcionais e não funcionais. <br>
 
-A revisão deverá incluir comentários sobre cada ponto levantado, mostrando como os ajustes foram realizados, além da descrição da arquitetura revisada.\_
+A revisão deverá incluir comentários sobre cada ponto levantado, mostrando como os ajustes foram realizados, além da descrição da arquitetura revisada._
 
-## 3.4. Resultados
+
+## 3.4. Resultados	
 
 _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo com o disposto nas subseções._
 
-### 3.4.1.Protótipo Inicial do Projeto usando o Simulador Wokwi (sprint 1)
+### 3.4.1. Protótipo Inicial do Projeto usando o Simulador Wokwi (sprint 1)
 
-_Preencha aqui o link para o protótipo inicial no Wokwi_
+O desenvolvimento do protótipo de simulação ocorreu inteiramente na plataforma **Wokwi**, acessível através do link:  
+[https://wokwi.com/projects/445534909201200129](https://wokwi.com/projects/445534909201200129)
 
-_Abaixo você deve registrar diversas situações de teste, indicando exemplos de leitura (entrada) e escrita (saída) apresentadas pelo seu sistema no simulador. Estes registros serão utilizados para testar seus componentes, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de possíveis falhas nas leituras de entradas e saídas. <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do simulador e descreva os testes realizados para ilustrar o funcionamento do protótipo simulado. A tabela a seguir serve como exemplo._
+Para facilitar o trabalho colaborativo entre os membros do grupo, foi criada uma conta compartilhada no Gmail (**grupo4modulo4inteli@gmail.com**), permitindo que todos pudessem contribuir simultaneamente no desenvolvimento do projeto.
 
-| **#** | **Bloco**                             | **Componente de entrada**    | **Leitura da entrada** | **Componente de saída** | **Leitura da saída**        | **Descrição**                                    |
-| ----- | ------------------------------------- | ---------------------------- | ---------------------- | ----------------------- | --------------------------- | ------------------------------------------------ |
-| 01    | ex. medidor de umidade relativa do ar | ex. “sensor de umidade XPTO” | < 100                  | ex. led amarelo         | piscante em intervalo de 1s | quando a umidade está baixa, o led amarelo pisca |
+---
 
-### 3.4.2. Protótipo Físico do Projeto (offline) (sprint 2)
+Visão Geral do Protótipo
+
+Este protótipo representa uma evolução significativa na concepção do dispositivo de monitoramento, funcionando como uma **“Bancada de Teste Virtual da Caldeira”**.  
+
+A arquitetura foi cuidadosamente planejada para simular o núcleo funcional do sistema, demonstrando não apenas a capacidade de leitura dos sensores, mas também o processamento de dados e a interface completa de interação com o usuário.
+
+A simulação utiliza **três potenciômetros** conectados às entradas analógicas do **ESP32** (pinos **D34**, **D35** e **D32**), representando os sensores reais de:
+
+- Vazão (0 a 100 litros por minuto)  
+- Temperatura de Ida (20°C a 90°C)  
+- Temperatura de Retorno (20°C a 90°C)
+
+---
+
+Firmware e Processamento
+
+O coração do sistema reside no **firmware desenvolvido para o ESP32**, que executa uma sequência precisa de operações.  
+
+Primeiramente, o microcontrolador realiza a **leitura contínua dos valores analógicos** provenientes dos potenciômetros. Esses valores brutos são então convertidos em **unidades de engenharia significativas**, permitindo que o sistema trabalhe com grandezas reais.
+
+O cálculo mais importante do sistema é a **determinação da potência térmica instantânea** (em quilowatts), obtida pela fórmula que relaciona:
+
+> Vazão (L/s) × ΔT (diferença entre temperaturas de ida e retorno) × 4.184  
+
+Este cálculo fornece uma medida precisa da energia térmica sendo transferida pela caldeira em tempo real.
+
+---
+
+Interface de Visualização
+
+Para a visualização das informações processadas, o protótipo incorpora um **display TFT ILI9341**, conectado ao ESP32 via interface **SPI** (pinos **D15**, **D2**, **D4**, **D23** e **D18**).
+
+O display apresenta continuamente todos os parâmetros relevantes:
+- Vazão atual do sistema  
+- Temperaturas de ida e retorno  
+- Potência térmica calculada  
+
+A interface foi projetada para oferecer **leitura clara e imediata** dos dados operacionais da caldeira.
+
+---
+
+Interface Homem-Máquina (IHM)
+
+A IHM foi desenvolvida com especial atenção à **usabilidade** e à **comunicação eficaz do estado operacional** do sistema.
+
+Indicadores Visuais – LED RGB
+
+Um **LED RGB de cátodo comum**, controlado pelos pinos **D12**, **D13** e **D14**, serve como indicador visual primário do status operacional:
+
+- **Verde sólido:** operação normal (ΔT ≥ 5°C)  
+- **Amarelo piscante:** estado de atenção (0°C < ΔT < 5°C)  
+- **Vermelho sólido:** erro crítico (ΔT ≤ 0°C)
+
+Alertas Sonoros – Buzzer
+
+Um **buzzer** conectado ao pino **D27** fornece alertas sonoros diferenciados:
+
+- **Atenção:** beeps curtos a cada 2 segundos  
+- **Erro crítico:** tom contínuo  
+
+Controle do Alarme – Botão
+
+Um **botão de ação** (pino **D25**, com resistor pull-up interno) permite ao usuário **silenciar o alarme sonoro** em qualquer estado, mantendo apenas a sinalização visual.
+
+---
+
+Estrutura de Software
+
+Toda a lógica de transição entre estados e controle da IHM foi encapsulada em uma classe denominada **StatusMonitor**.  
+
+Essa classe:
+- Gerencia os três estados operacionais (**NORMAL**, **WARNING**, **ERROR**)  
+- Controla o comportamento do LED RGB e do buzzer  
+- Mantém o registro do estado de silenciamento do alarme  
+
+Essa abordagem orientada a objetos torna o código **organizado, manutenível e expansível**.
+
+---
+
+Ilustração da Simulação
+
+A figura apresentada ilustra toda a configuração da simulação na plataforma Wokwi, mostrando o **ESP32 como elemento central**, rodeado pelos componentes periféricos:
+
+- Três potenciômetros (entradas dos sensores)  
+- Display TFT (dados em tempo real)  
+- LED RGB (status operacional)  
+- Buzzer (alertas sonoros)  
+- Botão (interação do usuário)
+
+Esta **“Bancada Virtual”** demonstra efetivamente todos os conceitos e funcionalidades que serão implementados no dispositivo físico final.
+
+<div align="center">
+  <sub>Figura X - Protótipo Wokwi - Bancada Virtual</sub>
+  <br>
+  <img src="../assets/prototipo-wokwi.png" alt="Protótipo Wokwi - Bancada Virtual">
+  <br>
+  <sup>Fonte: Grupo X</sup>
+</div>
+
+
+#### Casos de Teste e Registros de Simulação
+
+A tabela a seguir detalha os testes realizados para validar a lógica do protótipo e a HMI em diferentes cenários operacionais.
+
+| **#** | **Bloco**                    | **Componente de entrada**                                 | **Leitura da entrada**                                 | **Componente de saída**                   | **Leitura da saída**                                                                 | **Descrição**                                                                                                                            |
+| ----- | ---------------------------- | --------------------------------------------------------- | ------------------------------------------------------ | ----------------------------------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| 01    | Inicialização                | (Nenhum, apenas energização)                              | Sistema é energizado                                   | 1. Display TFT<br>2. LED RGB              | 1. Exibe "Inicializando..."<br>2. Verde Sólido (após init)                           | Teste de Sucesso (Boot): Confirma que o ESP32 iniciou, o display foi detectado e a HMI entrou no estado Normal padrão.                   |
+| 02    | Operação Normal              | Potenciômetros (D34, D35, D32)                            | Ajustados para Vazao > 0 e T_Ida > T_Retorno + 5°C     | 1. Display TFT<br>2. LED RGB<br>3. Buzzer | 1. Exibe valores e Potencia > 0<br>2. Verde Sólido<br>3. Silencioso                  | Teste de Sucesso (Normal): Simula operação padrão. O sistema calcula a potência e indica status normal.                                  |
+| 03    | Atenção (Baixo dT)           | Potenciômetros (D34, D35, D32)                            | Ajustados para Vazao > 0 e 0 < T_Ida - T_Retorno < 5°C | 1. Display TFT<br>2. LED RGB<br>3. Buzzer | 1. Exibe valores e Potencia baixa<br>2. Amarelo Piscante (0.5s)<br>3. Beep a cada 2s | Teste de Sucesso (Warning): Simula baixa eficiência. O sistema calcula a potência e ativa os alertas visual e sonoro de Atenção.         |
+| 04    | Silenciar Atenção            | 1. Pots em Atenção (Teste 03)<br>2. Botão Silenciar (D25) | 2. Pressionado (LOW)                                   | 1. Buzzer<br>2. LED RGB                   | 1. Silencia<br>2. Continua Amarelo Piscante                                          | Teste de Sucesso (Interação): Usuário pressiona o botão durante o estado de Atenção. O alarme sonoro para, mas o alerta visual persiste. |
+| 05    | Erro (dT <= 0)               | Potenciômetros (D34, D35, D32)                            | Ajustados para T_Retorno >= T_Ida                      | 1. Display TFT<br>2. LED RGB<br>3. Buzzer | 1. Exibe valores e Potencia = 0.0<br>2. Vermelho Sólido<br>3. Tom Contínuo           | Teste de Falha (Sucesso na Detecção): Simula leitura inválida. O sistema zera a potência e ativa os alertas visual e sonoro de Erro.     |
+|06|Erro (Vazão <= 0)|Potenciômetro Vazão (D34)|Ajustado para Zero (Vazao = 0)|1. Display TFT 2. LED RGB 3. Buzzer|1. Exibe Vazao: 0.0 e Potencia = 0.0 2. Vermelho Sólido 3. Tom Contínuo|Teste de Falha (Sucesso na Detecção - Vazão): Simula ausência de fluxo. Sistema entra em Erro e ativa alertas visual e sonoro.|
+| 07    | Silenciar Erro               | 1. Pots em Erro (Teste 05)<br>2. Botão Silenciar (D25)    | 2. Pressionado (LOW)                                   | 1. Buzzer<br>2. LED RGB                   | 1. Silencia<br>2. Continua Vermelho Sólido                                           | Teste de Sucesso (Interação): Usuário pressiona o botão durante o estado de Erro. O alarme sonoro para, mas o alerta visual persiste.    |
+| 08    | Recuperação (Erro -> Normal) | 1. Pots em Erro<br>2. Pots ajustados para Normal          | 2. T_Ida > T_Retorno + 5°C                             | 1. LED RGB<br>2. Buzzer                   | 1. Muda para Verde Sólido<br>2. Silencia (e reseta flag buzzerMuted)                 | Teste de Sucesso (Recuperação): A condição de erro é corrigida. O sistema retorna ao estado Normal e reseta a lógica de silêncio.        |
+
+### 3.4.2. Protótipo Físico do Projeto (offline) (sprint 2)	
 
 _Aqui você deve registrar diversas situações de teste, indicando exemplos de leitura (entrada) e escrita (saída) apresentadas pelo seu sistema físico. Estes registros serão utilizados para testar seus componentes, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de possíveis falhas nas leituras de entradas e saídas. <br>
 Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e descrições dos testes realizados para ilustrar o funcionamento do protótipo. A tabela a seguir serve como exemplo._
 
-| **#** | **Descrição**                                    | **Pré-condição**                  | **Procedimento de teste**                                                                                                 | **Pós-condição/Resultado esperado**                                                                         | **Observações** (opcional) |
-| ----- | ------------------------------------------------ | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------- |
-| 01    | ex. Verificação de conexão de rede bem-sucedida. | ex. O dispositivo está desligado. | ex. Ligue o dispositivo, aguarde alguns segundos e verifique se ele estabelece uma conexão bem-sucedida com a rede Wi-Fi. | ex. O LED verde indicador de conexão acende de forma contínua, sinalizando uma conexão bem-sucedida à rede. |
+**#** | **Descrição** | **Pré-condição** | **Procedimento de teste** | **Pós-condição/Resultado esperado** | **Observações** (opcional)
+|----------|----------|----------|----------|----------|----------|
+|01|ex. Verificação de conexão de rede bem-sucedida. | ex. O dispositivo está desligado.| ex. Ligue o dispositivo, aguarde alguns segundos e verifique se ele estabelece uma conexão bem-sucedida com a rede Wi-Fi. | ex. O LED verde indicador de conexão acende de forma contínua, sinalizando uma conexão bem-sucedida à rede. |
 
-### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)
+### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)	
 
 _Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
 Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo. A tabela a seguir serve como exemplo._
 
-| **#** | **Configuração do ambiente**                                                                                                                   | **Ação do usuário**                                                                     | **Resposta esperada do sistema**                                                                                                                 |
-| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 01    | ex. precisa de um computador conectado na interface, dois ou mais dispositivos que simulem o posicionamento de um item X no espaço físico etc. | ex. usuário logado busca a localização do item X, que está ativo e operando normalmente | ex. interface do sistema acessa os dados da última localização registrada do item X e apresenta, constando local e horário de última atualização |
+**#** | **Configuração do ambiente** | **Ação do usuário** | **Resposta esperada do sistema** 
+|----------|----------|----------|----------|
+|01|ex. precisa de um computador conectado na interface, dois ou mais dispositivos que simulem o posicionamento de um item X no espaço físico etc. | ex. usuário logado busca a localização do item X, que está ativo e operando normalmente | ex. interface do sistema acessa os dados da última localização registrada do item X e apresenta, constando local e horário de última atualização | 
 
-### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
+### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)	
 
 _Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
 **Desta vez, utilize diagramas de sequência UML para descrever os fluxos de teste do sistema.** <br>
 Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
 
-### 3.4.5. Protótipo Final do Projeto (sprint 5)
+### 3.4.5. Protótipo Final do Projeto (sprint 5)	
 
 _Registre as situações de uso do sistema revisadas utilizando a modelagem UML para descrever os fluxos de teste. <br>
 Também inclua figuras da versão final do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
@@ -364,10 +644,34 @@ _Escreva, de forma resumida, sobre os principais resultados do seu projeto e fa�
 
 ## <a name="c5"></a>5. Referências
 
-¹ PROJECT MANAGEMENT INSTITUTE (PMI). Um guia do conhecimento em gerenciamento de projetos (Guia PMBOK®). 6. ed. Pennsylvania: Project Management Institute, 2017.
+AGÊNCIA NACIONAL DO PETRÓLEO, GÁS NATURAL E BIOCOMBUSTÍVEIS (ANP). Agenda Regulatória 2025: Novo Mercado de Gás. Brasília: ANP, 2025.
+Disponível em: https://www.gov.br/anp/pt-br/acesso-a-informacao/acoes-e-programas/agenda-regulatoria. Acesso em: 22 out. 2025.
 
-_Incluir as principais referências de seu projeto, para que seu parceiro possa consultar caso ele se interessar em aprofundar. Um exemplo de referência de livro e de site: <br>
-LUCK, Heloisa. Liderança em gestão escolar. 4. ed. Petrópolis: Vozes, 2010. <br>
-SOBRENOME, Nome. Título do livro: subtítulo do livro. Edição. Cidade de publicação: Nome da editora, Ano de publicação. <br>
-Disponível em: https://adalove.inteli.edu.br/feed. Acesso em: 1 out. 2023 <br>
-Disponível em: LINK DO SITE. Acesso em: Dia Mês Ano_
+AGÊNCIA REGULADORA DE SÃO PAULO (ARSESP). Comgás - 2024/2025. São Paulo: ARSESP, 2025.
+Disponível em: https://www.arsesp.sp.gov.br/Documentosgerais/IMCG-2025-Comgas.pdf. Acesso em: 22 out. 2025.
+
+COMGÁS. Relatório de Sustentabilidade 2024. São Paulo: Comgás, 2024.
+Disponível em: https://www.comgas.com.br/media/ic2igszk/relatorio-de-sustentabilidade-2024.pdf. Acesso em: 22 out. 2025.
+
+COMGÁS. Resultados Financeiros e Dados Operacionais 2024/2025. São Paulo: Comgás, 2025.
+Disponível em: https://api.mziq.com/mzfilemanager/v2/d/14abe1c8-5911-4e94-a991-82f500120a89/fd821d24-bbfc-8d9b-7521-2f20004cd294?origin=1. Acesso em: 22 out. 2025.
+
+EMPRESA DE PESQUISA ENERGÉTICA (EPE). Plano Nacional Integrado das Infraestruturas de Gás Natural e Biometano – PNIIGB. Brasília: EPE, 2025.
+Disponível em: https://www.epe.gov.br/pt/publicacoes-dados-abertos/publicacoes/plano-nacional-integrado-das-infraestruturas-de-gas-natural-e-biometano-pniigb. Acesso em: 22 out. 2025.
+
+FUNDACÃO GETÚLIO VARGAS ENERGIA (FGV Energia). Informe de Óleo & Gás – Fevereiro/2025 e Maio/2025. Rio de Janeiro: FGV Energia, 2025.
+Disponível em: https://fgvenergia.fgv.br/publicacao/informe-de-oleo-gas-fevereiro2025. Acesso em: 22 out. 2025.
+
+G1. Gás Natural: custo no Brasil é R$ 43 por MM BTU mais alto que nos EUA e gera pressão por fontes alternativas. 2025.
+Disponível em: https://g1.globo.com/economia/noticia/2025/08/26/brasil-tem-mais-empresas-de-gas-natural-mas-infraestrutura-e-regulacao-inibem-queda-de-preco.ghtml. Acesso em: 22 out. 2025.
+
+MEGAWHAT ENERGY. Distribuição de energia no Brasil deve ser digitalizada em até dez anos. São Paulo: Megawhat, 2025.
+Disponível em: https://megawhat.energy/economia-e-politica/distribuicao-de-energia-no-brasil-deve-ser-digitalizada-em-ate-dez-anos/. Acesso em: 22 out. 2025.
+
+MINISTÉRIO DE MINAS E ENERGIA (MME). Programa Gás para Todos e estratégias para expansão do gás natural. Brasília: MME, 2025.
+Disponível em: https://www.gov.br/mme/pt-br/assuntos/noticias/gas-para-todos-vai-estimular-crescimento-da-demanda-por-glp-em-2025-projeta-estudo-da-epe. Acesso em: 22 out. 2025.
+
+PORTAL DA EPE. Balanço Energético Nacional 2025. Brasília: EPE, 2025.
+Disponível em: https://www.epe.gov.br/pt/publicacoes-dados-abertos/publicacoes/balanco-energetico-nacional-2025. Acesso em: 22 out. 2025.
+
+
