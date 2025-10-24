@@ -498,78 +498,108 @@ _BOM (Bill of Material) pode ser definido como uma lista completa de materiais, 
 </p>
 </div>
 
-### **Persona 1 – George Menezes (Síndico)**
+### **Persona 1 – George Menezes (Síndico)** 
 
-- **Idade:** 37 anos  
+
+- **Idade:** 46 anos  
 - **Profissão:** Síndico profissional  
-- **Formação:** Administração de Empresas  
-- **Nível de familiaridade com tecnologia:** Médio  
-- **Local de trabalho:** Condomínios residenciais de médio e alto padrão em São Paulo  
+- **Localização:** São Paulo – SP  
+- **Perfil socioeconômico:** Classe média alta  
+- **Formação:** Bacharel em Administração de Empresas  
+- **Estado civil:** Casado, dois filhos adolescentes  
 
-**Descrição geral:**  
-George é um síndico experiente, responsável por gerenciar diversos condomínios. Seu foco está em garantir o bom funcionamento das estruturas prediais, reduzir custos e manter a transparência com os condôminos. Ele busca soluções tecnológicas que facilitem a gestão e otimizem o tempo, especialmente no controle do consumo de gás e energia.
+### Background:
+George atua há mais de 10 anos como síndico profissional e administra três condomínios residenciais. É organizado, comunicativo e preocupado com a transparência da gestão. Gosta de acompanhar relatórios e indicadores que o ajudem a justificar gastos e otimizar o uso dos recursos do condomínio. Nos fins de semana, pratica tênis e aprecia leitura sobre gestão e finanças pessoais.  
 
-**Objetivos:**  
-- Monitorar o funcionamento das caldeiras em tempo real.  
-- Reduzir custos com consumo de gás e manutenção.  
-- Apresentar relatórios de desempenho e consumo em assembleias.  
-- Tomar decisões baseadas em dados concretos.  
+ ### Dores, necessidades e desejos:
 
 **Dores:**  
-- Falta de acesso a dados em tempo real.  
-- Dificuldade em comprovar o motivo de gastos aos moradores.  
-- Processos manuais e demorados de verificação.  
+- Falta de visibilidade em tempo real sobre o funcionamento das caldeiras.  
+- Dificuldade em justificar gastos de manutenção e consumo de gás aos moradores.  
+- Reclamações frequentes dos condôminos quando há falha no sistema de aquecimento.  
 
 **Necessidades:**  
-- Plataforma intuitiva com visualização gráfica dos dados.  
-- Alertas automáticos sobre anomalias no consumo.  
-- Histórico de relatórios e medições.  
+- Painel de controle intuitivo com dados consolidados e relatórios automáticos.  
+- Alertas antecipados sobre falhas ou consumo anormal.  
+- Histórico de consumo e desempenho acessível via web ou app.  
 
-**Frase que o representa:**  
-> “Preciso de informações confiáveis e rápidas para justificar custos e manter o condomínio funcionando com eficiência.”
+**Desejos:**  
+- Reduzir custos operacionais e evitar surpresas financeiras.  
+- Melhorar a comunicação e a confiança com os condôminos.  
+- Adotar soluções tecnológicas que elevem a eficiência do condomínio.  
+
+ ### Cenários de interação:
+George utilizara o sistema no escritório do condomínio ou em casa, via notebook, para acompanhar os relatórios semanais de consumo e status das caldeiras. Também acessa o aplicativo no celular durante reuniões com condôminos ou quando recebe notificações de falhas.  
+
+
+
+###  Nível de letramento digital:
+ Médio – familiarizado com planilhas e aplicativos de gestão, mas prefere interfaces simples e objetivas.  
+
+###  Citação direta:
+> “Preciso de informações confiáveis e fáceis de entender para tomar decisões rápidas e mostrar transparência aos moradores.”  
+
+---
 
 ---
 
 <div align="center" style="margin-bottom: 1em;">
 <p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - Persona 2 - Comgás</p>
 <img src="../assets/Juvenalpersona.png"><br />
-sub>Fonte: autoria própria (grupo: ComIoT), 2025</sub>
+<p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
+    Font: Grupo 4, Faculdade Inteli 2025.
+</p>
 </div>
 
 ### **Persona 2 – Juvenal Silva (Zelador)**
 
-- **Idade:** 46 anos  
+-  **Idade:** 46 anos  
 - **Profissão:** Zelador de condomínio  
+- **Localização:** São paulo – SP  
+- **Perfil socioeconômico:** Classe média baixa  
 - **Formação:** Ensino médio completo  
-- **Nível de familiaridade com tecnologia:** Baixo a médio  
-- **Local de trabalho:** Condomínio residencial de grande porte  
+- **Estado civil:** Casado
 
-**Descrição geral:**  
-Juvenal é responsável pela manutenção e funcionamento diário do prédio. Ele realiza inspeções regulares, acompanha prestadores de serviço e garante que todos os sistemas operem corretamente. Apesar de não ter formação técnica, entende bem a rotina de funcionamento das caldeiras e busca ferramentas simples que facilitem seu trabalho.
+###  Background:
+Juveal trabalha há mais de 8 anos no mesmo condomínio, cuidando da manutenção geral e acompanhando prestadores de serviço. Aprendeu na prática a lidar com equipamentos e sistemas prediais. É comprometido e atento, mas sente falta de ferramentas que facilitem seu dia a dia e evitem deslocamentos desnecessários até a casa de máquinas. Gosta de futebol e de mexer em eletrônicos simples nas horas vagas.  
 
-**Objetivos:**  
-- Detectar falhas antes que afetem os moradores.  
-- Facilitar o acompanhamento diário das caldeiras.  
-- Receber alertas automáticos sobre falhas.  
-- Manter o síndico informado sobre o status dos equipamentos.  
+### Dores, necessidades e desejos:
 
 **Dores:**  
-- Falta de um sistema visual e prático de monitoramento.  
-- Necessidade de se deslocar até a casa de máquinas várias vezes ao dia.  
-- Dificuldade em interpretar relatórios técnicos.  
+- Precisa se deslocar várias vezes por dia para verificar o funcionamento das caldeiras.  
+- Não possui um sistema que informe quando há falhas ou vazamentos.  
+- Relatórios técnicos complexos são difíceis de entender.  
 
 **Necessidades:**  
-- Interface simples e intuitiva, com alertas visuais e sonoros.  
-- Acesso via celular para monitoramento remoto.  
-- Histórico de falhas e consumo fácil de entender.  
+- Sistema com alertas visuais e notificações simples no celular.  
+- Acesso rápido ao status das caldeiras e consumo.  
+- Histórico de falhas que o ajude a identificar padrões de problemas.  
 
-**Frase que o representa:**  
-> “Quero saber quando algo dá problema antes que o morador perceba que ficou sem água quente.”
+**Desejos:**  
+- Ter mais autonomia para agir antes que ocorram reclamações.  
+- Evitar emergências e retrabalhos.  
+- Ser reconhecido pelo bom desempenho e cuidado preventivo.  
+
+### Cenários de interação:
+---
+Juveal acessa o sistema principalmente pelo celular enquanto faz suas rondas diárias. Recebe notificações instantâneas sobre falhas e consulta o histórico de consumo para reportar ao síndico.  
+
+
+###  Nível de letramento digital:
+Baixo a médio – sabe usar smartphone e aplicativos simples, mas tem dificuldade com sistemas complexos.  
+
+### Citação direta:
+> “Quero saber quando algo dá problema antes que o morador venha reclamar que ficou sem água quente.”  
+
+
 
 ---
 
 &emsp; Observa-se, nas figuras x e x, a representação de personas com diferentes papéis e responsabilidades dentro do condomínio. Enquanto o **síndico** tem uma visão mais estratégica e busca dados para tomada de decisão e transparência com os condôminos, o **zelador** atua de forma mais operacional, precisando de ferramentas práticas que o auxiliem na manutenção preventiva.  
 &emsp; Dessa forma, a criação dessas personas permite que a equipe visualize de maneira mais próxima e empática as dores, necessidades e expectativas dos principais usuários, favorecendo o desenvolvimento de uma solução mais assertiva e alinhada à realidade do parceiro **Comgás** e dos condomínios atendidos.
+
+---
+
 
 
 
