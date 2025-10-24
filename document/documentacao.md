@@ -642,6 +642,11 @@ _Escreva, de forma resumida, sobre os principais resultados do seu projeto e fa�
 
 ## <a name="c5"></a>5. Referências
 
+[1] COMPANHIA DE GÁS DE SÃO PAULO – COMGÁS. Perfil corporativo. Disponível em: https://ri.comgas.com.br/a-companhia/perfil-corporativo/
+. Acesso em: 24 out. 2025.
+
+[2] COMPANHIA DE GÁS DE SÃO PAULO – COMGÁS. Nosso negócio. Disponível em: https://ri.comgas.com.br/a-companhia/nosso-negocio/
+. Acesso em: 24 out. 2025.
 
 AGÊNCIA NACIONAL DO PETRÓLEO, GÁS NATURAL E BIOCOMBUSTÍVEIS (ANP). Agenda Regulatória 2025: Novo Mercado de Gás. Brasília: ANP, 2025.
 Disponível em: https://www.gov.br/anp/pt-br/acesso-a-informacao/acoes-e-programas/agenda-regulatoria. Acesso em: 22 out. 2025.
