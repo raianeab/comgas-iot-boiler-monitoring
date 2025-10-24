@@ -208,14 +208,73 @@ A **eletrificação** e a expansão de **renováveis** (solar/eólica + armazena
 ### 3.1.3. Descrição da Solução a ser Desenvolvida 
 
 #### 3.1.3.1 Qual é o problema a ser resolvido
+O problema principal é a falta de monitoramento eficiente das caldeiras de vapor a gás em edificações residenciais e comerciais, resultando em:
+- Ausência de visibilidade em tempo real do desempenho das caldeiras
+- Dificuldade na identificação precoce de falhas operacionais
+- Ineficiência no controle do consumo de gás
+- Dificuldade na tomada de decisões preventivas
+- Perda de eficiência energética
 
 #### 3.1.3.2 Qual a solução proposta (visão de negócios)
+A solução "Thermo Flow" é uma plataforma IoT que oferece:
+- Monitoramento em tempo real de caldeiras a gás
+- Cálculo automático de energia térmica fornecida
+- Estimativa precisa do consumo de gás
+- Visualizações personalizadas por perfil de usuário
+- Sistema de alertas para condições anormais
 
 #### 3.1.3.3 Como a solução proposta deverá ser utilizada
+1. **Coleta de Dados**: Sensores instalados nas caldeiras capturam dados de temperatura e vazão
+2. **Processamento**: Microcontrolador ESP32 processa os dados localmente
+3. **Transmissão**: Dados são enviados para a nuvem via Wi-Fi/LoRa
+4. **Visualização**: Painéis web mostram informações para diferentes perfis:
+   - Síndicos: Acompanhamento de consumo e custos
+   - Zeladores: Monitoramento operacional
+   - Técnicos: Dados detalhados para manutenção
+5. **Alertas**: Notificações em tempo real para condições críticas
 
 #### 3.1.3.4 Quais os benefícios trazidos pela solução proposta
+- Redução de até 10% no consumo de gás
+- Diminuição de 30% nos custos com manutenção corretiva
+- Maior eficiência energética das caldeiras
+- Prevenção de falhas através de monitoramento contínuo
+- Transparência no consumo de energia
+- Melhor experiência do usuário com interface intuitiva
+- Redução das emissões de CO₂
 
 #### 3.1.3.5 Qual será o critério de sucesso e qual medida será utilizada para o avaliar
+**Critérios de Sucesso**:
+1. **Precisão**:
+   - Taxa de erro < 2% nas medições
+   - Cálculo preciso da energia térmica
+
+2. **Desempenho**:
+   - Atualização em tempo real (até 5s de atraso)
+   - Notificação de alertas em até 1 minuto
+
+3. **Eficiência**:
+   - Redução de 10% no consumo de gás
+   - Diminuição de 30% nos custos de manutenção
+
+4. **Disponibilidade**:
+   - Uptime de 99,9% da plataforma
+   - Tempo de resposta a falhas < 1 hora
+
+5. **Satisfação do Usuário**:
+   - Índice de satisfação > 90%
+   - Redução de 50% nas chamadas de suporte
+
+6. **Sustentabilidade**:
+   - Redução de 15% nas emissões de CO₂
+   - Aumento de 20% na eficiência energética
+
+**Métricas de Avaliação**:
+- Análise mensal de consumo
+- Relatórios de desempenho
+- Pesquisas de satisfação
+- MTBF (Tempo Médio Entre Falhas)
+- MTTR (Tempo Médio para Reparo)
+- Número de alertas e falsos positivos
 	
 ### 3.1.4. Value Proposition Canvas	
 O Canvas Proposta de Valor é uma metodologia que organiza, de forma visual, as tarefas, dores e ganhos do cliente, diretamente relacionados aos produtos/serviços, analgésicos e criadores de ganhos da solução, ajudando a manter foco e alinhamento estratégico no desenvolvimento do produto (SOMOS TERRA, 2025).
