@@ -6,36 +6,38 @@
 
 <br>
 
-# Nome do projeto
+# ThermoFlow
 
-## Nome do grupo
+## ComIoT
 
 ## 👨‍🎓 Integrantes: 
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 1</a>
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 2</a>
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 3</a> 
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 4</a> 
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 5</a>
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 6</a> 
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 7</a>
+- <a href="https://www.linkedin.com/in/leunam/">Leunam Sousa de Jesus</a>
+- <a href="https://www.linkedin.com/in/pietro-alkmin/">Pietro Augusto Mota Alkmin</a>
+- <a href="https://www.linkedin.com/in/raianearaujobrandao/">Raiane Araujo Brandão</a> 
+- <a href="https://www.linkedin.com/in/nathaliafigueredo/">Nathalia Pires de Figueredo</a>
+- <a href="https://www.linkedin.com/in/sara-sbardelotto/">Sara Sbardelotto </a>
+
+- <a href="https://www.linkedin.com/in/vitor-ribeiro-ms/">Vitor Ribeiro de Mattos Silva</a> 
+- <a href="www.linkedin.com/in/joãocardosodias">João Cardoso Dias</a>
 
 ## 👩‍🏫 Professores:
 ### Orientador(a) 
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 1</a>
+- <a href="https://www.linkedin.com/in/juliastateri/">Julia Stateri</a>
 ### Instrutores
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 2</a>
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 3</a> 
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 4</a> 
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 5</a>
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 6</a> 
-- <a href="https://www.linkedin.com/in/victorbarq/">Nome do integrante 7</a>
+- <a href="https://www.linkedin.com/in/cristiano-benites-ph-d-687647a8/">Cristiano Benites</a>
+- <a href="https://www.linkedin.com/in/gui-cestari/">Guilherme Cestari</a> 
+- <a href="https://www.linkedin.com/in/geraldo-magela-severino-vasconcelos-22b1b220/">Geraldo Magela Severino Vasconcelos</a> 
+- <a href="https://www.linkedin.com/in/marcelo-gon%C3%A7alves-phd-a550652/">Marcelo Gonçalves</a>
+- <a href="https://www.linkedin.com/in/pedroteberga/">Pedro Teberga</a> 
+
 
 ## 📜 Descrição
 
-Descreva seu projeto (até 600 palavras)
+O projeto desenvolvido em parceria com a Comgás tem como objetivo aprimorar o monitoramento e a análise de caldeiras a gás utilizadas em ambientes residenciais e comerciais. A empresa, maior distribuidora de gás natural do Brasil, enfrenta desafios em seu sistema atual de telemetria, que não permite o acompanhamento em tempo real nem a prevenção eficiente de falhas operacionais, comprometendo a eficiência energética e elevando custos.
 
-Inclua um link para o vídeo de demonstração do funcionamento de seu projeto (sprint 5)
+Para solucionar essas limitações, o projeto propõe o desenvolvimento de uma plataforma inteligente baseada em IoT, capaz de coletar, centralizar e analisar dados de desempenho das caldeiras. A solução visa otimizar o consumo de gás, reduzir custos operacionais e aumentar a eficiência dos sistemas de aquecimento, além de oferecer dashboards interativos para apoiar a tomada de decisões por gestores e técnicos.
 
+Vídeo de demonstração:
 
 ## 📁 Estrutura de pastas
 
@@ -58,16 +60,40 @@ Posicione aqui um link para o Manual de Instruções. (Link do Template: https:/
 
 ## 🗃 Histórico de lançamentos
 
-* 0.5.0 - XX/XX/2023
+* 0.5.0 - XX/XX/2025
     * 
-* 0.4.0 - XX/XX/2023
+* 0.4.0 - XX/XX/2025
     * 
-* 0.3.0 - XX/XX/2023
+* 0.3.0 - XX/XX/2025
     * 
-* 0.2.0 - XX/XX/2023
+* 0.2.0 - XX/XX/2025
     * 
-* 0.1.0 - XX/XX/2023
-    *
+* 0.1.0 - 24/10/2025
+    - Entendimento de negócio;
+    - Prova de Conceito;
 
 ## 📋 Licença/License
+<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" 
+     src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1">
+<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" 
+     src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1">
+
+<p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/">
+  <a property="dct:title" rel="cc:attributionURL" href="https://github.dev/Intelihub/Template_M3">ThermoFlow</a> 
+  by Inteli — desenvolvido por 
+  <span property="cc:attributionName">
+    <a href="https://www.linkedin.com/in/leunam/">Leunam Sousa de Jesus</a>,
+    <a href="https://www.linkedin.com/in/pietro-alkmin/">Pietro Augusto Mota Alkmin</a>,
+    <a href="https://www.linkedin.com/in/raianearaujobrandao/">Raiane Araujo Brandão</a>,
+    <a href="https://www.linkedin.com/in/nathaliafigueredo/">Nathalia Pires de Figueredo</a>,
+    <a href="https://www.linkedin.com/in/sara-sbardelotto/">Sara Sbardelotto</a>,
+    <a href="https://www.linkedin.com/in/vitor-ribeiro-ms/">Vitor Ribeiro de Mattos Silva</a> e
+    <a href="https://www.linkedin.com/in/joãocardosodias">João Cardoso Dias</a>
+  </span>
+  — está licenciado sob 
+  <a href="http://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" 
+     target="_blank" rel="license noopener noreferrer" style="display:inline-block;">
+     CC Attribution 4.0 International
+  </a>.
+</p>
 
