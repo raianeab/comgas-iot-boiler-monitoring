@@ -699,4 +699,6 @@ Disponível em: https://www.gov.br/mme/pt-br/assuntos/noticias/gas-para-todos-va
 PORTAL DA EPE. Balanço Energético Nacional 2025. Brasília: EPE, 2025.
 Disponível em: https://www.epe.gov.br/pt/publicacoes-dados-abertos/publicacoes/balanco-energetico-nacional-2025. Acesso em: 22 out. 2025.
 
+SOMOS TERA. Canvas de proposta de valor: o que é e como usar no seu produto. Disponível em: https://blog.somostera.com/product-management/canvas-de-proposta-de-valor
+. Acesso em: 20 out. 2025.
 
