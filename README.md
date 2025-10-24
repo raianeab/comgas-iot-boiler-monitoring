@@ -73,4 +73,27 @@ Posicione aqui um link para o Manual de Instruções. (Link do Template: https:/
     - Prova de Conceito;
 
 ## 📋 Licença/License
+<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" 
+     src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1">
+<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" 
+     src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1">
+
+<p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/">
+  <a property="dct:title" rel="cc:attributionURL" href="https://github.dev/Intelihub/Template_M3">ThermoFlow</a> 
+  by Inteli — desenvolvido por 
+  <span property="cc:attributionName">
+    <a href="https://www.linkedin.com/in/leunam/">Leunam Sousa de Jesus</a>,
+    <a href="https://www.linkedin.com/in/pietro-alkmin/">Pietro Augusto Mota Alkmin</a>,
+    <a href="https://www.linkedin.com/in/raianearaujobrandao/">Raiane Araujo Brandão</a>,
+    <a href="https://www.linkedin.com/in/nathaliafigueredo/">Nathalia Pires de Figueredo</a>,
+    <a href="https://www.linkedin.com/in/sara-sbardelotto/">Sara Sbardelotto</a>,
+    <a href="https://www.linkedin.com/in/vitor-ribeiro-ms/">Vitor Ribeiro de Mattos Silva</a> e
+    <a href="https://www.linkedin.com/in/joãocardosodias">João Cardoso Dias</a>
+  </span>
+  — está licenciado sob 
+  <a href="http://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" 
+     target="_blank" rel="license noopener noreferrer" style="display:inline-block;">
+     CC Attribution 4.0 International
+  </a>.
+</p>
 
