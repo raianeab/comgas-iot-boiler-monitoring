@@ -1,12 +1,19 @@
 # Documentação IoTDoc - Módulo 4 - Inteli
 
-**_Os trechos em itálico servem apenas como guia para o preenchimento da seção. Por esse motivo, não devem fazer parte da documentação final_**
+<img src="../assets/inteli.png">
 
-## Nome do Grupo
+## Thermo FLow
+
 
 #### Nomes dos integrantes do grupo
+- <a href="https://www.linkedin.com/in/leunam/">Leunam Sousa de Jesus</a>
+- <a href="https://www.linkedin.com/in/pietro-alkmin/">Pietro Augusto Mota Alkmin</a>
+- <a href="https://www.linkedin.com/in/raianearaujobrandao/">Raiane Araujo Brandão</a> 
+- <a href="https://www.linkedin.com/in/nathaliafigueredo/">Nathalia Pires de Figueredo</a>
+- <a href="https://www.linkedin.com/in/sara-sbardelotto/">Sara Sbardelotto </a>
 
-<img src="../assets/inteli.png">
+- <a href="https://www.linkedin.com/in/vitor-ribeiro-ms/">Vitor Ribeiro de Mattos Silva</a> 
+- <a href="www.linkedin.com/in/joãocardosodias">João Cardoso Dias</a>
 
 ## Sumário
 
@@ -23,7 +30,7 @@
 <br>
 
 
-# <a name="c1"></a>1. Introdução (sprint 1)
+# <a name="c1"></a>1. Introdução 
 
 
 A Companhia de Gás de São Paulo (Comgás) é uma das principais empresas brasileiras de energia e a maior distribuidora de gás natural do país, segundo a Associação Brasileira das Empresas Distribuidoras de Gás Canalizado (Abegás). A empresa atende mais de 2,5 milhões de consumidores nos segmentos residencial, comercial, industrial, automotivo (gás natural veicular - GNV), de cogeração e termogeração, garantindo fornecimento seguro e contínuo de gás canalizado [1].
@@ -107,9 +114,9 @@ _Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvi
 ## 3.1. Domínio de Fundamentos de Negócio
 
 
-### 3.1.1. Contexto da Indústria (sprint 1)
+### 3.1.1. Contexto da Indústria
 
-#### Concorrência
+#### Concorrência:
 
 A Comgás é a maior distribuidora de gás natural canalizado do Brasil, operando sob concessão que abrange cerca de 180 municípios no estado de São Paulo, com uma rede de mais de 17 mil km de gasodutos e aproximadamente 2,6 milhões de clientes (ARSESP, 2025; Comgás, 2024). Inserida nesse território, a empresa detém cerca de 95% do *market share* nos segmentos residencial e comercial, funcionando como um monopólio natural regulado (ARSESP, 2025).
 
@@ -121,7 +128,7 @@ Importante destacar que, paralelamente a esse cenário, a energia elétrica, esp
 
 Essa pressão é ampliada pelo custo do gás natural no Brasil, que é em média R$ 43 por milhão de BTUs superior ao custo vigente nos Estados Unidos, estimulando a busca por opções energéticas mais econômicas e sustentáveis (G1, 2025). Por isso, a Comgás precisa intensificar seus esforços de inovação, eficiência operacional e diversificação da matriz energética, investindo também em gases renováveis para manter sua relevância no mercado (Eixos, 2025; MME, 2025).
 
-#### Modelo de Negócio
+#### Modelo de Negócio:
 
 O modelo de negócio da Comgás assenta-se na operação de uma vasta rede de distribuição, com fornecimento médio diário em torno de 11,6 milhões m³ de gás natural (Relatório Comgás, 2024). A diversificação do portfólio de fornecedores, agora composto por empresas independentes e importadores além da Petrobras, resulta da abertura e regulação do Novo Mercado de Gás (ANP, 2025).
 
@@ -129,7 +136,7 @@ Financeiramente, a empresa demonstrou saúde robusta ao reportar, em 2024, lucro
 
 Adicionalmente, a previsão regulatória indica que a totalidade da rede urbana será equipada com medidores inteligentes até 2026, o que deverá resultar em ganhos importantes de eficiência e qualidade no serviço prestado (ARSESP, 2025).
 
-#### Tendências
+#### Tendências:
 
 O setor brasileiro de distribuição de gás natural encontra-se em plena expansão e modernização, orientado pelas políticas públicas do Plano Nacional Integrado das Infraestruturas de Gás Natural e Biometano e pelo programa Gás para Todos (EPE, 2025; MME, 2025). Em agosto de 2025, a produção nacional alcançou 188,9 milhões de m³/dia, crescendo 18,2% em relação ao ano anterior, com o pré-sal respondendo por 78% dessa produção (ANP, 2025).
 
@@ -139,9 +146,9 @@ Considerando esse contexto de mercado dinâmico, é fundamental examinar as pres
 
 
 <div style="text-align: center;">
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura x</p>
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - 5 Forças de Porter</p>
   <img src="../assets/5-forcas-porter.png" alt="Descrição da imagem" />
-  <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: grupo x</em></p>
+  <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
 
@@ -165,7 +172,7 @@ Consumidores residenciais, comerciais e industriais têm baixo poder de barganha
 
 O suprimento de gás é concentrado em poucos grandes players — principalmente Petrobras, Shell e importadores independentes — que detêm mais de 85% do fornecimento nacional (ANP, 2025). Essa concentração dá a eles alto poder de negociação, influenciando preços, contratos e os custos operacionais da Comgás.
 
-#### Conclusão
+#### Conclusão:
 
 A indústria de distribuição de gás natural no Brasil, liderada regionalmente pela Comgás em São Paulo, demonstra um equilíbrio entre uma estrutura de monopólio natural e as pressões competitivas trazidas pelo aumento da competição no mercado e pelas fontes energéticas substitutas.
 
@@ -174,11 +181,11 @@ O domínio da Comgás, suportado por barreiras expressivas, precisão regulatór
 Deste modo, a capacidade da Comgás de se adaptar às forças competitivas, gerar eficiência e investir em tecnologia será essencial para sua sustentabilidade e liderança futura, oferecendo segurança energética e contribuindo para a competitividade industrial do país.
 
 
-### 3.1.2. Análise SWOT (sprint 1)	
+### 3.1.2. Análise SWOT 	
 
 _A entrega deve ser realizada no formato de quadrante (template), semelhante ao template disponibilizado. Em forças e fraquezas considerar aspectos internos e em oportunidades e ameaças, aspectos externos. Essa análise deve ser feita com relação ao parceiro, por exemplo a Rede Gazeta._   
 
-### 3.1.3. Descrição da Solução a ser Desenvolvida (sprint 1)	
+### 3.1.3. Descrição da Solução a ser Desenvolvida 
 
 #### 3.1.3.1 Qual é o problema a ser resolvido
 
@@ -190,7 +197,7 @@ _A entrega deve ser realizada no formato de quadrante (template), semelhante ao 
 
 #### 3.1.3.5 Qual será o critério de sucesso e qual medida será utilizada para o avaliar
 	
-### 3.1.4. Value Proposition Canvas (sprint 1)	
+### 3.1.4. Value Proposition Canvas	
 O Canvas Proposta de Valor é uma metodologia que organiza, de forma visual, as tarefas, dores e ganhos do cliente, diretamente relacionados aos produtos/serviços, analgésicos e criadores de ganhos da solução, ajudando a manter foco e alinhamento estratégico no desenvolvimento do produto (SOMOS TERRA, 2025).
 
 No contexto da Comgás, essa metodologia conecta necessidades operacionais de monitoramento de caldeiras a entregas concretas do projeto IoT, garantindo o alinhamento dos sensores do dispositivo, com o cálculo de energia térmica, o compartilhamento em nuvem e a visualização de alertas. Na imagem abaixo são apresentadas tais conexões entre a proposta de valor desenvolvida e o segmento do cliente.
@@ -199,7 +206,7 @@ No contexto da Comgás, essa metodologia conecta necessidades operacionais de mo
 
 *FIGURA X - Canvas Proposta de Valor*  
 ![Canvas Proposta de Valor](../assets/canvas-proposta-valor.png)  
-<sub>Fonte: autoria própria, 2025</sub>
+<sub>Fonte: autoria própria (grupo: ComIoT), 2025</sub>
 </div>
 
 O canvas acima evidencia a relação solução–cliente em que a tarefa de monitorar é atendida por um dispositivo IoT que envia leituras à nuvem, as dores de telemetria e confiabilidade são mitigadas por salvamento local e alertas contínuos, e os ganhos de análise em tempo real, eficiência e economia são impulsionados por KPIs e insights comparativos. Esse modelo reforça que a proposta IoT para a Comgás transforma dados consistentes em ações preventivas, reduzindo custos e elevando a confiabilidade operacional das caldeiras em ambiente real.
@@ -225,7 +232,7 @@ Além disso, a Política de Privacidade não se aplica a quaisquer aplicativos, 
 Caso você nos envie Dados Pessoais referentes a outras pessoas físicas, você declara ter a competência para fazê-lo e declara ter obtido o consentimento necessário para autorizar o uso de tais informações nos termos desta Política de Privacidade.
 
 
-Definições
+#### _*Definições*_
 
 Para os fins desta Política de Privacidade:
 
@@ -251,32 +258,23 @@ A COMPANHIA DE GAS DE SAO PAULO COMGAS, pessoa jurídica de direito privado, com
 
 Quando você visita a Loja, ela pode armazenar ou recuperar informações em seu navegador, seja na forma de cookies e de outras tecnologias semelhantes. Essas informações podem ser sobre você, suas preferências ou seu dispositivo e são usadas principalmente para que a Loja funcione como você espera. As informações geralmente não o identificam diretamente, mas podem oferecer uma experiência na internet mais personalizada.
 
-De acordo com esta Política de Privacidade, nós e nossos prestadores de serviços terceirizados podemos coletar seus Dados Pessoais de diversas formas, incluindo, entre outros:
+De acordo com esta Política de Privacidade, nós e nossos prestadores de serviços terceirizados podemos coletar seus Dados Pessoais de diversas formas, abaixo estarão descritas os principais meios de coleta.
 
-Por meio do navegador ou do dispositivo: Algumas informações são coletadas pela maior parte dos navegadores ou automaticamente por meio de dispositivos de acesso à internet, como o tipo de computador, resolução da tela, nome e versão do sistema operacional, modelo e fabricante do dispositivo, idioma, tipo e versão do navegador de Internet que está utilizando. Podemos utilizar essas informações para assegurar que a Loja funcione adequadamente.
-Uso de cookies: Os cookies permitem a coleta de informações tais como o tipo de navegador, o tempo dispendido na Loja, as páginas visitadas, as preferências de idioma, e outros dados de tráfego anônimos. Nós e nossos prestadores de serviços podemos utilizar essas informações para, dentre outros, personalizar sua experiência ao utilizar a Loja, assim como para direcionar publicidade para você, de acordo com os seus interesses. Também coletamos informações estatísticas sobre o uso da Loja para aprimoramento contínuo do nosso design e funcionalidade.
-        - Caso não deseje que suas informações sejam coletadas por meio de cookies, você pode configurar os cookies no menu "opções" ou "preferências" do seu browser. Nos links abaixo você encontra mais detalhes sobre como ajustar as preferências de cookies dos navegadores de internet mais populares:
-                - Google Chrome
-                - Mozilla Firefox
-                - Safari
-                - Internet Explorer
-                - Microsoft Edge
-                - Opera
-        - Caso deseje saber um pouco mais sobre os cookies de publicidade e remarketing, que servem para direcionarmos publicidade em função dos interesses de cada usuário e do número de visitas que realizou em nosso site e suas buscas na internet, acesse:
-                - Facebook
-                - Google
-                - Bing
-Uso de pixel tags e outras tecnologias similares: Pixel tags (também conhecidos como Web beacons e GIFs invisíveis) podem ser utilizados para rastrear ações de usuários da Loja (incluindo destinatários de e-mails), medir o sucesso das nossas campanhas de marketing e coletar dados estatísticos sobre o uso da Loja e taxas de resposta. Em caso de ter ativa a personalização de anúncios em ferramentas como Facebook, Google ou Bing, a informação pode ser usada para mostrar anúncios em seus serviços.No caso de você não desejar ser rastreado pode pedir para cada um dos serviços:
-        - Facebook
-        - Google
-        - Bing
+Primeiramente, por meio do navegador ou do dispositivo.Algumas informações são coletadas pela maior parte dos navegadores ou automaticamente por meio de dispositivos de acesso à internet, como o tipo de computador, resolução da tela, nome e versão do sistema operacional, modelo e fabricante do dispositivo, idioma, tipo e versão do navegador de Internet que está utilizando. Podemos utilizar essas informações para assegurar que a Loja funcione adequadamente.
+
+Outra forma seria o uso de cookies. Os cookies permitem a coleta de informações tais como o tipo de navegador, o tempo dispendido na Loja, as páginas visitadas, as preferências de idioma, e outros dados de tráfego anônimos. Nós e nossos prestadores de serviços podemos utilizar essas informações para, dentre outros, personalizar sua experiência ao utilizar a Loja, assim como para direcionar publicidade para você, de acordo com os seus interesses. Também coletamos informações estatísticas sobre o uso da Loja para aprimoramento contínuo do nosso design e funcionalidade.
+
+Caso não deseje que suas informações sejam coletadas por meio de cookies, você pode configurar os cookies no menu "opções" ou "preferências" do seu browser. Nos links abaixo você encontra mais detalhes sobre como ajustar as preferências de cookies dos navegadores de internet mais populares: Google Chrome, Mozilla Firefox, Safari, Internet Explorer, Microsoft Edge e Opera.
+
+Caso deseje saber um pouco mais sobre os cookies de publicidade e remarketing, que servem para direcionarmos publicidade em função dos interesses de cada usuário e do número de visitas que realizou em nosso site e suas buscas na internet, acesse: Facebook, Google e Bing.
+
+Temos também o uso de pixel tags e outras tecnologias similares. Pixel tags (também conhecidos como Web beacons e GIFs invisíveis) podem ser utilizados para rastrear ações de usuários da Loja (incluindo destinatários de e-mails), medir o sucesso das nossas campanhas de marketing e coletar dados estatísticos sobre o uso da Loja e taxas de resposta. Em caso de ter ativa a personalização de anúncios em ferramentas como Facebook, Google ou Bing, a informação pode ser usada para mostrar anúncios em seus serviços.No caso de você não desejar ser rastreado pode pedir para cada um dos serviços: Facebook, Google e Bing.
 
 Podemos contratar empresas de publicidade comportamental, para obter relatórios sobre os anúncios da Loja em toda a internet. Para isso, essas empresas utilizam cookies, pixel tags e outras tecnologias para coletar informações sobre a sua utilização, ou sobre a utilização de outros usuários, da nossa Loja e de site de terceiros. Nós não somos responsáveis por pixel tags, cookies e outras tecnologias similares utilizadas por terceiros. Você pode configurar suas preferências no menu do seu browser. Esteja ciente de que se você mudar de computador ou navegador, ou usar vários computadores ou navegadores, você precisará repetir este processo para cada computador e cada navegador.
 
 O público em geral poderá navegar na Loja sem necessidade de qualquer cadastro e envio de Dados Pessoais. No entanto, algumas das funcionalidades da Loja poderão depender de cadastro e envio de Dados Pessoais como concluir a compra/contratação do serviço e/ou a viabilizar a entrega do produto/prestação do serviço por nós.
 
 No contato a Loja, nós podemos coletar:
-
 - Dados de contato: Nome, sobrenome, número de telefone, cidade, Estado e endereço de e-mail;
 - Informações que você envia via formulário;
 - Dados de localização, preferências, dados de navegação na Loja, dados anônimos ou agregados, e outras informações que possam ser coletadas.
@@ -284,21 +282,15 @@ No contato a Loja, nós podemos coletar:
 
 #### 3.1.6.4 Onde os dados são coletados 
 
-Dados coletados
-
 O público em geral poderá navegar na Loja sem necessidade de qualquer cadastro e envio de Dados Pessoais. No entanto, algumas das funcionalidades da Loja poderão depender de cadastro e envio de Dados Pessoais como concluir a compra/contratação do serviço e/ou a viabilizar a entrega do produto/prestação do serviço por nós.
 
-No contato a Loja, nós podemos coletar:
+No contato a Loja, nós podemos coletar dados de contato como: Nome, sobrenome, número de telefone, cidade, Estado e endereço de e-mail. Além de Informações que você envia via formulário: dúvidas, reclamações, sugestões, críticas, elogios etc.
 
-Dados de contato. Nome, sobrenome, número de telefone, cidade, Estado e endereço de e-mail; e
-Informações que você envia. Informações que você envia via formulário (dúvidas, reclamações, sugestões, críticas, elogios etc.).
+Na navegação geral na Loja, nós poderemos coletar dados de localização de dados de geolocalização quando você acessa a Loja, bem como preferências, ou seja, informações sobre suas preferências e interesses em relação aos produtos/serviços (quando você nos diz o que eles são ou quando os deduzimos do que sabemos sobre você).
 
-Na navegação geral na Loja, nós poderemos coletar:
+Dados de navegação na Loja, como informações sobre suas visitas e atividades na Loja, incluindo o conteúdo (e quaisquer anúncios) com os quais você visualiza e interage, informações sobre o navegador e o dispositivo que você está usando, seu endereço IP, sua localização, o endereço do site a partir do qual você chegou. Algumas dessas informações são coletadas usando nossas Ferramentas de Coleta Automática de Dados, que incluem cookies, web beacons e links da web incorporados. Para saber mais, leia como nós usamos Ferramentas de Coleta Automática de Dados no item 7 abaixo.
 
-Dados de localização. Dados de geolocalização quando você acessa a Loja;
-Preferências. Informações sobre suas preferências e interesses em relação aos produtos/serviços (quando você nos diz o que eles são ou quando os deduzimos do que sabemos sobre você);
-Dados de navegação na Loja. Informações sobre suas visitas e atividades na Loja, incluindo o conteúdo (e quaisquer anúncios) com os quais você visualiza e interage, informações sobre o navegador e o dispositivo que você está usando, seu endereço IP, sua localização, o endereço do site a partir do qual você chegou. Algumas dessas informações são coletadas usando nossas Ferramentas de Coleta Automática de Dados, que incluem cookies, web beacons e links da web incorporados. Para saber mais, leia como nós usamos Ferramentas de Coleta Automática de Dados no item 7 abaixo;
-Dados anônimos ou agregados. Respostas anônimas para pesquisas ou informações anônimas e agregadas sobre como a Loja é usufruída. Durante nossas operações, em certos casos, aplicamos um processo de desidentificação ou pseudonimização aos seus dados para que seja razoavelmente improvável que você identifique você através do uso desses dados com a tecnologia disponível; e
+Dados de respostas anônimas para pesquisas ou informações anônimas e agregadas sobre como a Loja é usufruída. Durante nossas operações, em certos casos, aplicamos um processo de desidentificação ou pseudonimização aos seus dados para que seja razoavelmente improvável que você identifique você através do uso desses dados com a tecnologia disponível; e
 Outras informações que podemos coletar. Outras informações que não revelem especificamente a sua identidade ou que não são diretamente relacionadas a um indivíduo, tais como informações sobre navegador e dispositivo; dados de uso da Loja; e informações coletadas por meio de cookies, pixel tags e outras tecnologias.
 
 Ao menos que você informe em algum formulário livre preenchido por você, nós não coletamos Dados Pessoais Sensíveis.
@@ -306,16 +298,13 @@ Ao menos que você informe em algum formulário livre preenchido por você, nós
 
 #### 3.1.6.5 Para quais finalidades os dados serão utilizadas
 
-Uso de Dados Pessoais
-
 Coletamos e usamos Dados Pessoais para gerenciar seu relacionamento conosco e melhor atendê-lo quando você estiver adquirindo produtos e/ou serviços na Loja, personalizando e melhorando sua experiência. Exemplos de como usamos os dados incluem:
-
-Viabilizar que você adquira produtos e/ou serviços na Loja;
-Para confirmar ou corrigir as informações que temos sobre você;
-Para enviar informações que acreditamos ser do seu interesse;
-Para personalizar sua experiência de uso da Loja;
-Para personalizar o envio de publicidades para você, baseada em seu interesse em nossa Loja; e
-Para entrarmos em contato por um número de telefone e/ou endereço de e-mail fornecido. Podemos entrar em contato com você pessoalmente, por mensagem de voz, através de equipamentos de discagem automática, por mensagens de texto (SMS), por e-mail, ou por qualquer outro meio de comunicação que seu dispositivo seja capaz de receber, nos termos da lei e para fins comerciais razoáveis.
+- Viabilizar que você adquira produtos e/ou serviços na Loja;
+- Para confirmar ou corrigir as informações que temos sobre você;
+- Para enviar informações que acreditamos ser do seu interesse;
+- Para personalizar sua experiência de uso da Loja;
+- Para personalizar o envio de publicidades para você, baseada em seu interesse em nossa Loja;
+- Para entrarmos em contato por um número de telefone e/ou endereço de e-mail fornecido. Podemos entrar em contato com você pessoalmente, por mensagem de voz, através de equipamentos de discagem automática, por mensagens de texto (SMS), por e-mail, ou por qualquer outro meio de comunicação que seu dispositivo seja capaz de receber, nos termos da lei e para fins comerciais razoáveis.
 
 Além disso, os Dados Pessoais fornecidos também podem ser utilizados na forma que julgarmos necessária ou adequada: (a) nos termos das Leis de Proteção de Dados; (b) para atender exigências de processo judicial; (c) para cumprir decisão judicial, decisão regulatória ou decisão de autoridades competentes, incluindo autoridades fora do país de residência; (d) para proteger nossas operações; (e) para proteger direitos, privacidade, segurança nossos, seus ou de terceiros; (f) para detectar e prevenir fraude; (g) permitir-nos usar as ações disponíveis ou limitar danos que venhamos a sofrer; (h) de outros modos permitidos por lei.
 
@@ -348,16 +337,12 @@ Com a(s) empresa(s) parceira(s) que você selecionar ou optar em enviar os seus 
 Com terceiros, com o objetivo de nos ajudar a gerenciar a Loja; e
 Com terceiros, caso ocorra qualquer reorganização, fusão, venda, joint venture, cessão, transmissão ou transferência de toda ou parte da nossa empresa, ativo ou capital (incluindo os relativos à falência ou processos semelhantes).
 
-Transferências internacionais de Dados
-
 Dados Pessoais e informações de outras naturezas coletadas por nós podem ser transferidos ou acessados por entidades pertencentes ao grupo corporativo das empresas parceiras em todo o mundo de acordo com esta Política de Privacidade.
 
 
 #### 3.1.6.10 Informações sobre medidas de segurança adotadas pela empresa
 
 Buscamos adotar as medidas técnicas e organizacionais previstas pelas Leis de Proteção de Dados adequadas para proteção dos Dados Pessoais na nossa organização. Infelizmente, nenhuma transmissão ou sistema de armazenamento de dados tem a garantia de serem 100% seguros. Caso tenha motivos para acreditar que sua interação conosco tenha deixado de ser segura (por exemplo, caso acredite que a segurança de qualquer uma de suas contas foi comprometida), favor nos notificar imediatamente.
-
-Links de hipertexto para outros sites e redes sociais
 
 A Loja poderá, de tempos a tempos, conter links de hipertexto que redirecionará você para sites das redes dos nossos parceiros, anunciantes, fornecedores etc. Se você clicar em um desses links para qualquer um desses sites, lembramos que cada site possui as suas próprias práticas de privacidade e que não somos responsáveis por essas políticas. Consulte as referidas políticas antes de enviar quaisquer Dados Pessoais para esses sites.
 
@@ -377,9 +362,6 @@ Você deverá ter em mente que, em certos casos (por exemplo, devido a requisito
 
 
 #### 3.1.6.13 Informações de contato do Data Protection Officer (DPO) ou encarregado de proteção de dados da organização
-
-
-Pessoa responsável do tratamento dos Dados Pessoais
 
 Caso pretenda exercer qualquer um dos direitos previstos nesta Política de Privacidade e/ou nas Leis de Proteção de Dados, ou resolver quaisquer dúvidas relacionadas ao Tratamento de seus Dados Pessoais, favor contatar-nos através do e-mail raiane.brandao@sou.inteli.edu.br.
 
@@ -429,17 +411,17 @@ Segue abaixo a tabela comos requisitos funcionais e as regras de negócio:
 | RF#  | Requisito Funcional | Regras de Negócio Relacionadas  |
 |------|----------------------|----------------------------------------------------------|
 | RF01 | O sistema deve realizar a leitura periódica dos sensores de temperatura (ida e retorno) e de vazão de água quente. | A leitura frequente (intervalo configurável) e precisa dos sensores é crucial para que o Síndico/Gestor possa confiar nos dados de operação em tempo real e para que o Engenheiro da Comgás realize análises de eficiência consistentes. |
-| RF02 | O microcontrolador (dispositivo) deve calcular a energia térmica instantânea (em kWh térmicos) a partir das medições. | O cálculo local e padronizado da energia térmica (kWh) fornece ao Engenheiro da Comgás um indicador direto da performance da caldeira, permitindo comparações justas entre equipamentos e a identificação rápida de desvios de eficiência, independentemente da qualidade do gás. |
-| RF03 | O sistema (plataforma nuvem) deve estimar o consumo de gás (em m³) com base na energia térmica calculada. | A estimativa do consumo de gás (m³) traduz a energia térmica (kWh) em uma unidade familiar, permitindo que o Síndico acompanhe e preveja os custos operacionais e que os Moradores entendam a base de cálculo do rateio de forma transparente. |
-| RF04 | O sistema deve garantir a identificação única e autenticação segura de cada dispositivo IoT na plataforma nuvem. | A identificação e autenticação seguras asseguram a todas as personas que os dados exibidos são confiáveis, pertencem ao equipamento correto e não foram adulterados, garantindo a integridade da informação para tomada de decisão. |
+| RF02 | O microcontrolador deve calcular a energia térmica instantânea, em kWh térmicos, a partir das medições. | O cálculo local e padronizado da energia térmica (kWh) fornece ao Engenheiro da Comgás um indicador direto da performance da caldeira, permitindo comparações justas entre equipamentos e a identificação rápida de desvios de eficiência, independentemente da qualidade do gás. |
+| RF03 | O sistema deve estimar o consumo de gás com base na energia térmica calculada. | A estimativa do consumo de gás traduz a energia térmica em uma unidade familiar, permitindo que o Síndico acompanhe e preveja os custos operacionais e que os Moradores entendam a base de cálculo do rateio de forma transparente. |
+| RF04 | O sistema deve garantir a identificação única e autenticação segura de cada dispositivo IoT. | A identificação e autenticação seguras asseguram a todas as personas que os dados exibidos são confiáveis, pertencem ao equipamento correto e não foram adulterados, garantindo a integridade da informação para tomada de decisão. |
 | RF05 | A plataforma nuvem deve armazenar os dados de telemetria recebidos, garantindo histórico e rastreabilidade. | O armazenamento histórico permite ao Engenheiro da Comgás analisar tendências de longo prazo e ao Síndico auditar consumos passados, justificar variações de custo e cumprir eventuais exigências de registro. |
-| RF06 | O sistema deve disponibilizar uma interface visual (painel web/app) exibindo dados, gráficos e histórico de consumo. | A interface visual traduz dados técnicos em informações acessíveis, permitindo que o Síndico/Gestor monitore a performance, o Zelador verifique a operação diária e o Morador consulte seu consumo, promovendo a gestão eficiente e a transparência. |
+| RF06 | O sistema deve disponibilizar uma interface visual exibindo dados, gráficos e histórico de consumo. | A interface visual traduz dados técnicos em informações acessíveis, permitindo que o Síndico/Gestor monitore a performance, o Zelador verifique a operação diária e o Morador consulte seu consumo, promovendo a gestão eficiente e a transparência. |
 | RF07 | O sistema deve indicar visualmente o estado operacional do dispositivo através do LED RGB. | O LED de status fornece um diagnóstico visual imediato para o Zelador ou Técnico no local, permitindo identificar rapidamente se o sistema opera normalmente (Verde), requer atenção (Amarelo) ou está em falha (Vermelho), agilizando a resposta a problemas. |
 | RF08 | O sistema deve fornecer alertas sonoros para indicar condições de Atenção ou Erro Crítico no dispositivo. | O alerta sonoro garante que o Zelador seja notificado imediatamente sobre condições que exigem atenção (Atenção/Erro), mesmo sem visualização direta do equipamento, possibilitando uma reação rápida a eventos críticos. |
 | RF09 | O sistema deve permitir que um usuário local silencie os alertas sonoros ativos através do Botão de Ação. | A função de silenciar o alarme permite que o Zelador/Técnico confirme o recebimento do alerta e investigue a causa sem o incômodo contínuo do som, melhorando a usabilidade e o foco durante a verificação ou manutenção. |
 | RF10 | O sistema deve implementar diferentes níveis de acesso à interface visual baseados em perfis de usuário. | Os níveis de acesso garantem que cada persona (Síndico, Zelador, Técnico) visualize apenas informações pertinentes à sua função e condomínio, protegendo dados sensíveis e a privacidade, ao mesmo tempo que oferece a transparência necessária a cada perfil. |
 | RF11 | O sistema deve permitir a exportação dos dados de consumo em formatos compatíveis com planilhas (CSV/Excel). | A exportação de dados oferece flexibilidade ao Síndico/Gestor e ao Engenheiro da Comgás para realizarem análises personalizadas, cruzarem informações com outros sistemas ou gerarem relatórios específicos para auditoria, planejamento ou apresentações. |
-| RF12 | A plataforma nuvem deve identificar e sinalizar condições anômalas com base em regras estatísticas básicas. | A sinalização automática de anomalias fornece insights proativos ao Síndico/Gestor e Engenheiro da Comgás, direcionando a atenção para possíveis problemas (baixa eficiência, consumo atípico) e habilitando ações preventivas antes que resultem em custos elevados. |
+| RF12 | A plataforma deve identificar e sinalizar condições anômalas com base em regras estatísticas básicas. | A sinalização automática de anomalias fornece insights proativos ao Síndico/Gestor e Engenheiro da Comgás, direcionando a atenção para possíveis problemas (baixa eficiência, consumo atípico) e habilitando ações preventivas antes que resultem em custos elevados. |
 
 
 ### 3.3.2. Requisitos Não Funcionais (sprint 2)	
@@ -501,7 +483,7 @@ A revisão deverá incluir comentários sobre cada ponto levantado, mostrando co
 
 _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo com o disposto nas subseções._
 
-### 3.4.1. Protótipo Inicial do Projeto usando o Simulador Wokwi (sprint 1)
+### 3.4.1. Protótipo Inicial do Projeto usando o Simulador Wokwi
 
 O desenvolvimento do protótipo de simulação ocorreu inteiramente na plataforma **Wokwi**, acessível através do link:  
 [https://wokwi.com/projects/445534909201200129](https://wokwi.com/projects/445534909201200129)
@@ -606,7 +588,7 @@ Esta **“Bancada Virtual”** demonstra efetivamente todos os conceitos e funci
   <br>
   <img src="../assets/prototipo-wokwi.png" alt="Protótipo Wokwi - Bancada Virtual">
   <br>
-  <sup>Fonte: Grupo X</sup>
+  <sup>Fonte: autoria própria (grupo: ComIoT), 2025</sup>
 </div>
 
 
@@ -659,6 +641,12 @@ Também inclua figuras da versão final do protótipo físico e dashboards, alé
 _Escreva, de forma resumida, sobre os principais resultados do seu projeto e faça recomendações formais ao seu parceiro de projeto em relação ao uso dessa solução. Você pode aproveitar este espaço para comentar sobre possíveis materiais extras._
 
 ## <a name="c5"></a>5. Referências
+
+[1] COMPANHIA DE GÁS DE SÃO PAULO – COMGÁS. Perfil corporativo. Disponível em: https://ri.comgas.com.br/a-companhia/perfil-corporativo/
+. Acesso em: 24 out. 2025.
+
+[2] COMPANHIA DE GÁS DE SÃO PAULO – COMGÁS. Nosso negócio. Disponível em: https://ri.comgas.com.br/a-companhia/nosso-negocio/
+. Acesso em: 24 out. 2025.
 
 AGÊNCIA NACIONAL DO PETRÓLEO, GÁS NATURAL E BIOCOMBUSTÍVEIS (ANP). Agenda Regulatória 2025: Novo Mercado de Gás. Brasília: ANP, 2025.
 Disponível em: https://www.gov.br/anp/pt-br/acesso-a-informacao/acoes-e-programas/agenda-regulatoria. Acesso em: 22 out. 2025.
