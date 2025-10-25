@@ -1,0 +1,25 @@
+import { Router } from 'express';
+import { authenticateToken } from '../middleware/authMiddleware';
+import { getData, getConfig, updateConfig, triggerOTA, getDevices } from '../controllers/deviceController';
+
+const router = Router();
+
+// Todas as rotas requerem autenticação
+router.use(authenticateToken);
+
+// GET /api/devices - Listar dispositivos
+router.get('/devices', getDevices);
+
+// GET /api/devices/data - Obter dados de telemetria
+router.get('/devices/data', getData);
+
+// GET /api/devices/:deviceId/config - Obter configuração do dispositivo
+router.get('/devices/:deviceId/config', getConfig);
+
+// PUT /api/devices/:deviceId/config - Atualizar configuração do dispositivo
+router.put('/devices/:deviceId/config', updateConfig);
+
+// POST /api/devices/:deviceId/ota - Iniciar atualização OTA
+router.post('/devices/:deviceId/ota', triggerOTA);
+
+export default router;

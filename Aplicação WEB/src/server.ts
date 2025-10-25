@@ -1,0 +1,46 @@
+import express, { Application } from 'express';
+import cors from 'cors';
+import dotenv from 'dotenv';
+import authRoutes from './routes/authRoutes';
+import apiRoutes from './routes/apiRoutes';
+import { startMqttClient } from './services/mqttService';
+
+// Carregar variáveis de ambiente
+dotenv.config();
+
+const app: Application = express();
+const PORT = process.env.PORT || 3000;
+
+// Middlewares globais
+app.use(cors());
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// Health check
+app.get('/', (req, res) => {
+  res.status(200).json({ 
+    status: 'ok',
+    message: 'API IoT Backend está funcionando',
+    timestamp: new Date().toISOString()
+  });
+});
+
+// Rotas
+app.use('/auth', authRoutes);
+app.use('/api', apiRoutes);
+
+// Tratamento de rotas não encontradas
+app.use((req, res) => {
+  res.status(404).json({ error: 'Rota não encontrada' });
+});
+
+// Iniciar cliente MQTT
+startMqttClient();
+
+// Iniciar servidor
+app.listen(PORT, () => {
+  console.log(`Servidor rodando na porta ${PORT}`);
+  console.log(`Ambiente: ${process.env.NODE_ENV || 'development'}`);
+});
+
+export default app;
