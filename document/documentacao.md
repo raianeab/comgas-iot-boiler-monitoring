@@ -1,6 +1,6 @@
 # Documentação IoTDoc - Módulo 4 - Inteli
 
-<img src="../assets/inteli.png">
+<img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/inteli_kumw99">
 
 ## Thermo FLow
 
@@ -8,7 +8,7 @@
 #### Nomes dos integrantes do grupo
 - <a href="www.linkedin.com/in/joãocardosodias">João Cardoso Dias</a>
 - <a href="https://www.linkedin.com/in/leunam/">Leunam Sousa de Jesus</a>
-- - <a href="https://www.linkedin.com/in/nathaliafigueredo/">Nathalia Pires de Figueredo</a>
+- <a href="https://www.linkedin.com/in/nathaliafigueredo/">Nathalia Pires de Figueredo</a>
 - <a href="https://www.linkedin.com/in/pietro-alkmin/">Pietro Augusto Mota Alkmin</a>
 - <a href="https://www.linkedin.com/in/raianearaujobrandao/">Raiane Araujo Brandão</a> 
 - <a href="https://www.linkedin.com/in/sara-sbardelotto/">Sara Sbardelotto </a>
@@ -147,9 +147,9 @@ Considerando esse contexto de mercado dinâmico, é fundamental examinar as pres
 
 
 <div style="text-align: center;">
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - 5 Forças de Porter</p>
-  <img src="../assets/5-forcas-porter.png" alt="Descrição da imagem" />
-  <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
+   <p style="font-size: smaller; margin-bottom: 5px;">Figura x - 5 Forças de Porter</p>
+   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/5-forcas-porter_q6x297" alt="Descrição da imagem" />
+   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
 
@@ -202,7 +202,7 @@ A **eletrificação** e a expansão de **renováveis** (solar/eólica + armazena
 <div align="center"> 
 
 *FIGURA X - Template Análise SWOT* 
-![Análise SWOT](../assets/swot.png)  
+![Análise SWOT](https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/swot_k7frmz)  
 <sub>Fonte: autoria própria, 2025</sub>
 </div>
 
@@ -285,7 +285,7 @@ No contexto da Comgás, essa metodologia conecta necessidades operacionais de mo
 <div align="center">
 
 *FIGURA X - Canvas Proposta de Valor*  
-![Canvas Proposta de Valor](../assets/canvas-proposta-valor.png)  
+![Canvas Proposta de Valor](https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/canvas-proposta-valor_ut638d)  
 <sub>Fonte: autoria própria (grupo: ComIoT), 2025</sub>
 </div>
 
@@ -302,9 +302,8 @@ De acordo com o Guia PMBOK (PMI, 2013), sua aplicação orienta a alocação efi
 Tudo isso contribui para a efetividade na entrega do projeto que está sendo realizado para a Comgás.
 
 *FIGURA X - Matriz de Risco*  
-![Matriz de Risco](../assets/matriz-de-risco.png)
-sub>Fonte: autoria própria (grupo: ComIoT), 2025</sub>
-</div>
+![Matriz de Risco](https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/matriz-de-risco_a2vlpb)
+<sub>Fonte: autoria própria (grupo: ComIoT), 2025</sub>
 
 Cada número **sem colchetes (`[]`)** representa um **risco**, enquanto os números **entre colchetes** indicam **oportunidades diretamente correlacionadas**.  
 
@@ -371,7 +370,7 @@ De maneira geral, a análise mostra que os principais riscos do projeto não se 
 Assim, a matriz de riscos serve como um instrumento essencial para garantir **a integridade do produto e o alinhamento da equipe** com os objetivos da Comgás.
 
 
-### 3.1.6. Política de Privacidade de acordo com a LGPD (sprint 1)
+### 3.1.6. Política de Privacidade de acordo com a LGPD 
 
 
 **POLÍTICA DE PRIVACIDADE — COMPANHIA DE GAS DE SAO PAULO COMGAS**
@@ -537,7 +536,7 @@ Caso pretenda exercer qualquer um dos direitos previstos nesta Política de Priv
 Esta política de privacidade é válida a partir de outubro 2025.
 
 
-### 3.1.7. Bill of Material (BOM) (sprint 1)
+### 3.1.7. Bill of Material (BOM)
 
  A tabela a seguir detalha os componentes de hardware necessários para a construção do protótipo físico do MVP, refletindo a arquitetura validada na simulação Wokwi ("Bancada Virtual").
 
@@ -574,7 +573,7 @@ Esta política de privacidade é válida a partir de outubro 2025.
 
 <div align="center" style="margin-bottom: 1em;">
 <p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - Persona 1 - Comgás</p>
-<img src="../assets/Georgepersona.png"><br />
+<img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/Georgepersona_wzmdfj"><br />
 <p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
     Font: Grupo 4, Faculdade Inteli 2025.
 </p>
@@ -627,7 +626,7 @@ George utilizara o sistema no escritório do condomínio ou em casa, via noteboo
 
 <div align="center" style="margin-bottom: 1em;">
 <p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - Persona 2 - Comgás</p>
-<img src="../assets/Juvenalpersona.png"><br />
+<img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/Juvenalpersona_llhp0t"><br />
 <p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
     Font: Grupo 4, Faculdade Inteli 2025.
 </p>
@@ -703,7 +702,7 @@ _Coloque aqui seu Storyboard:_
 
 _Nesta seção, detalhe a especificação da solução, de acordo com o disposto nas subseções._
 
-### 3.3.1. Requisitos Funcionais (sprint 1)
+### 3.3.1. Requisitos Funcionais
 Esta seção descreve os requisitos funcionais e as regras de negócio que orientam o desenvolvimento da solução IoT. Os requisitos funcionais definem as funções e comportamentos esperados do sistema, abrangendo desde a coleta de dados via sensores até a visualização e análise dos indicadores na plataforma digital. Já as regras de negócio estabelecem as condições, restrições e lógicas operacionais que garantem o correto funcionamento do sistema dentro do contexto da Comgás e dos usuários finais. A definição clara desses elementos é essencial para assegurar que o sistema atenda aos objetivos do parceiro.
 
 Segue abaixo a tabela comos requisitos funcionais e as regras de negócio:
@@ -713,16 +712,17 @@ Segue abaixo a tabela comos requisitos funcionais e as regras de negócio:
 |------|----------------------|----------------------------------------------------------|
 | RF01 | O sistema deve realizar a leitura periódica dos sensores de temperatura (ida e retorno) e de vazão de água quente. | A leitura frequente (intervalo configurável) e precisa dos sensores é crucial para que o Síndico/Gestor possa confiar nos dados de operação em tempo real e para que o Engenheiro da Comgás realize análises de eficiência consistentes. |
 | RF02 | O microcontrolador deve calcular a energia térmica instantânea, em kWh térmicos, a partir das medições. | O cálculo local e padronizado da energia térmica (kWh) fornece ao Engenheiro da Comgás um indicador direto da performance da caldeira, permitindo comparações justas entre equipamentos e a identificação rápida de desvios de eficiência, independentemente da qualidade do gás. |
-| RF03 | O sistema deve estimar o consumo de gás com base na energia térmica calculada. | A estimativa do consumo de gás traduz a energia térmica em uma unidade familiar, permitindo que o Síndico acompanhe e preveja os custos operacionais e que os Moradores entendam a base de cálculo do rateio de forma transparente. |
-| RF04 | O sistema deve garantir a identificação única e autenticação segura de cada dispositivo IoT. | A identificação e autenticação seguras asseguram a todas as personas que os dados exibidos são confiáveis, pertencem ao equipamento correto e não foram adulterados, garantindo a integridade da informação para tomada de decisão. |
-| RF05 | A plataforma nuvem deve armazenar os dados de telemetria recebidos, garantindo histórico e rastreabilidade. | O armazenamento histórico permite ao Engenheiro da Comgás analisar tendências de longo prazo e ao Síndico auditar consumos passados, justificar variações de custo e cumprir eventuais exigências de registro. |
-| RF06 | O sistema deve disponibilizar uma interface visual exibindo dados, gráficos e histórico de consumo. | A interface visual traduz dados técnicos em informações acessíveis, permitindo que o Síndico/Gestor monitore a performance, o Zelador verifique a operação diária e o Morador consulte seu consumo, promovendo a gestão eficiente e a transparência. |
-| RF07 | O sistema deve indicar visualmente o estado operacional do dispositivo através do LED RGB. | O LED de status fornece um diagnóstico visual imediato para o Zelador ou Técnico no local, permitindo identificar rapidamente se o sistema opera normalmente (Verde), requer atenção (Amarelo) ou está em falha (Vermelho), agilizando a resposta a problemas. |
-| RF08 | O sistema deve fornecer alertas sonoros para indicar condições de Atenção ou Erro Crítico no dispositivo. | O alerta sonoro garante que o Zelador seja notificado imediatamente sobre condições que exigem atenção (Atenção/Erro), mesmo sem visualização direta do equipamento, possibilitando uma reação rápida a eventos críticos. |
-| RF09 | O sistema deve permitir que um usuário local silencie os alertas sonoros ativos através do Botão de Ação. | A função de silenciar o alarme permite que o Zelador/Técnico confirme o recebimento do alerta e investigue a causa sem o incômodo contínuo do som, melhorando a usabilidade e o foco durante a verificação ou manutenção. |
-| RF10 | O sistema deve implementar diferentes níveis de acesso à interface visual baseados em perfis de usuário. | Os níveis de acesso garantem que cada persona (Síndico, Zelador, Técnico) visualize apenas informações pertinentes à sua função e condomínio, protegendo dados sensíveis e a privacidade, ao mesmo tempo que oferece a transparência necessária a cada perfil. |
-| RF11 | O sistema deve permitir a exportação dos dados de consumo em formatos compatíveis com planilhas (CSV/Excel). | A exportação de dados oferece flexibilidade ao Síndico/Gestor e ao Engenheiro da Comgás para realizarem análises personalizadas, cruzarem informações com outros sistemas ou gerarem relatórios específicos para auditoria, planejamento ou apresentações. |
-| RF12 | A plataforma deve identificar e sinalizar condições anômalas com base em regras estatísticas básicas. | A sinalização automática de anomalias fornece insights proativos ao Síndico/Gestor e Engenheiro da Comgás, direcionando a atenção para possíveis problemas (baixa eficiência, consumo atípico) e habilitando ações preventivas antes que resultem em custos elevados. |
+| RF03 | O sistema deve enviar os dados coletados e calculados para a plataforma em nuvem via conexão Wi‑Fi utilizando o protocolo MQTT, de forma contínua e segura, garantindo a integridade dos dados de telemetria. | A transmissão contínua e segura por Wi‑Fi/MQTT assegura atualização em tempo real dos dashboards, integridade e confiabilidade dos dados para o Síndico/Zelador e Engenheiro da Comgás, habilitando alertas proativos; requer definição de tópicos, QoS adequado, reconexão automática e criptografia (TLS) quando disponível. |
+| RF04 | O sistema deve estimar o consumo de gás com base na energia térmica calculada. | A estimativa do consumo de gás traduz a energia térmica em uma unidade familiar, permitindo que o Síndico acompanhe e preveja os custos operacionais e que os Moradores entendam a base de cálculo do rateio de forma transparente. |
+| RF05 | O sistema deve garantir a identificação única e autenticação segura de cada dispositivo IoT. | A identificação e autenticação seguras asseguram a todas as personas que os dados exibidos são confiáveis, pertencem ao equipamento correto e não foram adulterados, garantindo a integridade da informação para tomada de decisão. |
+| RF06 | A plataforma nuvem deve armazenar os dados de telemetria recebidos, garantindo histórico e rastreabilidade. | O armazenamento histórico permite ao Engenheiro da Comgás analisar tendências de longo prazo e ao Síndico auditar consumos passados, justificar variações de custo e cumprir eventuais exigências de registro. |
+| RF07 | O sistema deve disponibilizar uma interface visual exibindo dados, gráficos e histórico de consumo. | A interface visual traduz dados técnicos em informações acessíveis, permitindo que o Síndico/Gestor monitore a performance, o Zelador verifique a operação diária e o Morador consulte seu consumo, promovendo a gestão eficiente e a transparência. |
+| RF08 | O sistema deve indicar visualmente o estado operacional do dispositivo através do LED RGB. | O LED de status fornece um diagnóstico visual imediato para o Zelador ou Técnico no local, permitindo identificar rapidamente se o sistema opera normalmente (Verde), requer atenção (Amarelo) ou está em falha (Vermelho), agilizando a resposta a problemas. |
+| RF09 | O sistema deve fornecer alertas sonoros para indicar condições de Atenção ou Erro Crítico no dispositivo. | O alerta sonoro garante que o Zelador seja notificado imediatamente sobre condições que exigem atenção (Atenção/Erro), mesmo sem visualização direta do equipamento, possibilitando uma reação rápida a eventos críticos. |
+| RF10 | O sistema deve permitir que um usuário local silencie os alertas sonoros ativos através do Botão de Ação. | A função de silenciar o alarme permite que o Zelador/Técnico confirme o recebimento do alerta e investigue a causa sem o incômodo contínuo do som, melhorando a usabilidade e o foco durante a verificação ou manutenção. |
+| RF11 | O sistema deve implementar diferentes níveis de acesso à interface visual baseados em perfis de usuário. | Os níveis de acesso garantem que cada persona (Síndico, Zelador, Técnico) visualize apenas informações pertinentes à sua função e condomínio, protegendo dados sensíveis e a privacidade, ao mesmo tempo que oferece a transparência necessária a cada perfil. |
+| RF12 | O sistema deve permitir a exportação dos dados de consumo em formatos compatíveis com planilhas (CSV/Excel). | A exportação de dados oferece flexibilidade ao Síndico/Gestor e ao Engenheiro da Comgás para realizarem análises personalizadas, cruzarem informações com outros sistemas ou gerarem relatórios específicos para auditoria, planejamento ou apresentações. |
+| RF13 | A plataforma deve identificar e sinalizar condições anômalas com base em regras estatísticas básicas. | A sinalização automática de anomalias fornece insights proativos ao Síndico/Gestor e Engenheiro da Comgás, direcionando a atenção para possíveis problemas (baixa eficiência, consumo atípico) e habilitando ações preventivas antes que resultem em custos elevados. |
 
 
 ### 3.3.2. Requisitos Não Funcionais (sprint 2)	
