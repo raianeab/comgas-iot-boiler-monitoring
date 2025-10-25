@@ -133,7 +133,7 @@ Essa pressão é ampliada pelo custo do gás natural no Brasil, que é em média
 
 O modelo de negócio da Comgás assenta-se na operação de uma vasta rede de distribuição, com fornecimento médio diário em torno de 11,6 milhões m³ de gás natural (Relatório Comgás, 2024). A diversificação do portfólio de fornecedores, agora composto por empresas independentes e importadores além da Petrobras, resulta da abertura e regulação do Novo Mercado de Gás (ANP, 2025).
 
-Financeiramente, a empresa demonstrou saúde robusta ao reportar, em 2024, lucro líquido de R$ 1,79 bilhão (alta de 27%), receita líquida de R$ 15,4 bilhões e Ebitda de R$ 3,7 bilhões (Estadão, 2025; MZIQ, 2025). A estrutura de capital da companhia, com alavancagem controlada em 2,2 vezes dívidas brutas sobre EBITDA, garante capacidade para investimentos cripticamente planejados (MZIQ, 2025).
+Financeiramente, a empresa demonstrou saúde robusta ao reportar, em 2024, lucro líquido de ``R$ 1,79 bilhão (alta de 27%)``, receita líquida de ``R$ 15,4 bilhões`` e Ebitda de ``R$ 3,7 bilhões`` (Estadão, 2025; MZIQ, 2025). A estrutura de capital da companhia, com alavancagem controlada em 2,2 vezes dívidas brutas sobre EBITDA, garante capacidade para investimentos cripticamente planejados (MZIQ, 2025).
 
 Adicionalmente, a previsão regulatória indica que a totalidade da rede urbana será equipada com medidores inteligentes até 2026, o que deverá resultar em ganhos importantes de eficiência e qualidade no serviço prestado (ARSESP, 2025).
 
@@ -557,7 +557,7 @@ Esta política de privacidade é válida a partir de outubro 2025.
 | 13   | 1   | JMP1                  | Kit Jumpers Macho-Macho/Macho-Fêmea | Genérico | R$ 15,00           | R$ 15,00           |
 | 14   | 1   | PWR1                  | Fonte 5V ou 12V (depende da bomba) | Genérico | R$ 20,00           | R$ 20,00           |
 | 15   | 2   | TUBE1, TUBE2          | Mangueira Cristal (ex: 1/2", 1 metro) | Genérico | R$ 5,00            | R$ 10,00           |
-| **TOTAL ESTIMADO** |     |                       |                         |          |                    | **R$ 270,90**      |
+| **TOTAL ESTIMADO** |     |                       |                         |          |                    | **R$ 240,90**      |
 
 
 **Observação Importante**: Os itens 11 (Bomba d'água) e 15 (Mangueiras), são utilizados exclusivamente para montar a bancada de testes que simula o fluxo de água. Eles não fazem parte do sistema eletrônico de monitoramento que constitui o protótipo do MVP.
