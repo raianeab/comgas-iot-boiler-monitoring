@@ -800,6 +800,13 @@ Toda a lógica de transição entre estados e controle da interface homem-máqui
 
 A figura apresentada ilustra toda a configuração da simulação na plataforma Wokwi, mostrando claramente o ESP32 como elemento central, rodeado pelos componentes periféricos: os três potenciômetros simulando as entradas dos sensores, o display TFT exibindo os dados em tempo real, o LED RGB indicando o status operacional, o buzzer pronto para emitir alertas sonoros, e o botão permitindo a interação do usuário com o sistema. Esta "Bancada Virtual" demonstra efetivamente todos os conceitos e funcionalidades que serão implementados no dispositivo físico final.
 
+<div align="center">
+
+*FIGURA X - Protótipo no Simulador Wokwi*  
+![Protótipo Wokwi](https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/prototipo-wokwi_iqowdc)  
+<sub>Fonte: autoria própria (grupo: ComIoT), 2025</sub>
+</div>
+
 ### 3.4.2. Protótipo Físico do Projeto (offline) (sprint 2)	
 
 _Aqui você deve registrar diversas situações de teste, indicando exemplos de leitura (entrada) e escrita (saída) apresentadas pelo seu sistema físico. Estes registros serão utilizados para testar seus componentes, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de possíveis falhas nas leituras de entradas e saídas. <br>
