@@ -54,7 +54,7 @@ CREATE TABLE IF NOT EXISTS user_profiles (
     email VARCHAR(255) UNIQUE NOT NULL,
     password_hash VARCHAR(255) NOT NULL,
     full_name VARCHAR(255),
-    role VARCHAR(50) NOT NULL CHECK (role IN ('admin', 'operator', 'viewer')),
+    role VARCHAR(50) NOT NULL CHECK (role IN ('admin', 'operator', 'viewer', 'engenheiro')),
     can_access_device_id INTEGER REFERENCES devices(id) ON DELETE SET NULL,
     created_at TIMESTAMPTZ DEFAULT NOW()
 );

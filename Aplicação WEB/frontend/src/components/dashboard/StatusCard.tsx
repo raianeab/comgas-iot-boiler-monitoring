@@ -1,0 +1,60 @@
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Activity } from "lucide-react";
+
+interface StatusCardProps {
+  status: "normal" | "warning" | "error";
+  lastUpdate: string;
+}
+
+export function StatusCard({ status, lastUpdate }: StatusCardProps) {
+  const statusConfig = {
+    normal: {
+      label: "Normal",
+      variant: "default" as const,
+      className: "bg-success text-success-foreground",
+      description: "Sistema operando normalmente",
+    },
+    warning: {
+      label: "Atenção",
+      variant: "secondary" as const,
+      className: "bg-warning text-warning-foreground",
+      description: "Verificação necessária",
+    },
+    error: {
+      label: "Erro",
+      variant: "destructive" as const,
+      className: "bg-destructive text-destructive-foreground",
+      description: "Ação imediata necessária",
+    },
+  };
+
+  const config = statusConfig[status];
+  const updateTime = new Date(lastUpdate).toLocaleTimeString("pt-BR");
+
+  return (
+    <Card>
+      <CardHeader className="pb-3">
+        <CardTitle className="text-base flex items-center gap-2">
+          <Activity className="h-4 w-4" />
+          Status do Sistema
+        </CardTitle>
+      </CardHeader>
+      <CardContent>
+        <div className="flex flex-col gap-3">
+          <Badge className={config.className} variant={config.variant}>
+            {config.label}
+          </Badge>
+          <div>
+            <p className="text-sm text-muted-foreground">
+              {config.description}
+            </p>
+            <p className="text-xs text-muted-foreground mt-1">
+              Última atualização: {updateTime}
+            </p>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}

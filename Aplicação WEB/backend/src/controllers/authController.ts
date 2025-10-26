@@ -14,6 +14,8 @@ export const login = async (req: Request, res: Response): Promise<void> => {
   try {
     const { email, password } = req.body;
 
+    console.log('🔐 Tentativa de login:', email);
+
     if (!email || !password) {
       res.status(400).json({ error: 'Email e senha são obrigatórios' });
       return;
@@ -25,17 +27,23 @@ export const login = async (req: Request, res: Response): Promise<void> => {
       [email]
     );
 
+    console.log('📊 Usuários encontrados:', userResult.rows.length);
+
     if (userResult.rows.length === 0) {
+      console.log('❌ Usuário não encontrado');
       res.status(401).json({ error: 'Credenciais inválidas' });
       return;
     }
 
     const user = userResult.rows[0];
+    console.log('👤 Usuário encontrado:', user.email, 'Role:', user.role);
 
     // Verificar senha
     const passwordMatch = await bcrypt.compare(password, user.password_hash);
+    console.log('🔑 Senha correta:', passwordMatch);
 
     if (!passwordMatch) {
+      console.log('❌ Senha incorreta');
       res.status(401).json({ error: 'Credenciais inválidas' });
       return;
     }
