@@ -66,8 +66,8 @@ export function AppSidebar() {
     <Sidebar className="border-r border-sidebar-border">
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel className="text-sidebar-primary text-lg font-semibold px-4 py-6">
-            Bancada Virtual
+          <SidebarGroupLabel className="text-sidebar-primary text-lg font-semibold px-4 py-6 flex items-center">
+            <img src="/name.png" alt="ThermoFlow" className="h-7" />
           </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>

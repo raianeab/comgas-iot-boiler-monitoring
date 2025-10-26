@@ -36,14 +36,20 @@ export default function Dashboard() {
   const last24Hours = readings
     .slice(0, 24)
     .reverse()
-    .map((reading: any) => ({
-      time: new Date(reading.time).toLocaleTimeString('pt-BR', { 
-        hour: '2-digit', 
-        minute: '2-digit' 
-      }),
-      kwh: reading.calculated_kwh || 0,
-      m3: (reading.calculated_kwh || 0) / 10.0,
-    }));
+    .filter((reading: any) => reading.time) // Filtrar leituras sem data
+    .map((reading: any) => {
+      const date = new Date(reading.time);
+      return {
+        time: isNaN(date.getTime()) 
+          ? 'N/A' 
+          : date.toLocaleTimeString('pt-BR', { 
+              hour: '2-digit', 
+              minute: '2-digit' 
+            }),
+        kwh: reading.calculated_kwh || 0,
+        m3: (reading.calculated_kwh || 0) / 10.0,
+      };
+    });
 
   // Status do dispositivo
   const deviceStatus = readings.length > 0 ? 'normal' : 'offline';

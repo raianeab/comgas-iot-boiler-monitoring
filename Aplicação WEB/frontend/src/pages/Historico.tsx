@@ -49,9 +49,12 @@ export default function Historico() {
         break;
     }
 
-    const filteredReadings = readings.filter((reading: any) => 
-      new Date(reading.time) >= cutoffDate
-    );
+    const filteredReadings = readings
+      .filter((reading: any) => reading.time) // Filtrar leituras sem data
+      .filter((reading: any) => {
+        const date = new Date(reading.time);
+        return !isNaN(date.getTime()) && date >= cutoffDate;
+      });
 
     return filteredReadings.map((reading: any) => {
       const config = metricConfig[metric];
@@ -62,10 +65,13 @@ export default function Historico() {
         value = value / 10.0;
       }
 
+      const date = new Date(reading.time);
+      const timeStr = period === "24h" 
+        ? date.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+        : date.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+
       return {
-        time: period === "24h" 
-          ? new Date(reading.time).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
-          : new Date(reading.time).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }),
+        time: timeStr,
         [metric]: value
       };
     }).reverse();

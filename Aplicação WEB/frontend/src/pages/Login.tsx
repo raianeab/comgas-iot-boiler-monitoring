@@ -35,11 +35,13 @@ export default function Login() {
       <Card className="w-full max-w-md">
         <CardHeader className="space-y-1 text-center">
           <div className="flex justify-center mb-4">
-            <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center">
-              <Zap className="h-6 w-6 text-primary" />
-            </div>
+            <img 
+              src="/logo.png" 
+              alt="ThermoFlow Logo" 
+              className="h-16 w-16 object-contain"
+            />
           </div>
-          <CardTitle className="text-2xl font-bold">Bancada Virtual Comgás</CardTitle>
+          <CardTitle className="text-2xl font-bold">ThermoFlow</CardTitle>
           <CardDescription>
             Entre com suas credenciais para acessar o sistema
           </CardDescription>

@@ -22,14 +22,16 @@ interface Alert {
 }
 
 export default function Alertas() {
-  const [filter, setFilter] = useState<"all" | "warning" | "error" | "info">("all");
+  const [filter, setFilter] = useState<"all" | "warning" | "error" | "info">(
+    "all"
+  );
   const { data: apiData, isLoading, error } = useDeviceData();
   const readings = apiData?.data || [];
 
   // Gerar alertas baseados nos dados reais
   const alerts = useMemo(() => {
     const generatedAlerts: Alert[] = [];
-    
+
     readings.forEach((reading: any, index: number) => {
       const temp_ida = reading.temperature_ida;
       const temp_retorno = reading.temperature_retorno;
@@ -42,8 +44,10 @@ export default function Alertas() {
           id: `temp-high-${index}`,
           timestamp: reading.time,
           type: "warning",
-          message: `Temperatura de ida elevada: ${temp_ida.toFixed(1)}°C (limite: 85°C)`,
-          status: index < 3 ? "new" : "seen"
+          message: `Temperatura de ida elevada: ${temp_ida.toFixed(
+            1
+          )}°C (limite: 85°C)`,
+          status: index < 3 ? "new" : "seen",
         });
       }
 
@@ -53,8 +57,10 @@ export default function Alertas() {
           id: `delta-low-${index}`,
           timestamp: reading.time,
           type: "warning",
-          message: `Baixo Delta T detectado: ${deltaT.toFixed(1)}°C. Verificar circulação.`,
-          status: index < 3 ? "new" : "seen"
+          message: `Baixo Delta T detectado: ${deltaT.toFixed(
+            1
+          )}°C. Verificar circulação.`,
+          status: index < 3 ? "new" : "seen",
         });
       }
 
@@ -64,8 +70,10 @@ export default function Alertas() {
           id: `flow-low-${index}`,
           timestamp: reading.time,
           type: "error",
-          message: `Vazão abaixo do normal: ${flow_rate.toFixed(1)} L/min (mínimo: 10 L/min)`,
-          status: index < 3 ? "new" : "seen"
+          message: `Vazão abaixo do normal: ${flow_rate.toFixed(
+            1
+          )} L/min (mínimo: 10 L/min)`,
+          status: index < 3 ? "new" : "seen",
         });
       }
 
@@ -75,14 +83,17 @@ export default function Alertas() {
           id: `consumption-high-${index}`,
           timestamp: reading.time,
           type: "info",
-          message: `Consumo elevado detectado: ${reading.calculated_kwh.toFixed(2)} kWh`,
-          status: "seen"
+          message: `Consumo elevado detectado: ${reading.calculated_kwh.toFixed(
+            2
+          )} kWh`,
+          status: "seen",
         });
       }
     });
 
-    return generatedAlerts.sort((a, b) => 
-      new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
+    return generatedAlerts.sort(
+      (a, b) =>
+        new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
     );
   }, [readings]);
 
@@ -98,7 +109,9 @@ export default function Alertas() {
     if (alert.type === "info") {
       return <Badge variant="secondary">Info</Badge>;
     }
-    return <Badge className="bg-warning text-warning-foreground">Atenção</Badge>;
+    return (
+      <Badge className="bg-warning text-warning-foreground">Atenção</Badge>
+    );
   };
 
   if (error) {
@@ -133,7 +146,10 @@ export default function Alertas() {
         <CardHeader>
           <CardTitle className="flex items-center justify-between">
             <span>Filtros</span>
-            <Select value={filter} onValueChange={(value) => setFilter(value as typeof filter)}>
+            <Select
+              value={filter}
+              onValueChange={(value) => setFilter(value as typeof filter)}
+            >
               <SelectTrigger className="w-[180px]">
                 <SelectValue />
               </SelectTrigger>
@@ -196,9 +212,9 @@ export default function Alertas() {
               <div className="text-center py-8">
                 <Bell className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
                 <p className="text-muted-foreground">
-                  {readings.length > 0 
-                    ? 'Nenhum alerta para os filtros selecionados.' 
-                    : 'Nenhum alerta no momento. Sistema funcionando normalmente.'}
+                  {readings.length > 0
+                    ? "Nenhum alerta para os filtros selecionados."
+                    : "Nenhum alerta no momento. Sistema funcionando normalmente."}
                 </p>
               </div>
             )}

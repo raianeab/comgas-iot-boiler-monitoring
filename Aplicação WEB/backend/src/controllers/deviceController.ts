@@ -36,6 +36,15 @@ export const getData = async (req: AuthRequest, res: Response): Promise<void> =>
 
     const result = await client.query(query, params);
 
+    // Debug: Log primeira linha
+    if (result.rows.length > 0) {
+      console.log('📊 Primeira leitura:', {
+        time: result.rows[0].time,
+        type: typeof result.rows[0].time,
+        temperature_ida: result.rows[0].temperature_ida
+      });
+    }
+
     res.status(200).json({ data: result.rows });
   } catch (error) {
     console.error('Erro ao buscar dados:', error);

@@ -22,11 +22,7 @@ export function AppHeader() {
   return (
     <header className="h-16 border-b border-border bg-card flex items-center px-6 sticky top-0 z-10">
       <SidebarTrigger className="mr-4" />
-      <div className="flex-1">
-        <h1 className="text-xl font-semibold text-foreground">
-          Bancada Virtual Comgás
-        </h1>
-      </div>
+      <div className="flex-1"></div>
       <div className="flex items-center gap-2">
         <span className="text-sm text-muted-foreground">
           {user?.name}
