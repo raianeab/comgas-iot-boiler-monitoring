@@ -121,6 +121,7 @@ export const updateConfig = async (req: AuthRequest, res: Response): Promise<voi
 
     const { efficiency, calorific_value, reading_interval_sec, sending_interval_sec } = req.body;
 
+    // 1. Atualizar no banco de dados
     const result = await client.query(
       `UPDATE device_configs 
        SET efficiency = $1, calorific_value = $2, reading_interval_sec = $3, 
@@ -133,6 +134,41 @@ export const updateConfig = async (req: AuthRequest, res: Response): Promise<voi
     if (result.rows.length === 0) {
       res.status(404).json({ error: 'Configuração não encontrada' });
       return;
+    }
+
+    // 2. Buscar device_uuid para publicar no MQTT
+    const deviceResult = await client.query(
+      'SELECT device_uuid FROM devices WHERE id = $1',
+      [deviceId]
+    );
+
+    if (deviceResult.rows.length > 0) {
+      const device_uuid = deviceResult.rows[0].device_uuid;
+      
+      // 3. Publicar configuração no MQTT
+      const { getMqttClient } = require('../services/mqttService');
+      const mqttClient = getMqttClient();
+      
+      if (mqttClient && mqttClient.connected) {
+        const configTopic = `comgas/prototype/${device_uuid}/config`;
+        const configPayload = {
+          efficiency,
+          calorific_value,
+          reading_interval_sec,
+          sending_interval_sec
+        };
+        
+        mqttClient.publish(configTopic, JSON.stringify(configPayload), (err: Error | undefined) => {
+          if (err) {
+            console.error('❌ Erro ao publicar configuração no MQTT:', err);
+          } else {
+            console.log('✅ Configuração publicada no MQTT:', configTopic);
+            console.log('📤 Payload:', configPayload);
+          }
+        });
+      } else {
+        console.warn('⚠️  Cliente MQTT não conectado. Configuração salva apenas no banco.');
+      }
     }
 
     res.status(200).json({ message: 'Configuração atualizada com sucesso', config: result.rows[0] });
@@ -163,15 +199,52 @@ export const triggerOTA = async (req: AuthRequest, res: Response): Promise<void>
       return;
     }
 
-    // TODO: Implementar lógica de OTA via MQTT
-    // Publicar mensagem no tópico comgas/prototype/{device_uuid}/ota
-    console.log('✅ OTA autorizado para role:', user.role);
+    // Buscar device_uuid
+    const deviceResult = await pool.query(
+      'SELECT device_uuid FROM devices WHERE id = $1',
+      [deviceId]
+    );
 
-    res.status(200).json({ 
-      message: 'OTA iniciado com sucesso',
-      deviceId,
-      status: 'pending'
-    });
+    if (deviceResult.rows.length === 0) {
+      res.status(404).json({ error: 'Dispositivo não encontrado' });
+      return;
+    }
+
+    const device_uuid = deviceResult.rows[0].device_uuid;
+
+    // Publicar comando OTA no MQTT
+    const { getMqttClient } = require('../services/mqttService');
+    const mqttClient = getMqttClient();
+    
+    if (mqttClient && mqttClient.connected) {
+      const otaTopic = `comgas/prototype/${device_uuid}/ota`;
+      const otaPayload = {
+        action: 'start',
+        version: '2.0.0',
+        timestamp: new Date().toISOString()
+      };
+      
+      mqttClient.publish(otaTopic, JSON.stringify(otaPayload), (err: Error | undefined) => {
+        if (err) {
+          console.error('❌ Erro ao publicar OTA no MQTT:', err);
+        } else {
+          console.log('✅ Comando OTA publicado no MQTT:', otaTopic);
+          console.log('📤 Payload:', otaPayload);
+        }
+      });
+      
+      console.log('✅ OTA autorizado para role:', user.role);
+      
+      res.status(200).json({ 
+        message: 'OTA iniciado com sucesso',
+        deviceId,
+        device_uuid,
+        status: 'pending'
+      });
+    } else {
+      console.error('❌ Cliente MQTT não conectado');
+      res.status(503).json({ error: 'Serviço MQTT não disponível' });
+    }
   } catch (error) {
     console.error('Erro ao iniciar OTA:', error);
     res.status(500).json({ error: 'Erro interno do servidor' });
