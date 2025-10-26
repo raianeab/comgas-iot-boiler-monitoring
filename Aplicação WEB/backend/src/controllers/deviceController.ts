@@ -98,19 +98,23 @@ export const updateConfig = async (req: AuthRequest, res: Response): Promise<voi
     const { deviceId } = req.params;
     const user = req.user;
 
+    console.log('🔧 Update Config - User:', user?.userId, 'Role:', user?.role, 'DeviceId:', deviceId);
+
     if (!user) {
       res.status(401).json({ error: 'Usuário não autenticado' });
       return;
     }
 
-    // Apenas admin e operator podem atualizar configurações
+    // Apenas viewer não pode atualizar
     if (user.role === 'viewer') {
+      console.log('❌ Permissão negada: usuário é viewer');
       res.status(403).json({ error: 'Permissão negada' });
       return;
     }
 
     // Verificar permissões de dispositivo
-    if (user.role !== 'admin' && user.deviceId && user.deviceId !== Number(deviceId)) {
+    if (user.role !== 'admin' && user.role !== 'engenheiro' && user.deviceId && user.deviceId !== Number(deviceId)) {
+      console.log('❌ Acesso negado: dispositivo não autorizado');
       res.status(403).json({ error: 'Acesso negado a este dispositivo' });
       return;
     }
@@ -145,19 +149,23 @@ export const triggerOTA = async (req: AuthRequest, res: Response): Promise<void>
     const { deviceId } = req.params;
     const user = req.user;
 
+    console.log('📦 Trigger OTA - User:', user?.userId, 'Role:', user?.role, 'DeviceId:', deviceId);
+
     if (!user) {
       res.status(401).json({ error: 'Usuário não autenticado' });
       return;
     }
 
-    // Apenas admin pode realizar OTA
-    if (user.role !== 'admin') {
-      res.status(403).json({ error: 'Permissão negada' });
+    // Apenas admin e engenheiro podem realizar OTA
+    if (user.role !== 'admin' && user.role !== 'engenheiro') {
+      console.log('❌ Permissão negada para OTA: role =', user.role);
+      res.status(403).json({ error: 'Permissão negada. Apenas administradores e engenheiros podem realizar OTA.' });
       return;
     }
 
     // TODO: Implementar lógica de OTA via MQTT
     // Publicar mensagem no tópico comgas/prototype/{device_uuid}/ota
+    console.log('✅ OTA autorizado para role:', user.role);
 
     res.status(200).json({ 
       message: 'OTA iniciado com sucesso',
