@@ -3,6 +3,7 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import authRoutes from './routes/authRoutes';
 import apiRoutes from './routes/apiRoutes';
+import exportRoutes from './routes/exportRoutes';
 import { startMqttClient } from './services/mqttService';
 
 // Carregar variáveis de ambiente
@@ -28,6 +29,7 @@ app.get('/', (req, res) => {
 // Rotas
 app.use('/auth', authRoutes);
 app.use('/api', apiRoutes);
+app.use('/export', exportRoutes);
 
 // Tratamento de rotas não encontradas
 app.use((req, res) => {

@@ -3,6 +3,7 @@ import {
   LayoutDashboard,
   History,
   AlertTriangle,
+  FileDown,
   Settings,
   LogOut,
 } from "lucide-react";
@@ -42,6 +43,12 @@ export function AppSidebar() {
       url: "/alertas",
       icon: AlertTriangle,
       roles: ["admin", "zelador", "engenheiro"],
+    },
+    {
+      title: "Exportar Dados",
+      url: "/exportar",
+      icon: FileDown,
+      roles: ["admin", "engenheiro"],
     },
     {
       title: "Configuração",

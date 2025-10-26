@@ -11,6 +11,7 @@ import Dashboard from "./pages/Dashboard";
 import Historico from "./pages/Historico";
 import Alertas from "./pages/Alertas";
 import Configuracao from "./pages/Configuracao";
+import Exportar from "./pages/Exportar";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -60,6 +61,16 @@ function AppRoutes() {
           <ProtectedRoute>
             <MainLayout>
               <Configuracao />
+            </MainLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/exportar"
+        element={
+          <ProtectedRoute>
+            <MainLayout>
+              <Exportar />
             </MainLayout>
           </ProtectedRoute>
         }

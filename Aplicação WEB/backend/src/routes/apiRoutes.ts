@@ -22,4 +22,8 @@ router.put('/devices/:deviceId/config', updateConfig);
 // POST /api/devices/:deviceId/ota - Iniciar atualização OTA
 router.post('/devices/:deviceId/ota', triggerOTA);
 
+// POST /api/export - Exportar dados
+import { exportData } from '../controllers/exportController';
+router.post('/export', exportData);
+
 export default router;
