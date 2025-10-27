@@ -114,3 +114,37 @@ export const saveAlert = async (device_uuid: string, alertData: AlertData): Prom
     client.release();
   }
 };
+
+export const updateDeviceHeartbeat = async (device_uuid: string): Promise<boolean> => {
+  const client = await pool.connect();
+  
+  try {
+    // Criar tabela de heartbeat se não existir
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS device_heartbeat (
+        device_uuid UUID PRIMARY KEY,
+        last_seen TIMESTAMPTZ NOT NULL,
+        status VARCHAR(20) DEFAULT 'online',
+        updated_at TIMESTAMPTZ DEFAULT NOW()
+      )
+    `);
+
+    // Atualizar ou inserir heartbeat
+    await client.query(`
+      INSERT INTO device_heartbeat (device_uuid, last_seen, status)
+      VALUES ($1, NOW(), 'online')
+      ON CONFLICT (device_uuid)
+      DO UPDATE SET
+        last_seen = NOW(),
+        status = 'online',
+        updated_at = NOW()
+    `, [device_uuid]);
+
+    return true;
+  } catch (error) {
+    console.error('Erro ao atualizar heartbeat:', error);
+    return false;
+  } finally {
+    client.release();
+  }
+};

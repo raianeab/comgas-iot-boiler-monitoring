@@ -3,29 +3,48 @@ import { Badge } from "@/components/ui/badge";
 import { Activity } from "lucide-react";
 
 interface StatusCardProps {
-  status: "normal" | "warning" | "error";
+  status: "online" | "normal" | "warning" | "error" | "offline" | "unknown";
   lastUpdate: string;
+  message?: string;
 }
 
-export function StatusCard({ status, lastUpdate }: StatusCardProps) {
+export function StatusCard({ status, lastUpdate, message }: StatusCardProps) {
   const statusConfig = {
+    online: {
+      label: "Online",
+      variant: "default" as const,
+      className: "bg-green-500 text-white",
+      description: "Sistema operando normalmente",
+    },
     normal: {
       label: "Normal",
       variant: "default" as const,
-      className: "bg-success text-success-foreground",
+      className: "bg-green-500 text-white",
       description: "Sistema operando normalmente",
     },
     warning: {
       label: "Atenção",
       variant: "secondary" as const,
-      className: "bg-warning text-warning-foreground",
-      description: "Verificação necessária",
+      className: "bg-yellow-500 text-white",
+      description: "Comunicação lenta",
     },
     error: {
       label: "Erro",
       variant: "destructive" as const,
       className: "bg-destructive text-destructive-foreground",
       description: "Ação imediata necessária",
+    },
+    offline: {
+      label: "Offline",
+      variant: "destructive" as const,
+      className: "bg-red-600 text-white",
+      description: "Dispositivo sem comunicação",
+    },
+    unknown: {
+      label: "Desconhecido",
+      variant: "secondary" as const,
+      className: "bg-gray-500 text-white",
+      description: "Aguardando dados",
     },
   };
 
@@ -47,7 +66,7 @@ export function StatusCard({ status, lastUpdate }: StatusCardProps) {
           </Badge>
           <div>
             <p className="text-sm text-muted-foreground">
-              {config.description}
+              {message || config.description}
             </p>
             <p className="text-xs text-muted-foreground mt-1">
               Última atualização: {updateTime}

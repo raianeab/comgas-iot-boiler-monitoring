@@ -50,6 +50,10 @@ let state = {
   startTime: null,
   lastConfig: null,
   otaInProgress: false,
+  // Simulação de falhas
+  failureMode: null, // 'disconnect', 'intermittent', 'sensor_error', 'freeze'
+  failureStartTime: null,
+  reconnectAttempts: 0,
 };
 
 // ============================================
@@ -309,6 +313,149 @@ client.on("error", (error) => {
 });
 
 // ============================================
+// SIMULAÇÃO DE FALHAS IoT
+// ============================================
+
+function simulateFailure(type) {
+  state.failureMode = type;
+  state.failureStartTime = Date.now();
+
+  switch (type) {
+    case "disconnect":
+      console.log("\n🔌 [FALHA] Simulando perda de conexão...");
+      client.end(true); // Desconectar forçadamente
+
+      // Tentar reconectar após 10 segundos
+      setTimeout(() => {
+        console.log("🔄 Tentando reconectar...");
+        state.reconnectAttempts++;
+        client.reconnect();
+      }, 10000);
+      break;
+
+    case "intermittent":
+      console.log("\n📡 [FALHA] Simulando conexão intermitente (30s)...");
+      console.log("   Mensagens serão perdidas aleatoriamente");
+      setTimeout(() => {
+        state.failureMode = null;
+        console.log("✅ Conexão estabilizada");
+      }, 30000);
+      break;
+
+    case "sensor_error":
+      console.log("\n🔧 [FALHA] Simulando erro de sensor (30s)...");
+      console.log("   Dados serão enviados com valores incorretos");
+      setTimeout(() => {
+        state.failureMode = null;
+        console.log("✅ Sensor normalizado");
+      }, 30000);
+      break;
+
+    case "freeze":
+      console.log("\n❄️  [FALHA] Simulando travamento do dispositivo (20s)...");
+      console.log("   Nenhuma mensagem será enviada");
+      stopSending();
+      setTimeout(() => {
+        state.failureMode = null;
+        console.log("🔄 Dispositivo reiniciado");
+        startSending();
+      }, 20000);
+      break;
+
+    case "power_loss":
+      console.log("\n⚡ [FALHA] Simulando queda de energia...");
+      stopSending();
+      publishStatus("offline");
+      client.end();
+
+      setTimeout(() => {
+        console.log("🔌 Energia restaurada, reiniciando...");
+        state.failureMode = null;
+        client.reconnect();
+        setTimeout(() => {
+          publishStatus("online");
+          startSending();
+        }, 2000);
+      }, 15000);
+      break;
+
+    case "memory_leak":
+      console.log("\n💾 [FALHA] Simulando vazamento de memória (40s)...");
+      console.log("   Envio ficará progressivamente mais lento");
+      let slowdownFactor = 1;
+      const slowdownInterval = setInterval(() => {
+        slowdownFactor += 0.5;
+        CONFIG.sending_interval = CONFIG.sending_interval * slowdownFactor;
+        console.log(
+          `   ⏱️  Intervalo aumentado para ${Math.floor(
+            CONFIG.sending_interval
+          )}s`
+        );
+      }, 10000);
+
+      setTimeout(() => {
+        clearInterval(slowdownInterval);
+        CONFIG.sending_interval = 5; // Restaurar
+        state.failureMode = null;
+        console.log("✅ Memória liberada, sistema normalizado");
+        if (state.running) {
+          stopSending();
+          startSending();
+        }
+      }, 40000);
+      break;
+  }
+}
+
+function showFailuresMenu() {
+  console.log("\n" + "=".repeat(60));
+  console.log("💥 MENU DE FALHAS IoT - SIMULAR PROBLEMAS REAIS");
+  console.log("=".repeat(60));
+  console.log("Escolha o tipo de falha para simular:");
+  console.log("");
+  console.log("   1️⃣  Perda de Conexão (10s offline)");
+  console.log("   2️⃣  Conexão Intermitente (30s com perdas)");
+  console.log("   3️⃣  Erro de Sensor (30s com dados incorretos)");
+  console.log("   4️⃣  Travamento do Dispositivo (20s sem envio)");
+  console.log("   5️⃣  Queda de Energia (15s offline completo)");
+  console.log("   6️⃣  Vazamento de Memória (40s degradação)");
+  console.log("   0️⃣  Voltar ao menu principal");
+  console.log("=".repeat(60));
+  console.log("\nDigite o número da opção: ");
+
+  rl.once("line", (input) => {
+    const option = input.trim();
+
+    switch (option) {
+      case "1":
+        simulateFailure("disconnect");
+        break;
+      case "2":
+        simulateFailure("intermittent");
+        break;
+      case "3":
+        simulateFailure("sensor_error");
+        break;
+      case "4":
+        simulateFailure("freeze");
+        break;
+      case "5":
+        simulateFailure("power_loss");
+        break;
+      case "6":
+        simulateFailure("memory_leak");
+        break;
+      case "0":
+        showMenu();
+        break;
+      default:
+        console.log("❌ Opção inválida.");
+        showMenu();
+    }
+  });
+}
+
+// ============================================
 // HANDLERS DE COMANDOS
 // ============================================
 
@@ -520,6 +667,7 @@ function showMenu() {
   console.log("   [c] Config - Mostrar configuração atual");
   console.log("   [e] Edit - Editar parâmetros");
   console.log("   [a] Alerts - Forçar geração de alarmes");
+  console.log("   [f] Failures - Simular falhas IoT");
   console.log("   [r] Reset - Resetar estatísticas");
   console.log("   [h] Help - Mostrar este menu");
   console.log("   [q] Quit - Sair do simulador");
@@ -548,6 +696,10 @@ rl.on("line", (input) => {
 
     case "a":
       forceAlertsMenu();
+      break;
+
+    case "f":
+      showFailuresMenu();
       break;
 
     case "r":

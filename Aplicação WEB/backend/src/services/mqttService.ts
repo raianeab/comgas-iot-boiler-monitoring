@@ -1,6 +1,6 @@
 import mqtt, { MqttClient } from 'mqtt';
 import dotenv from 'dotenv';
-import { saveTelemetryData, saveAlert } from './databaseService';
+import { saveTelemetryData, saveAlert, updateDeviceHeartbeat } from './databaseService';
 
 dotenv.config();
 
@@ -9,6 +9,9 @@ const TELEMETRY_TOPIC = 'comgas/prototype/+/telemetry';
 const ALERTS_TOPIC = 'comgas/prototype/+/alerts';
 
 let client: MqttClient;
+
+// Timeout para considerar dispositivo offline (em segundos)
+const DEVICE_TIMEOUT = 15; // 3x o intervalo de envio (5s)
 
 export const startMqttClient = (): void => {
   client = mqtt.connect(MQTT_BROKER_URL);
@@ -61,6 +64,9 @@ export const startMqttClient = (): void => {
 
       if (messageType === 'telemetry') {
         console.log(`📊 Telemetria recebida do dispositivo ${device_uuid}`);
+        
+        // Atualizar heartbeat do dispositivo (última vez que enviou dados)
+        await updateDeviceHeartbeat(device_uuid);
         
         // Salvar telemetria no banco de dados
         const success = await saveTelemetryData(device_uuid, parsedData);

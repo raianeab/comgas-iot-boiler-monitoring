@@ -15,6 +15,24 @@ import { useState, useEffect } from "react";
 export default function Dashboard() {
   const { user } = useAuth();
   const { data: apiData, isLoading, error } = useDeviceData();
+  const { data: deviceStatus } = useQuery({
+    queryKey: ['deviceStatus'],
+    queryFn: async () => {
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+      const token = localStorage.getItem('token');
+      const DEVICE_UUID = '550e8400-e29b-41d4-a716-446655440000';
+      
+      const response = await fetch(`${API_URL}/api/device-status/${DEVICE_UUID}`, {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+        },
+      });
+      
+      if (!response.ok) throw new Error('Erro ao buscar status');
+      return response.json();
+    },
+    refetchInterval: 5000, // Atualizar a cada 5 segundos
+  });
 
   const showAlerts = user?.role === "admin" || user?.role === "engenheiro";
 
@@ -75,9 +93,10 @@ export default function Dashboard() {
       };
     });
 
-  // Status do dispositivo
-  const deviceStatus = readings.length > 0 ? 'normal' : 'offline';
-  const lastUpdate = readings[0]?.time || new Date().toISOString();
+  // Status do dispositivo (do endpoint de status)
+  const status = deviceStatus?.status || 'unknown';
+  const lastUpdate = deviceStatus?.last_seen || readings[0]?.time || new Date().toISOString();
+  const statusMessage = deviceStatus?.message;
 
   if (error) {
     return (
@@ -119,8 +138,9 @@ export default function Dashboard() {
         ) : (
           <>
             <StatusCard
-              status={deviceStatus}
+              status={status}
               lastUpdate={lastUpdate}
+              message={statusMessage}
             />
             <MetricCard
               title="Energia Térmica Hoje"
