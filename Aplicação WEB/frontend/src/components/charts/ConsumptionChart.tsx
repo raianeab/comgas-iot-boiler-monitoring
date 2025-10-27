@@ -61,7 +61,11 @@ export function ConsumptionChart({ data, metric, title, unit }: ConsumptionChart
             <YAxis className="text-xs" />
             <Tooltip
               labelFormatter={formatTooltipLabel}
-              formatter={(value: number) => [`${value.toFixed(2)} ${unit}`, title]}
+              formatter={(value: number) => {
+                // Mostrar mais casas decimais para valores pequenos (gás)
+                const decimals = metric === 'm3' || value < 1 ? 4 : 2;
+                return [`${value.toFixed(decimals)} ${unit}`, title];
+              }}
               contentStyle={{
                 backgroundColor: "hsl(var(--popover))",
                 border: "1px solid hsl(var(--border))",

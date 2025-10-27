@@ -9,12 +9,36 @@ import { Link } from "react-router-dom";
 import { useDeviceData } from "@/hooks/useDevices";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { useQuery } from "@tanstack/react-query";
+import { useState, useEffect } from "react";
 
 export default function Dashboard() {
   const { user } = useAuth();
   const { data: apiData, isLoading, error } = useDeviceData();
 
   const showAlerts = user?.role === "admin" || user?.role === "engenheiro";
+
+  // Buscar alertas recentes
+  const { data: alertsData } = useQuery({
+    queryKey: ['recentAlerts'],
+    queryFn: async () => {
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+      const token = localStorage.getItem('token');
+      
+      const response = await fetch(`${API_URL}/api/alerts?limit=5`, {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+        },
+      });
+      
+      if (!response.ok) throw new Error('Erro ao buscar alertas');
+      return response.json();
+    },
+    enabled: showAlerts,
+    refetchInterval: 10000, // Atualizar a cada 10 segundos
+  });
+
+  const recentAlerts = alertsData?.alerts || [];
 
   // Processar dados da API
   const readings = apiData?.data || [];
@@ -103,14 +127,12 @@ export default function Dashboard() {
               value={todayKwh.toFixed(1)}
               unit="kWh"
               icon={Zap}
-              trend={{ value: 5.2, label: "vs ontem" }}
             />
             <MetricCard
               title="Gás Estimado Hoje"
               value={todayM3.toFixed(2)}
               unit="m³"
               icon={Flame}
-              trend={{ value: 5.2, label: "vs ontem" }}
             />
           </>
         )}
@@ -141,11 +163,58 @@ export default function Dashboard() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-sm text-muted-foreground">
-              {readings.length > 0 
-                ? 'Nenhum alerta recente. Sistema funcionando normalmente.' 
-                : 'Aguardando dados do sistema...'}
-            </p>
+            {recentAlerts.length === 0 ? (
+              <div className="text-center py-8">
+                <AlertCircle className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
+                <p className="text-muted-foreground">
+                  Nenhum alerta no momento. Sistema funcionando normalmente.
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {recentAlerts.map((alert: any) => (
+                  <div
+                    key={alert.id}
+                    className="flex items-start gap-4 p-4 rounded-lg border border-border hover:bg-muted/50 transition-colors"
+                  >
+                    <div className="flex-shrink-0 pt-1">
+                      <Badge 
+                        variant={
+                          alert.severity === 'critical' || alert.severity === 'high' 
+                            ? 'destructive' 
+                            : 'secondary'
+                        }
+                        className={
+                          alert.severity === 'medium' 
+                            ? 'bg-yellow-500 text-white hover:bg-yellow-600' 
+                            : ''
+                        }
+                      >
+                        {alert.severity === 'critical' ? 'Crítico' :
+                         alert.severity === 'high' ? 'Crítico' :
+                         alert.severity === 'medium' ? 'Atenção' : 'Info'}
+                      </Badge>
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm text-foreground font-medium">
+                        {alert.message}
+                      </p>
+                      <p className="text-xs text-muted-foreground mt-1">
+                        {new Date(alert.timestamp).toLocaleString('pt-BR', {
+                          dateStyle: 'medium',
+                          timeStyle: 'short',
+                        })}
+                      </p>
+                    </div>
+                    {!alert.acknowledged && (
+                      <Badge variant="outline" className="flex-shrink-0">
+                        Novo
+                      </Badge>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
           </CardContent>
         </Card>
       )}

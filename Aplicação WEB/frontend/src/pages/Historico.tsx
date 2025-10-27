@@ -170,20 +170,20 @@ export default function Historico() {
                 <p className="text-2xl font-bold">
                   {(
                     data.reduce((sum, reading) => sum + reading[metric], 0) / data.length
-                  ).toFixed(2)}{" "}
+                  ).toFixed(metric === 'm3' ? 4 : 2)}{" "}
                   {config.unit}
                 </p>
               </div>
               <div className="space-y-1">
                 <p className="text-sm text-muted-foreground">Máximo</p>
                 <p className="text-2xl font-bold">
-                  {Math.max(...data.map((r) => r[metric])).toFixed(2)} {config.unit}
+                  {Math.max(...data.map((r) => r[metric])).toFixed(metric === 'm3' ? 4 : 2)} {config.unit}
                 </p>
               </div>
               <div className="space-y-1">
                 <p className="text-sm text-muted-foreground">Mínimo</p>
                 <p className="text-2xl font-bold">
-                  {Math.min(...data.map((r) => r[metric])).toFixed(2)} {config.unit}
+                  {Math.min(...data.map((r) => r[metric])).toFixed(metric === 'm3' ? 4 : 2)} {config.unit}
                 </p>
               </div>
             </div>

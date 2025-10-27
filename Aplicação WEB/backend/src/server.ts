@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 import authRoutes from './routes/authRoutes';
 import apiRoutes from './routes/apiRoutes';
 import exportRoutes from './routes/exportRoutes';
+import alertsRoutes from './routes/alertsRoutes';
 import { startMqttClient } from './services/mqttService';
 
 // Carregar variáveis de ambiente
@@ -30,6 +31,7 @@ app.get('/', (req, res) => {
 app.use('/auth', authRoutes);
 app.use('/api', apiRoutes);
 app.use('/export', exportRoutes);
+app.use('/api/alerts', alertsRoutes);
 
 // Tratamento de rotas não encontradas
 app.use((req, res) => {

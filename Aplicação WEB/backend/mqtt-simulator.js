@@ -1,43 +1,43 @@
 #!/usr/bin/env node
 /**
  * Simulador IoT MQTT Avançado - ThermoFlow
- * 
+ *
  * Simula um dispositivo IoT real que:
  * - Envia telemetria realista baseada em física
  * - Escuta comandos de configuração remota
  * - Responde a comandos OTA
  * - Gera dados coerentes com as leis da termodinâmica
- * 
+ *
  * Execute: node mqtt-simulator.js
  */
 
-const mqtt = require('mqtt');
-const readline = require('readline');
+const mqtt = require("mqtt");
+const readline = require("readline");
 
 // ============================================
 // CONFIGURAÇÕES
 // ============================================
 
 const CONFIG = {
-  MQTT_BROKER: process.env.MQTT_BROKER_URL || 'mqtt://localhost:1883',
-  DEVICE_UUID: '550e8400-e29b-41d4-a716-446655440000',
-  
+  MQTT_BROKER: process.env.MQTT_BROKER_URL || "mqtt://localhost:1883",
+  DEVICE_UUID: "550e8400-e29b-41d4-a716-446655440000",
+
   // Parâmetros técnicos (podem ser alterados remotamente)
-  efficiency: 0.85,              // Eficiência do sistema (0-1)
-  calorific_value: 10.0,         // Valor calorífico do gás (kWh/m³)
-  reading_interval: 60,          // Intervalo de leitura (segundos)
-  sending_interval: 5,           // Intervalo de envio (segundos) - 5s para teste
-  
+  efficiency: 0.85, // Eficiência do sistema (0-1)
+  calorific_value: 10.0, // Valor calorífico do gás (kWh/m³)
+  reading_interval: 60, // Intervalo de leitura (segundos)
+  sending_interval: 5, // Intervalo de envio (segundos) - 5s para teste
+
   // Parâmetros de simulação física
-  TEMP_IDA_BASE: 75,            // Temperatura de ida base (°C)
-  TEMP_IDA_VARIATION: 10,       // Variação da temperatura de ida (°C)
-  DELTA_T_TARGET: 15,           // Delta T ideal (°C)
-  FLOW_RATE_BASE: 12,           // Vazão base (L/min)
-  FLOW_RATE_VARIATION: 3,       // Variação da vazão (L/min)
-  
+  TEMP_IDA_BASE: 75, // Temperatura de ida base (°C)
+  TEMP_IDA_VARIATION: 10, // Variação da temperatura de ida (°C)
+  DELTA_T_TARGET: 15, // Delta T ideal (°C)
+  FLOW_RATE_BASE: 12, // Vazão base (L/min)
+  FLOW_RATE_VARIATION: 3, // Variação da vazão (L/min)
+
   // Densidade e calor específico da água
-  WATER_DENSITY: 1.0,           // kg/L
-  WATER_SPECIFIC_HEAT: 4.186,   // kJ/(kg·°C)
+  WATER_DENSITY: 1.0, // kg/L
+  WATER_SPECIFIC_HEAT: 4.186, // kJ/(kg·°C)
 };
 
 // ============================================
@@ -63,6 +63,7 @@ const TOPICS = {
   config: `comgas/prototype/${CONFIG.DEVICE_UUID}/config`,
   ota: `comgas/prototype/${CONFIG.DEVICE_UUID}/ota`,
   status: `comgas/prototype/${CONFIG.DEVICE_UUID}/status`,
+  alerts: `comgas/prototype/${CONFIG.DEVICE_UUID}/alerts`,
 };
 
 // ============================================
@@ -76,111 +77,224 @@ function generateRealisticTelemetry() {
   // Simular variações naturais ao longo do tempo
   const timeOfDay = new Date().getHours();
   const isBusinessHours = timeOfDay >= 8 && timeOfDay <= 18;
-  
+
   // Demanda varia com horário (maior durante horário comercial)
-  const demandFactor = isBusinessHours ? 1.0 + Math.random() * 0.3 : 0.5 + Math.random() * 0.2;
-  
+  let demandFactor = isBusinessHours
+    ? 1.0 + Math.random() * 0.3
+    : 0.5 + Math.random() * 0.2;
+
+  // SIMULAÇÃO DE ANOMALIAS (10% de chance de gerar condição anômala)
+  const shouldSimulateAnomaly = Math.random() < 0.1;
+  if (shouldSimulateAnomaly && state.running) {
+    const anomalyType = Math.floor(Math.random() * 4);
+
+    switch (anomalyType) {
+      case 0: // Temperatura muito alta
+        demandFactor = 1.5 + Math.random() * 0.3;
+        console.log("🔥 [SIMULAÇÃO] Gerando anomalia: Temperatura alta");
+        break;
+      case 1: // Delta T baixo (problema de circulação)
+        CONFIG.DELTA_T_TARGET = 5 + Math.random() * 3;
+        console.log("❄️  [SIMULAÇÃO] Gerando anomalia: Delta T baixo");
+        setTimeout(() => {
+          CONFIG.DELTA_T_TARGET = 15;
+        }, 10000); // Restaurar após 10s
+        break;
+      case 2: // Vazão baixa
+        demandFactor = 0.3 + Math.random() * 0.2;
+        console.log("💧 [SIMULAÇÃO] Gerando anomalia: Vazão baixa");
+        break;
+      case 3: // Temperatura de retorno alta
+        CONFIG.DELTA_T_TARGET = 3 + Math.random() * 2;
+        console.log(
+          "🌡️  [SIMULAÇÃO] Gerando anomalia: Temperatura de retorno alta"
+        );
+        setTimeout(() => {
+          CONFIG.DELTA_T_TARGET = 15;
+        }, 10000); // Restaurar após 10s
+        break;
+    }
+  }
+
   // Temperatura de ida (varia com a demanda)
-  const temp_ida = CONFIG.TEMP_IDA_BASE + 
-                   (Math.random() - 0.5) * CONFIG.TEMP_IDA_VARIATION * demandFactor;
-  
+  const temp_ida =
+    CONFIG.TEMP_IDA_BASE +
+    (Math.random() - 0.5) * CONFIG.TEMP_IDA_VARIATION * demandFactor;
+
   // Vazão (varia com a demanda)
-  const flow_rate = CONFIG.FLOW_RATE_BASE + 
-                    (Math.random() - 0.5) * CONFIG.FLOW_RATE_VARIATION * demandFactor;
-  
+  const flow_rate =
+    CONFIG.FLOW_RATE_BASE +
+    (Math.random() - 0.5) * CONFIG.FLOW_RATE_VARIATION * demandFactor;
+
   // Delta T (tende ao valor ideal, mas com variações)
   const deltaT = CONFIG.DELTA_T_TARGET + (Math.random() - 0.5) * 5;
   const temp_retorno = temp_ida - deltaT;
-  
+
   // Cálculo de energia térmica (baseado em física real)
   // Q = m * c * ΔT
   // onde:
   //   m = vazão * densidade * tempo (kg)
   //   c = calor específico da água (kJ/(kg·°C))
   //   ΔT = diferença de temperatura (°C)
-  
+
   const mass_flow = flow_rate * CONFIG.WATER_DENSITY; // kg/min
   const thermal_power = mass_flow * CONFIG.WATER_SPECIFIC_HEAT * deltaT; // kJ/min
   const thermal_power_kw = thermal_power / 60; // kW
   const energy_kwh = thermal_power_kw / 60; // kWh (para 1 minuto)
-  
+
   // Aplicar eficiência do sistema
   const calculated_kwh = energy_kwh * CONFIG.efficiency;
-  
+
   return {
     temperature_ida: parseFloat(temp_ida.toFixed(2)),
     temperature_retorno: parseFloat(temp_retorno.toFixed(2)),
     flow_rate_lpm: parseFloat(flow_rate.toFixed(2)),
     calculated_kwh: parseFloat(calculated_kwh.toFixed(4)),
-    
+
     // Metadados adicionais (opcional)
     _metadata: {
       delta_t: parseFloat(deltaT.toFixed(2)),
       thermal_power_kw: parseFloat(thermal_power_kw.toFixed(2)),
       efficiency: CONFIG.efficiency,
       timestamp: new Date().toISOString(),
-    }
+    },
   };
 }
 
 /**
- * Valida se os dados estão dentro de limites aceitáveis
+ * Valida se os dados estão dentro de limites aceitáveis e gera alarmes
  */
 function validateTelemetry(data) {
   const warnings = [];
-  
-  if (data.temperature_ida > 90) {
-    warnings.push('⚠️  ALERTA: Temperatura de ida muito alta!');
+  const alerts = [];
+
+  // ALERTA 1: Temperatura de ida muito alta
+  if (data.temperature_ida > 85) {
+    const severity = data.temperature_ida > 90 ? "critical" : "high";
+    warnings.push(
+      `⚠️  ALERTA [${severity.toUpperCase()}]: Temperatura de ida muito alta! (${
+        data.temperature_ida
+      }°C)`
+    );
+    alerts.push({
+      type: "high_temperature",
+      severity: severity,
+      message: `Temperatura de ida muito alta: ${data.temperature_ida}°C (limite: 85°C)`,
+      value: data.temperature_ida,
+      threshold: 85,
+      timestamp: new Date().toISOString(),
+    });
   }
-  
-  if (data.temperature_ida - data.temperature_retorno < 8) {
-    warnings.push('⚠️  ALERTA: Delta T muito baixo - verificar circulação!');
+
+  // ALERTA 2: Delta T muito baixo
+  const deltaT = data.temperature_ida - data.temperature_retorno;
+  if (deltaT < 10) {
+    const severity = deltaT < 5 ? "critical" : "medium";
+    warnings.push(
+      `⚠️  ALERTA [${severity.toUpperCase()}]: Delta T muito baixo! (${deltaT.toFixed(
+        1
+      )}°C)`
+    );
+    alerts.push({
+      type: "low_delta_t",
+      severity: severity,
+      message: `Delta T muito baixo: ${deltaT.toFixed(
+        1
+      )}°C (mínimo: 10°C) - Verificar circulação`,
+      value: deltaT,
+      threshold: 10,
+      timestamp: new Date().toISOString(),
+    });
   }
-  
+
+  // ALERTA 3: Vazão muito baixa
   if (data.flow_rate_lpm < 8) {
-    warnings.push('⚠️  ALERTA: Vazão muito baixa!');
+    const severity = data.flow_rate_lpm < 5 ? "critical" : "medium";
+    warnings.push(
+      `⚠️  ALERTA [${severity.toUpperCase()}]: Vazão muito baixa! (${
+        data.flow_rate_lpm
+      } L/min)`
+    );
+    alerts.push({
+      type: "low_flow_rate",
+      severity: severity,
+      message: `Vazão muito baixa: ${data.flow_rate_lpm} L/min (mínimo: 8 L/min)`,
+      value: data.flow_rate_lpm,
+      threshold: 8,
+      timestamp: new Date().toISOString(),
+    });
   }
-  
-  return warnings;
+
+  // ALERTA 4: Temperatura de retorno muito alta (possível problema)
+  if (data.temperature_retorno > 70) {
+    warnings.push(
+      `⚠️  ALERTA [MEDIUM]: Temperatura de retorno elevada! (${data.temperature_retorno}°C)`
+    );
+    alerts.push({
+      type: "high_return_temp",
+      severity: "medium",
+      message: `Temperatura de retorno elevada: ${data.temperature_retorno}°C (máximo recomendado: 70°C)`,
+      value: data.temperature_retorno,
+      threshold: 70,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  // ALERTA 5: Eficiência muito baixa (calculada)
+  if (data.calculated_kwh < 0.01 && data.flow_rate_lpm > 5) {
+    warnings.push(
+      `⚠️  ALERTA [HIGH]: Eficiência muito baixa ou sensor com problema!`
+    );
+    alerts.push({
+      type: "low_efficiency",
+      severity: "high",
+      message: `Eficiência muito baixa detectada - Possível problema no sistema`,
+      value: data.calculated_kwh,
+      threshold: 0.01,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  return { warnings, alerts };
 }
 
 // ============================================
 // HANDLERS MQTT
 // ============================================
 
-client.on('connect', () => {
-  console.log('\n✅ Conectado ao broker MQTT!');
+client.on("connect", () => {
+  console.log("\n✅ Conectado ao broker MQTT!");
   console.log(`📡 Broker: ${CONFIG.MQTT_BROKER}`);
   console.log(`🆔 Device UUID: ${CONFIG.DEVICE_UUID}\n`);
-  
+
   // Assinar tópicos de comando
   client.subscribe(TOPICS.config, (err) => {
     if (!err) {
       console.log(`📥 Inscrito em: ${TOPICS.config}`);
     }
   });
-  
+
   client.subscribe(TOPICS.ota, (err) => {
     if (!err) {
       console.log(`📥 Inscrito em: ${TOPICS.ota}`);
     }
   });
-  
+
   // Publicar status inicial
-  publishStatus('online');
-  
-  console.log('\n' + '='.repeat(60));
-  console.log('🚀 SIMULADOR IoT INICIADO');
-  console.log('='.repeat(60));
+  publishStatus("online");
+
+  console.log("\n" + "=".repeat(60));
+  console.log("🚀 SIMULADOR IoT INICIADO");
+  console.log("=".repeat(60));
   showMenu();
-  
+
   // Iniciar envio automático
   startSending();
 });
 
-client.on('message', (topic, message) => {
+client.on("message", (topic, message) => {
   const payload = message.toString();
-  
+
   if (topic === TOPICS.config) {
     handleConfigUpdate(payload);
   } else if (topic === TOPICS.ota) {
@@ -188,9 +302,9 @@ client.on('message', (topic, message) => {
   }
 });
 
-client.on('error', (error) => {
-  console.error('\n❌ Erro MQTT:', error.message);
-  console.log('\n💡 Verifique se o Mosquitto está rodando: mosquitto -v');
+client.on("error", (error) => {
+  console.error("\n❌ Erro MQTT:", error.message);
+  console.log("\n💡 Verifique se o Mosquitto está rodando: mosquitto -v");
   process.exit(1);
 });
 
@@ -201,9 +315,9 @@ client.on('error', (error) => {
 function handleConfigUpdate(payload) {
   try {
     const config = JSON.parse(payload);
-    console.log('\n📥 CONFIGURAÇÃO REMOTA RECEBIDA:');
+    console.log("\n📥 CONFIGURAÇÃO REMOTA RECEBIDA:");
     console.log(JSON.stringify(config, null, 2));
-    
+
     // Atualizar configurações
     if (config.efficiency !== undefined) {
       CONFIG.efficiency = config.efficiency;
@@ -220,62 +334,61 @@ function handleConfigUpdate(payload) {
     if (config.sending_interval_sec !== undefined) {
       CONFIG.sending_interval = config.sending_interval_sec;
       console.log(`   ✓ Intervalo de Envio: ${config.sending_interval_sec}s`);
-      
+
       // Reiniciar envio com novo intervalo
       if (state.running) {
         stopSending();
         startSending();
       }
     }
-    
+
     state.lastConfig = new Date();
-    console.log('\n✅ Configuração aplicada com sucesso!\n');
-    
+    console.log("\n✅ Configuração aplicada com sucesso!\n");
+
     // Confirmar recebimento
-    publishStatus('config_updated');
-    
+    publishStatus("config_updated");
   } catch (error) {
-    console.error('❌ Erro ao processar configuração:', error.message);
+    console.error("❌ Erro ao processar configuração:", error.message);
   }
 }
 
 function handleOTACommand(payload) {
   try {
     const command = JSON.parse(payload);
-    
-    if (command.action === 'start') {
-      console.log('\n📦 ATUALIZAÇÃO OTA INICIADA...');
+
+    if (command.action === "start") {
+      console.log("\n📦 ATUALIZAÇÃO OTA INICIADA...");
       state.otaInProgress = true;
-      
+
       // Simular processo de OTA
-      publishStatus('ota_downloading');
-      
+      publishStatus("ota_downloading");
+
       setTimeout(() => {
-        console.log('   ⏳ Baixando firmware... 33%');
-        publishStatus('ota_downloading', { progress: 33 });
+        console.log("   ⏳ Baixando firmware... 33%");
+        publishStatus("ota_downloading", { progress: 33 });
       }, 2000);
-      
+
       setTimeout(() => {
-        console.log('   ⏳ Baixando firmware... 66%');
-        publishStatus('ota_downloading', { progress: 66 });
+        console.log("   ⏳ Baixando firmware... 66%");
+        publishStatus("ota_downloading", { progress: 66 });
       }, 4000);
-      
+
       setTimeout(() => {
-        console.log('   ⏳ Baixando firmware... 100%');
-        console.log('   🔄 Instalando firmware...');
-        publishStatus('ota_installing');
+        console.log("   ⏳ Baixando firmware... 100%");
+        console.log("   🔄 Instalando firmware...");
+        publishStatus("ota_installing");
       }, 6000);
-      
+
       setTimeout(() => {
-        console.log('   ✅ Firmware atualizado com sucesso!');
-        console.log('   🔄 Reiniciando dispositivo...\n');
-        publishStatus('ota_success');
+        console.log("   ✅ Firmware atualizado com sucesso!");
+        console.log("   🔄 Reiniciando dispositivo...\n");
+        publishStatus("ota_success");
         state.otaInProgress = false;
       }, 8000);
     }
   } catch (error) {
-    console.error('❌ Erro ao processar OTA:', error.message);
-    publishStatus('ota_failed');
+    console.error("❌ Erro ao processar OTA:", error.message);
+    publishStatus("ota_failed");
     state.otaInProgress = false;
   }
 }
@@ -288,28 +401,55 @@ function publishTelemetry() {
   if (state.otaInProgress) {
     return; // Não enviar telemetria durante OTA
   }
-  
+
   const data = generateRealisticTelemetry();
-  const warnings = validateTelemetry(data);
-  
+  const { warnings, alerts } = validateTelemetry(data);
+
   // Remover metadados antes de enviar (opcional)
   const { _metadata, ...telemetryData } = data;
-  
+
   client.publish(TOPICS.telemetry, JSON.stringify(telemetryData), (err) => {
     if (!err) {
       state.messageCount++;
-      
+
       // Log compacto
-      console.log(`📤 [${state.messageCount}] ` +
-                  `T_ida: ${data.temperature_ida}°C | ` +
-                  `T_ret: ${data.temperature_retorno}°C | ` +
-                  `ΔT: ${_metadata.delta_t}°C | ` +
-                  `Vazão: ${data.flow_rate_lpm} L/min | ` +
-                  `Energia: ${data.calculated_kwh} kWh`);
-      
+      console.log(
+        `📤 [${state.messageCount}] ` +
+          `T_ida: ${data.temperature_ida}°C | ` +
+          `T_ret: ${data.temperature_retorno}°C | ` +
+          `ΔT: ${_metadata.delta_t}°C | ` +
+          `Vazão: ${data.flow_rate_lpm} L/min | ` +
+          `Energia: ${data.calculated_kwh} kWh`
+      );
+
       // Mostrar alertas se houver
-      warnings.forEach(w => console.log(w));
+      warnings.forEach((w) => console.log(w));
+
+      // Publicar alarmes se houver
+      if (alerts.length > 0) {
+        publishAlerts(alerts);
+      }
     }
+  });
+}
+
+/**
+ * Publica alarmes no tópico de alertas
+ */
+function publishAlerts(alerts) {
+  alerts.forEach((alert) => {
+    const alertPayload = {
+      device_uuid: CONFIG.DEVICE_UUID,
+      ...alert,
+    };
+
+    client.publish(TOPICS.alerts, JSON.stringify(alertPayload), (err) => {
+      if (!err) {
+        console.log(
+          `🚨 ALARME PUBLICADO: [${alert.severity.toUpperCase()}] ${alert.type}`
+        );
+      }
+    });
   });
 }
 
@@ -320,9 +460,9 @@ function publishStatus(status, data = {}) {
     device_uuid: CONFIG.DEVICE_UUID,
     uptime: state.startTime ? Date.now() - state.startTime : 0,
     message_count: state.messageCount,
-    ...data
+    ...data,
   };
-  
+
   client.publish(TOPICS.status, JSON.stringify(statusMessage));
 }
 
@@ -334,15 +474,17 @@ let sendInterval = null;
 
 function startSending() {
   if (state.running) return;
-  
+
   state.running = true;
   state.startTime = Date.now();
-  
-  console.log(`\n▶️  Iniciando envio de telemetria (intervalo: ${CONFIG.sending_interval}s)...\n`);
-  
+
+  console.log(
+    `\n▶️  Iniciando envio de telemetria (intervalo: ${CONFIG.sending_interval}s)...\n`
+  );
+
   // Enviar imediatamente
   publishTelemetry();
-  
+
   // Configurar intervalo
   sendInterval = setInterval(() => {
     publishTelemetry();
@@ -351,16 +493,16 @@ function startSending() {
 
 function stopSending() {
   if (!state.running) return;
-  
+
   state.running = false;
-  
+
   if (sendInterval) {
     clearInterval(sendInterval);
     sendInterval = null;
   }
-  
-  console.log('\n⏸️  Envio de telemetria pausado.\n');
-  publishStatus('paused');
+
+  console.log("\n⏸️  Envio de telemetria pausado.\n");
+  publishStatus("paused");
 }
 
 // ============================================
@@ -369,99 +511,244 @@ function stopSending() {
 
 const rl = readline.createInterface({
   input: process.stdin,
-  output: process.stdout
+  output: process.stdout,
 });
 
 function showMenu() {
-  console.log('\n📋 COMANDOS DISPONÍVEIS:');
-  console.log('   [s] Start/Stop - Iniciar/Pausar envio');
-  console.log('   [c] Config - Mostrar configuração atual');
-  console.log('   [e] Edit - Editar parâmetros');
-  console.log('   [r] Reset - Resetar estatísticas');
-  console.log('   [h] Help - Mostrar este menu');
-  console.log('   [q] Quit - Sair do simulador');
-  console.log('\nDigite um comando: ');
+  console.log("\n📋 COMANDOS DISPONÍVEIS:");
+  console.log("   [s] Start/Stop - Iniciar/Pausar envio");
+  console.log("   [c] Config - Mostrar configuração atual");
+  console.log("   [e] Edit - Editar parâmetros");
+  console.log("   [a] Alerts - Forçar geração de alarmes");
+  console.log("   [r] Reset - Resetar estatísticas");
+  console.log("   [h] Help - Mostrar este menu");
+  console.log("   [q] Quit - Sair do simulador");
+  console.log("\nDigite um comando: ");
 }
 
-rl.on('line', (input) => {
+rl.on("line", (input) => {
   const cmd = input.trim().toLowerCase();
-  
+
   switch (cmd) {
-    case 's':
+    case "s":
       if (state.running) {
         stopSending();
       } else {
         startSending();
       }
       break;
-      
-    case 'c':
+
+    case "c":
       showConfig();
       break;
-      
-    case 'e':
+
+    case "e":
       editConfig();
       break;
-      
-    case 'r':
+
+    case "a":
+      forceAlertsMenu();
+      break;
+
+    case "r":
       state.messageCount = 0;
       state.startTime = Date.now();
-      console.log('\n✅ Estatísticas resetadas.\n');
+      console.log("\n✅ Estatísticas resetadas.\n");
       break;
-      
-    case 'h':
+
+    case "h":
       showMenu();
       break;
-      
-    case 'q':
-      console.log('\n👋 Encerrando simulador...\n');
-      publishStatus('offline');
+
+    case "q":
+      console.log("\n👋 Encerrando simulador...\n");
+      publishStatus("offline");
       client.end();
       process.exit(0);
       break;
-      
+
     default:
-      console.log('❌ Comando inválido. Digite [h] para ajuda.');
+      console.log("❌ Comando inválido. Digite [h] para ajuda.");
   }
 });
 
 function showConfig() {
-  console.log('\n' + '='.repeat(60));
-  console.log('⚙️  CONFIGURAÇÃO ATUAL');
-  console.log('='.repeat(60));
+  console.log("\n" + "=".repeat(60));
+  console.log("⚙️  CONFIGURAÇÃO ATUAL");
+  console.log("=".repeat(60));
   console.log(`Eficiência:              ${CONFIG.efficiency}`);
   console.log(`Valor Calorífico:        ${CONFIG.calorific_value} kWh/m³`);
   console.log(`Intervalo de Leitura:    ${CONFIG.reading_interval}s`);
   console.log(`Intervalo de Envio:      ${CONFIG.sending_interval}s`);
-  console.log(`\nÚltima atualização:      ${state.lastConfig || 'Nunca'}`);
+  console.log(`\nÚltima atualização:      ${state.lastConfig || "Nunca"}`);
   console.log(`Mensagens enviadas:      ${state.messageCount}`);
-  console.log(`Tempo de execução:       ${state.startTime ? Math.floor((Date.now() - state.startTime) / 1000) : 0}s`);
-  console.log('='.repeat(60) + '\n');
+  console.log(
+    `Tempo de execução:       ${
+      state.startTime ? Math.floor((Date.now() - state.startTime) / 1000) : 0
+    }s`
+  );
+  console.log("=".repeat(60) + "\n");
 }
 
 function editConfig() {
-  console.log('\n⚠️  Para editar configurações, use a interface web em:');
-  console.log('   http://localhost:5173/configuracao');
-  console.log('\nOu publique manualmente no tópico:');
+  console.log("\n⚠️  Para editar configurações, use a interface web em:");
+  console.log("   http://localhost:5173/configuracao");
+  console.log("\nOu publique manualmente no tópico:");
   console.log(`   ${TOPICS.config}`);
-  console.log('\nExemplo de payload:');
-  console.log(JSON.stringify({
-    efficiency: 0.90,
-    calorific_value: 10.5,
-    reading_interval_sec: 30,
-    sending_interval_sec: 60
-  }, null, 2));
-  console.log('');
+  console.log("\nExemplo de payload:");
+  console.log(
+    JSON.stringify(
+      {
+        efficiency: 0.9,
+        calorific_value: 10.5,
+        reading_interval_sec: 30,
+        sending_interval_sec: 60,
+      },
+      null,
+      2
+    )
+  );
+  console.log("");
+}
+
+function forceAlertsMenu() {
+  console.log("\n" + "=".repeat(60));
+  console.log("🚨 MENU DE ALARMES - FORÇAR CONDIÇÕES ANÔMALAS");
+  console.log("=".repeat(60));
+  console.log("Escolha o tipo de alarme para simular:");
+  console.log("");
+  console.log("   1️⃣  Temperatura Alta (> 85°C)");
+  console.log("   2️⃣  Delta T Baixo (< 10°C)");
+  console.log("   3️⃣  Vazão Baixa (< 8 L/min)");
+  console.log("   4️⃣  Temperatura de Retorno Alta (> 70°C)");
+  console.log("   5️⃣  Múltiplos Alarmes Simultâneos");
+  console.log("   6️⃣  Alarme Crítico (Temperatura > 90°C)");
+  console.log("   0️⃣  Voltar ao menu principal");
+  console.log("=".repeat(60));
+  console.log("\nDigite o número da opção: ");
+
+  // Aguardar próxima entrada
+  rl.once("line", (input) => {
+    const option = input.trim();
+
+    switch (option) {
+      case "1":
+        forceAlert("high_temperature");
+        break;
+      case "2":
+        forceAlert("low_delta_t");
+        break;
+      case "3":
+        forceAlert("low_flow_rate");
+        break;
+      case "4":
+        forceAlert("high_return_temp");
+        break;
+      case "5":
+        forceAlert("multiple");
+        break;
+      case "6":
+        forceAlert("critical_temperature");
+        break;
+      case "0":
+        showMenu();
+        break;
+      default:
+        console.log("❌ Opção inválida.");
+        showMenu();
+    }
+  });
+}
+
+function forceAlert(type) {
+  console.log(`\n🚨 Forçando alarme: ${type}...\n`);
+
+  const oldDeltaT = CONFIG.DELTA_T_TARGET;
+  const oldFlowBase = CONFIG.FLOW_RATE_BASE;
+  const oldTempBase = CONFIG.TEMP_IDA_BASE;
+
+  switch (type) {
+    case "high_temperature":
+      CONFIG.TEMP_IDA_BASE = 88;
+      console.log("🔥 Temperatura de ida aumentada para ~88°C por 30 segundos");
+      setTimeout(() => {
+        CONFIG.TEMP_IDA_BASE = oldTempBase;
+        console.log("✅ Temperatura normalizada");
+      }, 30000);
+      break;
+
+    case "low_delta_t":
+      CONFIG.DELTA_T_TARGET = 6;
+      console.log("❄️  Delta T reduzido para ~6°C por 30 segundos");
+      setTimeout(() => {
+        CONFIG.DELTA_T_TARGET = oldDeltaT;
+        console.log("✅ Delta T normalizado");
+      }, 30000);
+      break;
+
+    case "low_flow_rate":
+      CONFIG.FLOW_RATE_BASE = 6;
+      console.log("💧 Vazão reduzida para ~6 L/min por 30 segundos");
+      setTimeout(() => {
+        CONFIG.FLOW_RATE_BASE = oldFlowBase;
+        console.log("✅ Vazão normalizada");
+      }, 30000);
+      break;
+
+    case "high_return_temp":
+      CONFIG.DELTA_T_TARGET = 4;
+      CONFIG.TEMP_IDA_BASE = 76;
+      console.log(
+        "🌡️  Temperatura de retorno aumentada (Delta T baixo) por 30 segundos"
+      );
+      setTimeout(() => {
+        CONFIG.DELTA_T_TARGET = oldDeltaT;
+        CONFIG.TEMP_IDA_BASE = oldTempBase;
+        console.log("✅ Temperaturas normalizadas");
+      }, 30000);
+      break;
+
+    case "multiple":
+      CONFIG.TEMP_IDA_BASE = 87;
+      CONFIG.DELTA_T_TARGET = 7;
+      CONFIG.FLOW_RATE_BASE = 7;
+      console.log(
+        "⚠️  MÚLTIPLOS ALARMES: Temp alta + Delta T baixo + Vazão baixa por 30 segundos"
+      );
+      setTimeout(() => {
+        CONFIG.TEMP_IDA_BASE = oldTempBase;
+        CONFIG.DELTA_T_TARGET = oldDeltaT;
+        CONFIG.FLOW_RATE_BASE = oldFlowBase;
+        console.log("✅ Todos os parâmetros normalizados");
+      }, 30000);
+      break;
+
+    case "critical_temperature":
+      CONFIG.TEMP_IDA_BASE = 92;
+      console.log(
+        "🔥🔥 ALARME CRÍTICO: Temperatura de ida aumentada para ~92°C por 30 segundos"
+      );
+      setTimeout(() => {
+        CONFIG.TEMP_IDA_BASE = oldTempBase;
+        console.log("✅ Temperatura normalizada");
+      }, 30000);
+      break;
+  }
+
+  console.log(
+    "💡 Os alarmes serão gerados automaticamente nas próximas leituras."
+  );
+  console.log("📊 Observe os logs e a interface web para ver os alarmes.\n");
 }
 
 // ============================================
 // TRATAMENTO DE SINAIS
 // ============================================
 
-process.on('SIGINT', () => {
-  console.log('\n\n⏹️  Parando simulador...');
+process.on("SIGINT", () => {
+  console.log("\n\n⏹️  Parando simulador...");
   console.log(`📊 Total de mensagens enviadas: ${state.messageCount}`);
-  publishStatus('offline');
+  publishStatus("offline");
   client.end();
   process.exit(0);
 });
@@ -470,9 +757,9 @@ process.on('SIGINT', () => {
 // INICIALIZAÇÃO
 // ============================================
 
-console.log('\n' + '='.repeat(60));
-console.log('🌡️  SIMULADOR IoT THERMOFLOW');
-console.log('='.repeat(60));
-console.log('Versão: 2.0.0');
-console.log('Autor: ThermoFlow Team');
-console.log('='.repeat(60) + '\n');
+console.log("\n" + "=".repeat(60));
+console.log("🌡️  SIMULADOR IoT THERMOFLOW");
+console.log("=".repeat(60));
+console.log("Versão: 2.0.0");
+console.log("Autor: ThermoFlow Team");
+console.log("=".repeat(60) + "\n");

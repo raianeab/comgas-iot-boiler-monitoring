@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -9,108 +9,53 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { AlertCircle, Bell } from "lucide-react";
-import { useDeviceData } from "@/hooks/useDevices";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Alert as AlertUI, AlertDescription } from "@/components/ui/alert";
-
-interface Alert {
-  id: string;
-  timestamp: string;
-  type: "warning" | "error" | "info";
-  message: string;
-  status: "new" | "seen";
-}
+import { useQuery } from "@tanstack/react-query";
 
 export default function Alertas() {
-  const [filter, setFilter] = useState<"all" | "warning" | "error" | "info">(
+  const [filter, setFilter] = useState<"all" | "critical" | "medium" | "low">(
     "all"
   );
-  const { data: apiData, isLoading, error } = useDeviceData();
-  const readings = apiData?.data || [];
 
-  // Gerar alertas baseados nos dados reais
-  const alerts = useMemo(() => {
-    const generatedAlerts: Alert[] = [];
-
-    readings.forEach((reading: any, index: number) => {
-      const temp_ida = reading.temperature_ida;
-      const temp_retorno = reading.temperature_retorno;
-      const flow_rate = reading.flow_rate_lpm;
-      const deltaT = temp_ida - temp_retorno;
-
-      // Alerta: Temperatura de ida muito alta
-      if (temp_ida > 85) {
-        generatedAlerts.push({
-          id: `temp-high-${index}`,
-          timestamp: reading.time,
-          type: "warning",
-          message: `Temperatura de ida elevada: ${temp_ida.toFixed(
-            1
-          )}°C (limite: 85°C)`,
-          status: index < 3 ? "new" : "seen",
-        });
-      }
-
-      // Alerta: Delta T muito baixo
-      if (deltaT < 8) {
-        generatedAlerts.push({
-          id: `delta-low-${index}`,
-          timestamp: reading.time,
-          type: "warning",
-          message: `Baixo Delta T detectado: ${deltaT.toFixed(
-            1
-          )}°C. Verificar circulação.`,
-          status: index < 3 ? "new" : "seen",
-        });
-      }
-
-      // Alerta: Vazão baixa
-      if (flow_rate < 10) {
-        generatedAlerts.push({
-          id: `flow-low-${index}`,
-          timestamp: reading.time,
-          type: "error",
-          message: `Vazão abaixo do normal: ${flow_rate.toFixed(
-            1
-          )} L/min (mínimo: 10 L/min)`,
-          status: index < 3 ? "new" : "seen",
-        });
-      }
-
-      // Alerta: Consumo alto
-      if (reading.calculated_kwh > 3) {
-        generatedAlerts.push({
-          id: `consumption-high-${index}`,
-          timestamp: reading.time,
-          type: "info",
-          message: `Consumo elevado detectado: ${reading.calculated_kwh.toFixed(
-            2
-          )} kWh`,
-          status: "seen",
-        });
-      }
-    });
-
-    return generatedAlerts.sort(
-      (a, b) =>
-        new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
-    );
-  }, [readings]);
-
-  const filteredAlerts = alerts.filter((alert) => {
-    if (filter === "all") return true;
-    return alert.type === filter;
+  // Buscar alertas reais da API
+  const { data: alertsData, isLoading, error } = useQuery({
+    queryKey: ['alerts'],
+    queryFn: async () => {
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+      const token = localStorage.getItem('token');
+      
+      const response = await fetch(`${API_URL}/api/alerts?limit=100`, {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+        },
+      });
+      
+      if (!response.ok) throw new Error('Erro ao buscar alertas');
+      return response.json();
+    },
+    refetchInterval: 10000, // Atualizar a cada 10 segundos
   });
 
-  const getAlertBadge = (alert: Alert) => {
-    if (alert.type === "error") {
-      return <Badge variant="destructive">Erro</Badge>;
+  const alerts = alertsData?.alerts || [];
+
+  const filteredAlerts = alerts.filter((alert: any) => {
+    if (filter === "all") return true;
+    if (filter === "critical") return alert.severity === "critical" || alert.severity === "high";
+    if (filter === "medium") return alert.severity === "medium";
+    if (filter === "low") return alert.severity === "low";
+    return true;
+  });
+
+  const getAlertBadge = (alert: any) => {
+    if (alert.severity === "critical" || alert.severity === "high") {
+      return <Badge variant="destructive">Crítico</Badge>;
     }
-    if (alert.type === "info") {
+    if (alert.severity === "low") {
       return <Badge variant="secondary">Info</Badge>;
     }
     return (
-      <Badge className="bg-warning text-warning-foreground">Atenção</Badge>
+      <Badge className="bg-yellow-500 text-white hover:bg-yellow-600">Atenção</Badge>
     );
   };
 
@@ -155,9 +100,9 @@ export default function Alertas() {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">Todos os alertas</SelectItem>
-                <SelectItem value="info">Informações</SelectItem>
-                <SelectItem value="warning">Atenção</SelectItem>
-                <SelectItem value="error">Erros</SelectItem>
+                <SelectItem value="low">Informações</SelectItem>
+                <SelectItem value="medium">Atenção</SelectItem>
+                <SelectItem value="critical">Críticos</SelectItem>
               </SelectContent>
             </Select>
           </CardTitle>
@@ -200,7 +145,7 @@ export default function Alertas() {
                         })}
                       </p>
                     </div>
-                    {alert.status === "new" && (
+                    {!alert.acknowledged && (
                       <Badge variant="outline" className="flex-shrink-0">
                         Novo
                       </Badge>
@@ -212,7 +157,7 @@ export default function Alertas() {
               <div className="text-center py-8">
                 <Bell className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
                 <p className="text-muted-foreground">
-                  {readings.length > 0
+                  {alerts.length > 0
                     ? "Nenhum alerta para os filtros selecionados."
                     : "Nenhum alerta no momento. Sistema funcionando normalmente."}
                 </p>
