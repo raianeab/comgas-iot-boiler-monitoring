@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import pool from '../config/supabaseClient';
+import ExcelJS from 'exceljs';
 
 interface ExportRequest {
   startDate: string;
@@ -153,7 +154,7 @@ export const exportData = async (req: Request, res: Response) => {
       return res.status(404).json({ error: 'Nenhum dado encontrado para o período selecionado' });
     }
 
-    // Gerar CSV
+    // Gerar arquivo baseado no formato
     if (format === 'csv') {
       console.log('📄 Gerando CSV...');
       const csv = generateCSV(result.rows, metrics, granularity);
@@ -164,8 +165,18 @@ export const exportData = async (req: Request, res: Response) => {
       res.setHeader('Content-Type', 'text/csv; charset=utf-8');
       res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
       res.send('\uFEFF' + csv); // BOM para UTF-8
+    } else if (format === 'xlsx') {
+      console.log('📊 Gerando Excel...');
+      const buffer = await generateExcel(result.rows, metrics, granularity);
+      const filename = `relatorio_thermoflow_${startDate}_a_${endDate}.xlsx`;
+      
+      console.log('✅ Excel gerado com sucesso. Tamanho:', buffer.length, 'bytes');
+      
+      res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+      res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+      res.send(buffer);
     } else {
-      return res.status(400).json({ error: 'Formato não suportado ainda' });
+      return res.status(400).json({ error: 'Formato não suportado' });
     }
 
   } catch (error) {
@@ -206,4 +217,85 @@ function generateCSV(data: any[], metrics: string[], granularity: string): strin
   });
 
   return csv;
+}
+
+async function generateExcel(data: any[], metrics: string[], granularity: string): Promise<Buffer> {
+  const workbook = new ExcelJS.Workbook();
+  const worksheet = workbook.addWorksheet('Dados ThermoFlow');
+
+  // Configurar propriedades do workbook
+  workbook.creator = 'ThermoFlow System';
+  workbook.created = new Date();
+
+  // Definir cabeçalhos
+  const headers = ['Data/Hora'];
+  if (metrics.includes('energy')) headers.push('Energia (kWh)');
+  if (metrics.includes('gas')) headers.push('Gás (m³)');
+  if (metrics.includes('temp_in')) headers.push('Temp. Ida (°C)');
+  if (metrics.includes('temp_out')) headers.push('Temp. Retorno (°C)');
+  if (metrics.includes('flow')) headers.push('Vazão (L/min)');
+
+  // Adicionar cabeçalhos com estilo
+  const headerRow = worksheet.addRow(headers);
+  headerRow.font = { bold: true, color: { argb: 'FFFFFFFF' } };
+  headerRow.fill = {
+    type: 'pattern',
+    pattern: 'solid',
+    fgColor: { argb: 'FF4472C4' }
+  };
+  headerRow.alignment = { vertical: 'middle', horizontal: 'center' };
+
+  // Adicionar dados
+  data.forEach(row => {
+    const values: any[] = [];
+    
+    // Timestamp
+    const timestamp = row.timestamp || row.time;
+    values.push(new Date(timestamp).toLocaleString('pt-BR'));
+
+    // Métricas
+    if (metrics.includes('energy')) values.push(parseFloat(row.energy_kwh?.toFixed(4) || '0'));
+    if (metrics.includes('gas')) values.push(parseFloat(row.gas_m3?.toFixed(6) || '0'));
+    if (metrics.includes('temp_in')) values.push(parseFloat(row.temp_in?.toFixed(1) || '0'));
+    if (metrics.includes('temp_out')) values.push(parseFloat(row.temp_out?.toFixed(1) || '0'));
+    if (metrics.includes('flow')) values.push(parseFloat(row.flow_rate?.toFixed(2) || '0'));
+
+    worksheet.addRow(values);
+  });
+
+  // Ajustar largura das colunas
+  worksheet.columns.forEach((column, index) => {
+    if (index === 0) {
+      column.width = 20; // Data/Hora
+    } else {
+      column.width = 15; // Métricas
+    }
+  });
+
+  // Aplicar bordas e formatação zebrada
+  worksheet.eachRow((row, rowNumber) => {
+    row.eachCell((cell) => {
+      cell.border = {
+        top: { style: 'thin' },
+        left: { style: 'thin' },
+        bottom: { style: 'thin' },
+        right: { style: 'thin' }
+      };
+    });
+
+    // Linhas alternadas (zebra striping)
+    if (rowNumber > 1 && rowNumber % 2 === 0) {
+      row.eachCell((cell) => {
+        cell.fill = {
+          type: 'pattern',
+          pattern: 'solid',
+          fgColor: { argb: 'FFF2F2F2' }
+        };
+      });
+    }
+  });
+
+  // Gerar buffer
+  const buffer = await workbook.xlsx.writeBuffer();
+  return Buffer.from(buffer);
 }

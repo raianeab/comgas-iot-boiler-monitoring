@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -21,6 +21,11 @@ export default function Exportar() {
   const [granularity, setGranularity] = useState<string>("daily");
   const [exportFormat, setExportFormat] = useState<string>("csv");
   const [isLoading, setIsLoading] = useState(false);
+  const [previewData, setPreviewData] = useState<any[]>([]);
+  const [allData, setAllData] = useState<any[]>([]);
+  const [isLoadingPreview, setIsLoadingPreview] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const rowsPerPage = 50;
 
   const [metrics, setMetrics] = useState({
     energy: true,
@@ -41,6 +46,69 @@ export default function Exportar() {
     setStartDate(start);
     setEndDate(end);
   };
+
+  // Carregar pré-visualização automaticamente quando datas ou métricas mudarem
+  useEffect(() => {
+    if (startDate && endDate) {
+      const loadPreview = async () => {
+        setIsLoadingPreview(true);
+        setPreviewData([]);
+
+        try {
+          const token = localStorage.getItem('token');
+          const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+
+          const response = await fetch(`${API_URL}/api/devices/data`, {
+            headers: {
+              'Authorization': `Bearer ${token}`,
+            },
+          });
+
+          if (!response.ok) throw new Error('Erro ao buscar dados');
+          
+          const data = await response.json();
+          const readings = data.data || [];
+
+          // Filtrar por período
+          const filtered = readings.filter((r: any) => {
+            const time = new Date(r.time);
+            return time >= startDate && time <= endDate;
+          });
+
+          // Armazenar todos os dados
+          setAllData(filtered);
+          setCurrentPage(1);
+          
+          // Mostrar primeira página
+          const preview = filtered.slice(0, rowsPerPage);
+          setPreviewData(preview);
+        } catch (error: any) {
+          console.error("Erro ao carregar pré-visualização:", error);
+        } finally {
+          setIsLoadingPreview(false);
+        }
+      };
+
+      loadPreview();
+    } else {
+      setPreviewData([]);
+      setAllData([]);
+      setCurrentPage(1);
+    }
+  }, [startDate, endDate, metrics]);
+
+  // Atualizar dados exibidos quando a página mudar
+  useEffect(() => {
+    if (allData.length > 0) {
+      const startIndex = (currentPage - 1) * rowsPerPage;
+      const endIndex = startIndex + rowsPerPage;
+      setPreviewData(allData.slice(startIndex, endIndex));
+    }
+  }, [currentPage, allData]);
+
+  const totalPages = Math.ceil(allData.length / rowsPerPage);
+  const startRow = allData.length > 0 ? (currentPage - 1) * rowsPerPage + 1 : 0;
+  const endRow = Math.min(currentPage * rowsPerPage, allData.length);
 
   const validateDates = (): boolean => {
     if (!startDate || !endDate) {
@@ -103,6 +171,57 @@ export default function Exportar() {
     }
 
     return true;
+  };
+
+  const handlePreview = async () => {
+    if (!validateDates()) return;
+
+    setIsLoadingPreview(true);
+    setPreviewData([]);
+
+    try {
+      const selectedMetrics = Object.keys(metrics).filter((key) => metrics[key as keyof typeof metrics]);
+      
+      const token = localStorage.getItem('token');
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+
+      const response = await fetch(`${API_URL}/api/devices/data`, {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+        },
+      });
+
+      if (!response.ok) throw new Error('Erro ao buscar dados');
+      
+      const data = await response.json();
+      const readings = data.data || [];
+
+      // Filtrar por período
+      const filtered = readings.filter((r: any) => {
+        const time = new Date(r.time);
+        return time >= startDate! && time <= endDate!;
+      });
+
+      // Limitar a 10 linhas para preview
+      const preview = filtered.slice(0, 10);
+      setPreviewData(preview);
+
+      if (preview.length === 0) {
+        toast({
+          title: "Sem dados",
+          description: "Nenhum dado encontrado para o período selecionado.",
+          variant: "destructive",
+        });
+      }
+    } catch (error: any) {
+      toast({
+        title: "Erro ao carregar pré-visualização",
+        description: error.message,
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoadingPreview(false);
+    }
   };
 
   const handleExport = async () => {
@@ -379,36 +498,181 @@ export default function Exportar() {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="csv">CSV (Valores Separados por Vírgula)</SelectItem>
-                <SelectItem value="xlsx" disabled>
-                  Excel (.xlsx) - Em breve
+                <SelectItem value="xlsx">
+                  Excel (.xlsx)
                 </SelectItem>
               </SelectContent>
             </Select>
           </div>
-
-          {/* Botão de Exportação */}
-          <div className="pt-4">
-            <Button
-              onClick={handleExport}
-              disabled={isLoading}
-              size="lg"
-              className="w-full md:w-auto"
-            >
-              {isLoading ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Gerando relatório...
-                </>
-              ) : (
-                <>
-                  <Download className="mr-2 h-4 w-4" />
-                  Gerar e Baixar Relatório
-                </>
-              )}
-            </Button>
-          </div>
         </CardContent>
       </Card>
+
+      {/* Botão de Exportação */}
+      <Card>
+        <CardContent className="pt-6">
+          <Button
+            onClick={handleExport}
+            disabled={isLoading || !startDate || !endDate}
+            size="lg"
+            className="w-full"
+          >
+            {isLoading ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                Exportando...
+              </>
+            ) : (
+              <>
+                <Download className="mr-2 h-4 w-4" />
+                Gerar e Baixar Relatório
+              </>
+            )}
+          </Button>
+        </CardContent>
+      </Card>
+
+      {/* Pré-visualização dos Dados */}
+      {(startDate && endDate) && (
+        <Card>
+          <CardHeader>
+            <CardTitle>Pré-visualização dos Dados</CardTitle>
+            <CardDescription>
+              {isLoadingPreview 
+                ? "Carregando dados..." 
+                : allData.length > 0 
+                  ? `Mostrando ${startRow} a ${endRow} de ${allData.length} registros`
+                  : "Nenhum dado encontrado para o período selecionado"}
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            {isLoadingPreview ? (
+              <div className="flex items-center justify-center py-8">
+                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+              </div>
+            ) : previewData.length > 0 ? (
+              <>
+                <div className="overflow-x-auto">
+                  <table className="w-full border-collapse border border-border">
+                <thead>
+                  <tr className="bg-muted">
+                    <th className="border border-border px-3 py-2 text-left text-sm font-medium">
+                      Data/Hora
+                    </th>
+                    {metrics.energy && (
+                      <th className="border border-border px-3 py-2 text-left text-sm font-medium">
+                        Energia (kWh)
+                      </th>
+                    )}
+                    {metrics.gas && (
+                      <th className="border border-border px-3 py-2 text-left text-sm font-medium">
+                        Gás (m³)
+                      </th>
+                    )}
+                    {metrics.temp_in && (
+                      <th className="border border-border px-3 py-2 text-left text-sm font-medium">
+                        Temp. Ida (°C)
+                      </th>
+                    )}
+                    {metrics.temp_out && (
+                      <th className="border border-border px-3 py-2 text-left text-sm font-medium">
+                        Temp. Retorno (°C)
+                      </th>
+                    )}
+                    {metrics.flow && (
+                      <th className="border border-border px-3 py-2 text-left text-sm font-medium">
+                        Vazão (L/min)
+                      </th>
+                    )}
+                  </tr>
+                </thead>
+                <tbody>
+                  {previewData.map((row, index) => (
+                    <tr key={index} className={index % 2 === 0 ? "bg-background" : "bg-muted/50"}>
+                      <td className="border border-border px-3 py-2 text-sm">
+                        {new Date(row.time).toLocaleString('pt-BR')}
+                      </td>
+                      {metrics.energy && (
+                        <td className="border border-border px-3 py-2 text-sm">
+                          {(row.calculated_kwh || 0).toFixed(4)}
+                        </td>
+                      )}
+                      {metrics.gas && (
+                        <td className="border border-border px-3 py-2 text-sm">
+                          {(row.gas_m3 || 0).toFixed(6)}
+                        </td>
+                      )}
+                      {metrics.temp_in && (
+                        <td className="border border-border px-3 py-2 text-sm">
+                          {(row.temperature_ida || 0).toFixed(1)}
+                        </td>
+                      )}
+                      {metrics.temp_out && (
+                        <td className="border border-border px-3 py-2 text-sm">
+                          {(row.temperature_retorno || 0).toFixed(1)}
+                        </td>
+                      )}
+                      {metrics.flow && (
+                        <td className="border border-border px-3 py-2 text-sm">
+                          {(row.flow_rate_lpm || 0).toFixed(2)}
+                        </td>
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+                </div>
+                
+                {/* Paginação */}
+                {totalPages > 1 && (
+                  <div className="mt-4 flex items-center justify-between">
+                    <div className="text-sm text-muted-foreground">
+                      Página {currentPage} de {totalPages}
+                    </div>
+                    <div className="flex gap-2">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setCurrentPage(1)}
+                        disabled={currentPage === 1}
+                      >
+                        Primeira
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
+                        disabled={currentPage === 1}
+                      >
+                        Anterior
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
+                        disabled={currentPage === totalPages}
+                      >
+                        Próxima
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setCurrentPage(totalPages)}
+                        disabled={currentPage === totalPages}
+                      >
+                        Última
+                      </Button>
+                    </div>
+                  </div>
+                )}
+              </>
+            ) : (
+              <div className="text-center py-8 text-muted-foreground">
+                Nenhum dado disponível para o período selecionado
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      )}
     </div>
   );
 }

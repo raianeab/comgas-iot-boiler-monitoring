@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import { StatusCard } from "@/components/dashboard/StatusCard";
 import { MetricCard } from "@/components/dashboard/MetricCard";
 import { ConsumptionChart } from "@/components/charts/ConsumptionChart";
+import { AdvancedChart } from "@/components/charts/AdvancedChart";
 import { Zap, Flame, AlertCircle } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -11,27 +12,8 @@ import { useDeviceData } from "@/hooks/useDevices";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useQuery } from "@tanstack/react-query";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-
-type Metric = "kwh" | "m3" | "tempIda" | "tempRetorno" | "vazao";
-
-const metricConfig = {
-  kwh: { label: "Energia Térmica", unit: "kWh", key: "calculated_kwh" },
-  m3: { label: "Gás Estimado", unit: "m³", key: "gas_m3" },
-  tempIda: { label: "Temperatura de Ida", unit: "°C", key: "temperature_ida" },
-  tempRetorno: { label: "Temperatura de Retorno", unit: "°C", key: "temperature_retorno" },
-  vazao: { label: "Vazão", unit: "L/min", key: "flow_rate_lpm" },
-};
-
 export default function Dashboard() {
   const { user } = useAuth();
-  const [metric, setMetric] = useState<Metric>("kwh");
   
   const { data: apiData, isLoading, error } = useDeviceData();
   const { data: deviceStatus } = useQuery({
@@ -103,7 +85,7 @@ export default function Dashboard() {
   const todayKwh = dailyStatsData?.stats?.totalEnergyKwh || 0;
   const todayM3 = dailyStatsData?.stats?.totalGasM3 || 0;
 
-  // Preparar dados para o gráfico (últimas 24 horas) - IGUAL AO HISTÓRICO
+  // Preparar dados para o gráfico (últimas 100 leituras)
   const chartData = useMemo(() => {
     if (readings.length === 0) return [];
 
@@ -112,9 +94,6 @@ export default function Dashboard() {
       .filter((reading: any) => reading.time);
 
     return filteredReadings.map((reading: any) => {
-      const config = metricConfig[metric];
-      let value = reading[config.key] || 0;
-
       const date = new Date(reading.time);
       const timeStr = date.toLocaleTimeString('pt-BR', { 
         hour: '2-digit', 
@@ -123,10 +102,15 @@ export default function Dashboard() {
 
       return {
         time: timeStr,
-        [metric]: value
+        timestamp: reading.time,
+        kwh: reading.calculated_kwh || 0,
+        m3: reading.gas_m3 || 0,
+        tempIda: reading.temperature_ida || 0,
+        tempRetorno: reading.temperature_retorno || 0,
+        vazao: reading.flow_rate_lpm || 0,
       };
     }).reverse();
-  }, [readings, metric]);
+  }, [readings]);
 
   // Status do dispositivo (do endpoint de status)
   const status = deviceStatus?.status || 'unknown';
@@ -193,39 +177,56 @@ export default function Dashboard() {
         )}
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Gráfico de Monitoramento</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-4">
-            <div className="space-y-2">
-              <label className="text-sm font-medium">Métrica</label>
-              <Select value={metric} onValueChange={(value) => setMetric(value as Metric)}>
-                <SelectTrigger className="w-full md:w-[300px]">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {Object.entries(metricConfig).map(([key, { label }]) => (
-                    <SelectItem key={key} value={key}>
-                      {label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-
       {isLoading ? (
         <Skeleton className="h-96" />
       ) : (
-        <ConsumptionChart
-          data={chartData.length > 0 ? chartData : [{ time: 'Sem dados', [metric]: 0 }]}
-          metric={metric}
-          title={metricConfig[metric].label}
-          unit={metricConfig[metric].unit}
+        <AdvancedChart
+          data={chartData.length > 0 ? chartData : [{ time: 'Sem dados' }]}
+          previousData={undefined} // Pode ser implementado depois
+          alerts={recentAlerts}
+          availableMetrics={[
+            {
+              key: "kwh",
+              label: "Energia Térmica",
+              unit: "kWh",
+              color: "#3b82f6",
+              enabled: true,
+              threshold: 50,
+            },
+            {
+              key: "m3",
+              label: "Gás Estimado",
+              unit: "m³",
+              color: "#f59e0b",
+              enabled: true,
+              threshold: 0.005,
+            },
+            {
+              key: "tempIda",
+              label: "Temperatura de Ida",
+              unit: "°C",
+              color: "#ef4444",
+              enabled: true,
+              threshold: 80,
+            },
+            {
+              key: "tempRetorno",
+              label: "Temperatura de Retorno",
+              unit: "°C",
+              color: "#8b5cf6",
+              enabled: true,
+              threshold: 60,
+            },
+            {
+              key: "vazao",
+              label: "Vazão",
+              unit: "L/min",
+              color: "#06b6d4",
+              enabled: true,
+              threshold: 15,
+            },
+          ]}
+          title="Monitoramento em Tempo Real"
         />
       )}
 
