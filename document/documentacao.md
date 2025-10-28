@@ -727,12 +727,19 @@ Segue abaixo a tabela comos requisitos funcionais e as regras de negócio:
 
 ### 3.3.2. Requisitos Não Funcionais (sprint 2)	
 
-_Descreva quais são os requisitos não funcionais e sua relação com aspectos de qualidade seguindo a norma ISO25010 (visão de aspectos de qualidade). Evolua estes requisitos conforme o desenvolvimento do projeto._
+Esta seção detalha os Requisitos Não-Funcionais (RNFs) do sistema de monitoramento IoT para a Comgás. Diferentemente dos Requisitos Funcionais (que descrevem o que o sistema faz), os RNFs descrevem como o sistema deve operar, definindo suas qualidades, restrições e atributos essenciais para garantir seu sucesso e adequação ao contexto de uso.
 
-| **RNF#** | **Descrição** | **Aspecto de qualidade** | 
-|----------|----------|----------|
-|RNF01|Ex. O painel dashboard deve estar disponível 99% do tempo|Ex. Disponibilidade|
-|RNF02|Preencha aqui seus requisitos|Preencha aqui o aspecto de qualidade|
+
+| **Código** | **Categoria** | **Nome** | **Descrição** |
+|-------------|---------------|-----------|----------------|
+| **RNF-01** | Segurança | Criptografia de Transporte | Toda a comunicação de telemetria entre o dispositivo IoT (ESP32) e a plataforma na nuvem (via MQTT) deve utilizar **criptografia de transporte** (ex: TLS 1.2 ou superior) para garantir a **confidencialidade** e **integridade** dos dados transmitidos contra interceptação ou adulteração. |
+| **RNF-02** | Segurança | Autenticação e Autorização de Usuários | O acesso à plataforma web deve ser protegido por **HTTPS** e senhas armazenadas com **hash**. Deve haver **controle de acesso baseado em papéis (RBAC)**, garantindo que cada perfil (Síndico, Zelador, Engenheiro) acesse apenas as funcionalidades e dados correspondentes ao seu condomínio. |
+| **RNF-03** | Confiabilidade | Conectividade e Buffer | O dispositivo IoT deve **operar autonomamente** e tentar **reconectar-se automaticamente** à rede (Wi-Fi/LoRa) e ao broker MQTT em caso de falha. Deve ter um **buffer local** capaz de armazenar dados por pelo menos **60 minutos** e reenviá-los automaticamente após a reconexão. |
+| **RNF-04** | Performance | Latência de Dados na Interface | Os dados exibidos no dashboard devem refletir o estado do sistema com **latência aceitável** (ex: atualização a cada 60 segundos), garantindo uma **visão atualizada e confiável** da operação. |
+| **RNF-05** | Performance | Consultas Históricas | As consultas de dados históricos (ex: gráficos mensais) devem ter **tempo de resposta < 5 segundos** em condições normais, garantindo **boa experiência de uso** e exigindo **otimização da API e do banco de dados**. |
+| **RNF-06** | Manutenibilidade | Atualização Remota (OTA) | O firmware do dispositivo IoT deve suportar **atualizações remotas seguras (Over-the-Air)** para permitir **correções, melhorias e novas funcionalidades** sem necessidade de acesso físico. |
+| **RNF-07** | Usabilidade | HMI Local | A interface local (LED RGB, Buzzer, Botão) deve fornecer **indicações de status e alertas** de forma **clara e intuitiva**, permitindo **diagnóstico rápido** por Zeladores e Técnicos. |
+| **RNF-08** | Usabilidade | Interface Web | A interface web deve ser **responsiva** (desktop e mobile) e ter **navegação clara e intuitiva**, facilitando o acesso às informações e funcionalidades para todos os perfis de usuário. |
 
 ### 3.3.3. Arquitetura da Solução (sprint 3)
 
