@@ -7,6 +7,7 @@ import exportRoutes from './routes/exportRoutes';
 import alertsRoutes from './routes/alertsRoutes';
 import deviceStatusRoutes from './routes/deviceStatusRoutes';
 import dailyStatsRoutes from './routes/dailyStatsRoutes';
+import alertRulesRoutes from './routes/alertRulesRoutes';
 import { startMqttClient } from './services/mqttService';
 
 // Carregar variáveis de ambiente
@@ -36,6 +37,7 @@ app.use('/export', exportRoutes);
 app.use('/api/alerts', alertsRoutes);
 app.use('/api/device-status', deviceStatusRoutes);
 app.use('/api/daily-stats', dailyStatsRoutes);
+app.use('/api/alert-rules', alertRulesRoutes);
 
 // Tratamento de rotas não encontradas
 app.use((req, res) => {

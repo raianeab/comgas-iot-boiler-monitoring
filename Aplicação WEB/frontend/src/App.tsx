@@ -12,6 +12,7 @@ import Historico from "./pages/Historico";
 import Alertas from "./pages/Alertas";
 import Configuracao from "./pages/Configuracao";
 import Exportar from "./pages/Exportar";
+import GerenciarAlarmes from "./pages/GerenciarAlarmes";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -71,6 +72,16 @@ function AppRoutes() {
           <ProtectedRoute>
             <MainLayout>
               <Exportar />
+            </MainLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/gerenciar-alarmes"
+        element={
+          <ProtectedRoute>
+            <MainLayout>
+              <GerenciarAlarmes />
             </MainLayout>
           </ProtectedRoute>
         }

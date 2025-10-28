@@ -67,7 +67,7 @@ const TOPICS = {
   config: `comgas/prototype/${CONFIG.DEVICE_UUID}/config`,
   ota: `comgas/prototype/${CONFIG.DEVICE_UUID}/ota`,
   status: `comgas/prototype/${CONFIG.DEVICE_UUID}/status`,
-  alerts: `comgas/prototype/${CONFIG.DEVICE_UUID}/alerts`,
+  // alerts: removido - alarmes são gerados no backend
 };
 
 // ============================================
@@ -88,6 +88,7 @@ function generateRealisticTelemetry() {
     : 0.5 + Math.random() * 0.2;
 
   // SIMULAÇÃO DE ANOMALIAS (10% de chance de gerar condição anômala)
+  // ✅ Mantido para testes - Backend detectará e gerará alarmes
   const shouldSimulateAnomaly = Math.random() < 0.1;
   if (shouldSimulateAnomaly && state.running) {
     const anomalyType = Math.floor(Math.random() * 4);
@@ -95,23 +96,23 @@ function generateRealisticTelemetry() {
     switch (anomalyType) {
       case 0: // Temperatura muito alta
         demandFactor = 1.5 + Math.random() * 0.3;
-        console.log("🔥 [SIMULAÇÃO] Gerando anomalia: Temperatura alta");
+        console.log("🔥 [SIMULAÇÃO] Gerando anomalia: Temperatura alta (Backend detectará)");
         break;
       case 1: // Delta T baixo (problema de circulação)
         CONFIG.DELTA_T_TARGET = 5 + Math.random() * 3;
-        console.log("❄️  [SIMULAÇÃO] Gerando anomalia: Delta T baixo");
+        console.log("❄️  [SIMULAÇÃO] Gerando anomalia: Delta T baixo (Backend detectará)");
         setTimeout(() => {
           CONFIG.DELTA_T_TARGET = 15;
         }, 10000); // Restaurar após 10s
         break;
       case 2: // Vazão baixa
         demandFactor = 0.3 + Math.random() * 0.2;
-        console.log("💧 [SIMULAÇÃO] Gerando anomalia: Vazão baixa");
+        console.log("💧 [SIMULAÇÃO] Gerando anomalia: Vazão baixa (Backend detectará)");
         break;
       case 3: // Temperatura de retorno alta
         CONFIG.DELTA_T_TARGET = 3 + Math.random() * 2;
         console.log(
-          "🌡️  [SIMULAÇÃO] Gerando anomalia: Temperatura de retorno alta"
+          "🌡️  [SIMULAÇÃO] Gerando anomalia: Temperatura de retorno alta (Backend detectará)"
         );
         setTimeout(() => {
           CONFIG.DELTA_T_TARGET = 15;
@@ -172,9 +173,14 @@ function generateRealisticTelemetry() {
 }
 
 /**
- * Valida se os dados estão dentro de limites aceitáveis e gera alarmes
+ * ❌ DESATIVADO - Validação agora é feita no BACKEND
+ * 
+ * O IoT envia apenas dados brutos.
+ * O backend processa regras de alarme personalizáveis.
+ * 
+ * Arquitetura moderna: Processamento centralizado no cloud/backend
  */
-function validateTelemetry(data) {
+function validateTelemetry_DEPRECATED(data) {
   const warnings = [];
   const alerts = [];
 
@@ -556,7 +562,6 @@ function publishTelemetry() {
   }
 
   const data = generateRealisticTelemetry();
-  const { warnings, alerts } = validateTelemetry(data);
 
   // Remover metadados antes de enviar (opcional)
   const { _metadata, ...telemetryData } = data;
@@ -565,7 +570,7 @@ function publishTelemetry() {
     if (!err) {
       state.messageCount++;
 
-      // Log compacto
+      // Log compacto - APENAS DADOS BRUTOS
       console.log(
         `📤 [${state.messageCount}] ` +
           `T_ida: ${data.temperature_ida}°C | ` +
@@ -575,22 +580,20 @@ function publishTelemetry() {
           `Energia: ${data.calculated_kwh} kWh | ` +
           `Gás: ${data.gas_m3} m³`
       );
-
-      // Mostrar alertas se houver
-      warnings.forEach((w) => console.log(w));
-
-      // Publicar alarmes se houver
-      if (alerts.length > 0) {
-        publishAlerts(alerts);
-      }
+      
+      // ✅ BACKEND AGORA PROCESSA ALARMES
+      // Não gera alarmes no IoT - apenas envia dados brutos
     }
   });
 }
 
 /**
- * Publica alarmes no tópico de alertas
+ * ❌ DESATIVADO - Alarmes agora são gerados no BACKEND
+ * 
+ * O IoT não decide o que é um alerta.
+ * O backend avalia regras personalizáveis e gera alertas.
  */
-function publishAlerts(alerts) {
+function publishAlerts_DEPRECATED(alerts) {
   alerts.forEach((alert) => {
     const alertPayload = {
       device_uuid: CONFIG.DEVICE_UUID,
@@ -673,11 +676,12 @@ function showMenu() {
   console.log("   [s] Start/Stop - Iniciar/Pausar envio");
   console.log("   [c] Config - Mostrar configuração atual");
   console.log("   [e] Edit - Editar parâmetros");
-  console.log("   [a] Alerts - Forçar geração de alarmes");
   console.log("   [f] Failures - Simular falhas IoT");
   console.log("   [r] Reset - Resetar estatísticas");
   console.log("   [h] Help - Mostrar este menu");
   console.log("   [q] Quit - Sair do simulador");
+  console.log("\n💡 Alarmes são processados automaticamente no BACKEND");
+  console.log("   Configure regras em: http://localhost:5173/gerenciar-alarmes");
   console.log("\nDigite um comando: ");
 }
 
@@ -699,10 +703,6 @@ rl.on("line", (input) => {
 
     case "e":
       editConfig();
-      break;
-
-    case "a":
-      forceAlertsMenu();
       break;
 
     case "f":

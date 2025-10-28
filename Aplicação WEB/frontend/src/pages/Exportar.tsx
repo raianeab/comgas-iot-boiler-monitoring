@@ -52,6 +52,27 @@ export default function Exportar() {
       return false;
     }
 
+    const today = new Date();
+    today.setHours(23, 59, 59, 999); // Fim do dia de hoje
+
+    if (startDate > today) {
+      toast({
+        title: "Erro de validação",
+        description: "A data de início não pode ser no futuro.",
+        variant: "destructive",
+      });
+      return false;
+    }
+
+    if (endDate > today) {
+      toast({
+        title: "Erro de validação",
+        description: "A data de fim não pode ser no futuro.",
+        variant: "destructive",
+      });
+      return false;
+    }
+
     if (endDate < startDate) {
       toast({
         title: "Erro de validação",
@@ -211,6 +232,7 @@ export default function Exportar() {
                       onSelect={setStartDate}
                       initialFocus
                       locale={ptBR}
+                      disabled={(date) => date > new Date()}
                     />
                   </PopoverContent>
                 </Popover>
@@ -238,7 +260,12 @@ export default function Exportar() {
                       onSelect={setEndDate}
                       initialFocus
                       locale={ptBR}
-                      disabled={(date) => startDate ? date < startDate : false}
+                      disabled={(date) => {
+                        const today = new Date();
+                        if (date > today) return true; // Desabilita datas futuras
+                        if (startDate && date < startDate) return true; // Desabilita datas antes do início
+                        return false;
+                      }}
                     />
                   </PopoverContent>
                 </Popover>

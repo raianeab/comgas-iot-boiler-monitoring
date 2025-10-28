@@ -5,6 +5,7 @@ import {
   AlertTriangle,
   FileDown,
   Settings,
+  Bell,
   LogOut,
 } from "lucide-react";
 import {
@@ -43,6 +44,12 @@ export function AppSidebar() {
       url: "/alertas",
       icon: AlertTriangle,
       roles: ["admin", "zelador", "engenheiro"],
+    },
+    {
+      title: "Gerenciar Alarmes",
+      url: "/gerenciar-alarmes",
+      icon: Bell,
+      roles: ["admin", "engenheiro"],
     },
     {
       title: "Exportar Dados",
