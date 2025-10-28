@@ -5,6 +5,7 @@ interface TelemetryData {
   temperature_retorno?: number;
   flow_rate_lpm?: number;
   calculated_kwh?: number;
+  gas_m3?: number;
 }
 
 export const saveTelemetryData = async (device_uuid: string, parsedData: TelemetryData): Promise<boolean> => {
@@ -24,17 +25,28 @@ export const saveTelemetryData = async (device_uuid: string, parsedData: Telemet
 
     const deviceId = deviceResult.rows[0].id;
 
+    // Adicionar coluna gas_m3 se não existir
+    try {
+      await client.query(`
+        ALTER TABLE sensor_readings 
+        ADD COLUMN IF NOT EXISTS gas_m3 REAL
+      `);
+    } catch (error) {
+      // Coluna já existe, continuar
+    }
+
     // Inserir leitura do sensor
     await client.query(
-      `INSERT INTO sensor_readings (time, device_id, temperature_ida, temperature_retorno, flow_rate_lpm, calculated_kwh)
-       VALUES ($1, $2, $3, $4, $5, $6)`,
+      `INSERT INTO sensor_readings (time, device_id, temperature_ida, temperature_retorno, flow_rate_lpm, calculated_kwh, gas_m3)
+       VALUES ($1, $2, $3, $4, $5, $6, $7)`,
       [
         new Date(),
         deviceId,
         parsedData.temperature_ida,
         parsedData.temperature_retorno,
         parsedData.flow_rate_lpm,
-        parsedData.calculated_kwh
+        parsedData.calculated_kwh,
+        parsedData.gas_m3
       ]
     );
 

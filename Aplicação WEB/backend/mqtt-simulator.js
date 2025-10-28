@@ -135,31 +135,37 @@ function generateRealisticTelemetry() {
   const temp_retorno = temp_ida - deltaT;
 
   // Cálculo de energia térmica (baseado em física real)
-  // Q = m * c * ΔT
+  // Fórmula: P_térmica (kW) = Vazão_LPS × ΔT × c
   // onde:
-  //   m = vazão * densidade * tempo (kg)
-  //   c = calor específico da água (kJ/(kg·°C))
+  //   Vazão_LPS = vazão em litros por segundo (L/s)
   //   ΔT = diferença de temperatura (°C)
+  //   c = calor específico da água = 4.184 kJ/(L·°C)
+  //   1 kW = 1 kJ/s
 
-  const mass_flow = flow_rate * CONFIG.WATER_DENSITY; // kg/min
-  const thermal_power = mass_flow * CONFIG.WATER_SPECIFIC_HEAT * deltaT; // kJ/min
-  const thermal_power_kw = thermal_power / 60; // kW
-  const energy_kwh = thermal_power_kw / 60; // kWh (para 1 minuto)
+  const flow_rate_lps = flow_rate / 60; // Converter L/min para L/s
+  const thermal_power_kw = flow_rate_lps * deltaT * CONFIG.WATER_SPECIFIC_HEAT; // kW
 
-  // Aplicar eficiência do sistema
-  const calculated_kwh = energy_kwh * CONFIG.efficiency;
+  // Energia em kWh para o intervalo de envio (5 segundos)
+  const delta_t_hours = CONFIG.sending_interval / 3600; // Converter segundos para horas
+  const calculated_kwh = thermal_power_kw * delta_t_hours; // kWh
+
+  // Cálculo do consumo estimado de gás (m³)
+  // Fórmula: Volume_Gás (m³) = E_térmica (kWh) / (PC (kWh/m³) × η)
+  const gas_m3 = calculated_kwh / (CONFIG.calorific_value * CONFIG.efficiency);
 
   return {
     temperature_ida: parseFloat(temp_ida.toFixed(2)),
     temperature_retorno: parseFloat(temp_retorno.toFixed(2)),
     flow_rate_lpm: parseFloat(flow_rate.toFixed(2)),
     calculated_kwh: parseFloat(calculated_kwh.toFixed(4)),
+    gas_m3: parseFloat(gas_m3.toFixed(6)), // 6 casas decimais para precisão
 
     // Metadados adicionais (opcional)
     _metadata: {
       delta_t: parseFloat(deltaT.toFixed(2)),
       thermal_power_kw: parseFloat(thermal_power_kw.toFixed(2)),
       efficiency: CONFIG.efficiency,
+      calorific_value: CONFIG.calorific_value,
       timestamp: new Date().toISOString(),
     },
   };
@@ -566,7 +572,8 @@ function publishTelemetry() {
           `T_ret: ${data.temperature_retorno}°C | ` +
           `ΔT: ${_metadata.delta_t}°C | ` +
           `Vazão: ${data.flow_rate_lpm} L/min | ` +
-          `Energia: ${data.calculated_kwh} kWh`
+          `Energia: ${data.calculated_kwh} kWh | ` +
+          `Gás: ${data.gas_m3} m³`
       );
 
       // Mostrar alertas se houver

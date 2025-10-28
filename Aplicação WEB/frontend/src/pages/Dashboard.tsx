@@ -36,6 +36,25 @@ export default function Dashboard() {
 
   const showAlerts = user?.role === "admin" || user?.role === "engenheiro";
 
+  // Buscar estatísticas do dia
+  const { data: dailyStatsData } = useQuery({
+    queryKey: ['dailyStats'],
+    queryFn: async () => {
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+      const token = localStorage.getItem('token');
+      
+      const response = await fetch(`${API_URL}/api/daily-stats`, {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+        },
+      });
+      
+      if (!response.ok) throw new Error('Erro ao buscar estatísticas');
+      return response.json();
+    },
+    refetchInterval: 30000, // Atualizar a cada 30 segundos
+  });
+
   // Buscar alertas recentes
   const { data: alertsData } = useQuery({
     queryKey: ['recentAlerts'],
@@ -61,18 +80,9 @@ export default function Dashboard() {
   // Processar dados da API
   const readings = apiData?.data || [];
   
-  // Calcular métricas do dia
-  const today = new Date().toISOString().split('T')[0];
-  const todayReadings = readings.filter((reading: any) => 
-    reading.time?.startsWith(today)
-  );
-  
-  const todayKwh = todayReadings.reduce((sum: number, reading: any) => 
-    sum + (reading.calculated_kwh || 0), 0
-  );
-  
-  // Estimar gás (kWh / valor calorífico padrão de 10 kWh/m³)
-  const todayM3 = todayKwh / 10.0;
+  // Usar estatísticas do dia do endpoint específico
+  const todayKwh = dailyStatsData?.stats?.totalEnergyKwh || 0;
+  const todayM3 = dailyStatsData?.stats?.totalGasM3 || 0;
 
   // Preparar dados para o gráfico (últimas 24 horas)
   const last24Hours = readings
@@ -89,7 +99,7 @@ export default function Dashboard() {
               minute: '2-digit' 
             }),
         kwh: reading.calculated_kwh || 0,
-        m3: (reading.calculated_kwh || 0) / 10.0,
+        m3: reading.gas_m3 || 0,
       };
     });
 

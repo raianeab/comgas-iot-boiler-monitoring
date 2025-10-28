@@ -51,7 +51,10 @@ export function ConsumptionChart({ data, metric, title, unit }: ConsumptionChart
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={300}>
-          <LineChart data={data}>
+          <LineChart 
+            data={data}
+            margin={{ top: 5, right: 20, left: 0, bottom: 5 }}
+          >
             <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
             <XAxis
               dataKey="time"
@@ -80,6 +83,8 @@ export function ConsumptionChart({ data, metric, title, unit }: ConsumptionChart
               strokeWidth={2}
               dot={false}
               name={title}
+              animationDuration={800}
+              animationEasing="ease-in-out"
             />
           </LineChart>
         </ResponsiveContainer>

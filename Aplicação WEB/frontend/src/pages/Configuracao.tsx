@@ -11,6 +11,7 @@ import { useDevices, useDeviceConfig, useUpdateDeviceConfig, useTriggerOTA } fro
 import { Skeleton } from "@/components/ui/skeleton";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { AlertCircle } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
 
 export default function Configuracao() {
   const { user } = useAuth();
@@ -21,6 +22,28 @@ export default function Configuracao() {
   const { data: configData, isLoading: configLoading } = useDeviceConfig(firstDevice?.id?.toString() || "");
   const updateConfig = useUpdateDeviceConfig();
   const triggerOTA = useTriggerOTA();
+
+  // Buscar status do dispositivo em tempo real
+  const { data: deviceStatus } = useQuery({
+    queryKey: ['deviceStatus', firstDevice?.device_uuid],
+    queryFn: async () => {
+      if (!firstDevice?.device_uuid) return null;
+      
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+      const token = localStorage.getItem('token');
+      
+      const response = await fetch(`${API_URL}/api/device-status/${firstDevice.device_uuid}`, {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+        },
+      });
+      
+      if (!response.ok) return null;
+      return response.json();
+    },
+    enabled: !!firstDevice?.device_uuid,
+    refetchInterval: 5000, // Atualizar a cada 5 segundos
+  });
 
   const [parameters, setParameters] = useState({
     efficiency: 0.85,
@@ -137,7 +160,27 @@ export default function Configuracao() {
             </div>
             <div className="space-y-1">
               <p className="text-sm text-muted-foreground">Status</p>
-              <Badge variant="default">Online</Badge>
+              <Badge 
+                variant={
+                  deviceStatus?.status === 'online' ? 'default' :
+                  deviceStatus?.status === 'warning' ? 'secondary' :
+                  deviceStatus?.status === 'offline' ? 'destructive' : 'secondary'
+                }
+                className={
+                  deviceStatus?.status === 'online' ? 'bg-green-500 text-white' :
+                  deviceStatus?.status === 'warning' ? 'bg-yellow-500 text-white' :
+                  deviceStatus?.status === 'offline' ? 'bg-red-600 text-white' : 'bg-gray-500 text-white'
+                }
+              >
+                {deviceStatus?.status === 'online' ? 'Online' :
+                 deviceStatus?.status === 'warning' ? 'Atenção' :
+                 deviceStatus?.status === 'offline' ? 'Offline' : 'Desconhecido'}
+              </Badge>
+              {deviceStatus?.message && (
+                <p className="text-xs text-muted-foreground mt-1">
+                  {deviceStatus.message}
+                </p>
+              )}
             </div>
           </div>
         </CardContent>

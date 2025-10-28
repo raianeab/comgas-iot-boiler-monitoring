@@ -90,8 +90,8 @@ export const exportData = async (req: Request, res: Response) => {
       const columns = ['time'];
       if (metrics.includes('energy')) columns.push('calculated_kwh as energy_kwh');
       if (metrics.includes('gas')) {
-        // Calcular gás a partir de kWh (assumindo 10 kWh/m³)
-        columns.push('(calculated_kwh / 10.0) as gas_m3');
+        // Usar coluna gas_m3 calculada pelo IoT
+        columns.push('gas_m3');
       }
       if (metrics.includes('temp_in')) columns.push('temperature_ida as temp_in');
       if (metrics.includes('temp_out')) columns.push('temperature_retorno as temp_out');
@@ -110,7 +110,7 @@ export const exportData = async (req: Request, res: Response) => {
       // Agregação horária
       const columns = ["date_trunc('hour', time) as timestamp"];
       if (metrics.includes('energy')) columns.push('SUM(calculated_kwh) as energy_kwh');
-      if (metrics.includes('gas')) columns.push('SUM(calculated_kwh / 10.0) as gas_m3');
+      if (metrics.includes('gas')) columns.push('SUM(gas_m3) as gas_m3');
       if (metrics.includes('temp_in')) columns.push('AVG(temperature_ida) as temp_in');
       if (metrics.includes('temp_out')) columns.push('AVG(temperature_retorno) as temp_out');
       if (metrics.includes('flow')) columns.push('AVG(flow_rate_lpm) as flow_rate');
@@ -128,7 +128,7 @@ export const exportData = async (req: Request, res: Response) => {
       // Agregação diária
       const columns = ["date_trunc('day', time) as timestamp"];
       if (metrics.includes('energy')) columns.push('SUM(calculated_kwh) as energy_kwh');
-      if (metrics.includes('gas')) columns.push('SUM(calculated_kwh / 10.0) as gas_m3');
+      if (metrics.includes('gas')) columns.push('SUM(gas_m3) as gas_m3');
       if (metrics.includes('temp_in')) columns.push('AVG(temperature_ida) as temp_in');
       if (metrics.includes('temp_out')) columns.push('AVG(temperature_retorno) as temp_out');
       if (metrics.includes('flow')) columns.push('AVG(flow_rate_lpm) as flow_rate');

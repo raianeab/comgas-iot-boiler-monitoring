@@ -18,7 +18,7 @@ type Metric = "kwh" | "m3" | "tempIda" | "tempRetorno" | "vazao";
 
 const metricConfig = {
   kwh: { label: "Energia Térmica", unit: "kWh", key: "calculated_kwh" },
-  m3: { label: "Gás Estimado", unit: "m³", key: "calculated_kwh" },
+  m3: { label: "Gás Estimado", unit: "m³", key: "gas_m3" },
   tempIda: { label: "Temperatura de Ida", unit: "°C", key: "temperature_ida" },
   tempRetorno: { label: "Temperatura de Retorno", unit: "°C", key: "temperature_retorno" },
   vazao: { label: "Vazão", unit: "L/min", key: "flow_rate_lpm" },
