@@ -20,22 +20,30 @@ export function AppHeader() {
   };
 
   return (
-    <header className="h-16 border-b border-border bg-card flex items-center px-6 sticky top-0 z-10">
-      <SidebarTrigger className="mr-4" />
+    <header className="h-14 md:h-16 border-b border-border bg-card flex items-center px-4 md:px-6 sticky top-0 z-10">
+      {/* Logo/Nome no mobile, Sidebar trigger no desktop */}
+      <div className="flex items-center gap-2 md:gap-4">
+        <SidebarTrigger className="hidden md:flex" />
+        <div className="md:hidden">
+          <img src="/name.png" alt="ThermoFlow" className="h-6" />
+        </div>
+      </div>
+      
       <div className="flex-1"></div>
-      <div className="flex items-center gap-2">
-        <span className="text-sm text-muted-foreground">
+      
+      <div className="flex items-center gap-1 md:gap-2">
+        <span className="text-xs md:text-sm text-muted-foreground hidden sm:inline">
           {user?.name}
         </span>
-        <Button variant="ghost" size="icon" onClick={toggleTheme}>
+        <Button variant="ghost" size="icon" onClick={toggleTheme} className="h-8 w-8 md:h-10 md:w-10">
           {theme === "light" ? (
-            <Moon className="h-5 w-5" />
+            <Moon className="h-4 w-4 md:h-5 md:w-5" />
           ) : (
-            <Sun className="h-5 w-5" />
+            <Sun className="h-4 w-4 md:h-5 md:w-5" />
           )}
         </Button>
-        <Button variant="ghost" size="icon" onClick={logout}>
-          <LogOut className="h-5 w-5" />
+        <Button variant="ghost" size="icon" onClick={logout} className="h-8 w-8 md:h-10 md:w-10">
+          <LogOut className="h-4 w-4 md:h-5 md:w-5" />
         </Button>
       </div>
     </header>
