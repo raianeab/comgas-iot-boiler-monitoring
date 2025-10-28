@@ -78,6 +78,15 @@ export default function Alertas() {
     );
   }
 
+  // Calcular estatísticas
+  const stats = {
+    total: alerts.length,
+    critical: alerts.filter((a: any) => a.severity === 'critical' || a.severity === 'high').length,
+    medium: alerts.filter((a: any) => a.severity === 'medium').length,
+    low: alerts.filter((a: any) => a.severity === 'low').length,
+    new: alerts.filter((a: any) => !a.acknowledged).length,
+  };
+
   return (
     <div className="space-y-6">
       <div>
@@ -85,6 +94,45 @@ export default function Alertas() {
         <p className="text-muted-foreground">
           Histórico de alertas e notificações do sistema
         </p>
+      </div>
+
+      {/* Cards de Estatísticas */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <Card>
+          <CardContent className="pt-6">
+            <div className="text-center">
+              <p className="text-sm font-medium text-muted-foreground">Total</p>
+              <p className="text-3xl font-bold text-foreground">{stats.total}</p>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardContent className="pt-6">
+            <div className="text-center">
+              <p className="text-sm font-medium text-muted-foreground">Críticos</p>
+              <p className="text-3xl font-bold text-red-600">{stats.critical}</p>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardContent className="pt-6">
+            <div className="text-center">
+              <p className="text-sm font-medium text-muted-foreground">Atenção</p>
+              <p className="text-3xl font-bold text-yellow-600">{stats.medium}</p>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardContent className="pt-6">
+            <div className="text-center">
+              <p className="text-sm font-medium text-muted-foreground">Novos</p>
+              <p className="text-3xl font-bold text-primary">{stats.new}</p>
+            </div>
+          </CardContent>
+        </Card>
       </div>
 
       <Card>
@@ -100,7 +148,6 @@ export default function Alertas() {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">Todos os alertas</SelectItem>
-                <SelectItem value="low">Informações</SelectItem>
                 <SelectItem value="medium">Atenção</SelectItem>
                 <SelectItem value="critical">Críticos</SelectItem>
               </SelectContent>
