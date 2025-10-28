@@ -1,3 +1,4 @@
+import { useState, useMemo } from "react";
 import { StatusCard } from "@/components/dashboard/StatusCard";
 import { MetricCard } from "@/components/dashboard/MetricCard";
 import { ConsumptionChart } from "@/components/charts/ConsumptionChart";
@@ -10,10 +11,28 @@ import { useDeviceData } from "@/hooks/useDevices";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useQuery } from "@tanstack/react-query";
-import { useState, useEffect } from "react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
+type Metric = "kwh" | "m3" | "tempIda" | "tempRetorno" | "vazao";
+
+const metricConfig = {
+  kwh: { label: "Energia Térmica", unit: "kWh", key: "calculated_kwh" },
+  m3: { label: "Gás Estimado", unit: "m³", key: "gas_m3" },
+  tempIda: { label: "Temperatura de Ida", unit: "°C", key: "temperature_ida" },
+  tempRetorno: { label: "Temperatura de Retorno", unit: "°C", key: "temperature_retorno" },
+  vazao: { label: "Vazão", unit: "L/min", key: "flow_rate_lpm" },
+};
 
 export default function Dashboard() {
   const { user } = useAuth();
+  const [metric, setMetric] = useState<Metric>("kwh");
+  
   const { data: apiData, isLoading, error } = useDeviceData();
   const { data: deviceStatus } = useQuery({
     queryKey: ['deviceStatus'],
@@ -84,24 +103,30 @@ export default function Dashboard() {
   const todayKwh = dailyStatsData?.stats?.totalEnergyKwh || 0;
   const todayM3 = dailyStatsData?.stats?.totalGasM3 || 0;
 
-  // Preparar dados para o gráfico (últimas 24 horas)
-  const last24Hours = readings
-    .slice(0, 24)
-    .reverse()
-    .filter((reading: any) => reading.time) // Filtrar leituras sem data
-    .map((reading: any) => {
+  // Preparar dados para o gráfico (últimas 24 horas) - IGUAL AO HISTÓRICO
+  const chartData = useMemo(() => {
+    if (readings.length === 0) return [];
+
+    const filteredReadings = readings
+      .slice(0, 100) // Últimas 100 leituras
+      .filter((reading: any) => reading.time);
+
+    return filteredReadings.map((reading: any) => {
+      const config = metricConfig[metric];
+      let value = reading[config.key] || 0;
+
       const date = new Date(reading.time);
+      const timeStr = date.toLocaleTimeString('pt-BR', { 
+        hour: '2-digit', 
+        minute: '2-digit' 
+      });
+
       return {
-        time: isNaN(date.getTime()) 
-          ? 'N/A' 
-          : date.toLocaleTimeString('pt-BR', { 
-              hour: '2-digit', 
-              minute: '2-digit' 
-            }),
-        kwh: reading.calculated_kwh || 0,
-        m3: reading.gas_m3 || 0,
+        time: timeStr,
+        [metric]: value
       };
-    });
+    }).reverse();
+  }, [readings, metric]);
 
   // Status do dispositivo (do endpoint de status)
   const status = deviceStatus?.status || 'unknown';
@@ -168,14 +193,39 @@ export default function Dashboard() {
         )}
       </div>
 
+      <Card>
+        <CardHeader>
+          <CardTitle>Gráfico de Monitoramento</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <label className="text-sm font-medium">Métrica</label>
+              <Select value={metric} onValueChange={(value) => setMetric(value as Metric)}>
+                <SelectTrigger className="w-full md:w-[300px]">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {Object.entries(metricConfig).map(([key, { label }]) => (
+                    <SelectItem key={key} value={key}>
+                      {label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
       {isLoading ? (
         <Skeleton className="h-96" />
       ) : (
         <ConsumptionChart
-          data={last24Hours.length > 0 ? last24Hours : [{ time: 'Sem dados', kwh: 0, m3: 0 }]}
-          metric="kwh"
-          title="Consumo de Energia - Últimas 24 Horas"
-          unit="kWh"
+          data={chartData.length > 0 ? chartData : [{ time: 'Sem dados', [metric]: 0 }]}
+          metric={metric}
+          title={metricConfig[metric].label}
+          unit={metricConfig[metric].unit}
         />
       )}
 
