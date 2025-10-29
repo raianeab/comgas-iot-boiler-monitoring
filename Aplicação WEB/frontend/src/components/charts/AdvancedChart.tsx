@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import {
   LineChart,
   Line,
@@ -18,7 +18,13 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
-import { AlertTriangle, TrendingUp, ZoomIn, ZoomOut, RotateCcw } from "lucide-react";
+import {
+  AlertTriangle,
+  TrendingUp,
+  ZoomIn,
+  ZoomOut,
+  RotateCcw,
+} from "lucide-react";
 import {
   Popover,
   PopoverContent,
@@ -55,11 +61,55 @@ export function AdvancedChart({
   availableMetrics,
   title = "Monitoramento em Tempo Real",
 }: AdvancedChartProps) {
-  const [selectedMetrics, setSelectedMetrics] = useState<MetricConfig[]>(
-    availableMetrics.filter((m) => m.enabled)
-  );
+  // Carregar métricas selecionadas do localStorage
+  const [selectedMetrics, setSelectedMetrics] = useState<MetricConfig[]>(() => {
+    try {
+      const saved = localStorage.getItem("chart-selected-metrics");
+      if (saved) {
+        const savedKeys = JSON.parse(saved) as string[];
+        // Filtrar apenas métricas que ainda existem em availableMetrics
+        return availableMetrics.filter((m) => savedKeys.includes(m.key));
+      }
+    } catch (error) {
+      console.error("Erro ao carregar métricas salvas:", error);
+    }
+    // Fallback: usar apenas as métricas habilitadas por padrão
+    return availableMetrics.filter((m) => m.enabled);
+  });
+
+  // Salvar métricas selecionadas no localStorage quando mudarem
+  useEffect(() => {
+    try {
+      const keys = selectedMetrics.map((m) => m.key);
+      localStorage.setItem("chart-selected-metrics", JSON.stringify(keys));
+    } catch (error) {
+      console.error("Erro ao salvar métricas:", error);
+    }
+  }, [selectedMetrics]);
+
   const [showPreviousPeriod, setShowPreviousPeriod] = useState(false);
-  const [showThresholds, setShowThresholds] = useState(true);
+
+  // Carregar configuração de exibição de limiares
+  const [showThresholds, setShowThresholds] = useState(() => {
+    try {
+      const saved = localStorage.getItem("chart-show-thresholds");
+      return saved !== null ? JSON.parse(saved) : true;
+    } catch {
+      return true;
+    }
+  });
+
+  // Salvar quando mudar
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        "chart-show-thresholds",
+        JSON.stringify(showThresholds)
+      );
+    } catch (error) {
+      console.error("Erro ao salvar showThresholds:", error);
+    }
+  }, [showThresholds]);
   const [thresholds, setThresholds] = useState<Record<string, number>>(
     Object.fromEntries(
       availableMetrics
@@ -67,7 +117,9 @@ export function AdvancedChart({
         .map((m) => [m.key, m.threshold!])
     )
   );
-  const [thresholdInputs, setThresholdInputs] = useState<Record<string, string>>(
+  const [thresholdInputs, setThresholdInputs] = useState<
+    Record<string, string>
+  >(
     Object.fromEntries(
       availableMetrics
         .filter((m) => m.threshold !== undefined)
@@ -76,11 +128,216 @@ export function AdvancedChart({
   );
   const [zoomDomain, setZoomDomain] = useState<[number, number] | null>(null);
 
+  // Configurações avançadas com persistência
+  const [aggregation, setAggregation] = useState<"raw" | "hourly" | "daily">(
+    () => {
+      try {
+        const saved = localStorage.getItem("chart-aggregation");
+        return (saved as "raw" | "hourly" | "daily") || "raw";
+      } catch {
+        return "raw";
+      }
+    }
+  );
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("chart-aggregation", aggregation);
+    } catch (error) {
+      console.error("Erro ao salvar aggregation:", error);
+    }
+  }, [aggregation]);
+
+  const [showMovingAverage, setShowMovingAverage] = useState(() => {
+    try {
+      const saved = localStorage.getItem("chart-show-moving-average");
+      return saved !== null ? JSON.parse(saved) : false;
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        "chart-show-moving-average",
+        JSON.stringify(showMovingAverage)
+      );
+    } catch (error) {
+      console.error("Erro ao salvar showMovingAverage:", error);
+    }
+  }, [showMovingAverage]);
+
+  const [movingAverageWindow, setMovingAverageWindow] = useState(() => {
+    try {
+      const saved = localStorage.getItem("chart-moving-average-window");
+      return saved !== null ? JSON.parse(saved) : 3;
+    } catch {
+      return 3;
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        "chart-moving-average-window",
+        JSON.stringify(movingAverageWindow)
+      );
+    } catch (error) {
+      console.error("Erro ao salvar movingAverageWindow:", error);
+    }
+  }, [movingAverageWindow]);
+
+  const [showDeltaT, setShowDeltaT] = useState(() => {
+    try {
+      const saved = localStorage.getItem("chart-show-delta-t");
+      return saved !== null ? JSON.parse(saved) : false;
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("chart-show-delta-t", JSON.stringify(showDeltaT));
+    } catch (error) {
+      console.error("Erro ao salvar showDeltaT:", error);
+    }
+  }, [showDeltaT]);
+
+  const [showBaseline, setShowBaseline] = useState(() => {
+    try {
+      const saved = localStorage.getItem("chart-show-baseline");
+      return saved !== null ? JSON.parse(saved) : false;
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("chart-show-baseline", JSON.stringify(showBaseline));
+    } catch (error) {
+      console.error("Erro ao salvar showBaseline:", error);
+    }
+  }, [showBaseline]);
+
+  const [baselines, setBaselines] = useState<Record<string, number>>(() => {
+    try {
+      const saved = localStorage.getItem("chart-baselines");
+      return saved !== null ? JSON.parse(saved) : {};
+    } catch {
+      return {};
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("chart-baselines", JSON.stringify(baselines));
+    } catch (error) {
+      console.error("Erro ao salvar baselines:", error);
+    }
+  }, [baselines]);
+
+  // Calcular Delta T (diferença entre temperatura de ida e retorno)
+  const dataWithDeltaT = useMemo(() => {
+    return data.map((point) => ({
+      ...point,
+      deltaT: (point.tempIda || 0) - (point.tempRetorno || 0),
+    }));
+  }, [data]);
+
+  // Calcular média móvel
+  const calculateMovingAverage = (
+    data: ChartDataPoint[],
+    key: string,
+    window: number
+  ) => {
+    return data.map((point, index) => {
+      if (index < window - 1) return { ...point, [`${key}_ma`]: null };
+
+      const slice = data.slice(Math.max(0, index - window + 1), index + 1);
+      const sum = slice.reduce((acc, p) => acc + (p[key] || 0), 0);
+      const avg = sum / slice.length;
+
+      return { ...point, [`${key}_ma`]: avg };
+    });
+  };
+
+  // Aplicar agregação temporal
+  const aggregatedData = useMemo(() => {
+    if (aggregation === "raw") return dataWithDeltaT;
+
+    const grouped: Record<string, ChartDataPoint[]> = {};
+
+    dataWithDeltaT.forEach((point) => {
+      const date = new Date(point.timestamp || point.time);
+      let key: string;
+
+      if (aggregation === "hourly") {
+        key = `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}-${date.getHours()}`;
+      } else {
+        key = `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
+      }
+
+      if (!grouped[key]) grouped[key] = [];
+      grouped[key].push(point);
+    });
+
+    return Object.entries(grouped).map(([key, points]) => {
+      const avg: any = { time: points[0].time, timestamp: points[0].timestamp };
+
+      // Calcular média de cada métrica
+      availableMetrics.forEach((metric) => {
+        const values = points
+          .map((p) => p[metric.key] || 0)
+          .filter((v) => v > 0);
+        avg[metric.key] =
+          values.length > 0
+            ? values.reduce((a, b) => a + b, 0) / values.length
+            : 0;
+      });
+
+      // Calcular média do Delta T
+      const deltaTValues = points
+        .map((p) => p.deltaT || 0)
+        .filter((v) => v > 0);
+      avg.deltaT =
+        deltaTValues.length > 0
+          ? deltaTValues.reduce((a, b) => a + b, 0) / deltaTValues.length
+          : 0;
+
+      return avg;
+    });
+  }, [dataWithDeltaT, aggregation, availableMetrics]);
+
+  // Aplicar média móvel se habilitada
+  const dataWithMA = useMemo(() => {
+    if (!showMovingAverage) return aggregatedData;
+
+    let result = aggregatedData;
+    selectedMetrics.forEach((metric) => {
+      result = calculateMovingAverage(result, metric.key, movingAverageWindow);
+    });
+
+    if (showDeltaT) {
+      result = calculateMovingAverage(result, "deltaT", movingAverageWindow);
+    }
+
+    return result;
+  }, [
+    aggregatedData,
+    showMovingAverage,
+    movingAverageWindow,
+    selectedMetrics,
+    showDeltaT,
+  ]);
+
   // Combinar dados atuais e anteriores
   const combinedData = useMemo(() => {
-    if (!showPreviousPeriod || !previousData) return data;
+    if (!showPreviousPeriod || !previousData) return dataWithMA;
 
-    return data.map((current, index) => {
+    return dataWithMA.map((current, index) => {
       const previous = previousData[index] || {};
       const combined: any = { ...current };
 
@@ -92,19 +349,21 @@ export function AdvancedChart({
 
       return combined;
     });
-  }, [data, previousData, showPreviousPeriod, selectedMetrics]);
+  }, [dataWithMA, previousData, showPreviousPeriod, selectedMetrics]);
 
   // Mapear alertas para posições no gráfico
   const alertMarkers = useMemo(() => {
-    return alerts.map((alert) => {
-      const dataPoint = data.find((d) => {
-        const alertTime = new Date(alert.timestamp).getTime();
-        const dataTime = new Date(d.timestamp || d.time).getTime();
-        return Math.abs(alertTime - dataTime) < 60000; // 1 minuto de tolerância
-      });
+    return alerts
+      .map((alert) => {
+        const dataPoint = data.find((d) => {
+          const alertTime = new Date(alert.timestamp).getTime();
+          const dataTime = new Date(d.timestamp || d.time).getTime();
+          return Math.abs(alertTime - dataTime) < 60000; // 1 minuto de tolerância
+        });
 
-      return dataPoint ? { ...alert, time: dataPoint.time } : null;
-    }).filter(Boolean);
+        return dataPoint ? { ...alert, time: dataPoint.time } : null;
+      })
+      .filter(Boolean);
   }, [alerts, data]);
 
   const toggleMetric = (metricKey: string) => {
@@ -121,7 +380,7 @@ export function AdvancedChart({
 
   const updateThresholdInput = (metricKey: string, inputValue: string) => {
     setThresholdInputs((prev) => ({ ...prev, [metricKey]: inputValue }));
-    
+
     // Atualizar o threshold numérico apenas se for um número válido
     const numValue = parseFloat(inputValue);
     if (!isNaN(numValue) && numValue >= 0) {
@@ -149,16 +408,38 @@ export function AdvancedChart({
     if (!active || !payload || payload.length === 0) return null;
 
     return (
-      <div className="bg-popover border border-border rounded-lg p-3 shadow-lg">
+      <div className="bg-popover border border-border rounded-lg p-3 shadow-lg max-w-xs">
         <p className="font-semibold text-sm mb-2">{formatXAxis(label)}</p>
         <div className="space-y-1">
           {payload.map((entry: any, index: number) => {
+            // Identificar tipo de linha
             const isPrevious = entry.dataKey.includes("_prev");
-            const metricKey = isPrevious
-              ? entry.dataKey.replace("_prev", "")
-              : entry.dataKey;
-            const metric = availableMetrics.find((m) => m.key === metricKey);
+            const isMA = entry.dataKey.includes("_ma");
+            const isDeltaT = entry.dataKey.includes("deltaT");
 
+            let metricKey = entry.dataKey;
+            if (isPrevious) metricKey = metricKey.replace("_prev", "");
+            if (isMA) metricKey = metricKey.replace("_ma", "");
+
+            // Delta T tem tratamento especial
+            if (isDeltaT) {
+              return (
+                <div key={index} className="flex items-center gap-2 text-xs">
+                  <div
+                    className="w-3 h-3 rounded-full"
+                    style={{ backgroundColor: "#10b981" }}
+                  />
+                  <span className="text-muted-foreground">
+                    Delta T{isMA ? ` (MA${movingAverageWindow})` : ""}:
+                  </span>
+                  <span className="font-medium">
+                    {entry.value.toFixed(1)} °C
+                  </span>
+                </div>
+              );
+            }
+
+            const metric = availableMetrics.find((m) => m.key === metricKey);
             if (!metric) return null;
 
             return (
@@ -173,10 +454,11 @@ export function AdvancedChart({
                 />
                 <span className="text-muted-foreground">
                   {metric.label}
-                  {isPrevious ? " (anterior)" : ""}:
+                  {isPrevious ? " (anterior)" : ""}
+                  {isMA ? ` (MA${movingAverageWindow})` : ""}:
                 </span>
                 <span className="font-medium">
-                  {entry.value.toFixed(metric.key === "gas_m3" ? 4 : 2)}{" "}
+                  {entry.value.toFixed(metric.key === "m3" ? 4 : 2)}{" "}
                   {metric.unit}
                 </span>
               </div>
@@ -266,9 +548,7 @@ export function AdvancedChart({
               <PopoverContent className="w-80">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <h4 className="font-medium text-sm">
-                      Configurar Limiares
-                    </h4>
+                    <h4 className="font-medium text-sm">Configurar Limiares</h4>
                     <div className="flex items-center space-x-2">
                       <Checkbox
                         id="show-thresholds"
@@ -297,7 +577,10 @@ export function AdvancedChart({
                             onChange={(e) => {
                               const value = e.target.value;
                               // Permitir vazio, números e ponto decimal
-                              if (value === "" || /^[0-9]*\.?[0-9]*$/.test(value)) {
+                              if (
+                                value === "" ||
+                                /^[0-9]*\.?[0-9]*$/.test(value)
+                              ) {
                                 updateThresholdInput(metric.key, value);
                               }
                             }}
@@ -306,7 +589,10 @@ export function AdvancedChart({
                               const value = e.target.value;
                               if (value && !isNaN(parseFloat(value))) {
                                 const formatted = parseFloat(value).toString();
-                                setThresholdInputs((prev) => ({ ...prev, [metric.key]: formatted }));
+                                setThresholdInputs((prev) => ({
+                                  ...prev,
+                                  [metric.key]: formatted,
+                                }));
                               }
                             }}
                             placeholder="Ex: 0.001"
@@ -318,6 +604,165 @@ export function AdvancedChart({
                         </div>
                       </div>
                     ))}
+                  </div>
+                </div>
+              </PopoverContent>
+            </Popover>
+
+            {/* Configurações Avançadas */}
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button variant="outline" size="sm">
+                  Avançado
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-96">
+                <div className="space-y-4">
+                  <h4 className="font-medium text-sm">
+                    Configurações Avançadas
+                  </h4>
+
+                  {/* Agregação Temporal */}
+                  <div className="space-y-2">
+                    <Label className="text-xs font-medium">
+                      Agregação Temporal
+                    </Label>
+                    <div className="flex gap-2">
+                      <Button
+                        variant={aggregation === "raw" ? "default" : "outline"}
+                        size="sm"
+                        onClick={() => setAggregation("raw")}
+                        className="flex-1"
+                      >
+                        Bruto
+                      </Button>
+                      <Button
+                        variant={
+                          aggregation === "hourly" ? "default" : "outline"
+                        }
+                        size="sm"
+                        onClick={() => setAggregation("hourly")}
+                        className="flex-1"
+                      >
+                        Horário
+                      </Button>
+                      <Button
+                        variant={
+                          aggregation === "daily" ? "default" : "outline"
+                        }
+                        size="sm"
+                        onClick={() => setAggregation("daily")}
+                        className="flex-1"
+                      >
+                        Diário
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Média Móvel */}
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <Label className="text-xs font-medium">Média Móvel</Label>
+                      <Checkbox
+                        id="show-ma"
+                        checked={showMovingAverage}
+                        onCheckedChange={(checked) =>
+                          setShowMovingAverage(checked as boolean)
+                        }
+                      />
+                    </div>
+                    {showMovingAverage && (
+                      <div className="flex items-center gap-2">
+                        <Label className="text-xs">Janela:</Label>
+                        <Input
+                          type="number"
+                          min="2"
+                          max="20"
+                          value={movingAverageWindow}
+                          onChange={(e) =>
+                            setMovingAverageWindow(
+                              parseInt(e.target.value) || 3
+                            )
+                          }
+                          className="h-8 w-20"
+                        />
+                        <span className="text-xs text-muted-foreground">
+                          pontos
+                        </span>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Delta T */}
+                  <div className="flex items-center justify-between">
+                    <div className="space-y-1">
+                      <Label className="text-xs font-medium">
+                        Delta T (ΔT)
+                      </Label>
+                      <p className="text-xs text-muted-foreground">
+                        Diferença entre T_ida e T_retorno
+                      </p>
+                    </div>
+                    <Checkbox
+                      id="show-delta-t"
+                      checked={showDeltaT}
+                      onCheckedChange={(checked) =>
+                        setShowDeltaT(checked as boolean)
+                      }
+                    />
+                  </div>
+
+                  {/* Baseline */}
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <Label className="text-xs font-medium">
+                        Linha de Baseline/Meta
+                      </Label>
+                      <Checkbox
+                        id="show-baseline"
+                        checked={showBaseline}
+                        onCheckedChange={(checked) =>
+                          setShowBaseline(checked as boolean)
+                        }
+                      />
+                    </div>
+                    {showBaseline && (
+                      <div className="space-y-2">
+                        {selectedMetrics.map((metric) => (
+                          <div
+                            key={`baseline-${metric.key}`}
+                            className="flex items-center gap-2"
+                          >
+                            <Label className="text-xs w-24">
+                              {metric.label}:
+                            </Label>
+                            <Input
+                              type="text"
+                              inputMode="decimal"
+                              value={baselines[metric.key] || ""}
+                              onChange={(e) => {
+                                const value = e.target.value;
+                                if (
+                                  value === "" ||
+                                  /^[0-9]*\.?[0-9]*$/.test(value)
+                                ) {
+                                  setBaselines((prev) => ({
+                                    ...prev,
+                                    [metric.key]:
+                                      value === "" ? 0 : parseFloat(value) || 0,
+                                  }));
+                                }
+                              }}
+                              placeholder="Meta"
+                              className="h-8 flex-1"
+                            />
+                            <span className="text-xs text-muted-foreground w-12">
+                              {metric.unit}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
               </PopoverContent>
@@ -356,111 +801,223 @@ export function AdvancedChart({
       </CardHeader>
 
       <CardContent>
-        <ResponsiveContainer width="100%" height={400}>
-          <LineChart
-            data={combinedData}
-            margin={{ top: 5, right: 30, left: 0, bottom: 5 }}
-          >
-            <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-            <XAxis
-              dataKey="time"
-              tickFormatter={formatXAxis}
-              className="text-xs"
-              domain={zoomDomain || ["auto", "auto"]}
-            />
-            <YAxis className="text-xs" />
-            <Tooltip content={<CustomTooltip />} />
-            <Legend />
-
-            {/* Brush para Zoom e Pan */}
-            <Brush
-              dataKey="time"
-              height={30}
-              stroke="hsl(var(--primary))"
-              tickFormatter={formatXAxis}
-            />
-
-            {/* Linhas de Limiar */}
-            {showThresholds &&
-              selectedMetrics.map((metric) => {
-                const threshold = thresholds[metric.key];
-                if (threshold === undefined) return null;
-
-                return (
-                  <ReferenceLine
-                    key={`threshold-${metric.key}`}
-                    y={threshold}
-                    stroke={metric.color}
-                    strokeDasharray="5 5"
-                    strokeWidth={2}
-                    label={{
-                      value: `Limite ${metric.label}`,
-                      position: "right",
-                      fill: metric.color,
-                      fontSize: 12,
-                    }}
-                  />
-                );
-              })}
-
-            {/* Marcadores de Alertas */}
-            {alertMarkers.map((alert: any, index) => (
-              <ReferenceLine
-                key={`alert-${index}`}
-                x={alert.time}
-                stroke="hsl(var(--destructive))"
-                strokeWidth={2}
-                label={{
-                  value: "⚠",
-                  position: "top",
-                  fill: "hsl(var(--destructive))",
-                  fontSize: 16,
-                }}
+        <div className="relative">
+          <ResponsiveContainer width="100%" height={400}>
+            <LineChart
+              data={combinedData}
+              margin={{ top: 5, right: 30, left: 0, bottom: 5 }}
+            >
+              <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
+              <XAxis
+                dataKey="time"
+                tickFormatter={formatXAxis}
+                className="text-xs"
+                domain={zoomDomain || ["auto", "auto"]}
               />
-            ))}
+              <YAxis className="text-xs" />
+              <Tooltip content={<CustomTooltip />} />
+              <Legend />
 
-            {/* Linhas de Métricas - Período Atual */}
-            {selectedMetrics.map((metric) => (
-              <Line
-                key={metric.key}
-                type="monotone"
-                dataKey={metric.key}
-                stroke={metric.color}
-                strokeWidth={2}
-                dot={false}
-                name={metric.label}
-                animationDuration={500}
+              {/* Brush para Zoom e Pan */}
+              <Brush
+                dataKey="time"
+                height={30}
+                stroke="hsl(var(--primary))"
+                fill="hsl(var(--muted))"
+                tickFormatter={formatXAxis}
+                className="[&_.recharts-brush-traveller]:fill-primary [&_.recharts-brush-slide]:fill-muted/50"
               />
-            ))}
 
-            {/* Linhas de Métricas - Período Anterior */}
-            {showPreviousPeriod &&
-              selectedMetrics.map((metric) => (
+              {/* Linhas de Limiar */}
+              {showThresholds &&
+                selectedMetrics.map((metric) => {
+                  const threshold = thresholds[metric.key];
+                  if (threshold === undefined) return null;
+
+                  return (
+                    <ReferenceLine
+                      key={`threshold-${metric.key}`}
+                      y={threshold}
+                      stroke={metric.color}
+                      strokeDasharray="5 5"
+                      strokeWidth={2}
+                      label={{
+                        value: `Limite ${metric.label}`,
+                        position: "right",
+                        fill: metric.color,
+                        fontSize: 12,
+                      }}
+                    />
+                  );
+                })}
+
+              {/* Marcadores de Alertas */}
+              {alertMarkers.map((alert: any, index) => (
+                <ReferenceLine
+                  key={`alert-${index}`}
+                  x={alert.time}
+                  stroke="hsl(var(--destructive))"
+                  strokeWidth={2}
+                  label={{
+                    value: "⚠",
+                    position: "top",
+                    fill: "hsl(var(--destructive))",
+                    fontSize: 16,
+                  }}
+                />
+              ))}
+
+              {/* Linhas de Métricas - Período Atual */}
+              {selectedMetrics.map((metric) => (
                 <Line
-                  key={`${metric.key}_prev`}
+                  key={metric.key}
                   type="monotone"
-                  dataKey={`${metric.key}_prev`}
+                  dataKey={metric.key}
                   stroke={metric.color}
                   strokeWidth={2}
-                  strokeDasharray="5 5"
                   dot={false}
-                  name={`${metric.label} (anterior)`}
-                  opacity={0.5}
+                  name={metric.label}
                   animationDuration={500}
                 />
               ))}
-          </LineChart>
-        </ResponsiveContainer>
 
-        {/* Legenda de Funcionalidades */}
-        <div className="mt-4 flex flex-wrap gap-4 text-xs text-muted-foreground">
-          <div className="flex items-center gap-1">
-            <ZoomIn className="h-3 w-3" />
-            <span>Arraste na barra inferior para zoom</span>
+              {/* Linhas de Baseline/Meta */}
+              {showBaseline &&
+                selectedMetrics.map((metric) => {
+                  const baseline = baselines[metric.key];
+                  if (!baseline) return null;
+
+                  return (
+                    <ReferenceLine
+                      key={`baseline-${metric.key}`}
+                      y={baseline}
+                      stroke={metric.color}
+                      strokeDasharray="10 5"
+                      strokeWidth={2}
+                      opacity={0.7}
+                      label={{
+                        value: `Meta ${metric.label}`,
+                        position: "left",
+                        fill: metric.color,
+                        fontSize: 11,
+                      }}
+                    />
+                  );
+                })}
+
+              {/* Linha Delta T */}
+              {showDeltaT && (
+                <Line
+                  key="deltaT"
+                  type="monotone"
+                  dataKey="deltaT"
+                  stroke="#10b981"
+                  strokeWidth={2}
+                  dot={false}
+                  name="Delta T (ΔT)"
+                  animationDuration={500}
+                />
+              )}
+
+              {/* Linhas de Média Móvel */}
+              {showMovingAverage &&
+                selectedMetrics.map((metric) => (
+                  <Line
+                    key={`${metric.key}_ma`}
+                    type="monotone"
+                    dataKey={`${metric.key}_ma`}
+                    stroke={metric.color}
+                    strokeWidth={3}
+                    strokeDasharray="3 3"
+                    dot={false}
+                    name={`${metric.label} (MA${movingAverageWindow})`}
+                    opacity={0.8}
+                    animationDuration={500}
+                  />
+                ))}
+
+              {showMovingAverage && showDeltaT && (
+                <Line
+                  key="deltaT_ma"
+                  type="monotone"
+                  dataKey="deltaT_ma"
+                  stroke="#10b981"
+                  strokeWidth={3}
+                  strokeDasharray="3 3"
+                  dot={false}
+                  name={`Delta T (MA${movingAverageWindow})`}
+                  opacity={0.8}
+                  animationDuration={500}
+                />
+              )}
+
+              {/* Linhas de Métricas - Período Anterior */}
+              {showPreviousPeriod &&
+                selectedMetrics.map((metric) => (
+                  <Line
+                    key={`${metric.key}_prev`}
+                    type="monotone"
+                    dataKey={`${metric.key}_prev`}
+                    stroke={metric.color}
+                    strokeWidth={2}
+                    strokeDasharray="5 5"
+                    dot={false}
+                    name={`${metric.label} (anterior)`}
+                    opacity={0.5}
+                    animationDuration={500}
+                  />
+                ))}
+            </LineChart>
+          </ResponsiveContainer>
+        </div>
+
+        {/* Instruções de Uso do Gráfico */}
+        <div className="mt-4 flex items-start gap-3 text-xs bg-primary/10 px-4 py-3 rounded-lg border border-primary/20">
+          <div className="flex-shrink-0 mt-0.5">
+            <svg
+              className="h-5 w-5 text-primary"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
           </div>
-          <div className="flex items-center gap-1">
-            <TrendingUp className="h-3 w-3" />
-            <span>Passe o mouse para detalhes</span>
+          <div className="flex-1 space-y-1.5">
+            <div className="font-medium text-primary">Como usar o gráfico:</div>
+            <div className="text-foreground/80 space-y-1">
+              <div className="flex items-start gap-2">
+                <span className="text-primary font-medium">•</span>
+                <span>
+                  <strong className="text-foreground">Passe o mouse</strong>{" "}
+                  sobre o gráfico para ver detalhes de cada ponto
+                </span>
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="text-primary font-medium">•</span>
+                <span>
+                  <strong className="text-foreground">
+                    Arraste as alças laterais
+                  </strong>{" "}
+                  <span className="text-primary font-bold">⟨ ⟩</span> da barra
+                  inferior para ajustar o zoom
+                </span>
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="text-primary font-medium">•</span>
+                <span>
+                  <strong className="text-foreground">
+                    Arraste a área central
+                  </strong>{" "}
+                  da barra inferior para navegar no tempo
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </CardContent>

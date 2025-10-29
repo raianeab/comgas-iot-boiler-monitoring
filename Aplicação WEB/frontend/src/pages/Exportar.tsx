@@ -47,7 +47,52 @@ export default function Exportar() {
     setEndDate(end);
   };
 
-  // Carregar pré-visualização automaticamente quando datas ou métricas mudarem
+  // Função para agregar dados baseado na granularidade
+  const aggregateData = (readings: any[], granularityType: string) => {
+    if (granularityType === 'raw') {
+      return readings; // Retorna dados brutos
+    }
+
+    const grouped: { [key: string]: any[] } = {};
+
+    readings.forEach((reading) => {
+      const date = new Date(reading.time);
+      let key: string;
+
+      if (granularityType === 'hourly') {
+        // Agrupar por hora: YYYY-MM-DD HH:00
+        key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')} ${String(date.getHours()).padStart(2, '0')}:00`;
+      } else { // daily
+        // Agrupar por dia: YYYY-MM-DD
+        key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+      }
+
+      if (!grouped[key]) {
+        grouped[key] = [];
+      }
+      grouped[key].push(reading);
+    });
+
+    // Calcular agregações
+    const aggregated = Object.keys(grouped).sort().map((key) => {
+      const group = grouped[key];
+      const count = group.length;
+
+      return {
+        time: key,
+        count: count,
+        calculated_kwh: group.reduce((sum, r) => sum + (r.calculated_kwh || 0), 0),
+        gas_m3: group.reduce((sum, r) => sum + (r.gas_m3 || 0), 0),
+        temperature_ida: group.reduce((sum, r) => sum + (r.temperature_ida || 0), 0) / count,
+        temperature_retorno: group.reduce((sum, r) => sum + (r.temperature_retorno || 0), 0) / count,
+        flow_rate_lpm: group.reduce((sum, r) => sum + (r.flow_rate_lpm || 0), 0) / count,
+      };
+    });
+
+    return aggregated;
+  };
+
+  // Carregar pré-visualização automaticamente quando datas, métricas ou granularidade mudarem
   useEffect(() => {
     if (startDate && endDate) {
       const loadPreview = async () => {
@@ -58,7 +103,14 @@ export default function Exportar() {
           const token = localStorage.getItem('token');
           const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
-          const response = await fetch(`${API_URL}/api/devices/data`, {
+          // Construir URL com parâmetros de data
+          const params = new URLSearchParams({
+            startDate: startDate.toISOString(),
+            endDate: endDate.toISOString(),
+            limit: '10000' // Aumentar limite para permitir agregação
+          });
+
+          const response = await fetch(`${API_URL}/api/devices/data?${params}`, {
             headers: {
               'Authorization': `Bearer ${token}`,
             },
@@ -69,18 +121,15 @@ export default function Exportar() {
           const data = await response.json();
           const readings = data.data || [];
 
-          // Filtrar por período
-          const filtered = readings.filter((r: any) => {
-            const time = new Date(r.time);
-            return time >= startDate && time <= endDate;
-          });
+          // Agregar dados baseado na granularidade
+          const aggregated = aggregateData(readings, granularity);
 
-          // Armazenar todos os dados
-          setAllData(filtered);
+          // Armazenar todos os dados agregados
+          setAllData(aggregated);
           setCurrentPage(1);
           
           // Mostrar primeira página
-          const preview = filtered.slice(0, rowsPerPage);
+          const preview = aggregated.slice(0, rowsPerPage);
           setPreviewData(preview);
         } catch (error: any) {
           console.error("Erro ao carregar pré-visualização:", error);
@@ -95,7 +144,7 @@ export default function Exportar() {
       setAllData([]);
       setCurrentPage(1);
     }
-  }, [startDate, endDate, metrics]);
+  }, [startDate, endDate, metrics, granularity]); // Adicionado granularity
 
   // Atualizar dados exibidos quando a página mudar
   useEffect(() => {
@@ -171,57 +220,6 @@ export default function Exportar() {
     }
 
     return true;
-  };
-
-  const handlePreview = async () => {
-    if (!validateDates()) return;
-
-    setIsLoadingPreview(true);
-    setPreviewData([]);
-
-    try {
-      const selectedMetrics = Object.keys(metrics).filter((key) => metrics[key as keyof typeof metrics]);
-      
-      const token = localStorage.getItem('token');
-      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
-
-      const response = await fetch(`${API_URL}/api/devices/data`, {
-        headers: {
-          'Authorization': `Bearer ${token}`,
-        },
-      });
-
-      if (!response.ok) throw new Error('Erro ao buscar dados');
-      
-      const data = await response.json();
-      const readings = data.data || [];
-
-      // Filtrar por período
-      const filtered = readings.filter((r: any) => {
-        const time = new Date(r.time);
-        return time >= startDate! && time <= endDate!;
-      });
-
-      // Limitar a 10 linhas para preview
-      const preview = filtered.slice(0, 10);
-      setPreviewData(preview);
-
-      if (preview.length === 0) {
-        toast({
-          title: "Sem dados",
-          description: "Nenhum dado encontrado para o período selecionado.",
-          variant: "destructive",
-        });
-      }
-    } catch (error: any) {
-      toast({
-        title: "Erro ao carregar pré-visualização",
-        description: error.message,
-        variant: "destructive",
-      });
-    } finally {
-      setIsLoadingPreview(false);
-    }
   };
 
   const handleExport = async () => {
@@ -551,36 +549,46 @@ export default function Exportar() {
               </div>
             ) : previewData.length > 0 ? (
               <>
+                <div className="mb-3 text-sm text-muted-foreground">
+                  {granularity === 'raw' && '📊 Dados Brutos - Leituras individuais'}
+                  {granularity === 'hourly' && '📊 Dados Horários - Soma (energia/gás) e Média (temp/vazão) por hora'}
+                  {granularity === 'daily' && '📊 Dados Diários - Soma (energia/gás) e Média (temp/vazão) por dia'}
+                </div>
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse border border-border">
                 <thead>
                   <tr className="bg-muted">
                     <th className="border border-border px-3 py-2 text-left text-sm font-medium">
-                      Data/Hora
+                      {granularity === 'raw' ? 'Data/Hora' : granularity === 'hourly' ? 'Hora' : 'Data'}
                     </th>
+                    {granularity !== 'raw' && (
+                      <th className="border border-border px-3 py-2 text-left text-sm font-medium">
+                        Leituras
+                      </th>
+                    )}
                     {metrics.energy && (
                       <th className="border border-border px-3 py-2 text-left text-sm font-medium">
-                        Energia (kWh)
+                        {granularity === 'raw' ? 'Energia (kWh)' : 'Energia Total (kWh)'}
                       </th>
                     )}
                     {metrics.gas && (
                       <th className="border border-border px-3 py-2 text-left text-sm font-medium">
-                        Gás (m³)
+                        {granularity === 'raw' ? 'Gás (m³)' : 'Gás Total (m³)'}
                       </th>
                     )}
                     {metrics.temp_in && (
                       <th className="border border-border px-3 py-2 text-left text-sm font-medium">
-                        Temp. Ida (°C)
+                        {granularity === 'raw' ? 'Temp. Ida (°C)' : 'Temp. Ida Média (°C)'}
                       </th>
                     )}
                     {metrics.temp_out && (
                       <th className="border border-border px-3 py-2 text-left text-sm font-medium">
-                        Temp. Retorno (°C)
+                        {granularity === 'raw' ? 'Temp. Retorno (°C)' : 'Temp. Retorno Média (°C)'}
                       </th>
                     )}
                     {metrics.flow && (
                       <th className="border border-border px-3 py-2 text-left text-sm font-medium">
-                        Vazão (L/min)
+                        {granularity === 'raw' ? 'Vazão (L/min)' : 'Vazão Média (L/min)'}
                       </th>
                     )}
                   </tr>
@@ -589,8 +597,16 @@ export default function Exportar() {
                   {previewData.map((row, index) => (
                     <tr key={index} className={index % 2 === 0 ? "bg-background" : "bg-muted/50"}>
                       <td className="border border-border px-3 py-2 text-sm">
-                        {new Date(row.time).toLocaleString('pt-BR')}
+                        {granularity === 'raw' 
+                          ? new Date(row.time).toLocaleString('pt-BR')
+                          : row.time
+                        }
                       </td>
+                      {granularity !== 'raw' && (
+                        <td className="border border-border px-3 py-2 text-sm">
+                          {row.count || 0}
+                        </td>
+                      )}
                       {metrics.energy && (
                         <td className="border border-border px-3 py-2 text-sm">
                           {(row.calculated_kwh || 0).toFixed(4)}

@@ -95,13 +95,14 @@ All colors MUST be HSL.
     --input: 215 100% 20%;
     --ring: 215 100% 45%;
 
-    --sidebar-background: 215 100% 10%;
-    --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 215 100% 45%;
+    /* Sidebar com cores mais claras e melhor contraste no modo escuro */
+    --sidebar-background: 215 25% 18%;
+    --sidebar-foreground: 210 40% 95%;
+    --sidebar-primary: 215 100% 50%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 215 100% 15%;
+    --sidebar-accent: 215 50% 25%;
     --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 215 100% 20%;
+    --sidebar-border: 215 30% 25%;
     --sidebar-ring: 143 100% 40%;
 
     --chart-1: 215 100% 45%;

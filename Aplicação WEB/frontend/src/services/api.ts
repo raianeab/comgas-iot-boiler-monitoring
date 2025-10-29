@@ -60,8 +60,14 @@ export const devicesAPI = {
     return fetchAPI('/api/devices');
   },
 
-  getData: async (deviceId?: string) => {
-    const query = deviceId ? `?deviceId=${deviceId}` : '';
+  getData: async (deviceId?: string, startDate?: string, endDate?: string, limit?: number) => {
+    const params = new URLSearchParams();
+    if (deviceId) params.append('deviceId', deviceId);
+    if (startDate) params.append('startDate', startDate);
+    if (endDate) params.append('endDate', endDate);
+    if (limit) params.append('limit', limit.toString());
+    
+    const query = params.toString() ? `?${params.toString()}` : '';
     return fetchAPI(`/api/devices/data${query}`);
   },
 

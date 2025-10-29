@@ -6,7 +6,7 @@ export const getData = async (req: AuthRequest, res: Response): Promise<void> =>
   const client = await pool.connect();
   
   try {
-    const { deviceId } = req.query;
+    const { deviceId, startDate, endDate, limit } = req.query;
     const user = req.user;
 
     if (!user) {
@@ -23,16 +23,39 @@ export const getData = async (req: AuthRequest, res: Response): Promise<void> =>
     // Construir query
     let query = 'SELECT * FROM sensor_readings';
     const params: any[] = [];
+    let paramCount = 0;
 
-    if (deviceId) {
-      query += ' WHERE device_id = $1';
-      params.push(deviceId);
-    } else if (user.deviceId) {
-      query += ' WHERE device_id = $1';
-      params.push(user.deviceId);
+    // Filtro de dispositivo
+    const targetDeviceId = deviceId || user.deviceId;
+    if (targetDeviceId) {
+      paramCount++;
+      query += ` WHERE device_id = $${paramCount}`;
+      params.push(targetDeviceId);
     }
 
-    query += ' ORDER BY time DESC LIMIT 100';
+    // Filtro de data inicial
+    if (startDate) {
+      paramCount++;
+      query += targetDeviceId ? ' AND' : ' WHERE';
+      query += ` time >= $${paramCount}::timestamp`;
+      params.push(startDate);
+    }
+
+    // Filtro de data final
+    if (endDate) {
+      paramCount++;
+      query += (targetDeviceId || startDate) ? ' AND' : ' WHERE';
+      query += ` time <= $${paramCount}::timestamp`;
+      params.push(endDate);
+    }
+
+    query += ' ORDER BY time DESC';
+
+    // Limite de resultados
+    const resultLimit = limit ? parseInt(limit as string) : 100;
+    paramCount++;
+    query += ` LIMIT $${paramCount}`;
+    params.push(resultLimit);
 
     const result = await client.query(query, params);
 
@@ -41,7 +64,8 @@ export const getData = async (req: AuthRequest, res: Response): Promise<void> =>
       console.log('📊 Primeira leitura:', {
         time: result.rows[0].time,
         type: typeof result.rows[0].time,
-        temperature_ida: result.rows[0].temperature_ida
+        temperature_ida: result.rows[0].temperature_ida,
+        filters: { startDate, endDate, limit: resultLimit }
       });
     }
 

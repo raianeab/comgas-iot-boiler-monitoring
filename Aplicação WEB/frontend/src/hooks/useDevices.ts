@@ -10,11 +10,11 @@ export function useDevices() {
   });
 }
 
-export function useDeviceData(deviceId?: string) {
+export function useDeviceData(deviceId?: string, startDate?: string, endDate?: string, limit?: number) {
   return useQuery({
-    queryKey: ['deviceData', deviceId],
-    queryFn: () => devicesAPI.getData(deviceId),
-    refetchInterval: 10000, // Atualiza a cada 10 segundos
+    queryKey: ['deviceData', deviceId, startDate, endDate, limit],
+    queryFn: () => devicesAPI.getData(deviceId, startDate, endDate, limit),
+    refetchInterval: startDate || endDate ? undefined : 10000, // Não atualizar automaticamente se houver filtro de data
     staleTime: 5000,
   });
 }
