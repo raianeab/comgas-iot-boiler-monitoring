@@ -700,7 +700,13 @@ _Coloque aqui seu Storyboard:_
 
 ### Storyboard
 
+O storyboard é uma ferramenta visual utilizada para comunicar uma história por meio de uma sequência de imagens, permitindo mapear de forma cronológica os principais eventos de um cenário específico (NNGROUP, 2020). No contexto de UX, storyboards são fundamentais para ilustrar, de modo acessível, como os usuários interagem com sistemas, facilitando a compreensão e o alinhamento de equipes multidisciplinares em torno das necessidades e dores dos usuários de determinada solução.
+
+Na ThermoFlow, solução que está sendo desenvolvida pelo grupo ComIoT, o storyboard representa visualmente o papel de cada persona (zelador e síndico) ao interagir com o dispositivo IoT e estão representados a seguir:
+
 _Estrutura/Sequência de cada storyboard:_
+_(substituir pelas respectivas imagens)_
+_(conclusão após o esboço 3)_
 
 **Storyboard 1 - Síndico**
 
@@ -825,6 +831,10 @@ Quadro 6
 Desenho: Juvenal aguardando resposta, assistindo a atualização no celular com semblante de confiança.
 
 Legenda: "Acompanha as ações do síndico ou da equipe de manutenção para solução do problema."
+
+---
+
+A criação dos storyboards para as personas Juvenal (zelador) e George (síndico) alinhou o conceito apresentado por Nielsen Norman Group à prática do projeto. As imagens desenvolvidas ilustram, de forma objetiva, como a solução **Thermo Flow** facilita a rotina dos usuários, antecipando problemas técnicos. Esse recurso visual não apenas orienta o desenvolvimento e priorização de funcionalidades, mas também fortalece o entendimento coletivo sobre as demandas reais dos stakeholders, valorizando transparência, eficiência e experiência do usuário.
 
 ## 3.3. Solução Técnica	
 
@@ -1010,6 +1020,8 @@ Disponível em: https://megawhat.energy/economia-e-politica/distribuicao-de-ener
 
 MINISTÉRIO DE MINAS E ENERGIA (MME). Programa Gás para Todos e estratégias para expansão do gás natural. Brasília: MME, 2025.
 Disponível em: https://www.gov.br/mme/pt-br/assuntos/noticias/gas-para-todos-vai-estimular-crescimento-da-demanda-por-glp-em-2025-projeta-estudo-da-epe. Acesso em: 22 out. 2025.
+
+NIELSEN, Jakob; NORMAN, Don. Storyboards help visualize UX ideas. Disponível em: https://www.nngroup.com/articles/storyboards-visualize-ideas/. Acesso em: 29 out. 2025.
 
 PORTAL DA EPE. Balanço Energético Nacional 2025. Brasília: EPE, 2025.
 Disponível em: https://www.epe.gov.br/pt/publicacoes-dados-abertos/publicacoes/balanco-energetico-nacional-2025. Acesso em: 22 out. 2025.
