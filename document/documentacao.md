@@ -698,6 +698,134 @@ _Coloque aqui seu Storyboard:_
 - _Destaca pontos de atrito ou oportunidades na experiência._
 - _Criar ao menos um storyboard._
 
+### Storyboard
+
+_Estrutura/Sequência de cada storyboard:_
+
+**Storyboard 1 - Síndico**
+
+Persona: George Menezes, síndico profissional
+
+Cenário: George monitora várias caldeiras do condomínio, recebe relatórios e alertas para garantir eficiência e transparência.
+
+Quadro 1
+
+Desenho: George em seu escritório consultando um laptop ou smartphone com dashboard mostrando gráficos.
+
+Legenda: "George recebe relatório semanal com gráficos sobre consumo e manutenção das caldeiras."
+
+Quadro 2
+
+Desenho: Tela do dispositivo com gráficos comparativos e alertas destacados em vermelho.
+
+Legenda: "Ele identifica tendências e possíveis falhas pelo dashboard intuitivo."
+
+Quadro 3
+
+Desenho: George conversando ao telefone ou com zelador, mostrando preocupação.
+
+Legenda: "Ele entra em contato com o zelador para orientações sobre a situação de falha detectada."
+
+Quadro 4
+
+Desenho: George em reunião de assembleia, apresentando dados no projetor para moradores atentos.
+
+Legenda: "Em assembleia, George usa relatórios claros para justificar ações e gastos."
+
+Quadro 5
+
+Desenho: George sorrindo satisfeito diante do computador, sinalizando resultados positivos.
+
+Legenda: "A transparência com os moradores reforça sua credibilidade e a confiança na gestão do condomínio."
+
+---
+
+**Storyboard 2 - Zelador Situação 1 (Resolve o problema sozinho)**
+
+Persona: Juvenal Silva, zelador
+
+Cenário: Juvenal recebe alerta, confere plataforma, consulta manual, vai até caldeira, ajusta e resolve o problema.
+
+Quadro 1
+
+Desenho: Juvenal recebe alerta no celular ou tablet, expressão de atenção.
+
+Legenda: "Juvenal recebe notificação de possível falha em uma caldeira pelo sistema."
+
+Quadro 2
+
+Desenho: Tela do dispositivo mostrando o painel da plataforma, com status das caldeiras colorido.
+
+Legenda: "Ele abre a plataforma para monitorar detalhes da caldeira com problema."
+
+Quadro 3
+
+Desenho: Juvenal consulta o manual digital no dispositivo móvel, visivelmente concentrado.
+
+Legenda: "Consulta o manual de instruções para entender como proceder."
+
+Quadro 4
+
+Desenho: Juvenal caminhando em direção à caldeira com ferramentas, manual em mãos.
+
+Legenda: "Segue até a caldeira indicada para realizar a verificação."
+
+Quadro 5
+
+Desenho: Juvenal ajusta regulagem na caldeira, mostrando ação prática sobre um botão ou controle.
+
+Legenda: "Identifica o problema e corrige, por exemplo, regulando a temperatura."
+
+Quadro 6
+
+Desenho: Juvenal atualiza a plataforma, digitando no dispositivo, com semblante de satisfação.
+
+Legenda: "Registra a resolução do problema no sistema, concluindo sua tarefa."
+
+---
+
+**Storyboard 3 - Zelador Situação 2 (Reporta ao síndico)**
+
+Persona: Juvenal Silva, zelador
+
+Cenário: Juvenal recebe alerta, verifica situação, identifica problema complexo e reporta ao síndico para decisão.
+
+Quadro 1
+
+Desenho: Juvenal recebe notificação de alerta no celular, mostrando expressão de atenção.
+
+Legenda: "Juvenal é informado sobre um possível problema na caldeira através da plataforma."
+
+Quadro 2
+
+Desenho: Tela da plataforma aberta no celular, destacando o local afetado.
+
+Legenda: "Verifica detalhes e localização da falha no painel digital."
+
+Quadro 3
+
+Desenho: Juvenal consulta o manual digital, mostrando dúvida ou análise cuidadosa.
+
+Legenda: "Consulta o manual para tentar compreender o problema."
+
+Quadro 4
+
+Desenho: Juvenal indo até a caldeira com dispositivo e manual, expressão de investigação.
+
+Legenda: "Chega até a caldeira para uma análise mais próxima do equipamento."
+
+Quadro 5
+
+Desenho: Juvenal digitando ou falando no celular para comunicar o síndico, com gesto de explicação.
+
+Legenda: "Reporta o problema ao síndico via plataforma, transmitindo todas as informações necessárias."
+
+Quadro 6
+
+Desenho: Juvenal aguardando resposta, assistindo a atualização no celular com semblante de confiança.
+
+Legenda: "Acompanha as ações do síndico ou da equipe de manutenção para solução do problema."
+
 ## 3.3. Solução Técnica	
 
 _Nesta seção, detalhe a especificação da solução, de acordo com o disposto nas subseções._
