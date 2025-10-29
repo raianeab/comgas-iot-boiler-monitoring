@@ -725,14 +725,28 @@ Segue abaixo a tabela comos requisitos funcionais e as regras de negócio:
 | RF13 | A plataforma deve identificar e sinalizar condições anômalas com base em regras estatísticas básicas. | A sinalização automática de anomalias fornece insights proativos ao Síndico/Gestor e Engenheiro da Comgás, direcionando a atenção para possíveis problemas (baixa eficiência, consumo atípico) e habilitando ações preventivas antes que resultem em custos elevados. |
 
 
+Os requisitos funcionais aqui descritos definem de forma clara e detalhada as funcionalidades essenciais que o sistema IoT deve oferecer para atender às necessidades operacionais da Comgás e de seus usuários finais. A correta implementação dessas funções garantirá que os dados coletados sejam confiáveis, seguros e apresentados de forma acessível, promovendo eficiência no monitoramento e na gestão do consumo de energia térmica. Além disso, as regras de negócio associadas asseguram que o sistema opere dentro dos parâmetros esperados, dando suporte à tomada de decisão e à manutenção preventiva, fortalecendo a transparência e a satisfação dos envolvidos.
+
+
+
 ### 3.3.2. Requisitos Não Funcionais (sprint 2)	
 
-_Descreva quais são os requisitos não funcionais e sua relação com aspectos de qualidade seguindo a norma ISO25010 (visão de aspectos de qualidade). Evolua estes requisitos conforme o desenvolvimento do projeto._
+Esta seção detalha os Requisitos Não-Funcionais (RNFs) do sistema de monitoramento IoT para a Comgás. Diferentemente dos Requisitos Funcionais (que descrevem o que o sistema faz), os RNFs descrevem como o sistema deve operar, definindo suas qualidades, restrições e atributos essenciais para garantir seu sucesso e adequação ao contexto de uso.
 
-| **RNF#** | **Descrição** | **Aspecto de qualidade** | 
-|----------|----------|----------|
-|RNF01|Ex. O painel dashboard deve estar disponível 99% do tempo|Ex. Disponibilidade|
-|RNF02|Preencha aqui seus requisitos|Preencha aqui o aspecto de qualidade|
+
+| **Código** | **Categoria** | **Nome** | **Descrição** |
+|-------------|---------------|-----------|----------------|
+| **RNF-01** | Segurança | Criptografia de Transporte | Toda a comunicação de telemetria entre o dispositivo IoT (ESP32) e a plataforma na nuvem (via MQTT) deve utilizar **criptografia de transporte** (ex: TLS 1.2 ou superior) para garantir a **confidencialidade** e **integridade** dos dados transmitidos contra interceptação ou adulteração. |
+| **RNF-02** | Segurança | Autenticação e Autorização de Usuários | O acesso à plataforma web deve ser protegido por **HTTPS** e senhas armazenadas com **hash**. Deve haver **controle de acesso baseado em papéis (RBAC)**, garantindo que cada perfil (Síndico, Zelador, Engenheiro) acesse apenas as funcionalidades e dados correspondentes ao seu condomínio. |
+| **RNF-03** | Confiabilidade | Conectividade e Buffer | O dispositivo IoT deve **operar autonomamente** e tentar **reconectar-se automaticamente** à rede (Wi-Fi/LoRa) e ao broker MQTT em caso de falha. Deve ter um **buffer local** capaz de armazenar dados por pelo menos **60 minutos** e reenviá-los automaticamente após a reconexão. |
+| **RNF-04** | Performance | Latência de Dados na Interface | Os dados exibidos no dashboard devem refletir o estado do sistema com **latência aceitável** (ex: atualização a cada 60 segundos), garantindo uma **visão atualizada e confiável** da operação. |
+| **RNF-05** | Performance | Consultas Históricas | As consultas de dados históricos (ex: gráficos mensais) devem ter **tempo de resposta < 5 segundos** em condições normais, garantindo **boa experiência de uso** e exigindo **otimização da API e do banco de dados**. |
+| **RNF-06** | Manutenibilidade | Atualização Remota (OTA) | O firmware do dispositivo IoT deve suportar **atualizações remotas seguras (Over-the-Air)** para permitir **correções, melhorias e novas funcionalidades** sem necessidade de acesso físico. |
+| **RNF-07** | Usabilidade | HMI Local | A interface local (LED RGB, Buzzer, Botão) deve fornecer **indicações de status e alertas** de forma **clara e intuitiva**, permitindo **diagnóstico rápido** por Zeladores e Técnicos. |
+| **RNF-08** | Usabilidade | Interface Web | A interface web deve ser **responsiva** (desktop e mobile) e ter **navegação clara e intuitiva**, facilitando o acesso às informações e funcionalidades para todos os perfis de usuário. |
+
+
+Os requisitos não funcionais detalhados nesta seção são imprescindíveis para garantir que o sistema não apenas funcione conforme esperado, mas também apresente atributos de segurança, confiabilidade, desempenho e usabilidade alinhados às melhores práticas tecnológicas. Estes aspectos contribuem para a robustez, atualização contínua e facilidade de uso do sistema, tornando-o adequado ao ambiente operacional e às demandas dos usuários. A atenção a esses requisitos assegura uma experiência consistente e segura, fomentando a durabilidade e a eficiência da solução IoT no contexto da Comgás.
 
 ### 3.3.3. Arquitetura da Solução (sprint 3)
 
