@@ -25,9 +25,16 @@ export default function Historico() {
   // Calcular datas de início e fim baseado no período
   const { startDate, endDate } = useMemo(() => {
     if (period === "custom" && customStartDate && customEndDate) {
+      // Ajustar para início do dia (00:00:00) e fim do dia (23:59:59)
+      const start = new Date(customStartDate);
+      start.setHours(0, 0, 0, 0);
+      
+      const end = new Date(customEndDate);
+      end.setHours(23, 59, 59, 999);
+      
       return {
-        startDate: customStartDate.toISOString(),
-        endDate: customEndDate.toISOString(),
+        startDate: start.toISOString(),
+        endDate: end.toISOString(),
       };
     }
 
@@ -87,9 +94,21 @@ export default function Historico() {
       .filter((reading: any) => reading.time)
       .map((reading: any) => {
         const date = new Date(reading.time);
-        const timeStr = period === "24h" 
-          ? date.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
-          : date.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+        
+        // Formatar data manualmente para garantir DD/MM
+        const day = date.getDate().toString().padStart(2, '0');
+        const month = (date.getMonth() + 1).toString().padStart(2, '0');
+        const hours = date.getHours().toString().padStart(2, '0');
+        const minutes = date.getMinutes().toString().padStart(2, '0');
+        
+        let timeStr: string;
+        if (period === "24h") {
+          // 24 horas: Mostrar apenas hora:minuto
+          timeStr = `${hours}:${minutes}`;
+        } else {
+          // Outros períodos: Mostrar DD/MM HH:mm
+          timeStr = `${day}/${month} ${hours}:${minutes}`;
+        }
 
         return {
           time: timeStr,
@@ -227,10 +246,36 @@ export default function Historico() {
                 </div>
 
                 {customStartDate && customEndDate && (
-                  <div className="col-span-full text-sm text-muted-foreground">
-                    {Math.ceil((customEndDate.getTime() - customStartDate.getTime()) / (1000 * 60 * 60 * 24))} dias selecionados
+                  <div className="col-span-full">
+                    <div className="flex items-center justify-between p-3 bg-primary/10 rounded-lg border border-primary/20">
+                      <div className="space-y-1">
+                        <p className="text-sm font-medium text-foreground">
+                          Período Selecionado
+                        </p>
+                        <p className="text-xs text-muted-foreground">
+                          {formatDate(customStartDate, "PPP", { locale: ptBR })} até {formatDate(customEndDate, "PPP", { locale: ptBR })}
+                        </p>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-2xl font-bold text-primary">
+                          {Math.ceil((customEndDate.getTime() - customStartDate.getTime()) / (1000 * 60 * 60 * 24)) + 1}
+                        </p>
+                        <p className="text-xs text-muted-foreground">dias</p>
+                      </div>
+                    </div>
                   </div>
                 )}
+              </div>
+            )}
+
+            {/* Indicador de período ativo */}
+            {period !== "custom" && (
+              <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                <span className="inline-block w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+                <span>
+                  Mostrando dados dos últimos{" "}
+                  {period === "24h" ? "1 dia" : period === "7d" ? "7 dias" : "30 dias"}
+                </span>
               </div>
             )}
 

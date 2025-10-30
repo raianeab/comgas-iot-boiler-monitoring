@@ -393,15 +393,60 @@ export function AdvancedChart({
   };
 
   const formatXAxis = (value: string) => {
-    if (value && value.includes(":") && value.length <= 5) {
+    // Se o valor já está formatado (contém "/" ou apenas ":"), retornar como está
+    if (value && (value.includes("/") || (value.includes(":") && !value.includes("-")))) {
       return value;
     }
+
+    // Caso contrário, é um timestamp ISO que precisa ser formatado
     const date = new Date(value);
     if (isNaN(date.getTime())) return value || "N/A";
-    return date.toLocaleTimeString("pt-BR", {
-      hour: "2-digit",
-      minute: "2-digit",
-    });
+
+    // Determinar formato baseado na agregação e quantidade de dados
+    const dataSpan = combinedData.length;
+
+    // Formatação manual para garantir DD/MM
+    const day = date.getDate().toString().padStart(2, '0');
+    const month = (date.getMonth() + 1).toString().padStart(2, '0');
+    const hours = date.getHours().toString().padStart(2, '0');
+    const minutes = date.getMinutes().toString().padStart(2, '0');
+    
+    // Agregação Diária: Mostrar apenas dia/mês
+    if (aggregation === "daily") {
+      return `${day}/${month}`;
+    }
+
+    // Agregação Horária: Mostrar dia/mês + hora
+    if (aggregation === "hourly") {
+      return `${day}/${month} ${hours}h`;
+    }
+
+    // Dados brutos: Decidir baseado na quantidade de pontos
+    // Se tiver muitos pontos (> 200), provavelmente é período longo
+    if (dataSpan > 200) {
+      // Período longo: Mostrar dia/mês
+      return `${day}/${month}`;
+    } else if (dataSpan > 50) {
+      // Período médio: Mostrar dia/mês + hora
+      return `${day}/${month} ${hours}h`;
+    } else {
+      // Período curto (24h): Mostrar apenas hora:minuto
+      return `${hours}:${minutes}`;
+    }
+  };
+
+  const formatTooltipDate = (value: string) => {
+    const date = new Date(value);
+    if (isNaN(date.getTime())) return value;
+
+    // Formatação manual para garantir DD/MM/YYYY HH:MM
+    const day = date.getDate().toString().padStart(2, '0');
+    const month = (date.getMonth() + 1).toString().padStart(2, '0');
+    const year = date.getFullYear();
+    const hours = date.getHours().toString().padStart(2, '0');
+    const minutes = date.getMinutes().toString().padStart(2, '0');
+    
+    return `${day}/${month}/${year} ${hours}:${minutes}`;
   };
 
   const CustomTooltip = ({ active, payload, label }: any) => {
@@ -409,7 +454,7 @@ export function AdvancedChart({
 
     return (
       <div className="bg-popover border border-border rounded-lg p-3 shadow-lg max-w-xs">
-        <p className="font-semibold text-sm mb-2">{formatXAxis(label)}</p>
+        <p className="font-semibold text-sm mb-2">{formatTooltipDate(label)}</p>
         <div className="space-y-1">
           {payload.map((entry: any, index: number) => {
             // Identificar tipo de linha
@@ -813,6 +858,8 @@ export function AdvancedChart({
                 tickFormatter={formatXAxis}
                 className="text-xs"
                 domain={zoomDomain || ["auto", "auto"]}
+                interval="preserveStartEnd"
+                minTickGap={50}
               />
               <YAxis className="text-xs" />
               <Tooltip content={<CustomTooltip />} />

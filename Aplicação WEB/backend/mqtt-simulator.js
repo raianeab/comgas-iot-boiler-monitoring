@@ -96,18 +96,24 @@ function generateRealisticTelemetry() {
     switch (anomalyType) {
       case 0: // Temperatura muito alta
         demandFactor = 1.5 + Math.random() * 0.3;
-        console.log("🔥 [SIMULAÇÃO] Gerando anomalia: Temperatura alta (Backend detectará)");
+        console.log(
+          "🔥 [SIMULAÇÃO] Gerando anomalia: Temperatura alta (Backend detectará)"
+        );
         break;
       case 1: // Delta T baixo (problema de circulação)
         CONFIG.DELTA_T_TARGET = 5 + Math.random() * 3;
-        console.log("❄️  [SIMULAÇÃO] Gerando anomalia: Delta T baixo (Backend detectará)");
+        console.log(
+          "❄️  [SIMULAÇÃO] Gerando anomalia: Delta T baixo (Backend detectará)"
+        );
         setTimeout(() => {
           CONFIG.DELTA_T_TARGET = 15;
         }, 10000); // Restaurar após 10s
         break;
       case 2: // Vazão baixa
         demandFactor = 0.3 + Math.random() * 0.2;
-        console.log("💧 [SIMULAÇÃO] Gerando anomalia: Vazão baixa (Backend detectará)");
+        console.log(
+          "💧 [SIMULAÇÃO] Gerando anomalia: Vazão baixa (Backend detectará)"
+        );
         break;
       case 3: // Temperatura de retorno alta
         CONFIG.DELTA_T_TARGET = 3 + Math.random() * 2;
@@ -174,10 +180,10 @@ function generateRealisticTelemetry() {
 
 /**
  * ❌ DESATIVADO - Validação agora é feita no BACKEND
- * 
+ *
  * O IoT envia apenas dados brutos.
  * O backend processa regras de alarme personalizáveis.
- * 
+ *
  * Arquitetura moderna: Processamento centralizado no cloud/backend
  */
 function validateTelemetry_DEPRECATED(data) {
@@ -580,7 +586,7 @@ function publishTelemetry() {
           `Energia: ${data.calculated_kwh} kWh | ` +
           `Gás: ${data.gas_m3} m³`
       );
-      
+
       // ✅ BACKEND AGORA PROCESSA ALARMES
       // Não gera alarmes no IoT - apenas envia dados brutos
     }
@@ -589,7 +595,7 @@ function publishTelemetry() {
 
 /**
  * ❌ DESATIVADO - Alarmes agora são gerados no BACKEND
- * 
+ *
  * O IoT não decide o que é um alerta.
  * O backend avalia regras personalizáveis e gera alertas.
  */
@@ -681,7 +687,9 @@ function showMenu() {
   console.log("   [h] Help - Mostrar este menu");
   console.log("   [q] Quit - Sair do simulador");
   console.log("\n💡 Alarmes são processados automaticamente no BACKEND");
-  console.log("   Configure regras em: http://localhost:5173/gerenciar-alarmes");
+  console.log(
+    "   Configure regras em: http://localhost:5173/gerenciar-alarmes"
+  );
   console.log("\nDigite um comando: ");
 }
 
