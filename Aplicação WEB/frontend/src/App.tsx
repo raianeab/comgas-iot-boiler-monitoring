@@ -10,6 +10,7 @@ import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import Historico from "./pages/Historico";
 import Alertas from "./pages/Alertas";
+import Chatbot from "./pages/Chatbot";
 import Configuracao from "./pages/Configuracao";
 import Exportar from "./pages/Exportar";
 import GerenciarAlarmes from "./pages/GerenciarAlarmes";
@@ -52,6 +53,16 @@ function AppRoutes() {
           <ProtectedRoute>
             <MainLayout>
               <Alertas />
+            </MainLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/chatbot"
+        element={
+          <ProtectedRoute>
+            <MainLayout>
+              <Chatbot />
             </MainLayout>
           </ProtectedRoute>
         }

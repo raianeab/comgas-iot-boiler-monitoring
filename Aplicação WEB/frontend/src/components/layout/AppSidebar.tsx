@@ -7,6 +7,7 @@ import {
   Settings,
   Bell,
   LogOut,
+  MessageSquare,
 } from "lucide-react";
 import {
   Sidebar,
@@ -43,6 +44,12 @@ export function AppSidebar() {
       title: "Alertas",
       url: "/alertas",
       icon: AlertTriangle,
+      roles: ["admin", "zelador", "engenheiro"],
+    },
+    {
+      title: "Chatbot",
+      url: "/chatbot",
+      icon: MessageSquare,
       roles: ["admin", "zelador", "engenheiro"],
     },
     {

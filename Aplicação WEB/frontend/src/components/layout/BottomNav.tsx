@@ -6,6 +6,7 @@ import {
   Bell,
   FileDown,
   Settings,
+  MessageSquare,
 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { cn } from "@/lib/utils";
@@ -30,6 +31,12 @@ export function BottomNav() {
       title: "Alertas",
       url: "/alertas",
       icon: AlertTriangle,
+      roles: ["admin", "zelador", "engenheiro"],
+    },
+    {
+      title: "Chatbot",
+      url: "/chatbot",
+      icon: MessageSquare,
       roles: ["admin", "zelador", "engenheiro"],
     },
     {

@@ -8,6 +8,8 @@ import alertsRoutes from './routes/alertsRoutes';
 import deviceStatusRoutes from './routes/deviceStatusRoutes';
 import dailyStatsRoutes from './routes/dailyStatsRoutes';
 import alertRulesRoutes from './routes/alertRulesRoutes';
+import chatbotRoutes from './routes/chatbotRoutes';
+import testRoutes from './routes/testRoutes';
 import { startMqttClient } from './services/mqttService';
 
 // Carregar variáveis de ambiente
@@ -30,14 +32,26 @@ app.get('/', (req, res) => {
   });
 });
 
+// Teste direto no server
+app.get('/direct-test', (req, res) => {
+  res.json({ message: 'Rota direta funcionando!' });
+});
+
 // Rotas
+console.log('📍 Registrando rotas...');
+app.use('/test', testRoutes);
+console.log('✅ /test registrado');
 app.use('/auth', authRoutes);
-app.use('/api', apiRoutes);
-app.use('/export', exportRoutes);
+// Rotas específicas ANTES de /api genérico
+app.use('/api/chatbot', chatbotRoutes);
+console.log('✅ /api/chatbot registrado');
 app.use('/api/alerts', alertsRoutes);
 app.use('/api/device-status', deviceStatusRoutes);
 app.use('/api/daily-stats', dailyStatsRoutes);
 app.use('/api/alert-rules', alertRulesRoutes);
+// Rota genérica /api por último
+app.use('/api', apiRoutes);
+app.use('/export', exportRoutes);
 
 // Tratamento de rotas não encontradas
 app.use((req, res) => {
