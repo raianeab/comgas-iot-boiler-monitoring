@@ -1,6 +1,102 @@
 import pool from '../config/supabaseClient';
 
 /**
+ * Busca informações completas do dispositivo
+ */
+export async function getDeviceInfo(userId: string): Promise<string> {
+  try {
+    const query = `
+      SELECT 
+        d.id,
+        d.device_uuid,
+        d.name,
+        d.location,
+        d.created_at,
+        dc.efficiency,
+        dc.calorific_value,
+        dc.reading_interval_sec,
+        dc.sending_interval_sec,
+        dc.updated_at as config_updated_at
+      FROM devices d
+      LEFT JOIN device_configs dc ON d.id = dc.device_id
+      ORDER BY d.created_at DESC
+      LIMIT 1
+    `;
+
+    const result = await pool.query(query);
+    
+    if (result.rows.length === 0) {
+      return 'Nenhum dispositivo encontrado.';
+    }
+
+    const device = result.rows[0];
+    
+    return `
+INFORMAÇÕES DO DISPOSITIVO:
+- ID: ${device.id}
+- UUID: ${device.device_uuid}
+- Nome: ${device.name || 'Não definido'}
+- Localização: ${device.location || 'Não definida'}
+- Registrado em: ${new Date(device.created_at).toLocaleString('pt-BR')}
+
+CONFIGURAÇÕES DO DISPOSITIVO:
+- Eficiência: ${(device.efficiency * 100).toFixed(1)}%
+- Valor Calorífico: ${device.calorific_value} kWh/m³
+- Intervalo de Leitura: ${device.reading_interval_sec} segundos
+- Intervalo de Envio: ${device.sending_interval_sec} segundos
+- Última Atualização: ${device.config_updated_at ? new Date(device.config_updated_at).toLocaleString('pt-BR') : 'N/A'}
+`;
+  } catch (error) {
+    console.error('Erro ao buscar informações do dispositivo:', error);
+    return 'Erro ao recuperar informações do dispositivo.';
+  }
+}
+
+/**
+ * Busca estatísticas gerais do sistema
+ */
+export async function getSystemStats(userId: string): Promise<string> {
+  try {
+    const query = `
+      SELECT 
+        COUNT(*) as total_readings,
+        MIN(time) as first_reading,
+        MAX(time) as last_reading,
+        AVG(temperature_ida) as avg_temp_ida,
+        AVG(temperature_retorno) as avg_temp_retorno,
+        AVG(flow_rate_lpm) as avg_flow,
+        SUM(calculated_kwh) as total_kwh,
+        MAX(temperature_ida) as max_temp_ida,
+        MIN(temperature_ida) as min_temp_ida
+      FROM sensor_readings
+    `;
+
+    const result = await pool.query(query);
+    const stats = result.rows[0];
+
+    if (!stats || stats.total_readings === '0') {
+      return 'Nenhuma estatística disponível.';
+    }
+
+    return `
+ESTATÍSTICAS GERAIS DO SISTEMA:
+- Total de leituras registradas: ${stats.total_readings}
+- Primeira leitura: ${new Date(stats.first_reading).toLocaleString('pt-BR')}
+- Última leitura: ${new Date(stats.last_reading).toLocaleString('pt-BR')}
+- Temperatura média de ida: ${parseFloat(stats.avg_temp_ida).toFixed(2)} °C
+- Temperatura média de retorno: ${parseFloat(stats.avg_temp_retorno).toFixed(2)} °C
+- Vazão média: ${parseFloat(stats.avg_flow).toFixed(2)} L/min
+- Energia total acumulada: ${parseFloat(stats.total_kwh).toFixed(2)} kWh
+- Temperatura máxima registrada: ${parseFloat(stats.max_temp_ida).toFixed(2)} °C
+- Temperatura mínima registrada: ${parseFloat(stats.min_temp_ida).toFixed(2)} °C
+`;
+  } catch (error) {
+    console.error('Erro ao buscar estatísticas:', error);
+    return 'Erro ao recuperar estatísticas do sistema.';
+  }
+}
+
+/**
  * Busca dados de consumo do dispositivo (MVP - sem filtro de usuário)
  */
 export async function getUserConsumptionData(
@@ -147,6 +243,161 @@ export async function getUserAlerts(
   } catch (error) {
     console.error('Erro ao buscar alertas:', error);
     return 'Nenhum alerta encontrado.';
+  }
+}
+
+/**
+ * Busca dados detalhados por hora do dia
+ */
+export async function getHourlyData(userId: string, days: number = 1): Promise<string> {
+  try {
+    const startDate = new Date();
+    startDate.setDate(startDate.getDate() - days);
+
+    const query = `
+      SELECT 
+        EXTRACT(HOUR FROM time) as hour,
+        AVG(calculated_kwh) as avg_kwh,
+        AVG(temperature_ida) as avg_temp_ida,
+        AVG(flow_rate_lpm) as avg_flow,
+        COUNT(*) as readings_count
+      FROM sensor_readings
+      WHERE time >= $1
+      GROUP BY EXTRACT(HOUR FROM time)
+      ORDER BY hour
+    `;
+
+    const result = await pool.query(query, [startDate.toISOString()]);
+    
+    if (result.rows.length === 0) {
+      return 'Nenhum dado horário disponível.';
+    }
+
+    let context = `\nDADOS POR HORA (Últimas ${days * 24} horas):\n`;
+    result.rows.forEach(row => {
+      context += `- ${row.hour}h: ${parseFloat(row.avg_kwh).toFixed(2)} kWh, Temp: ${parseFloat(row.avg_temp_ida).toFixed(1)}°C, Vazão: ${parseFloat(row.avg_flow).toFixed(1)} L/min (${row.readings_count} leituras)\n`;
+    });
+
+    return context;
+  } catch (error) {
+    console.error('Erro ao buscar dados horários:', error);
+    return '';
+  }
+}
+
+/**
+ * Busca picos de consumo
+ */
+export async function getPeakConsumption(userId: string, days: number = 30): Promise<string> {
+  try {
+    const startDate = new Date();
+    startDate.setDate(startDate.getDate() - days);
+
+    const query = `
+      SELECT 
+        time,
+        calculated_kwh as kwh,
+        temperature_ida,
+        temperature_retorno,
+        flow_rate_lpm
+      FROM sensor_readings
+      WHERE time >= $1
+      ORDER BY calculated_kwh DESC
+      LIMIT 5
+    `;
+
+    const result = await pool.query(query, [startDate.toISOString()]);
+    
+    if (result.rows.length === 0) {
+      return '';
+    }
+
+    let context = `\nPICOS DE CONSUMO (Top 5 nos últimos ${days} dias):\n`;
+    result.rows.forEach((row, index) => {
+      context += `${index + 1}. ${new Date(row.time).toLocaleString('pt-BR')}: ${parseFloat(row.kwh).toFixed(2)} kWh (Temp: ${parseFloat(row.temperature_ida).toFixed(1)}°C, Vazão: ${parseFloat(row.flow_rate_lpm).toFixed(1)} L/min)\n`;
+    });
+
+    return context;
+  } catch (error) {
+    console.error('Erro ao buscar picos:', error);
+    return '';
+  }
+}
+
+/**
+ * Busca dados agregados por dia
+ */
+export async function getDailyData(userId: string, days: number = 30): Promise<string> {
+  try {
+    const startDate = new Date();
+    startDate.setDate(startDate.getDate() - days);
+
+    const query = `
+      SELECT 
+        DATE(time) as date,
+        SUM(calculated_kwh) as total_kwh,
+        AVG(temperature_ida) as avg_temp_ida,
+        AVG(temperature_retorno) as avg_temp_retorno,
+        AVG(flow_rate_lpm) as avg_flow,
+        COUNT(*) as readings_count
+      FROM sensor_readings
+      WHERE time >= $1
+      GROUP BY DATE(time)
+      ORDER BY date DESC
+      LIMIT 10
+    `;
+
+    const result = await pool.query(query, [startDate.toISOString()]);
+    
+    if (result.rows.length === 0) {
+      return '';
+    }
+
+    let context = `\nCONSUMO DIÁRIO (Últimos ${Math.min(10, days)} dias):\n`;
+    result.rows.forEach(row => {
+      const date = new Date(row.date).toLocaleDateString('pt-BR');
+      context += `- ${date}: ${parseFloat(row.total_kwh).toFixed(2)} kWh, Temp Média: ${parseFloat(row.avg_temp_ida).toFixed(1)}°C, ${row.readings_count} leituras\n`;
+    });
+
+    return context;
+  } catch (error) {
+    console.error('Erro ao buscar dados diários:', error);
+    return '';
+  }
+}
+
+/**
+ * Busca informações de usuários (sem senhas)
+ */
+export async function getUsersInfo(userId: string): Promise<string> {
+  try {
+    const query = `
+      SELECT 
+        id,
+        email,
+        full_name,
+        role,
+        can_access_device_id,
+        created_at
+      FROM user_profiles
+      ORDER BY created_at DESC
+    `;
+
+    const result = await pool.query(query);
+    
+    if (result.rows.length === 0) {
+      return '';
+    }
+
+    let context = `\nUSUÁRIOS DO SISTEMA (${result.rows.length} usuários):\n`;
+    result.rows.forEach((user, index) => {
+      context += `${index + 1}. ${user.full_name || user.email} (${user.role}) - Criado em ${new Date(user.created_at).toLocaleDateString('pt-BR')}\n`;
+    });
+
+    return context;
+  } catch (error) {
+    console.error('Erro ao buscar usuários:', error);
+    return '';
   }
 }
 

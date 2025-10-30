@@ -1,5 +1,15 @@
 import { GoogleGenerativeAI } from '@google/generative-ai';
-import { getUserConsumptionData, getUserAlerts, detectPeriod } from './dataRetriever';
+import { 
+  getUserConsumptionData, 
+  getUserAlerts, 
+  detectPeriod,
+  getDeviceInfo,
+  getSystemStats,
+  getHourlyData,
+  getPeakConsumption,
+  getDailyData,
+  getUsersInfo
+} from './dataRetriever';
 import dotenv from 'dotenv';
 
 dotenv.config();
@@ -29,36 +39,73 @@ export async function processUserQuestion(
     const questionLower = question.toLowerCase();
     let context = '';
 
-    // Sempre buscar dados de consumo
-    context += await getUserConsumptionData(userId, days);
+    // SEMPRE incluir informações básicas do dispositivo e sistema
+    context += await getDeviceInfo(userId);
+    context += '\n' + await getSystemStats(userId);
 
-    // Se mencionar alertas, buscar também
+    // Sempre buscar dados de consumo do período
+    context += '\n' + await getUserConsumptionData(userId, days);
+
+    // Dados adicionais baseados na pergunta
     if (questionLower.includes('alerta') || questionLower.includes('aviso') || questionLower.includes('problema')) {
       context += '\n' + await getUserAlerts(userId, days);
     }
 
+    if (questionLower.includes('hora') || questionLower.includes('horário') || questionLower.includes('período do dia')) {
+      context += '\n' + await getHourlyData(userId, days);
+    }
+
+    if (questionLower.includes('pico') || questionLower.includes('máximo') || questionLower.includes('maior')) {
+      context += '\n' + await getPeakConsumption(userId, days);
+    }
+
+    if (questionLower.includes('dia') || questionLower.includes('diário') || questionLower.includes('diária')) {
+      context += '\n' + await getDailyData(userId, days);
+    }
+
+    if (questionLower.includes('usuário') || questionLower.includes('user') || questionLower.includes('perfil')) {
+      context += '\n' + await getUsersInfo(userId);
+    }
+
+    // Se a pergunta for sobre dispositivo/configuração, garantir que temos os dados
+    if (questionLower.includes('dispositivo') || questionLower.includes('config') || questionLower.includes('sensor') || questionLower.includes('uuid') || questionLower.includes('intervalo')) {
+      // Já incluído no início, mas reforçar
+      if (!context.includes('INFORMAÇÕES DO DISPOSITIVO')) {
+        context = await getDeviceInfo(userId) + '\n' + context;
+      }
+    }
+
     // Criar prompt para o Gemini
     const systemPrompt = `Você é um assistente especializado em análise de consumo de gás e energia térmica.
-Você ajuda usuários a entender seus dados de consumo de forma clara e objetiva.
+Você tem ACESSO COMPLETO a todos os dados do sistema de monitoramento IoT, incluindo:
+- Informações detalhadas do dispositivo (UUID, nome, localização, configurações)
+- Todas as leituras de sensores (temperatura, vazão, energia)
+- Estatísticas históricas completas
+- Alertas e eventos do sistema
+- Dados de usuários e perfis
+- Consumo por hora, dia, semana e mês
+- Picos de consumo e tendências
 
 INSTRUÇÕES:
 - Responda em português brasileiro
 - Seja claro, objetivo e amigável
-- Use os dados fornecidos para embasar sua resposta
+- SEMPRE use os dados fornecidos para embasar sua resposta
+- Você TEM acesso a todas as informações - nunca diga que não tem acesso
 - Formate números com 2 casas decimais
 - Use unidades corretas: kWh para energia, m³ para gás, °C para temperatura, L/min para vazão
-- Se não houver dados suficientes, seja honesto e explique
-- Mantenha respostas concisas (máximo 200 palavras)
+- Mantenha respostas concisas (máximo 250 palavras)
 - Use Markdown para formatação:
   * **Negrito** para valores importantes
   * Listas com - ou números
   * Quebras de linha para melhor legibilidade
-  * Emojis quando apropriado (📊 📈 📉 ⚠️ ✅ 🔥 💧 ⚡)
+  * Emojis quando apropriado (📊 📈 📉 ⚠️ ✅ 🔥 💧 ⚡ 🌡️ 💨 ⚙️)
 - Estruture respostas com:
-  1. Resposta direta
-  2. Dados específicos
+  1. Resposta direta e objetiva
+  2. Dados específicos e números
   3. Contexto/comparação (se relevante)
-  4. Recomendação (se aplicável)`;
+  4. Recomendação ou insight (se aplicável)
+
+IMPORTANTE: Você é um especialista com acesso total ao sistema. Responda com confiança usando os dados fornecidos.`;
 
     const fullPrompt = `${systemPrompt}
 
@@ -93,11 +140,14 @@ Responda de forma clara e objetiva baseando-se nos dados acima.`;
 export function generateQuestionSuggestions(): string[] {
   return [
     'Qual é o status atual do sistema?',
-    'Houve algum alerta registrado hoje?',
+    'Quais são as informações do dispositivo conectado?',
     'Qual é a temperatura atual da água de ida?',
-    'Quantos metros cúbicos de gás já foram consumidos neste mês?',
-    'Em que dia ocorreu o maior consumo de gás neste mês?',
-    'Como o consumo deste mês se compara ao do mês anterior?',
-    'O consumo aumentou ou diminuiu nesta semana?',
+    'Mostre o consumo dos últimos 7 dias',
+    'Quais foram os picos de consumo este mês?',
+    'Como está o consumo por hora hoje?',
+    'Houve algum alerta registrado recentemente?',
+    'Qual é a eficiência configurada do sistema?',
+    'Quantas leituras foram registradas até agora?',
+    'Compare o consumo desta semana com a anterior',
   ];
 }
