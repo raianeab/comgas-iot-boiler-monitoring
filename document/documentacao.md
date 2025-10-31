@@ -705,8 +705,13 @@ O storyboard é uma ferramenta visual utilizada para comunicar uma história por
 Na ThermoFlow, solução que está sendo desenvolvida pelo grupo ComIoT, o storyboard representa visualmente o papel de cada persona (zelador e síndico) ao interagir com o dispositivo IoT e estão representados a seguir:
 
 _Estrutura/Sequência de cada storyboard:_
-_(substituir pelas respectivas imagens)_
-_(conclusão após o esboço 3)_
+<div align="center" style="margin-bottom: 1em;">
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - Persona 2 - Comgás</p>
+<img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/StoryBoardPersona1"><br />
+<p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
+    Font: Grupo 4, Faculdade Inteli 2025.
+</p>
+</div>
 
 **Storyboard 1 - Síndico**
 
