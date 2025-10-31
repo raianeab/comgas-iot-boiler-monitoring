@@ -1,4 +1,5 @@
 import pool from '../config/supabaseClient';
+import { sendAlarmEmail, AlarmData } from './emailService';
 
 interface AlertRule {
   id: number;
@@ -10,6 +11,7 @@ interface AlertRule {
   threshold_min?: number;
   threshold_max?: number;
   severity: string;
+  notification_email?: string;
 }
 
 interface TelemetryData {
@@ -91,9 +93,9 @@ function evaluateCondition(value: number | null, rule: AlertRule): boolean {
 }
 
 /**
- * Cria um alerta no banco de dados
+ * Cria um alerta no banco de dados e envia email (com controle de 10 minutos)
  */
-async function createAlert(rule: AlertRule, value: number): Promise<void> {
+async function createAlert(rule: AlertRule, value: number, deviceName?: string, shouldSendEmail: boolean = false): Promise<void> {
   try {
     const message = formatAlertMessage(rule, value);
     
@@ -111,6 +113,43 @@ async function createAlert(rule: AlertRule, value: number): Promise<void> {
     );
 
     console.log(`🚨 Alerta criado: [${rule.severity.toUpperCase()}] ${rule.name} - ${message}`);
+
+    // 📧 ENVIAR EMAIL APENAS SE PERMITIDO (controle de 10 minutos)
+    if (shouldSendEmail) {
+      // Usar email específico da regra ou email padrão do sistema
+      const emailToSend = rule.notification_email || process.env.TEST_EMAIL;
+      
+      if (emailToSend) {
+        const alarmData: AlarmData = {
+          id: rule.id,
+          name: rule.name,
+          metric: rule.metric,
+          condition: rule.condition,
+          threshold: rule.threshold_value,
+          thresholdMin: rule.threshold_min,
+          thresholdMax: rule.threshold_max,
+          currentValue: value,
+          severity: rule.severity as 'critical' | 'high' | 'medium' | 'low',
+          deviceName: deviceName || `Dispositivo ${rule.device_id}`,
+          timestamp: new Date(),
+        };
+
+        // Enviar email de forma assíncrona (não bloqueia)
+        sendAlarmEmail(emailToSend, alarmData).then(success => {
+          if (success) {
+            console.log(`📧 ✅ Email enviado para ${emailToSend}`);
+          } else {
+            console.log(`📧 ❌ Falha ao enviar email para ${emailToSend}`);
+          }
+        }).catch(error => {
+          console.error('❌ Erro ao enviar email:', error);
+        });
+      } else {
+        console.log('⚠️ Nenhum email configurado (nem na regra nem TEST_EMAIL) - Email não enviado');
+      }
+    } else {
+      console.log('⏳ Email não enviado (aguardando intervalo de 10 minutos)');
+    }
   } catch (error) {
     console.error('Erro ao criar alerta:', error);
   }
@@ -240,9 +279,9 @@ async function resolveAlert(deviceId: number, ruleId: number): Promise<void> {
 
 /**
  * Verifica se deve reenviar o alerta (após intervalo configurado)
- * Intervalo padrão: 5 minutos
+ * Intervalo padrão: 10 minutos
  */
-function shouldResendAlert(lastAlertedAt: Date | null, intervalMinutes: number = 5): boolean {
+function shouldResendAlert(lastAlertedAt: Date | null, intervalMinutes: number = 10): boolean {
   if (!lastAlertedAt) return true;
   
   const now = new Date();
@@ -283,20 +322,25 @@ export async function evaluateAlertRules(deviceId: number, data: TelemetryData):
       if (triggered) {
         // ✅ CONDIÇÃO CRÍTICA DETECTADA
         
+        // Buscar nome do dispositivo
+        const deviceResult = await pool.query('SELECT name FROM devices WHERE id = $1', [deviceId]);
+        const deviceName = deviceResult.rows[0]?.name || `Dispositivo ${deviceId}`;
+        
         if (!alertState.isActive) {
           // 🆕 PRIMEIRO ALERTA - Condição detectada pela primeira vez
           console.log(`🚨 [NOVO] Alarme detectado: ${rule.name}`);
           await activateAlert(deviceId, rule, value);
-          await createAlert(rule, value);
+          await createAlert(rule, value, deviceName, true); // ✅ Envia email
         } else {
-          // 🔄 ALERTA JÁ ATIVO - Verificar se deve reenviar
-          if (shouldResendAlert(alertState.lastAlertedAt, 5)) {
+          // 🔄 ALERTA JÁ ATIVO - Verificar se passou 10 minutos
+          if (shouldResendAlert(alertState.lastAlertedAt, 10)) {
             console.log(`🔄 [REENVIO] Alarme persiste: ${rule.name} (${alertState.alertCount + 1}x)`);
             await activateAlert(deviceId, rule, value);
-            await createAlert(rule, value);
+            await createAlert(rule, value, deviceName, true); // ✅ Envia email (passou 10 min)
           } else {
-            // ⏳ Aguardando intervalo para reenvio
-            console.log(`⏳ [ATIVO] Alarme ativo: ${rule.name} (aguardando reenvio)`);
+            // ⏳ Aguardando intervalo de 10 minutos
+            const minutesSince = Math.floor((Date.now() - new Date(alertState.lastAlertedAt!).getTime()) / (60 * 1000));
+            console.log(`⏳ [ATIVO] Alarme ativo: ${rule.name} (${minutesSince}/10 minutos)`);
           }
         }
       } else {
@@ -365,16 +409,20 @@ export async function evaluateDailyRules(deviceId: number): Promise<void> {
       const alertState = await getAlertState(deviceId, rule.id);
 
       if (triggered) {
+        // Buscar nome do dispositivo
+        const deviceResult = await pool.query('SELECT name FROM devices WHERE id = $1', [deviceId]);
+        const deviceName = deviceResult.rows[0]?.name || `Dispositivo ${deviceId}`;
+        
         if (!alertState.isActive) {
           // Primeiro alerta
           console.log(`🚨 [NOVO] Alarme diário detectado: ${rule.name}`);
           await activateAlert(deviceId, rule, value);
-          await createAlert(rule, value);
+          await createAlert(rule, value, deviceName, true); // ✅ Envia email
         } else if (shouldResendAlert(alertState.lastAlertedAt, 60)) {
           // Reenviar após 1 hora para regras diárias
           console.log(`🔄 [REENVIO] Alarme diário persiste: ${rule.name}`);
           await activateAlert(deviceId, rule, value);
-          await createAlert(rule, value);
+          await createAlert(rule, value, deviceName, true); // ✅ Envia email
         }
       } else {
         if (alertState.isActive) {

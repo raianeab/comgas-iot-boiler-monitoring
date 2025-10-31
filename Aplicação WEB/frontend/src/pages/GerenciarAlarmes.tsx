@@ -85,6 +85,7 @@ export default function GerenciarAlarmes() {
     threshold_min: "",
     threshold_max: "",
     severity: "medium",
+    notification_email: "",
   });
 
   // Buscar regras
@@ -223,6 +224,7 @@ export default function GerenciarAlarmes() {
       threshold_min: "",
       threshold_max: "",
       severity: "medium",
+      notification_email: "",
     });
   };
 
@@ -236,6 +238,7 @@ export default function GerenciarAlarmes() {
       threshold_min: rule.threshold_min?.toString() || "",
       threshold_max: rule.threshold_max?.toString() || "",
       severity: rule.severity,
+      notification_email: (rule as any).notification_email || "",
     });
     setIsDialogOpen(true);
   };
@@ -251,6 +254,7 @@ export default function GerenciarAlarmes() {
       threshold_min: formData.threshold_min ? parseFloat(formData.threshold_min) : null,
       threshold_max: formData.threshold_max ? parseFloat(formData.threshold_max) : null,
       severity: formData.severity,
+      notification_email: formData.notification_email || null,
       is_active: true,
     };
 
@@ -437,6 +441,20 @@ export default function GerenciarAlarmes() {
                       ))}
                     </SelectContent>
                   </Select>
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="notification_email">Email para Notificações (Opcional)</Label>
+                  <Input
+                    id="notification_email"
+                    type="email"
+                    value={formData.notification_email}
+                    onChange={(e) => setFormData({ ...formData, notification_email: e.target.value })}
+                    placeholder="exemplo@email.com"
+                  />
+                  <p className="text-xs text-muted-foreground">
+                    Se não preenchido, será usado o email padrão do sistema (TEST_EMAIL)
+                  </p>
                 </div>
 
                 <div className="flex justify-end gap-2 pt-4">

@@ -63,7 +63,7 @@ export const createAlertRule = async (req: AuthRequest, res: Response) => {
       return res.status(403).json({ error: 'Permissão negada' });
     }
 
-    const { name, metric, condition, threshold_value, threshold_min, threshold_max, severity } = req.body;
+    const { name, metric, condition, threshold_value, threshold_min, threshold_max, severity, notification_email } = req.body;
 
     // Validações
     if (!name || !metric || !condition || !severity) {
@@ -85,10 +85,10 @@ export const createAlertRule = async (req: AuthRequest, res: Response) => {
     // Inserir regra
     const result = await pool.query(
       `INSERT INTO alert_rules 
-        (device_id, name, metric, condition, threshold_value, threshold_min, threshold_max, severity, created_by)
-      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+        (device_id, name, metric, condition, threshold_value, threshold_min, threshold_max, severity, notification_email, created_by)
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
       RETURNING *`,
-      [deviceId, name, metric, condition, threshold_value, threshold_min, threshold_max, severity, user.userId]
+      [deviceId, name, metric, condition, threshold_value, threshold_min, threshold_max, severity, notification_email, user.userId]
     );
 
     console.log('✅ Regra de alarme criada:', result.rows[0]);
@@ -112,15 +112,15 @@ export const updateAlertRule = async (req: AuthRequest, res: Response) => {
     }
 
     const { id } = req.params;
-    const { name, metric, condition, threshold_value, threshold_min, threshold_max, severity, is_active } = req.body;
+    const { name, metric, condition, threshold_value, threshold_min, threshold_max, severity, notification_email, is_active } = req.body;
 
     const result = await pool.query(
       `UPDATE alert_rules 
       SET name = $1, metric = $2, condition = $3, threshold_value = $4, 
-          threshold_min = $5, threshold_max = $6, severity = $7, is_active = $8, updated_at = NOW()
-      WHERE id = $9
+          threshold_min = $5, threshold_max = $6, severity = $7, notification_email = $8, is_active = $9, updated_at = NOW()
+      WHERE id = $10
       RETURNING *`,
-      [name, metric, condition, threshold_value, threshold_min, threshold_max, severity, is_active, id]
+      [name, metric, condition, threshold_value, threshold_min, threshold_max, severity, notification_email, is_active, id]
     );
 
     if (result.rows.length === 0) {

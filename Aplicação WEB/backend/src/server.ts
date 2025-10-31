@@ -11,6 +11,8 @@ import alertRulesRoutes from './routes/alertRulesRoutes';
 import chatbotRoutes from './routes/chatbotRoutes';
 import testRoutes from './routes/testRoutes';
 import { startMqttClient } from './services/mqttService';
+import { startAlarmMonitoring } from './services/alarmMonitor';
+import { testEmailConfiguration } from './services/emailService';
 
 // Carregar variáveis de ambiente
 dotenv.config();
@@ -60,6 +62,25 @@ app.use((req, res) => {
 
 // Iniciar cliente MQTT
 startMqttClient();
+
+// Iniciar monitoramento de alarmes com envio de email
+console.log('\n' + '='.repeat(80));
+console.log('📧 Iniciando sistema de notificação por email...');
+console.log('='.repeat(80));
+
+testEmailConfiguration().then((isValid) => {
+  if (isValid) {
+    console.log('✅ Configuração de email válida');
+    console.log(`📬 Emails serão enviados para: ${process.env.TEST_EMAIL}`);
+    console.log('🔍 Iniciando monitoramento de alarmes...');
+    startAlarmMonitoring(30); // Verificar a cada 30 segundos
+    console.log('✅ Sistema de notificação ativo!');
+  } else {
+    console.log('⚠️ Email não configurado - alarmes NÃO serão enviados por email');
+    console.log('💡 Configure EMAIL_USER e EMAIL_PASSWORD no .env');
+  }
+  console.log('='.repeat(80) + '\n');
+});
 
 // Iniciar servidor
 app.listen(PORT, () => {
