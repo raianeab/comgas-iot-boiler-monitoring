@@ -25,6 +25,17 @@ export async function sendMessage(req: AuthRequest, res: Response): Promise<void
     // Processar a pergunta
     const reply = await processUserQuestion(userId, message.trim());
 
+    // Verificar se é um gráfico
+    if (typeof reply === 'object' && reply.type === 'chart') {
+      console.log(`📊 Chatbot - Gráfico: ${reply.title}`);
+      res.json({
+        success: true,
+        ...reply, // Retorna todos os dados do gráfico
+        timestamp: new Date().toISOString(),
+      });
+      return;
+    }
+
     console.log(`🤖 Chatbot - Resposta: ${reply.substring(0, 100)}...`);
 
     res.json({

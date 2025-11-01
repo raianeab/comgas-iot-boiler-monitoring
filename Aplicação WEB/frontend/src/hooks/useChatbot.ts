@@ -5,6 +5,7 @@ export interface ChatMessage {
   role: 'user' | 'assistant';
   content: string;
   timestamp: Date;
+  chartData?: any; // Dados do gráfico, se houver
 }
 
 const STORAGE_KEY = 'chatbot_messages';
@@ -81,12 +82,16 @@ export function useChatbot() {
 
       const data = await response.json();
 
+      // Verificar se é um gráfico
+      const isChart = data.type === 'chart';
+
       // Adicionar resposta do assistente
       const assistantMessage: ChatMessage = {
         id: (Date.now() + 1).toString(),
         role: 'assistant',
-        content: data.reply,
+        content: isChart ? data.message : data.reply,
         timestamp: new Date(),
+        chartData: isChart ? data : undefined,
       };
 
       setMessages((prev) => [...prev, assistantMessage]);

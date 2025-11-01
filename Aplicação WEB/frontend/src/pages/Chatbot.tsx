@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Badge } from '@/components/ui/badge';
 import { ChatMessage } from '@/components/chatbot/ChatMessage';
+import { ChartMessage } from '@/components/chatbot/ChartMessage';
 import { ChatInput } from '@/components/chatbot/ChatInput';
 import { useChatbot } from '@/hooks/useChatbot';
 
@@ -121,14 +122,28 @@ export default function Chatbot() {
             )}
 
             <div className="max-w-4xl mx-auto space-y-6">
-              {messages.map((message) => (
-                <ChatMessage
-                  key={message.id}
-                  role={message.role}
-                  content={message.content}
-                  timestamp={message.timestamp}
-                />
-              ))}
+              {messages.map((message) => {
+                // Renderizar gráfico se houver chartData
+                if (message.chartData && message.chartData.type === 'chart') {
+                  return (
+                    <ChartMessage
+                      key={message.id}
+                      chartData={message.chartData}
+                      timestamp={message.timestamp}
+                    />
+                  );
+                }
+                
+                // Renderizar mensagem normal
+                return (
+                  <ChatMessage
+                    key={message.id}
+                    role={message.role}
+                    content={message.content}
+                    timestamp={message.timestamp}
+                  />
+                );
+              })}
 
               {isLoading && (
                 <div className="flex gap-3 mb-4">

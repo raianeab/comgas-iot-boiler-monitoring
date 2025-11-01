@@ -12,6 +12,7 @@ import {
 } from './dataRetriever';
 import { detectIntent, executeAction } from './chatbotAgent';
 import { getDeviceWeather, formatWeatherForChatbot } from './weatherService';
+import { detectAndGenerateChart } from './chartDataService';
 import pool from '../config/supabaseClient';
 import dotenv from 'dotenv';
 
@@ -33,8 +34,24 @@ const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash-exp' });
 export async function processUserQuestion(
   userId: string,
   question: string
-): Promise<string> {
+): Promise<string | any> {
   try {
+    // MODO GRÁFICO: Detectar pedido de gráfico
+    const userResult = await pool.query('SELECT can_access_device_id FROM user_profiles WHERE id = $1', [userId]);
+    let deviceId = userResult.rows[0]?.can_access_device_id;
+    if (!deviceId) {
+      const deviceResult = await pool.query('SELECT id FROM devices LIMIT 1');
+      deviceId = deviceResult.rows[0]?.id;
+    }
+    
+    if (deviceId) {
+      const chartData = await detectAndGenerateChart(question, deviceId);
+      if (chartData) {
+        console.log('📊 Modo Gráfico:', chartData.title);
+        return chartData; // Retorna objeto com dados do gráfico
+      }
+    }
+    
     // MODO AGENTE: Detectar ação
     const intent = detectIntent(question);
     if (intent.isAction) {
