@@ -79,6 +79,17 @@ export async function toggleAlertRule(ruleId: number, enable: boolean): Promise<
   }
 }
 
+// Deletar alarme
+export async function deleteAlertRule(ruleId: number): Promise<ActionResult> {
+  try {
+    const result = await pool.query('DELETE FROM alert_rules WHERE id = $1 RETURNING *', [ruleId]);
+    if (result.rows.length === 0) return { success: false, message: `❌ Alarme ${ruleId} não encontrado` };
+    return { success: true, message: `✅ Alarme ID ${ruleId} deletado com sucesso!` };
+  } catch (error: any) {
+    return { success: false, message: `❌ Erro: ${error.message}` };
+  }
+}
+
 // Atualizar configuração do dispositivo E enviar via MQTT
 export async function updateDeviceConfig(params: {
   deviceId: number;

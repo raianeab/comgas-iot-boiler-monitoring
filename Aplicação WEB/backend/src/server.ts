@@ -9,6 +9,7 @@ import deviceStatusRoutes from './routes/deviceStatusRoutes';
 import dailyStatsRoutes from './routes/dailyStatsRoutes';
 import alertRulesRoutes from './routes/alertRulesRoutes';
 import chatbotRoutes from './routes/chatbotRoutes';
+import deviceLocationRoutes from './routes/deviceLocationRoutes';
 import testRoutes from './routes/testRoutes';
 import { startMqttClient } from './services/mqttService';
 import { startAlarmMonitoring } from './services/alarmMonitor';
@@ -47,6 +48,8 @@ app.use('/auth', authRoutes);
 // Rotas específicas ANTES de /api genérico
 app.use('/api/chatbot', chatbotRoutes);
 console.log('✅ /api/chatbot registrado');
+app.use('/api', deviceLocationRoutes);
+console.log('✅ /api/devices/:id/location e /weather registrados');
 app.use('/api/alerts', alertsRoutes);
 app.use('/api/device-status', deviceStatusRoutes);
 app.use('/api/daily-stats', dailyStatsRoutes);

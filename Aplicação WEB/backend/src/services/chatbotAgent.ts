@@ -1,5 +1,5 @@
 import { GoogleGenerativeAI } from '@google/generative-ai';
-import { createAlertRule, listAlertRules, toggleAlertRule, updateDeviceConfig, ActionResult } from './chatbotActions';
+import { createAlertRule, listAlertRules, toggleAlertRule, deleteAlertRule, updateDeviceConfig, ActionResult } from './chatbotActions';
 import pool from '../config/supabaseClient';
 
 const genAI = new GoogleGenerativeAI(process.env.GOOGLE_API_KEY!);
@@ -31,7 +31,7 @@ const INTENT_PATTERNS = {
   ],
   
   listAlarms: [
-    /list(e|ar|a)\s+(os\s+)?(alarmes|alertas)/i,
+    /list(e|ar|a)\s+(os\s+|todos\s+os\s+)?(alarmes|alertas)/i,
     /mostr(e|ar|a)\s+(os\s+)?(alarmes|alertas)/i,
     /v(er|eja)\s+(os\s+)?(alarmes|alertas)/i,
     /quais\s+(são\s+)?os\s+(alarmes|alertas)/i,
@@ -41,16 +41,25 @@ const INTENT_PATTERNS = {
   ],
   
   toggleAlarm: [
-    /desativ(e|ar|a)\s+(o\s+)?alarme/i,
-    /ativ(e|ar|a)\s+(o\s+)?alarme/i,
-    /deslig(e|ar|a)\s+(o\s+)?alarme/i,
-    /lig(e|ar|a)\s+(o\s+)?alarme/i,
-    /paus(e|ar|a)\s+(o\s+)?alarme/i,
-    /retom(e|ar|a)\s+(o\s+)?alarme/i,
+    /desativ(e|ar|a)\s+(o\s+)?(único|unico|alarme)/i,
+    /ativ(e|ar|a)\s+(o\s+)?(único|unico|alarme)/i,
+    /deslig(ue|e|ar|a)\s+(o\s+)?(único|unico|alarme)/i,
+    /lig(ue|e|ar|a)\s+(o\s+)?(único|unico|alarme)/i,
+    /paus(e|ar|a)\s+(o\s+)?(único|unico|alarme)/i,
+    /retom(e|ar|a)\s+(o\s+)?(único|unico|alarme)/i,
+  ],
+  
+  deleteAlarm: [
+    /delet(e|ar|a)\s+(o\s+)?(único|unico|alarme)/i,
+    /exclu(a|ir|i)\s+(o\s+)?(único|unico|alarme)/i,
+    /remov(a|er|e)\s+(o\s+)?(único|unico|alarme)/i,
+    /apag(a|ar|ue)\s+(o\s+)?(único|unico|alarme)/i,
+    /tir(e|ar|a)\s+(o\s+)?(único|unico|alarme)/i,
+    /elimine?\s+(o\s+)?(único|unico|alarme)/i,
   ],
   
   updateConfig: [
-    // Eficiência
+    // Eficiência - MUITAS VARIAÇÕES
     /mud(e|ar|a)\s+(a\s+)?efici[eê]ncia/i,
     /alter(e|ar|a)\s+(a\s+)?efici[eê]ncia/i,
     /configur(e|ar|a)\s+(a\s+)?efici[eê]ncia/i,
@@ -59,6 +68,13 @@ const INTENT_PATTERNS = {
     /coloc(a|ar|ue)\s+(a\s+)?efici[eê]ncia/i,
     /efici[eê]ncia\s+(para|em|de)/i,
     /seta?\s+(a\s+)?efici[eê]ncia/i,
+    /atualiz(e|ar|a)\s+(a\s+)?efici[eê]ncia/i,
+    /troc(a|ar|ue)\s+(a\s+)?efici[eê]ncia/i,
+    /modifique?\s+(a\s+)?efici[eê]ncia/i,
+    // Padrões diretos com números
+    /efici[eê]ncia.*?\d+/i,
+    /\d+.*?efici[eê]ncia/i,
+    /para\s+\d+[,.]?\d*\s*%?/i,
     // Intervalo
     /mud(e|ar|a)\s+(o\s+)?intervalo/i,
     /alter(e|ar|a)\s+(o\s+)?intervalo/i,
@@ -66,6 +82,7 @@ const INTENT_PATTERNS = {
     /defin(a|ir|e)\s+(o\s+)?intervalo/i,
     /ajust(e|ar|a)\s+(o\s+)?intervalo/i,
     /intervalo\s+(para|de|em)/i,
+    /cada\s+\d+\s*segundo/i,
     // Valor calorífico
     /mud(e|ar|a)\s+(o\s+)?valor\s+calor[ií]fico/i,
     /alter(e|ar|a)\s+(o\s+)?valor\s+calor[ií]fico/i,
@@ -328,6 +345,40 @@ function extractParams(message: string, action: string): any {
     return params;
   }
   
+  if (action === 'deleteAlarm' || action === 'toggleAlarm') {
+    // Extrair ID do alarme com múltiplos padrões
+    const idPatterns = [
+      /(?:alarme|alerta|id|número|numero)\s*(?:de\s+)?(?:id\s+)?(\d+)/i,
+      /(?:o\s+)?(\d+)/i,
+      /#(\d+)/i,
+    ];
+    
+    for (const pattern of idPatterns) {
+      const match = msg.match(pattern);
+      if (match) {
+        const ruleId = parseInt(match[1]);
+        console.log(`🔢 ID do alarme detectado: ${ruleId}`);
+        
+        // Para toggle, detectar se é ativar ou desativar
+        if (action === 'toggleAlarm') {
+          const enable = /ativ(e|ar|a)|lig(e|ar|a)|retom(e|ar|a)/i.test(msg);
+          return { ruleId, enable };
+        }
+        
+        return { ruleId };
+      }
+    }
+    
+    // Se não encontrou ID mas mencionou "único" ou "existente", marcar para buscar automaticamente
+    if (/único|unico|existente|último|ultimo/i.test(msg)) {
+      console.log('🔍 Detectado "único/existente" - buscar automaticamente');
+      return { ruleId: 'auto', enable: action === 'toggleAlarm' ? /ativ(e|ar|a)|lig(e|ar|a)|retom(e|ar|a)/i.test(msg) : undefined };
+    }
+    
+    console.log('⚠️ ID do alarme não encontrado na mensagem');
+    return {};
+  }
+  
   return {};
 }
 
@@ -375,11 +426,46 @@ export async function executeAction(message: string): Promise<ActionResult> {
         return await listAlertRules();
 
       case 'toggleAlarm':
+        // Se ruleId é 'auto', buscar o único alarme ou o último
+        if (params.ruleId === 'auto') {
+          try {
+            const result = await pool.query('SELECT id FROM alert_rules ORDER BY created_at DESC LIMIT 1');
+            if (result.rows.length === 0) {
+              return { success: false, message: '❌ Nenhum alarme encontrado no sistema' };
+            }
+            params.ruleId = result.rows[0].id;
+            console.log(`✅ Alarme encontrado automaticamente: ID ${params.ruleId}`);
+          } catch (error: any) {
+            return { success: false, message: `❌ Erro ao buscar alarme: ${error.message}` };
+          }
+        }
+        
         if (!params.ruleId) {
           const list = await listAlertRules();
           return { success: false, message: '❌ Especifique o ID do alarme.\n\n' + list.message };
         }
         return await toggleAlertRule(params.ruleId, params.enable);
+
+      case 'deleteAlarm':
+        // Se ruleId é 'auto', buscar o único alarme ou o último
+        if (params.ruleId === 'auto') {
+          try {
+            const result = await pool.query('SELECT id FROM alert_rules ORDER BY created_at DESC LIMIT 1');
+            if (result.rows.length === 0) {
+              return { success: false, message: '❌ Nenhum alarme encontrado no sistema' };
+            }
+            params.ruleId = result.rows[0].id;
+            console.log(`✅ Alarme encontrado automaticamente: ID ${params.ruleId}`);
+          } catch (error: any) {
+            return { success: false, message: `❌ Erro ao buscar alarme: ${error.message}` };
+          }
+        }
+        
+        if (!params.ruleId) {
+          const list = await listAlertRules();
+          return { success: false, message: '❌ Especifique o ID do alarme que deseja deletar.\n\n' + list.message };
+        }
+        return await deleteAlertRule(params.ruleId);
 
       case 'updateConfig':
         // Buscar device_id automaticamente

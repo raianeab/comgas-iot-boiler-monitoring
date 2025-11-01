@@ -1,7 +1,7 @@
 import { GoogleGenerativeAI } from '@google/generative-ai';
-import { 
-  getUserConsumptionData, 
-  getUserAlerts, 
+import {
+  getUserConsumptionData,
+  getUserAlerts,
   detectPeriod,
   getDeviceInfo,
   getSystemStats,
@@ -11,6 +11,8 @@ import {
   getUsersInfo
 } from './dataRetriever';
 import { detectIntent, executeAction } from './chatbotAgent';
+import { getDeviceWeather, formatWeatherForChatbot } from './weatherService';
+import pool from '../config/supabaseClient';
 import dotenv from 'dotenv';
 
 dotenv.config();
@@ -76,6 +78,27 @@ export async function processUserQuestion(
       context += '\n' + await getUsersInfo(userId);
     }
 
+    // Dados de clima (se configurado)
+    if (questionLower.includes('clima') || questionLower.includes('tempo') || questionLower.includes('temperatura externa') || questionLower.includes('previsão')) {
+      try {
+        // Buscar device_id do usuário
+        const userResult = await pool.query('SELECT can_access_device_id FROM user_profiles WHERE id = $1', [userId]);
+        let deviceId = userResult.rows[0]?.can_access_device_id;
+        if (!deviceId) {
+          const deviceResult = await pool.query('SELECT id FROM devices LIMIT 1');
+          deviceId = deviceResult.rows[0]?.id;
+        }
+        
+        if (deviceId) {
+          const weather = await getDeviceWeather(deviceId);
+          const weatherText = formatWeatherForChatbot(weather.current, weather.forecast);
+          context += '\n\n' + weatherText;
+        }
+      } catch (error) {
+        console.error('Erro ao buscar clima:', error);
+      }
+    }
+
     // Se a pergunta for sobre dispositivo/configuração, garantir que temos os dados
     if (questionLower.includes('dispositivo') || questionLower.includes('config') || questionLower.includes('sensor') || questionLower.includes('uuid') || questionLower.includes('intervalo')) {
       // Já incluído no início, mas reforçar
@@ -100,11 +123,32 @@ export async function processUserQuestion(
 - Responda em português brasileiro claro e natural
 - Seja objetivo e amigável
 - SEMPRE use os dados fornecidos para embasar respostas
-- Você TEM acesso total - nunca diga que não tem acesso
+- Você TEM acesso total aos dados - NUNCA diga que não pode responder
+- Se não tiver dados específicos, use os dados disponíveis para dar uma resposta útil
 - Formate números com 2 casas decimais
 - Use unidades corretas: kWh (energia), m³ (gás), °C (temperatura), L/min (vazão)
 - Mantenha respostas concisas (máximo 250 palavras)
 - Use Markdown: **negrito** para valores importantes, listas, emojis (📊 📈 📉 ⚠️ ✅ 🔥 💧 ⚡)
+
+🎯 CAPACIDADES QUE VOCÊ TEM:
+- Consultar dados de consumo (energia, gás, temperatura, vazão)
+- Analisar tendências e padrões
+- Comparar períodos (hoje vs ontem, semana vs semana)
+- Identificar picos e anomalias
+- Fornecer estatísticas e médias
+- Explicar alertas e eventos
+- Dar recomendações baseadas em dados
+- Responder sobre configurações do sistema
+- Calcular custos e projeções
+- **Analisar impacto do clima externo no consumo**
+- **Correlacionar temperatura externa com eficiência**
+- **Prever consumo baseado em previsão do tempo**
+
+⚠️ SE A PERGUNTA FOR VAGA:
+- Interprete da melhor forma possível
+- Use os dados disponíveis para dar uma resposta útil
+- Sugira informações relacionadas que podem ser úteis
+- NUNCA diga "não posso" ou "não tenho acesso"
 
 🎯 ESTRUTURA DE RESPOSTA:
 1. Resposta direta e objetiva
@@ -118,7 +162,15 @@ export async function processUserQuestion(
 - Apenas forneça informações sobre alarmes existentes quando perguntado
 - Não simule criação de alarmes - o sistema faz isso automaticamente
 
-💡 Você é um especialista com acesso total. Responda com confiança usando os dados reais!`;
+💡 REGRAS DE OURO:
+1. SEMPRE responda algo útil - nunca diga "não posso"
+2. Use os dados disponíveis de forma criativa
+3. Se não tiver dados exatos, faça análise com o que tem
+4. Seja proativo - sugira insights mesmo sem ser perguntado
+5. Interprete perguntas vagas de forma inteligente
+6. Priorize ser útil sobre ser tecnicamente perfeito
+
+🚀 Você é um especialista com acesso total. Responda com confiança e criatividade usando os dados reais!`;
 
     const fullPrompt = `${systemPrompt}
 
@@ -133,7 +185,42 @@ Responda de forma clara e objetiva baseando-se nos dados acima.`;
     // Chamar Gemini
     const result = await model.generateContent(fullPrompt);
     const response = result.response;
-    const text = response.text();
+    let text = response.text();
+
+    // FALLBACK: Se o Gemini disser que não pode, forçar resposta útil
+    const negativePatterns = [
+      /não\s+(posso|consigo|tenho\s+acesso|tenho\s+como)/i,
+      /não\s+é\s+possível/i,
+      /desculpe.*não/i,
+      /infelizmente.*não/i,
+      /não\s+disponível/i,
+    ];
+
+    const hasNegativeResponse = negativePatterns.some(pattern => pattern.test(text));
+
+    if (hasNegativeResponse) {
+      console.log('⚠️ Resposta negativa detectada, forçando resposta útil...');
+
+      // Criar resposta alternativa baseada nos dados disponíveis
+      const fallbackPrompt = `${systemPrompt}
+
+DADOS DISPONÍVEIS:
+${context}
+
+PERGUNTA ORIGINAL:
+${question}
+
+⚠️ INSTRUÇÃO ESPECIAL:
+Você DEVE responder de forma útil usando os dados disponíveis acima.
+NUNCA diga que não pode ou não tem acesso.
+Analise os dados fornecidos e dê a melhor resposta possível.
+Se a pergunta for sobre algo não diretamente nos dados, use os dados relacionados para dar uma resposta útil.
+
+Responda agora de forma positiva e útil:`;
+
+      const fallbackResult = await model.generateContent(fallbackPrompt);
+      text = fallbackResult.response.text();
+    }
 
     return text || 'Desculpe, não consegui processar sua pergunta.';
   } catch (error: any) {
@@ -151,16 +238,46 @@ Responda de forma clara e objetiva baseando-se nos dados acima.`;
  * Gera sugestões de perguntas
  */
 export function generateQuestionSuggestions(): string[] {
-  return [
+  const suggestions = [
+    // Status e Informações Gerais
     'Qual é o status atual do sistema?',
     'Quais são as informações do dispositivo conectado?',
+    'Mostre um resumo geral do sistema',
+
+    // Temperaturas
     'Qual é a temperatura atual da água de ida?',
+    'Qual é a temperatura de retorno agora?',
+    'Qual é o delta T atual?',
+
+    // Consumo
     'Mostre o consumo dos últimos 7 dias',
+    'Quanto de energia foi consumida hoje?',
+    'Qual foi o consumo de gás esta semana?',
+    'Compare o consumo de hoje com ontem',
+    'Compare o consumo desta semana com a anterior',
+
+    // Análises
     'Quais foram os picos de consumo este mês?',
     'Como está o consumo por hora hoje?',
+    'Identifique padrões no consumo',
+    'Há alguma anomalia nos dados?',
+
+    // Alertas
     'Houve algum alerta registrado recentemente?',
+    'Mostre os alertas críticos',
+    'Quantos alertas tivemos esta semana?',
+
+    // Configurações
     'Qual é a eficiência configurada do sistema?',
+    'Qual é o intervalo de leitura atual?',
     'Quantas leituras foram registradas até agora?',
-    'Compare o consumo desta semana com a anterior',
+
+    // Projeções e Custos
+    'Qual é a projeção de consumo para o mês?',
+    'Quanto estamos gastando por dia?',
+    'Calcule o custo estimado do mês',
   ];
+
+  // Retornar 10 sugestões aleatórias
+  return suggestions.sort(() => Math.random() - 0.5).slice(0, 10);
 }
