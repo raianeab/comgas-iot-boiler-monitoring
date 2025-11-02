@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import pool from '../config/supabaseClient';
+import { formatSeconds } from '../utils/timeFormatter';
 
 const DEFAULT_TIMEOUT = 15; // segundos (fallback se não houver configuração)
 const TIMEOUT_MULTIPLIER = 2.5; // Margem de segurança: timeout = sending_interval * 2.5
@@ -46,10 +47,10 @@ export const getDeviceStatus = async (req: Request, res: Response) => {
 
     if (secondsSinceLastSeen > deviceTimeout) {
       status = 'offline';
-      message = `Sem comunicação há ${Math.floor(secondsSinceLastSeen)}s (timeout: ${Math.floor(deviceTimeout)}s)`;
+      message = `Sem comunicação há ${formatSeconds(secondsSinceLastSeen)} (timeout: ${formatSeconds(deviceTimeout)})`;
     } else if (secondsSinceLastSeen > deviceTimeout * 0.7) {
       status = 'warning';
-      message = `Comunicação lenta (${Math.floor(secondsSinceLastSeen)}s desde última mensagem)`;
+      message = `Comunicação lenta (${formatSeconds(secondsSinceLastSeen)} desde última mensagem)`;
     }
 
     res.status(200).json({

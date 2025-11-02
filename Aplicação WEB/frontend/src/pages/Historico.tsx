@@ -268,20 +268,7 @@ export default function Historico() {
               </div>
             )}
 
-            {/* Indicador de período ativo */}
-            {period !== "custom" && (
-              <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                <span className="inline-block w-2 h-2 bg-primary rounded-full animate-pulse"></span>
-                <span>
-                  Mostrando dados dos últimos{" "}
-                  {period === "24h" ? "1 dia" : period === "7d" ? "7 dias" : "30 dias"}
-                </span>
-              </div>
-            )}
 
-            <p className="text-xs text-muted-foreground">
-              💡 Use a barra inferior do gráfico para navegar e fazer zoom
-            </p>
           </div>
         </CardContent>
       </Card>

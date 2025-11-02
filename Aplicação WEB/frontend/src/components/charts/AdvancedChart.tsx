@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import {
   LineChart,
   Line,
@@ -9,7 +9,6 @@ import {
   ResponsiveContainer,
   Legend,
   ReferenceLine,
-  Brush,
   ReferenceArea,
 } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -30,6 +29,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { useChartInteraction } from "@/hooks/useChartInteraction";
 
 interface ChartDataPoint {
   time: string;
@@ -61,6 +61,9 @@ export function AdvancedChart({
   availableMetrics,
   title = "Monitoramento em Tempo Real",
 }: AdvancedChartProps) {
+  // Hook para pan e zoom interativo
+  const { containerRef, visibleRange, zoomLevel, isInteracting, resetView } = useChartInteraction(data.length);
+  
   // Carregar métricas selecionadas do localStorage
   const [selectedMetrics, setSelectedMetrics] = useState<MetricConfig[]>(() => {
     try {
@@ -350,6 +353,21 @@ export function AdvancedChart({
       return combined;
     });
   }, [dataWithMA, previousData, showPreviousPeriod, selectedMetrics]);
+
+  // Aplicar range visível para pan e zoom
+  // Usar ref para armazenar o último range e só atualizar se mudou significativamente
+  const lastRangeRef = useRef(visibleRange);
+  const visibleData = useMemo(() => {
+    const rangeChanged = 
+      lastRangeRef.current.start !== visibleRange.start || 
+      lastRangeRef.current.end !== visibleRange.end;
+    
+    if (rangeChanged) {
+      lastRangeRef.current = visibleRange;
+    }
+    
+    return combinedData.slice(visibleRange.start, visibleRange.end);
+  }, [combinedData, visibleRange.start, visibleRange.end]);
 
   // Mapear alertas para posições no gráfico
   const alertMarkers = useMemo(() => {
@@ -847,11 +865,44 @@ export function AdvancedChart({
 
       <CardContent>
         <div className="relative">
-          <ResponsiveContainer width="100%" height={400}>
-            <LineChart
-              data={combinedData}
-              margin={{ top: 5, right: 30, left: 0, bottom: 5 }}
+          {/* Instruções de interação */}
+          <div className="absolute top-2 left-2 z-10 bg-background/80 backdrop-blur-sm rounded-md px-3 py-2 text-xs text-muted-foreground">
+            <div className="flex flex-col gap-1">
+              <span>⌨️ <kbd className="px-1 py-0.5 bg-muted rounded">Shift</kbd> + Scroll = Pan horizontal</span>
+              <span>⌨️ <kbd className="px-1 py-0.5 bg-muted rounded">Ctrl</kbd> + Scroll = Zoom</span>
+            </div>
+          </div>
+
+          {/* Indicador de zoom */}
+          {zoomLevel !== 1 && (
+            <div className="absolute bottom-2 left-2 z-10 bg-background/80 backdrop-blur-sm rounded-md px-3 py-1 text-xs">
+              Zoom: {zoomLevel.toFixed(1)}x
+            </div>
+          )}
+
+          {/* Botão de reset */}
+          <div className="absolute top-2 right-2 z-10">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={resetView}
+              className="bg-background/80 backdrop-blur-sm"
             >
+              <RotateCcw className="h-4 w-4 mr-1" />
+              Resetar Zoom
+            </Button>
+          </div>
+
+          <div 
+            ref={containerRef} 
+            className="cursor-grab active:cursor-grabbing"
+            style={{ willChange: 'transform' }}
+          >
+            <ResponsiveContainer width="100%" height={400}>
+              <LineChart
+                data={visibleData}
+                margin={{ top: 40, right: 30, left: 0, bottom: 5 }}
+              >
               <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
               <XAxis
                 dataKey="time"
@@ -864,16 +915,6 @@ export function AdvancedChart({
               <YAxis className="text-xs" />
               <Tooltip content={<CustomTooltip />} />
               <Legend />
-
-              {/* Brush para Zoom e Pan */}
-              <Brush
-                dataKey="time"
-                height={30}
-                stroke="hsl(var(--primary))"
-                fill="hsl(var(--muted))"
-                tickFormatter={formatXAxis}
-                className="[&_.recharts-brush-traveller]:fill-primary [&_.recharts-brush-slide]:fill-muted/50"
-              />
 
               {/* Linhas de Limiar */}
               {showThresholds &&
@@ -924,7 +965,9 @@ export function AdvancedChart({
                   strokeWidth={2}
                   dot={false}
                   name={metric.label}
-                  animationDuration={500}
+                  isAnimationActive={!isInteracting}
+                  animationDuration={isInteracting ? 0 : 500}
+                  animationEasing="ease-in-out"
                 />
               ))}
 
@@ -962,7 +1005,9 @@ export function AdvancedChart({
                   strokeWidth={2}
                   dot={false}
                   name="Delta T (ΔT)"
-                  animationDuration={500}
+                  isAnimationActive={!isInteracting}
+                  animationDuration={isInteracting ? 0 : 500}
+                  animationEasing="ease-in-out"
                 />
               )}
 
@@ -979,6 +1024,7 @@ export function AdvancedChart({
                     dot={false}
                     name={`${metric.label} (MA${movingAverageWindow})`}
                     opacity={0.8}
+                    isAnimationActive={!isInteracting}
                     animationDuration={500}
                   />
                 ))}
@@ -994,6 +1040,7 @@ export function AdvancedChart({
                   dot={false}
                   name={`Delta T (MA${movingAverageWindow})`}
                   opacity={0.8}
+                  isAnimationActive={!isInteracting}
                   animationDuration={500}
                 />
               )}
@@ -1011,62 +1058,16 @@ export function AdvancedChart({
                     dot={false}
                     name={`${metric.label} (anterior)`}
                     opacity={0.5}
+                    isAnimationActive={!isInteracting}
                     animationDuration={500}
                   />
                 ))}
             </LineChart>
           </ResponsiveContainer>
+          </div>
         </div>
 
-        {/* Instruções de Uso do Gráfico */}
-        <div className="mt-4 flex items-start gap-3 text-xs bg-primary/10 px-4 py-3 rounded-lg border border-primary/20">
-          <div className="flex-shrink-0 mt-0.5">
-            <svg
-              className="h-5 w-5 text-primary"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-              />
-            </svg>
-          </div>
-          <div className="flex-1 space-y-1.5">
-            <div className="font-medium text-primary">Como usar o gráfico:</div>
-            <div className="text-foreground/80 space-y-1">
-              <div className="flex items-start gap-2">
-                <span className="text-primary font-medium">•</span>
-                <span>
-                  <strong className="text-foreground">Passe o mouse</strong>{" "}
-                  sobre o gráfico para ver detalhes de cada ponto
-                </span>
-              </div>
-              <div className="flex items-start gap-2">
-                <span className="text-primary font-medium">•</span>
-                <span>
-                  <strong className="text-foreground">
-                    Arraste as alças laterais
-                  </strong>{" "}
-                  <span className="text-primary font-bold">⟨ ⟩</span> da barra
-                  inferior para ajustar o zoom
-                </span>
-              </div>
-              <div className="flex items-start gap-2">
-                <span className="text-primary font-medium">•</span>
-                <span>
-                  <strong className="text-foreground">
-                    Arraste a área central
-                  </strong>{" "}
-                  da barra inferior para navegar no tempo
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
+
       </CardContent>
     </Card>
   );

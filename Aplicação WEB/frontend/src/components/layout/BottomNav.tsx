@@ -28,15 +28,15 @@ export function BottomNav() {
       roles: ["admin", "engenheiro"],
     },
     {
-      title: "Alertas",
-      url: "/alertas",
-      icon: AlertTriangle,
-      roles: ["admin", "zelador", "engenheiro"],
-    },
-    {
       title: "Chatbot",
       url: "/chatbot",
       icon: MessageSquare,
+      roles: ["admin", "zelador", "engenheiro"],
+    },
+    {
+      title: "Alertas",
+      url: "/alertas",
+      icon: AlertTriangle,
       roles: ["admin", "zelador", "engenheiro"],
     },
     {
