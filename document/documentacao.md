@@ -706,7 +706,7 @@ Na ThermoFlow, solução que está sendo desenvolvida pelo grupo ComIoT, o story
 
 _Estrutura/Sequência de cada storyboard:_
 <div align="center" style="margin-bottom: 1em;">
-<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - Persona 2 - Comgás</p>
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - StoryBoard Persona 1 - Comgás</p>
 <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/StoryBoardPersona1"><br />
 <p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
     Font: Grupo 4, Faculdade Inteli 2025.
@@ -792,50 +792,6 @@ Quadro 6
 Desenho: Juvenal atualiza a plataforma, digitando no dispositivo, com semblante de satisfação.
 
 Legenda: "Registra a resolução do problema no sistema, concluindo sua tarefa."
-
----
-
-**Storyboard 3 - Zelador Situação 2 (Reporta ao síndico)**
-
-Persona: Juvenal Silva, zelador
-
-Cenário: Juvenal recebe alerta, verifica situação, identifica problema complexo e reporta ao síndico para decisão.
-
-Quadro 1
-
-Desenho: Juvenal recebe notificação de alerta no celular, mostrando expressão de atenção.
-
-Legenda: "Juvenal é informado sobre um possível problema na caldeira através da plataforma."
-
-Quadro 2
-
-Desenho: Tela da plataforma aberta no celular, destacando o local afetado.
-
-Legenda: "Verifica detalhes e localização da falha no painel digital."
-
-Quadro 3
-
-Desenho: Juvenal consulta o manual digital, mostrando dúvida ou análise cuidadosa.
-
-Legenda: "Consulta o manual para tentar compreender o problema."
-
-Quadro 4
-
-Desenho: Juvenal indo até a caldeira com dispositivo e manual, expressão de investigação.
-
-Legenda: "Chega até a caldeira para uma análise mais próxima do equipamento."
-
-Quadro 5
-
-Desenho: Juvenal digitando ou falando no celular para comunicar o síndico, com gesto de explicação.
-
-Legenda: "Reporta o problema ao síndico via plataforma, transmitindo todas as informações necessárias."
-
-Quadro 6
-
-Desenho: Juvenal aguardando resposta, assistindo a atualização no celular com semblante de confiança.
-
-Legenda: "Acompanha as ações do síndico ou da equipe de manutenção para solução do problema."
 
 ---
 
