@@ -734,6 +734,27 @@ Leve pico: aumento da confiança após conhecer o sistema.
 
 ---
 
+## FASE 3 - Decisão
+
+**Ações:**
+- Aprova a instalação da solução no condomínio.
+- Recebe suporte técnico da Comgás durante a implementação.
+- Faz o primeiro acesso ao painel digital.
+
+**Pensamento:**  
+“Espero que o sistema funcione como prometido e me ajude a organizar as informações de forma visual.”
+
+**Sentimento:**  
+Ansioso, porém motivado pela expectativa de melhoria.
+
+**Touchpoints:**  
+Instalação física, app/web da Thermo Flow, treinamento remoto.
+
+**Pico/vale:**  
+Pico moderado: sensação positiva com a instalação e suporte.
+
+---
+
 
 ### Storyboard
 
