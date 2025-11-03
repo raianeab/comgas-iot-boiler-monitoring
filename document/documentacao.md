@@ -924,6 +924,17 @@ Pico: satisfação e engajamento como defensor da solução.
 
 ---
 
+## Oportunidades
+
+- Criar um modo simplificado no app, com ícones mais visuais e mensagens curtas.
+- Implementar alertas por áudio para situações críticas.
+- Oferecer vídeos tutoriais curtos explicando funções básicas do sistema.
+- Permitir acesso offline temporário em áreas com sinal fraco.
+
+---
+
+
+
 ### Storyboard
 
 O storyboard é uma ferramenta visual utilizada para comunicar uma história por meio de uma sequência de imagens, permitindo mapear de forma cronológica os principais eventos de um cenário específico (NNGROUP, 2020). No contexto de UX, storyboards são fundamentais para ilustrar, de modo acessível, como os usuários interagem com sistemas, facilitando a compreensão e o alinhamento de equipes multidisciplinares em torno das necessidades e dores dos usuários de determinada solução.
