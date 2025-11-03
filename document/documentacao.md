@@ -805,6 +805,12 @@ Pico alto: satisfação e fidelização com a marca.
 
 ---
 
+## Responsabilidades
+
+**Equipe de Desenvolvimento:** melhorar UX do painel e simplificar navegação.  
+**Equipe de Suporte da Comgás:** oferecer treinamento remoto e suporte proativo.  
+**Equipe de Produto:** coletar feedback contínuo de síndicos e atualizar funcionalidades trimestralmente.
+
 
 
 ### Storyboard
