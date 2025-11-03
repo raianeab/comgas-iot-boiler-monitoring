@@ -620,7 +620,6 @@ George utilizara o sistema no escritório do condomínio ou em casa, via noteboo
 ###  Citação direta:
 > “Preciso de informações confiáveis e fáceis de entender para tomar decisões rápidas e mostrar transparência aos moradores.”  
 
----
 
 ---
 
