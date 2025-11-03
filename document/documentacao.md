@@ -43,7 +43,7 @@ Atualmente, a Comgás enfrenta dificuldades no monitoramento de caldeiras de vap
 
 ## 1.1 Objetivos
 
-O projeto em parceria com a Comgás surge da necessidade de aprimorar essa gestão e o acompanhamento de sistemas que utilizam gás natural. A seguir, estão descritos os objetivos gerais e específicos que orientam essa iniciativa.
+O projeto em parceria com a Comgás surge da necessidade de aprimorar essa gestão e o acompanhamento de sistemas que utilizam gás natural. A área de concessão da Comgás abrange atualmente cerca de 96 municípios, atendendo mais de 2,5 milhões de clientes distribuídos em regiões como a Região Metropolitana de São Paulo, Região Administrativa de Campinas, Baixada Santista e Vale do Paraíba (Comgás RI, 2025; EnergiaHoje, 2023).
 
 ### 1.1.1 Objetivo geral
 O objetivo geral do projeto é desenvolver uma solução inteligente baseada em IoT para o monitoramento e análise de desempenho de caldeiras a gás, com a finalidade de otimizar o consumo energético, reduzir custos operacionais e aumentar a eficiência dos sistemas de aquecimento em condomínios e instalações comerciais. Essa solução permitirá à Comgás acompanhar indicadores em tempo real, antecipar falhas operacionais e propor estratégias preventivas, fortalecendo seu compromisso com a sustentabilidade, a inovação e a transparência com seus clientes.
@@ -1253,9 +1253,11 @@ Disponível em: https://www.arsesp.sp.gov.br/Paginas/gas/gas-canalizado.aspx. Ac
 BRASIL ENERGIA. Revisão Tarifária e o Mundo do Gás: Verdades, Mitos e Escolhas, 2025.
 Disponível em: https://brasilenergia.com.br/energia/revisao-tarifaria-e-o-mundo-do-gas-verdades-mitos-e-escolhas. Acesso em: 3 nov. 2025.
 
+COMGÁS. Nosso Negócio - Perfil Corporativo. São Paulo, 2025.
+Disponível em: https://ri.comgas.com.br/a-companhia/perfil-corporativo/Fonte. Acesso em: 3 nov. 2025.
+
 COMGÁS. Proposta Mercado Livre, 2023.
 Disponível em: https://www.comgas.com.br/media/nqaelepx/proposta-mercado-livre.pdf. Acesso em: 3 nov. 2025.
-
 
 COMGÁS. Relatório de Sustentabilidade 2024. São Paulo: Comgás, 2024.
 Disponível em: https://www.comgas.com.br/media/ic2igszk/relatorio-de-sustentabilidade-2024.pdf. Acesso em: 22 out. 2025.
@@ -1271,6 +1273,9 @@ Disponível em: https://www.comgas.com.br/sobre-sua-conta/tarifas/. Acesso em: 3
 
 EMPRESA DE PESQUISA ENERGÉTICA (EPE). Plano Nacional Integrado das Infraestruturas de Gás Natural e Biometano – PNIIGB. Brasília: EPE, 2025.
 Disponível em: https://www.epe.gov.br/pt/publicacoes-dados-abertos/publicacoes/plano-nacional-integrado-das-infraestruturas-de-gas-natural-e-biometano-pniigb. Acesso em: 22 out. 2025.
+
+ENERGIAHOJE. Comgás recebe 37 propostas para aquisição de gás natural e biometano. EnergiaHoje, 2023.
+Disponível em: https://www.abegas.org.br/arquivos/90876. Acesso em: 3 nov. 2025.
 
 EPE – Empresa de Pesquisa Energética. Plano Nacional Integrado das Infraestruturas de Gás Natural e Biometano, 2025.
 Disponível em: https://www.epe.gov.br. Acesso em: 3 nov. 2025.
