@@ -840,6 +840,26 @@ Vale: sensação de sobrecarga e falta de controle.
 
 ---
 
+## FASE 2 - Consideração
+
+**Ações:**
+- O síndico apresenta o sistema Thermo Flow como solução de monitoramento.
+- Participa da demonstração do aplicativo e aprende que pode receber alertas automáticos.
+- Faz perguntas sobre o uso no celular e sobre a facilidade de entender os avisos.
+
+**Pensamento:**  
+“Se a plataforma for simples e me avisar na hora certa, vai facilitar demais o meu trabalho.”
+
+**Sentimento:**  
+Esperançoso, mas com receio de que o sistema seja difícil de usar.
+
+**Touchpoints:**  
+Demonstração do sistema, treinamento inicial, suporte técnico da Comgás.
+
+**Pico/vale:**  
+Pico leve: começa a visualizar uma solução para seu problema diário.
+
+---
 
 ### Storyboard
 
