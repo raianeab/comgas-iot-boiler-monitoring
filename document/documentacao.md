@@ -616,6 +616,10 @@ O circuito foi montado com base protótipo inicial no simulador Wokwi utilizando
 - Temperatura de retorno (T₂) - GPIO 16;
 - Vazão (Q) - GPIO 19 .
 
+O ESP32 converte as leituras analógicas em valores de temperatura (em °C) e vazão (em L/min) por meio de funções de mapeamento. Essas leituras são processadas pelo ESP32, que realiza o cálculo da energia térmica instantânea com base nas variações de temperatura e na vazão simulada. 
+
+O resultado é exibido em um display LCD, onde o usuário pode visualizar informações como as temperaturas, a taxa de vazão e a potência térmica estimada (em kW).  O display LCD foi conectado nos seguintes pinos: GND; CVV ; SDA (GPIO 21); SCL (GPIO 22). A escolha desse modelo se deve à sua compatibilidade com o ESP32, baixo consumo e boa resolução, ideais para demonstração do MVP.
+
 
 ### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)	
 
