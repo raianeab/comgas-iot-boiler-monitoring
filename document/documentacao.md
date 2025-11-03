@@ -711,6 +711,29 @@ Site da Comgás, e-mail de divulgação, recomendação de outro síndico.
 **Pico/vale:**  
 Vale: sensação de incerteza e insatisfação com o sistema atual.
 
+---
+
+## FASE 2 - Consideração
+
+**Ações:**
+- Entra em contato com a Comgás para entender como funciona a nova solução.
+- Participa de uma demonstração do sistema Thermo Flow.
+- Avalia custos e benefícios junto ao conselho do condomínio.
+
+**Pensamento:**  
+“Se essa plataforma realmente entregar relatórios claros e alertas automáticos, pode valer o investimento.”
+
+**Sentimento:**  
+Curioso e esperançoso, mas ainda cauteloso.
+
+**Touchpoints:**  
+Atendimento da Comgás, apresentação comercial, material de apoio digital.
+
+**Pico/vale:**  
+Leve pico: aumento da confiança após conhecer o sistema.
+
+---
+
 
 ### Storyboard
 
