@@ -861,6 +861,27 @@ Pico leve: começa a visualizar uma solução para seu problema diário.
 
 ---
 
+## FASE 3 - Decisão
+
+**Ações:**
+- Começa a usar o aplicativo no celular após a instalação do sistema.
+- Aprende a interpretar os indicadores de status (LED, alertas sonoros e mensagens).
+- Testa o recebimento de notificações e percebe que consegue resolver falhas antes das reclamações.
+
+**Pensamento:**  
+“Agora sei o que está acontecendo com as caldeiras sem precisar ir até lá o tempo todo.”
+
+**Sentimento:**  
+Aliviado e mais confiante em seu trabalho.
+
+**Touchpoints:**  
+Aplicativo móvel, dashboard, alertas por e-mail e notificações push.
+
+**Pico/vale:**  
+Pico: satisfação ao perceber que o sistema funciona e economiza tempo.
+
+---
+
 ### Storyboard
 
 O storyboard é uma ferramenta visual utilizada para comunicar uma história por meio de uma sequência de imagens, permitindo mapear de forma cronológica os principais eventos de um cenário específico (NNGROUP, 2020). No contexto de UX, storyboards são fundamentais para ilustrar, de modo acessível, como os usuários interagem com sistemas, facilitando a compreensão e o alinhamento de equipes multidisciplinares em torno das necessidades e dores dos usuários de determinada solução.
