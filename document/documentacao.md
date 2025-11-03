@@ -609,12 +609,13 @@ A tabela a seguir detalha os testes realizados para validar a lógica do protót
 
 ### 3.4.2. Protótipo Físico do Projeto (offline) (sprint 2)	
 
-_Aqui você deve registrar diversas situações de teste, indicando exemplos de leitura (entrada) e escrita (saída) apresentadas pelo seu sistema físico. Estes registros serão utilizados para testar seus componentes, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de possíveis falhas nas leituras de entradas e saídas. <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e descrições dos testes realizados para ilustrar o funcionamento do protótipo. A tabela a seguir serve como exemplo._
+Para validar o conceito do sistema IoT proposto, foi desenvolvido um protótipo físico funcional utilizando componentes eletrônicos de fácil integração com o microcontrolador ESP32. O protótipo físico desenvolvido tem como objetivo representar, de forma prática, a prova de conceito (MVP) de um sistema IoT para monitorar o funcionamento de caldeiras a gás, projeto proposto em parceria com a Comgás. Esse sistema visa medir e acompanhar, em tempo real, as temperaturas da água de ida e de retorno e a vazão do fluido, permitindo calcular a energia térmica gerada e, com isso, estimar o consumo de gás e a eficiência do equipamento.
 
-**#** | **Descrição** | **Pré-condição** | **Procedimento de teste** | **Pós-condição/Resultado esperado** | **Observações** (opcional)
-|----------|----------|----------|----------|----------|----------|
-|01|ex. Verificação de conexão de rede bem-sucedida. | ex. O dispositivo está desligado.| ex. Ligue o dispositivo, aguarde alguns segundos e verifique se ele estabelece uma conexão bem-sucedida com a rede Wi-Fi. | ex. O LED verde indicador de conexão acende de forma contínua, sinalizando uma conexão bem-sucedida à rede. |
+O circuito foi montado com base protótipo inicial no simulador Wokwi utilizando uma placa ESP32, responsável por processar os dados coletados e se comunicar com os demais componentes do sistema.  No lugar dos três potenciômetros utilizados na simulação, foram implementados 3 sensores: dois sensores de temperatura (ida e retorno da água), e o terceiro sendo o sensor de vazão, responsável por medir a quantidade de água que circula na caldeira. Esses foram conectados às entradas analógicas do ESP32 (pinos GPIO xx,xx,xx). Cada um gera um valor entre 0 e 5V, que é lido pela função analogRead(). Esses valores representam, respectivamente:
+- Temperatura de ida (T₁) - GPIO 10;
+- Temperatura de retorno (T₂) - GPIO 16;
+- Vazão (Q) - GPIO 19 .
+
 
 ### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)	
 
