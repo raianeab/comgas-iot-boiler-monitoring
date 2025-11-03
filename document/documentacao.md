@@ -685,17 +685,275 @@ Baixo a médio – sabe usar smartphone e aplicativos simples, mas tem dificulda
 
 ### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)	
 
-_Coloque aqui seu Mapa de Jornada do Usuário:_
-- _Ferramenta visual da sequência de interações do usuário._
-- _Retrata sentimentos, obstáculos e satisfação ao longo de um processo._
-- _Identifica oportunidades de melhoria na experiência._
-- _Fazer pelo menos um mapa de jornada do usuário_
+# JORNADA DO USUÁRIO - GEORGE MENEZES (SÍNDICO)
 
-_Coloque aqui seu Storyboard:_
-- _Ilustração sequencial da interação do usuário com a solução._
-- _Enfatiza fluxo, interações e narrativa visual._
-- _Destaca pontos de atrito ou oportunidades na experiência._
-- _Criar ao menos um storyboard._
+<div align="center" style="margin-bottom: 1em;">
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - JornadaUsuário-Persona 1 - Comgás</p>
+<img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/User-Journey-Persona-1_rkgyjn"><br />
+<p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
+    Font: Grupo 4, Faculdade Inteli 2025.
+</p>
+</div>
+
+**Cenário:** George precisa monitorar o consumo de gás e o funcionamento das caldeiras do condomínio, garantindo eficiência energética, transparência com os condôminos e prevenção de falhas.
+
+---
+
+## FASE 1 - Conscientização
+
+**Ações:**
+- Recebe reclamações de moradores sobre aumento na conta de gás.
+- Identifica a falta de informações claras sobre o consumo e manutenção das caldeiras.
+- Pesquisa soluções tecnológicas que possam melhorar o monitoramento.
+
+**Pensamento:**  
+“Preciso de uma forma prática de entender o que está acontecendo com as caldeiras e justificar os gastos.”
+
+**Sentimento:**  
+Frustrado, inseguro sobre a origem dos custos e pressionado pelos moradores.
+
+**Touchpoints:**  
+Site da Comgás, e-mail de divulgação, recomendação de outro síndico.
+
+**Pico/vale:**  
+Vale: sensação de incerteza e insatisfação com o sistema atual.
+
+---
+
+## FASE 2 - Consideração
+
+**Ações:**
+- Entra em contato com a Comgás para entender como funciona a nova solução.
+- Participa de uma demonstração do sistema Thermo Flow.
+- Avalia custos e benefícios junto ao conselho do condomínio.
+
+**Pensamento:**  
+“Se essa plataforma realmente entregar relatórios claros e alertas automáticos, pode valer o investimento.”
+
+**Sentimento:**  
+Curioso e esperançoso, mas ainda cauteloso.
+
+**Touchpoints:**  
+Atendimento da Comgás, apresentação comercial, material de apoio digital.
+
+**Pico/vale:**  
+Leve pico: aumento da confiança após conhecer o sistema.
+
+---
+
+## FASE 3 - Decisão
+
+**Ações:**
+- Aprova a instalação da solução no condomínio.
+- Recebe suporte técnico da Comgás durante a implementação.
+- Faz o primeiro acesso ao painel digital.
+
+**Pensamento:**  
+“Espero que o sistema funcione como prometido e me ajude a organizar as informações de forma visual.”
+
+**Sentimento:**  
+Ansioso, porém motivado pela expectativa de melhoria.
+
+**Touchpoints:**  
+Instalação física, app/web da Thermo Flow, treinamento remoto.
+
+**Pico/vale:**  
+Pico moderado: sensação positiva com a instalação e suporte.
+
+---
+
+## FASE 4 - Uso
+
+**Ações:**
+- Acompanha relatórios semanais de consumo.
+- Recebe alertas automáticos sobre falhas nas caldeiras.
+- Usa o dashboard para justificar despesas nas reuniões de condomínio.
+
+**Pensamento:**  
+“Agora consigo explicar cada gasto com dados reais e evitar reclamações desnecessárias.”
+
+**Sentimento:**  
+Satisfeito e confiante.
+
+**Touchpoints:**  
+Dashboard online, aplicativo móvel, e-mails automáticos de alerta.
+
+**Pico/vale:**  
+Pico: alto nível de satisfação com a praticidade e clareza das informações.
+
+---
+
+## FASE 5 - Defesa
+
+**Ações:**
+- Recomenda a solução para outros síndicos.
+- Envia feedback positivo à Comgás sobre a experiência.
+- Sugere novas funcionalidades, como integração com planilhas automáticas.
+
+**Pensamento:**  
+“Essa ferramenta trouxe transparência e eficiência para o condomínio. Vale compartilhar essa experiência.”
+
+**Sentimento:**  
+Orgulhoso, confiante e engajado.
+
+**Touchpoints:**  
+E-mail de feedback, grupo de síndicos, eventos da Comgás.
+
+**Pico/vale:**  
+Pico alto: satisfação e fidelização com a marca.
+
+---
+
+## Oportunidades
+
+- Melhorar a comunicação visual dos relatórios (gráficos mais intuitivos).
+- Criar integração automática com planilhas de rateio.
+- Oferecer treinamento inicial mais simplificado para síndicos com menor familiaridade digital.
+
+---
+
+## Responsabilidades
+
+**Equipe de Desenvolvimento:** melhorar UX do painel e simplificar navegação.  
+**Equipe de Suporte da Comgás:** oferecer treinamento remoto e suporte proativo.  
+**Equipe de Produto:** coletar feedback contínuo de síndicos e atualizar funcionalidades trimestralmente.
+
+
+# JORNADA DO USUÁRIO - JUVENAL SILVA (ZELADOR)
+
+<div align="center" style="margin-bottom: 1em;">
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - JornadaUsuário-Persona 2 - Comgás</p>
+<img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/User-Journey-Persona-2_bhhkvw"><br />
+<p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
+    Font: Grupo 4, Faculdade Inteli 2025.
+</p>
+</div>
+
+**Cenário:**  
+Juvenal é responsável pela manutenção diária das caldeiras do condomínio. Ele precisa de uma forma simples e rápida de identificar falhas, monitorar o funcionamento dos equipamentos e evitar reclamações dos moradores.
+
+---
+
+## FASE 1 - Conscientização
+
+**Ações:**
+- Percebe que precisa se deslocar várias vezes ao dia para verificar as caldeiras.
+- Nota que só descobre problemas após reclamações dos moradores.
+- Comenta com o síndico sobre a dificuldade em prever falhas e monitorar o sistema.
+
+**Pensamento:**  
+“Seria ótimo saber quando algo dá errado antes que os moradores percebam.”
+
+**Sentimento:**  
+Cansado e frustrado, sente que trabalha reativamente e não preventivamente.
+
+**Touchpoints:**  
+Conversas presenciais com o síndico, manutenção rotineira, relatórios em papel.
+
+**Pico/vale:**  
+Vale: sensação de sobrecarga e falta de controle.
+
+---
+
+## FASE 2 - Consideração
+
+**Ações:**
+- O síndico apresenta o sistema Thermo Flow como solução de monitoramento.
+- Participa da demonstração do aplicativo e aprende que pode receber alertas automáticos.
+- Faz perguntas sobre o uso no celular e sobre a facilidade de entender os avisos.
+
+**Pensamento:**  
+“Se a plataforma for simples e me avisar na hora certa, vai facilitar demais o meu trabalho.”
+
+**Sentimento:**  
+Esperançoso, mas com receio de que o sistema seja difícil de usar.
+
+**Touchpoints:**  
+Demonstração do sistema, treinamento inicial, suporte técnico da Comgás.
+
+**Pico/vale:**  
+Pico leve: começa a visualizar uma solução para seu problema diário.
+
+---
+
+## FASE 3 - Decisão
+
+**Ações:**
+- Começa a usar o aplicativo no celular após a instalação do sistema.
+- Aprende a interpretar os indicadores de status (LED, alertas sonoros e mensagens).
+- Testa o recebimento de notificações e percebe que consegue resolver falhas antes das reclamações.
+
+**Pensamento:**  
+“Agora sei o que está acontecendo com as caldeiras sem precisar ir até lá o tempo todo.”
+
+**Sentimento:**  
+Aliviado e mais confiante em seu trabalho.
+
+**Touchpoints:**  
+Aplicativo móvel, dashboard, alertas por e-mail e notificações push.
+
+**Pico/vale:**  
+Pico: satisfação ao perceber que o sistema funciona e economiza tempo.
+
+---
+
+## FASE 4 - Uso
+
+**Ações:**
+- Monitora diariamente as caldeiras pelo celular.
+- Age preventivamente ao receber alertas visuais e sonoros.
+- Registra ocorrências e envia relatórios ao síndico com dados precisos.
+
+**Pensamento:**  
+“Com a plataforma, consigo agir antes que o problema vire uma emergência.”
+
+**Sentimento:**  
+Motivado e satisfeito com a autonomia que conquistou.
+
+**Touchpoints:**  
+Thermo Flow, LED RGB das caldeiras, notificações automáticas.
+
+**Pico/vale:**  
+Pico alto: sensação de controle e eficiência.
+
+---
+
+## FASE 5 - Defesa
+
+**Ações:**
+- Relata sua boa experiência ao síndico e à equipe da Comgás.
+- Incentiva outros zeladores a adotarem a ferramenta.
+- Sugere melhorias, como um botão de ajuda dentro do aplicativo e mensagens de voz para alertas críticos.
+
+**Pensamento:**  
+“Esse sistema me ajuda de verdade, mas poderia ser ainda mais fácil para quem não entende muito de tecnologia.”
+
+**Sentimento:**  
+Orgulhoso e colaborativo, sente-se parte da melhoria contínua.
+
+**Touchpoints:**  
+Feedback por e-mail, grupos de zeladores, suporte técnico da Comgás.
+
+**Pico/vale:**  
+Pico: satisfação e engajamento como defensor da solução.
+
+---
+
+## Oportunidades
+
+- Criar um modo simplificado no app, com ícones mais visuais e mensagens curtas.
+- Implementar alertas por áudio para situações críticas.
+- Oferecer vídeos tutoriais curtos explicando funções básicas do sistema.
+- Permitir acesso offline temporário em áreas com sinal fraco.
+
+---
+
+## Responsabilidades
+
+**Equipe de Design e UX:** desenvolver interface mais acessível e visual.  
+**Equipe de Suporte da Comgás:** disponibilizar treinamento prático e vídeos explicativos.  
+**Equipe de Produto:** incluir notificações sonoras e melhorias de acessibilidade.
+
 
 ### Storyboard
 
