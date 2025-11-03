@@ -621,7 +621,7 @@ O ESP32 converte as leituras analógicas em valores de temperatura (em °C) e va
 O resultado é exibido em um display LCD, onde o usuário pode visualizar informações como as temperaturas, a taxa de vazão e a potência térmica estimada (em kW).  O display LCD foi conectado nos seguintes pinos: GND; CVV ; SDA (GPIO 21); SCL (GPIO 22). A escolha desse modelo se deve à sua compatibilidade com o ESP32, baixo consumo e boa resolução, ideais para demonstração do MVP.
 
 
-TEXTO DO LED
+ADICIONA TEXTO SOBRE LED
 
 BOTÃO 
 
@@ -640,7 +640,7 @@ Na imagem abaixo temos um registro de todo o hardware:
 DOCUMENTAR O CÓDIGO
 
 
-Durante o desenvolvimento, foram aplicados os princípios de prototipagem rápida e testes incrementais, começando pela montagem dos sensores simulados, seguida da integração dos atuadores visuais e sonoros e, por fim, da configuração do display para exibir os dados de forma compreensível. Essa abordagem permitiu validar o fluxo de dados e o funcionamento lógico do sistema antes da integração com a nuvem, etapa prevista para as próximas fases do projeto. O protótipo físico, portanto, demonstra de forma acessível como um sistema IoT pode coletar, processar e exibir dados de forma automática e em tempo real, auxiliando na gestão eficiente e sustentável de recursos energéticos — em especial, o gás natural utilizado nas caldeiras.
+Durante o desenvolvimento, foram aplicados os princípios de prototipagem rápida e testes incrementais, começando pela montagem dos sensores simulados, seguida da integração dos atuadores visuais e sonoros e, por fim, da configuração do display para exibir os dados de forma compreensível. Essa abordagem permitiu validar o fluxo de dados e o funcionamento lógico do sistema antes da integração com a nuvem, etapa prevista para as próximas fases do projeto. O protótipo físico, portanto, demonstra de forma acessível como um sistema IoT pode coletar, processar e exibir dados de forma automática e em tempo real, auxiliando na gestão eficiente e sustentável de recursos energéticos.
 
 
 ### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)	
