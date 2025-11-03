@@ -131,9 +131,9 @@ Essa pressão é ampliada pelo custo do gás natural no Brasil, que é em média
 
 #### Modelo de Negócio:
 
-O modelo de negócio da Comgás assenta-se na operação de uma vasta rede de distribuição, com fornecimento médio diário em torno de 11,6 milhões m³ de gás natural (Relatório Comgás, 2024). A diversificação do portfólio de fornecedores, agora composto por empresas independentes e importadores além da Petrobras, resulta da abertura e regulação do Novo Mercado de Gás (ANP, 2025).
+O modelo de negócio da Comgás assenta-se na operação de uma vasta rede de distribuição, com fornecimento médio diário em torno de 11,6 milhões m³ de gás natural (Relatório Comgás, 2024).  A remuneração principal da distribuidora provém da Tarifa de Uso do Sistema de Distribuição de Gás (TUSDg), que remunera o serviço de distribuição local, enquanto o preço da molécula (gás natural) e a tarifa de transporte constituem receitas separadas e geralmente são repassadas ao longo da cadeia (ARSESP, 2025; Comgás, 2025).  A diversificação do portfólio de fornecedores, agora composto por empresas independentes e importadores além da Petrobras, resulta da abertura e regulação do Novo Mercado de Gás (ANP, 2025).
 
-Financeiramente, a empresa demonstrou saúde robusta ao reportar, em 2024, lucro líquido de ``R$ 1,79 bilhão (alta de 27%)``, receita líquida de ``R$ 15,4 bilhões`` e Ebitda de ``R$ 3,7 bilhões`` (Estadão, 2025; MZIQ, 2025). A estrutura de capital da companhia, com alavancagem controlada em 2,2 vezes dívidas brutas sobre EBITDA, garante capacidade para investimentos cripticamente planejados (MZIQ, 2025).
+Financeiramente, a empresa demonstrou saúde robusta ao reportar, em 2024, lucro líquido de ``R$ 1,79 bilhão (alta de 27%)``, receita líquida de ``R$ 15,4 bilhões`` e Ebitda de ``R$ 3,7 bilhões`` (Estadão, 2025; MZIQ, 2025). A estrutura de capital da companhia, com alavancagem controlada em 2,2 vezes dívidas brutas sobre EBITDA, garante capacidade para investimentos estrategicamente planejados (MZIQ, 2025).
 
 Adicionalmente, a previsão regulatória indica que a totalidade da rede urbana será equipada com medidores inteligentes até 2026, o que deverá resultar em ganhos importantes de eficiência e qualidade no serviço prestado (ARSESP, 2025).
 
@@ -141,7 +141,11 @@ Adicionalmente, a previsão regulatória indica que a totalidade da rede urbana 
 
 O setor brasileiro de distribuição de gás natural encontra-se em plena expansão e modernização, orientado pelas políticas públicas do Plano Nacional Integrado das Infraestruturas de Gás Natural e Biometano e pelo programa Gás para Todos (EPE, 2025; MME, 2025). Em agosto de 2025, a produção nacional alcançou 188,9 milhões de m³/dia, crescendo 18,2% em relação ao ano anterior, com o pré-sal respondendo por 78% dessa produção (ANP, 2025).
 
+É importante destacar que o biometano já está sendo integrado à rede de distribuição da Comgás como parte da estratégia para a diversificação da matriz energética e descarbonização do setor (Comgás – Relatório de Sustentabilidade 2023; Abiogás, 2025). Além disso, o hidrogênio, embora ainda em estágio embrionário, é considerado uma direção estratégica e inovadora para o futuro da infraestrutura de gás no Brasil (MME, 2025; Gesel/UFRJ, 2025).
+
 Porém, a pressão competitiva gerada pela eletricidade renovável e a contínua necessidade de sustentabilidade impõem desafios que demandam inovação e adaptação (G1, 2025). A adoção de soluções digitais, como sistemas de monitoramento remoto e análise de dados avançada, tornam-se indispensáveis para elevar o desempenho operacional e melhorar a experiência do consumidor (Megawhat Energy, 2025; ARSESP, 2025).
+
+Com a abertura do mercado livre, houve uma alteração significativa nas dinâmicas de poder de barganha, especialmente para grandes clientes industriais, que agora possuem maior capacidade de negociação direta, o que modula as relações comerciais com as distribuidoras locais (Comgás - Proposta Mercado Livre, 2023).
 
 Considerando esse contexto de mercado dinâmico, é fundamental examinar as pressões competitivas na indústria por meio da análise estruturada das Cinco Forças de Porter, que esclarece os desafios e oportunidades para a Comgás no atual cenário brasileiro.
 
@@ -173,11 +177,10 @@ Consumidores residenciais, comerciais e industriais têm baixo poder de barganha
 
 O suprimento de gás é concentrado em poucos grandes players — principalmente Petrobras, Shell e importadores independentes — que detêm mais de 85% do fornecimento nacional (ANP, 2025). Essa concentração dá a eles alto poder de negociação, influenciando preços, contratos e os custos operacionais da Comgás.
 
-#### Conclusão:
 
-A indústria de distribuição de gás natural no Brasil, liderada regionalmente pela Comgás em São Paulo, demonstra um equilíbrio entre uma estrutura de monopólio natural e as pressões competitivas trazidas pelo aumento da competição no mercado e pelas fontes energéticas substitutas.
+Portanto, a indústria de distribuição de gás natural no Brasil, liderada regionalmente pela Comgás em São Paulo, demonstra um equilíbrio entre uma estrutura de monopólio natural e as pressões competitivas trazidas pelo aumento da competição no mercado e pelas fontes energéticas substitutas.
 
-O domínio da Comgás, suportado por barreiras expressivas, precisão regulatória e forte base financeira, passa por desafios provocados pela expansão da eletricidade renovável e das demandas por descarbonização. Ainda assim, o setor oferece oportunidades de crescimento e inovação por meio das novas políticas públicas, digitalização e inserção de gases renováveis.
+O domínio da Comgás, suportado por barreiras expressivas, segurança regulatória e forte base financeira, passa por desafios provocados pela expansão da eletricidade renovável e das demandas por descarbonização. Ainda assim, o setor oferece oportunidades de crescimento e inovação por meio das novas políticas públicas, digitalização e inserção de gases renováveis.
 
 Deste modo, a capacidade da Comgás de se adaptar às forças competitivas, gerar eficiência e investir em tecnologia será essencial para sua sustentabilidade e liderança futura, oferecendo segurança energética e contribuindo para a competitividade industrial do país.
 
@@ -1235,23 +1238,48 @@ Disponível em: LINK DO SITE. Acesso em: Dia Mês Ano_
 [2] COMPANHIA DE GÁS DE SÃO PAULO – COMGÁS. Nosso negócio. Disponível em: https://ri.comgas.com.br/a-companhia/nosso-negocio/
 . Acesso em: 24 out. 2025.
 
+ABIOGÁS – Associação Brasileira dos Biogás e Biometano. O Biometano em São Paulo: Potencial e Medidas para alavancar a produção, 2025.
+Disponível em: https://abiogas.org.br/wp-content/uploads/2025/06/O-Biometano-em-Sao-Paulo_Potencial-e-Medidas-para-alavancar-a-producao_2025.pdf. Acesso em: 3 nov. 2025.
+
 AGÊNCIA NACIONAL DO PETRÓLEO, GÁS NATURAL E BIOCOMBUSTÍVEIS (ANP). Agenda Regulatória 2025: Novo Mercado de Gás. Brasília: ANP, 2025.
 Disponível em: https://www.gov.br/anp/pt-br/acesso-a-informacao/acoes-e-programas/agenda-regulatoria. Acesso em: 22 out. 2025.
 
 AGÊNCIA REGULADORA DE SÃO PAULO (ARSESP). Comgás - 2024/2025. São Paulo: ARSESP, 2025.
 Disponível em: https://www.arsesp.sp.gov.br/Documentosgerais/IMCG-2025-Comgas.pdf. Acesso em: 22 out. 2025.
 
+ARSESP – Agência Reguladora de Serviços Públicos do Estado de São Paulo. Perfil do setor de gás canalizado, 2025.
+Disponível em: https://www.arsesp.sp.gov.br/Paginas/gas/gas-canalizado.aspx. Acesso em: 3 nov. 2025.
+
+BRASIL ENERGIA. Revisão Tarifária e o Mundo do Gás: Verdades, Mitos e Escolhas, 2025.
+Disponível em: https://brasilenergia.com.br/energia/revisao-tarifaria-e-o-mundo-do-gas-verdades-mitos-e-escolhas. Acesso em: 3 nov. 2025.
+
+COMGÁS. Proposta Mercado Livre, 2023.
+Disponível em: https://www.comgas.com.br/media/nqaelepx/proposta-mercado-livre.pdf. Acesso em: 3 nov. 2025.
+
+
 COMGÁS. Relatório de Sustentabilidade 2024. São Paulo: Comgás, 2024.
 Disponível em: https://www.comgas.com.br/media/ic2igszk/relatorio-de-sustentabilidade-2024.pdf. Acesso em: 22 out. 2025.
+
+COMGÁS. Relatório de Sustentabilidade 2023. São Paulo: Comgás, 2023.
+Disponível em: https://www.comgas.com.br/media/zjudaomz/relat%C3%B3rio-de-sustentabilidade-2023.pdf. Acesso em: 3 nov. 2025.
 
 COMGÁS. Resultados Financeiros e Dados Operacionais 2024/2025. São Paulo: Comgás, 2025.
 Disponível em: https://api.mziq.com/mzfilemanager/v2/d/14abe1c8-5911-4e94-a991-82f500120a89/fd821d24-bbfc-8d9b-7521-2f20004cd294?origin=1. Acesso em: 22 out. 2025.
 
+COMGÁS. Tarifas de Gás Natural Comgás, 2025.
+Disponível em: https://www.comgas.com.br/sobre-sua-conta/tarifas/. Acesso em: 3 nov. 2025.
+
 EMPRESA DE PESQUISA ENERGÉTICA (EPE). Plano Nacional Integrado das Infraestruturas de Gás Natural e Biometano – PNIIGB. Brasília: EPE, 2025.
 Disponível em: https://www.epe.gov.br/pt/publicacoes-dados-abertos/publicacoes/plano-nacional-integrado-das-infraestruturas-de-gas-natural-e-biometano-pniigb. Acesso em: 22 out. 2025.
 
+EPE – Empresa de Pesquisa Energética. Plano Nacional Integrado das Infraestruturas de Gás Natural e Biometano, 2025.
+Disponível em: https://www.epe.gov.br. Acesso em: 3 nov. 2025.
+
 FUNDACÃO GETÚLIO VARGAS ENERGIA (FGV Energia). Informe de Óleo & Gás – Fevereiro/2025 e Maio/2025. Rio de Janeiro: FGV Energia, 2025.
 Disponível em: https://fgvenergia.fgv.br/publicacao/informe-de-oleo-gas-fevereiro2025. Acesso em: 22 out. 2025.
+
+GESEL – Grupo de Estudos do Setor Elétrico, Universidade Federal do Rio de Janeiro. A Economia do Hidrogênio, 2025.
+Disponível em: https://gesel.ie.ufrj.br/wp-content/uploads/2023/04/livro_economia_do_h2.pdf. Acesso em: 3 nov. 2025.
 
 G1. Gás Natural: custo no Brasil é R$ 43 por MM BTU mais alto que nos EUA e gera pressão por fontes alternativas. 2025.
 Disponível em: https://g1.globo.com/economia/noticia/2025/08/26/brasil-tem-mais-empresas-de-gas-natural-mas-infraestrutura-e-regulacao-inibem-queda-de-preco.ghtml. Acesso em: 22 out. 2025.
@@ -1261,6 +1289,9 @@ Disponível em: https://megawhat.energy/economia-e-politica/distribuicao-de-ener
 
 MINISTÉRIO DE MINAS E ENERGIA (MME). Programa Gás para Todos e estratégias para expansão do gás natural. Brasília: MME, 2025.
 Disponível em: https://www.gov.br/mme/pt-br/assuntos/noticias/gas-para-todos-vai-estimular-crescimento-da-demanda-por-glp-em-2025-projeta-estudo-da-epe. Acesso em: 22 out. 2025.
+
+MME – Ministério de Minas e Energia. Programa Gás para Todos, 2025.
+Disponível em: https://www.gov.br/mme. Acesso em: 3 nov. 2025.
 
 NIELSEN, Jakob; NORMAN, Don. Storyboards help visualize UX ideas. Disponível em: https://www.nngroup.com/articles/storyboards-visualize-ideas/. Acesso em: 29 out. 2025.
 
