@@ -755,6 +755,26 @@ Pico moderado: sensação positiva com a instalação e suporte.
 
 ---
 
+## FASE 4 - Uso
+
+**Ações:**
+- Acompanha relatórios semanais de consumo.
+- Recebe alertas automáticos sobre falhas nas caldeiras.
+- Usa o dashboard para justificar despesas nas reuniões de condomínio.
+
+**Pensamento:**  
+“Agora consigo explicar cada gasto com dados reais e evitar reclamações desnecessárias.”
+
+**Sentimento:**  
+Satisfeito e confiante.
+
+**Touchpoints:**  
+Dashboard online, aplicativo móvel, e-mails automáticos de alerta.
+
+**Pico/vale:**  
+Pico: alto nível de satisfação com a praticidade e clareza das informações.
+
+---
 
 ### Storyboard
 
