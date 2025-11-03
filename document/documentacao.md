@@ -688,6 +688,14 @@ Baixo a médio – sabe usar smartphone e aplicativos simples, mas tem dificulda
 
 # JORNADA DO USUÁRIO - GEORGE MENEZES (SÍNDICO)
 
+<div align="center" style="margin-bottom: 1em;">
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - JornadaUsuário-Persona 1 - Comgás</p>
+<img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/User-Journey-Persona-1_rkgyjn"><br />
+<p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
+    Font: Grupo 4, Faculdade Inteli 2025.
+</p>
+</div>
+
 **Cenário:** George precisa monitorar o consumo de gás e o funcionamento das caldeiras do condomínio, garantindo eficiência energética, transparência com os condôminos e prevenção de falhas.
 
 ---
@@ -813,6 +821,14 @@ Pico alto: satisfação e fidelização com a marca.
 
 
 # JORNADA DO USUÁRIO - JUVENAL SILVA (ZELADOR)
+
+<div align="center" style="margin-bottom: 1em;">
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - JornadaUsuário-Persona 2 - Comgás</p>
+<img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/User-Journey-Persona-2_bhhkvw"><br />
+<p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
+    Font: Grupo 4, Faculdade Inteli 2025.
+</p>
+</div>
 
 **Cenário:**  
 Juvenal é responsável pela manutenção diária das caldeiras do condomínio. Ele precisa de uma forma simples e rápida de identificar falhas, monitorar o funcionamento dos equipamentos e evitar reclamações dos moradores.
