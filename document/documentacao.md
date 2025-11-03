@@ -797,6 +797,15 @@ Pico alto: satisfação e fidelização com a marca.
 
 ---
 
+## Oportunidades
+
+- Melhorar a comunicação visual dos relatórios (gráficos mais intuitivos).
+- Criar integração automática com planilhas de rateio.
+- Oferecer treinamento inicial mais simplificado para síndicos com menor familiaridade digital.
+
+---
+
+
 
 ### Storyboard
 
