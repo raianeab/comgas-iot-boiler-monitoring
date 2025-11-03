@@ -882,6 +882,27 @@ Pico: satisfação ao perceber que o sistema funciona e economiza tempo.
 
 ---
 
+## FASE 4 - Uso
+
+**Ações:**
+- Monitora diariamente as caldeiras pelo celular.
+- Age preventivamente ao receber alertas visuais e sonoros.
+- Registra ocorrências e envia relatórios ao síndico com dados precisos.
+
+**Pensamento:**  
+“Com a plataforma, consigo agir antes que o problema vire uma emergência.”
+
+**Sentimento:**  
+Motivado e satisfeito com a autonomia que conquistou.
+
+**Touchpoints:**  
+Thermo Flow, LED RGB das caldeiras, notificações automáticas.
+
+**Pico/vale:**  
+Pico alto: sensação de controle e eficiência.
+
+---
+
 ### Storyboard
 
 O storyboard é uma ferramenta visual utilizada para comunicar uma história por meio de uma sequência de imagens, permitindo mapear de forma cronológica os principais eventos de um cenário específico (NNGROUP, 2020). No contexto de UX, storyboards são fundamentais para ilustrar, de modo acessível, como os usuários interagem com sistemas, facilitando a compreensão e o alinhamento de equipes multidisciplinares em torno das necessidades e dores dos usuários de determinada solução.
