@@ -686,17 +686,31 @@ Baixo a médio – sabe usar smartphone e aplicativos simples, mas tem dificulda
 
 ### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)	
 
-_Coloque aqui seu Mapa de Jornada do Usuário:_
-- _Ferramenta visual da sequência de interações do usuário._
-- _Retrata sentimentos, obstáculos e satisfação ao longo de um processo._
-- _Identifica oportunidades de melhoria na experiência._
-- _Fazer pelo menos um mapa de jornada do usuário_
+# JORNADA DO USUÁRIO - GEORGE MENEZES (SÍNDICO)
 
-_Coloque aqui seu Storyboard:_
-- _Ilustração sequencial da interação do usuário com a solução._
-- _Enfatiza fluxo, interações e narrativa visual._
-- _Destaca pontos de atrito ou oportunidades na experiência._
-- _Criar ao menos um storyboard._
+**Cenário:** George precisa monitorar o consumo de gás e o funcionamento das caldeiras do condomínio, garantindo eficiência energética, transparência com os condôminos e prevenção de falhas.
+
+---
+
+## FASE 1 - Conscientização
+
+**Ações:**
+- Recebe reclamações de moradores sobre aumento na conta de gás.
+- Identifica a falta de informações claras sobre o consumo e manutenção das caldeiras.
+- Pesquisa soluções tecnológicas que possam melhorar o monitoramento.
+
+**Pensamento:**  
+“Preciso de uma forma prática de entender o que está acontecendo com as caldeiras e justificar os gastos.”
+
+**Sentimento:**  
+Frustrado, inseguro sobre a origem dos custos e pressionado pelos moradores.
+
+**Touchpoints:**  
+Site da Comgás, e-mail de divulgação, recomendação de outro síndico.
+
+**Pico/vale:**  
+Vale: sensação de incerteza e insatisfação com o sistema atual.
+
 
 ### Storyboard
 
