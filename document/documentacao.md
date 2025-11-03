@@ -776,6 +776,28 @@ Pico: alto nível de satisfação com a praticidade e clareza das informações.
 
 ---
 
+## FASE 5 - Defesa
+
+**Ações:**
+- Recomenda a solução para outros síndicos.
+- Envia feedback positivo à Comgás sobre a experiência.
+- Sugere novas funcionalidades, como integração com planilhas automáticas.
+
+**Pensamento:**  
+“Essa ferramenta trouxe transparência e eficiência para o condomínio. Vale compartilhar essa experiência.”
+
+**Sentimento:**  
+Orgulhoso, confiante e engajado.
+
+**Touchpoints:**  
+E-mail de feedback, grupo de síndicos, eventos da Comgás.
+
+**Pico/vale:**  
+Pico alto: satisfação e fidelização com a marca.
+
+---
+
+
 ### Storyboard
 
 O storyboard é uma ferramenta visual utilizada para comunicar uma história por meio de uma sequência de imagens, permitindo mapear de forma cronológica os principais eventos de um cenário específico (NNGROUP, 2020). No contexto de UX, storyboards são fundamentais para ilustrar, de modo acessível, como os usuários interagem com sistemas, facilitando a compreensão e o alinhamento de equipes multidisciplinares em torno das necessidades e dores dos usuários de determinada solução.
