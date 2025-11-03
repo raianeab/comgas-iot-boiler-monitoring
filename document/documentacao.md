@@ -933,6 +933,11 @@ Pico: satisfação e engajamento como defensor da solução.
 
 ---
 
+## Responsabilidades
+
+**Equipe de Design e UX:** desenvolver interface mais acessível e visual.  
+**Equipe de Suporte da Comgás:** disponibilizar treinamento prático e vídeos explicativos.  
+**Equipe de Produto:** incluir notificações sonoras e melhorias de acessibilidade.
 
 
 ### Storyboard
