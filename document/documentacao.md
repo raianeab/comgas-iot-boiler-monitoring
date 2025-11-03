@@ -698,6 +698,105 @@ _Coloque aqui seu Storyboard:_
 - _Destaca pontos de atrito ou oportunidades na experiência._
 - _Criar ao menos um storyboard._
 
+### Storyboard
+
+O storyboard é uma ferramenta visual utilizada para comunicar uma história por meio de uma sequência de imagens, permitindo mapear de forma cronológica os principais eventos de um cenário específico (NNGROUP, 2020). No contexto de UX, storyboards são fundamentais para ilustrar, de modo acessível, como os usuários interagem com sistemas, facilitando a compreensão e o alinhamento de equipes multidisciplinares em torno das necessidades e dores dos usuários de determinada solução.
+
+Na ThermoFlow, solução que está sendo desenvolvida pelo grupo ComIoT, o storyboard representa visualmente o papel de cada persona (zelador e síndico) ao interagir com o dispositivo IoT e estão representados a seguir:
+
+_Estrutura/Sequência de cada storyboard:_
+<div align="center" style="margin-bottom: 1em;">
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - StoryBoard Persona 1 - Comgás</p>
+<img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/StoryBoardPersona1"><br />
+<p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
+    Font: Grupo 4, Faculdade Inteli 2025.
+</p>
+</div>
+
+**Storyboard 1 - Síndico**
+
+Persona: George Menezes, síndico profissional
+
+Cenário: George monitora várias caldeiras do condomínio, recebe relatórios e alertas para garantir eficiência e transparência.
+
+Quadro 1
+
+Desenho: George em seu escritório consultando um laptop ou smartphone com dashboard mostrando gráficos.
+
+Legenda: "George recebe relatório semanal com gráficos sobre consumo e manutenção das caldeiras."
+
+Quadro 2
+
+Desenho: Tela do dispositivo com gráficos comparativos e alertas destacados em vermelho.
+
+Legenda: "Ele identifica tendências e possíveis falhas pelo dashboard intuitivo."
+
+Quadro 3
+
+Desenho: George conversando ao telefone ou com zelador, mostrando preocupação.
+
+Legenda: "Ele entra em contato com o zelador para orientações sobre a situação de falha detectada."
+
+Quadro 4
+
+Desenho: George em reunião de assembleia, apresentando dados no projetor para moradores atentos.
+
+Legenda: "Em assembleia, George usa relatórios claros para justificar ações e gastos."
+
+Quadro 5
+
+Desenho: George sorrindo satisfeito diante do computador, sinalizando resultados positivos.
+
+Legenda: "A transparência com os moradores reforça sua credibilidade e a confiança na gestão do condomínio."
+
+---
+
+**Storyboard 2 - Zelador Situação 1 (Resolve o problema sozinho)**
+
+Persona: Juvenal Silva, zelador
+
+Cenário: Juvenal recebe alerta, confere plataforma, consulta manual, vai até caldeira, ajusta e resolve o problema.
+
+Quadro 1
+
+Desenho: Juvenal recebe alerta no celular ou tablet, expressão de atenção.
+
+Legenda: "Juvenal recebe notificação de possível falha em uma caldeira pelo sistema."
+
+Quadro 2
+
+Desenho: Tela do dispositivo mostrando o painel da plataforma, com status das caldeiras colorido.
+
+Legenda: "Ele abre a plataforma para monitorar detalhes da caldeira com problema."
+
+Quadro 3
+
+Desenho: Juvenal consulta o manual digital no dispositivo móvel, visivelmente concentrado.
+
+Legenda: "Consulta o manual de instruções para entender como proceder."
+
+Quadro 4
+
+Desenho: Juvenal caminhando em direção à caldeira com ferramentas, manual em mãos.
+
+Legenda: "Segue até a caldeira indicada para realizar a verificação."
+
+Quadro 5
+
+Desenho: Juvenal ajusta regulagem na caldeira, mostrando ação prática sobre um botão ou controle.
+
+Legenda: "Identifica o problema e corrige, por exemplo, regulando a temperatura."
+
+Quadro 6
+
+Desenho: Juvenal atualiza a plataforma, digitando no dispositivo, com semblante de satisfação.
+
+Legenda: "Registra a resolução do problema no sistema, concluindo sua tarefa."
+
+---
+
+A criação dos storyboards para as personas Juvenal (zelador) e George (síndico) alinhou o conceito apresentado por Nielsen Norman Group à prática do projeto. As imagens desenvolvidas ilustram, de forma objetiva, como a solução **Thermo Flow** facilita a rotina dos usuários, antecipando problemas técnicos. Esse recurso visual não apenas orienta o desenvolvimento e priorização de funcionalidades, mas também fortalece o entendimento coletivo sobre as demandas reais dos stakeholders, valorizando transparência, eficiência e experiência do usuário.
+
 ## 3.3. Solução Técnica	
 
 _Nesta seção, detalhe a especificação da solução, de acordo com o disposto nas subseções._
@@ -905,6 +1004,8 @@ Disponível em: https://megawhat.energy/economia-e-politica/distribuicao-de-ener
 
 MINISTÉRIO DE MINAS E ENERGIA (MME). Programa Gás para Todos e estratégias para expansão do gás natural. Brasília: MME, 2025.
 Disponível em: https://www.gov.br/mme/pt-br/assuntos/noticias/gas-para-todos-vai-estimular-crescimento-da-demanda-por-glp-em-2025-projeta-estudo-da-epe. Acesso em: 22 out. 2025.
+
+NIELSEN, Jakob; NORMAN, Don. Storyboards help visualize UX ideas. Disponível em: https://www.nngroup.com/articles/storyboards-visualize-ideas/. Acesso em: 29 out. 2025.
 
 PORTAL DA EPE. Balanço Energético Nacional 2025. Brasília: EPE, 2025.
 Disponível em: https://www.epe.gov.br/pt/publicacoes-dados-abertos/publicacoes/balanco-energetico-nacional-2025. Acesso em: 22 out. 2025.
