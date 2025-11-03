@@ -628,6 +628,14 @@ BOTÃO
 BUZZER
 
 
+Na imagem abaixo temos um registro de todo o hardware:
+
+<div style="text-align: center;">
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Protótipo Físico</p>
+  <img src="../assets/prototipo_fisico.png" alt="Descrição da imagem" />
+  <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
+</div>
+
 
 DOCUMENTAR O CÓDIGO
 
