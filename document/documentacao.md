@@ -812,6 +812,34 @@ Pico alto: satisfação e fidelização com a marca.
 **Equipe de Produto:** coletar feedback contínuo de síndicos e atualizar funcionalidades trimestralmente.
 
 
+# JORNADA DO USUÁRIO - JUVENAL SILVA (ZELADOR)
+
+**Cenário:**  
+Juvenal é responsável pela manutenção diária das caldeiras do condomínio. Ele precisa de uma forma simples e rápida de identificar falhas, monitorar o funcionamento dos equipamentos e evitar reclamações dos moradores.
+
+---
+
+## FASE 1 - Conscientização
+
+**Ações:**
+- Percebe que precisa se deslocar várias vezes ao dia para verificar as caldeiras.
+- Nota que só descobre problemas após reclamações dos moradores.
+- Comenta com o síndico sobre a dificuldade em prever falhas e monitorar o sistema.
+
+**Pensamento:**  
+“Seria ótimo saber quando algo dá errado antes que os moradores percebam.”
+
+**Sentimento:**  
+Cansado e frustrado, sente que trabalha reativamente e não preventivamente.
+
+**Touchpoints:**  
+Conversas presenciais com o síndico, manutenção rotineira, relatórios em papel.
+
+**Pico/vale:**  
+Vale: sensação de sobrecarga e falta de controle.
+
+---
+
 
 ### Storyboard
 
