@@ -690,7 +690,7 @@ Baixo a médio – sabe usar smartphone e aplicativos simples, mas tem dificulda
 
 <div align="center" style="margin-bottom: 1em;">
 <p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - JornadaUsuário-Persona 1 - Comgás</p>
-<img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/User-Journey-Persona-1_rkgyjn"><br />
+<img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/User-Journey-Persona-1"><br />
 <p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
     Font: Grupo 4, Faculdade Inteli 2025.
 </p>
@@ -824,7 +824,7 @@ Pico alto: satisfação e fidelização com a marca.
 
 <div align="center" style="margin-bottom: 1em;">
 <p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - JornadaUsuário-Persona 2 - Comgás</p>
-<img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/User-Journey-Persona-2_bhhkvw"><br />
+<img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/User-Journey-Persona-2"><br />
 <p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
     Font: Grupo 4, Faculdade Inteli 2025.
 </p>
