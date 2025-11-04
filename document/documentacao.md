@@ -717,6 +717,14 @@ Na ThermoFlow, solução que está sendo desenvolvida pelo grupo ComIoT, o story
 
 **Storyboard 2 - Zelador Situação 1 (Resolve o problema sozinho)**
 
+<div align="center" style="margin-bottom: 1em;">
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - StoryBoard Persona 2 - Comgás</p>
+<img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/StoryBoard2_smuzxh"><br />
+<p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
+    Font: Grupo 4, Faculdade Inteli 2025.
+</p>
+</div>
+
 Persona: Juvenal Silva, zelador
 
 Cenário: Juvenal recebe alerta, confere plataforma, consulta manual, vai até caldeira, ajusta e resolve o problema.
