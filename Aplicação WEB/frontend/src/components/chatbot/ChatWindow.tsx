@@ -6,6 +6,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Badge } from '@/components/ui/badge';
 import { ChatMessage } from './ChatMessage';
 import { ChatInput } from './ChatInput';
+import { VoiceInterface } from './VoiceInterface';
 import { useChatbot } from '@/hooks/useChatbot';
 
 interface ChatWindowProps {
@@ -15,7 +16,60 @@ interface ChatWindowProps {
 export function ChatWindow({ onClose }: ChatWindowProps) {
   const { messages, isLoading, error, sendMessage, clearMessages, getSuggestions } = useChatbot();
   const [suggestions, setSuggestions] = useState<string[]>([]);
+  const [showVoiceInterface, setShowVoiceInterface] = useState(false);
+  const [isSpeaking, setIsSpeaking] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+
+  console.log('ChatWindow render - showVoiceInterface:', showVoiceInterface);
+
+  const handleVoiceTranscript = async (text: string) => {
+    setShowVoiceInterface(false);
+    await sendMessage(text);
+    
+    // Aguardar resposta e reproduzir com TTS
+    setTimeout(async () => {
+      if (messages.length > 0) {
+        const lastMessage = messages[messages.length - 1];
+        if (lastMessage.role === 'assistant') {
+          await speakResponse(lastMessage.content);
+        }
+      }
+    }, 2000);
+  };
+
+  const speakResponse = async (text: string) => {
+    try {
+      setIsSpeaking(true);
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+      
+      const response = await fetch(`${API_URL}/api/tts/generate-speech`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text }),
+      });
+
+      if (!response.ok) throw new Error('Erro ao gerar áudio');
+
+      const audioBlob = await response.blob();
+      const audioUrl = URL.createObjectURL(audioBlob);
+      const audio = new Audio(audioUrl);
+
+      audio.onended = () => {
+        URL.revokeObjectURL(audioUrl);
+        setIsSpeaking(false);
+      };
+
+      audio.onerror = () => {
+        URL.revokeObjectURL(audioUrl);
+        setIsSpeaking(false);
+      };
+
+      await audio.play();
+    } catch (error) {
+      console.error('Erro TTS:', error);
+      setIsSpeaking(false);
+    }
+  };
 
   // Carregar sugestões ao abrir
   useEffect(() => {
@@ -119,6 +173,16 @@ export function ChatWindow({ onClose }: ChatWindowProps) {
               {error}
             </div>
           )}
+
+          {/* Interface de Voz */}
+          {showVoiceInterface && (
+            <div className="mb-4">
+              <VoiceInterface
+                onClose={() => setShowVoiceInterface(false)}
+                onTranscript={handleVoiceTranscript}
+              />
+            </div>
+          )}
         </ScrollArea>
       </CardContent>
 
@@ -126,7 +190,12 @@ export function ChatWindow({ onClose }: ChatWindowProps) {
       <div className="flex-shrink-0 border-t p-4">
         <ChatInput
           onSend={sendMessage}
-          disabled={isLoading}
+          onVoiceClick={() => {
+            console.log('onVoiceClick chamado no ChatWindow!');
+            setShowVoiceInterface(true);
+            console.log('showVoiceInterface setado para true');
+          }}
+          disabled={isLoading || isSpeaking}
           placeholder="Digite sua pergunta..."
         />
       </div>

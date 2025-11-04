@@ -7,7 +7,7 @@ import { processUserQuestion, generateQuestionSuggestions } from '../services/ch
  */
 export async function sendMessage(req: AuthRequest, res: Response): Promise<void> {
   try {
-    const { message } = req.body;
+    const { message, isVoiceMode } = req.body;
     const userId = req.user?.userId;
 
     if (!userId) {
@@ -20,10 +20,10 @@ export async function sendMessage(req: AuthRequest, res: Response): Promise<void
       return;
     }
 
-    console.log(`💬 Chatbot - Usuário ${userId}: ${message}`);
+    console.log(`💬 Chatbot - Usuário ${userId}: ${message}${isVoiceMode ? ' (Modo Voz)' : ''}`);
 
     // Processar a pergunta
-    const reply = await processUserQuestion(userId, message.trim());
+    const reply = await processUserQuestion(userId, message.trim(), isVoiceMode);
 
     // Verificar se é um gráfico
     if (typeof reply === 'object' && reply.type === 'chart') {

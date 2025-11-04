@@ -48,8 +48,8 @@ export function useChatbot() {
     saveMessages(messages);
   }, [messages]);
 
-  const sendMessage = useCallback(async (content: string) => {
-    if (!content.trim()) return;
+  const sendMessage = useCallback(async (content: string, isVoiceMode: boolean = false): Promise<string> => {
+    if (!content.trim()) return '';
 
     // Adicionar mensagem do usuário
     const userMessage: ChatMessage = {
@@ -73,7 +73,7 @@ export function useChatbot() {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${token}`,
         },
-        body: JSON.stringify({ message: content }),
+        body: JSON.stringify({ message: content, isVoiceMode }),
       });
 
       if (!response.ok) {
@@ -84,20 +84,26 @@ export function useChatbot() {
 
       // Verificar se é um gráfico
       const isChart = data.type === 'chart';
+      const responseText = isChart ? data.message : data.reply;
 
       // Adicionar resposta do assistente
       const assistantMessage: ChatMessage = {
         id: (Date.now() + 1).toString(),
         role: 'assistant',
-        content: isChart ? data.message : data.reply,
+        content: responseText,
         timestamp: new Date(),
         chartData: isChart ? data : undefined,
       };
 
       setMessages((prev) => [...prev, assistantMessage]);
+      
+      // Retornar a resposta
+      return responseText;
     } catch (err) {
-      setError('Erro ao processar sua mensagem. Tente novamente.');
+      const errorMsg = 'Erro ao processar sua mensagem. Tente novamente.';
+      setError(errorMsg);
       console.error('Erro no chatbot:', err);
+      return errorMsg;
     } finally {
       setIsLoading(false);
     }

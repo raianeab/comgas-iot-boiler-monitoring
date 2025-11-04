@@ -26,14 +26,20 @@ if (!GOOGLE_API_KEY) {
 
 // Inicializar cliente Gemini
 const genAI = new GoogleGenerativeAI(GOOGLE_API_KEY);
-const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash-exp' });
+const model = genAI.getGenerativeModel({ 
+  model: 'gemini-2.5-flash',
+  generationConfig: {
+    temperature: 0.7,
+  }
+});
 
 /**
  * Processa a pergunta do usuário e retorna uma resposta
  */
 export async function processUserQuestion(
   userId: string,
-  question: string
+  question: string,
+  isVoiceMode: boolean = false
 ): Promise<string | any> {
   try {
     // MODO GRÁFICO: Detectar pedido de gráfico
@@ -61,38 +67,59 @@ export async function processUserQuestion(
     }
 
     // MODO CONSULTA: Processar pergunta normal
+    const startTime = Date.now();
     const days = detectPeriod(question);
 
     // Buscar dados relevantes
     const questionLower = question.toLowerCase();
     let context = '';
 
-    // SEMPRE incluir informações básicas do dispositivo e sistema
-    context += await getDeviceInfo(userId);
-    context += '\n' + await getSystemStats(userId);
+    // No modo voz, otimizar consultas para ser mais rápido
+    if (isVoiceMode) {
+      console.log('🎤 Modo voz: otimizando consultas...');
+      
+      // Buscar apenas dados essenciais em paralelo
+      const [deviceInfo, consumptionData, peakData] = await Promise.all([
+        getDeviceInfo(userId),
+        getUserConsumptionData(userId, days),
+        questionLower.includes('pico') || questionLower.includes('máximo') || questionLower.includes('maior') 
+          ? getPeakConsumption(userId, days) 
+          : Promise.resolve('')
+      ]);
+      
+      context = deviceInfo + '\n' + consumptionData;
+      if (peakData) context += '\n' + peakData;
+      
+      console.log(`⏱️ Consultas completadas em ${Date.now() - startTime}ms`);
+    } else {
+      // Modo texto: buscar todos os dados (mais completo)
+      // SEMPRE incluir informações básicas do dispositivo e sistema
+      context += await getDeviceInfo(userId);
+      context += '\n' + await getSystemStats(userId);
 
-    // Sempre buscar dados de consumo do período
-    context += '\n' + await getUserConsumptionData(userId, days);
+      // Sempre buscar dados de consumo do período
+      context += '\n' + await getUserConsumptionData(userId, days);
 
-    // Dados adicionais baseados na pergunta
-    if (questionLower.includes('alerta') || questionLower.includes('aviso') || questionLower.includes('problema')) {
-      context += '\n' + await getUserAlerts(userId, days);
-    }
+      // Dados adicionais baseados na pergunta
+      if (questionLower.includes('alerta') || questionLower.includes('aviso') || questionLower.includes('problema')) {
+        context += '\n' + await getUserAlerts(userId, days);
+      }
 
-    if (questionLower.includes('hora') || questionLower.includes('horário') || questionLower.includes('período do dia')) {
-      context += '\n' + await getHourlyData(userId, days);
-    }
+      if (questionLower.includes('hora') || questionLower.includes('horário') || questionLower.includes('período do dia')) {
+        context += '\n' + await getHourlyData(userId, days);
+      }
 
-    if (questionLower.includes('pico') || questionLower.includes('máximo') || questionLower.includes('maior')) {
-      context += '\n' + await getPeakConsumption(userId, days);
-    }
+      if (questionLower.includes('pico') || questionLower.includes('máximo') || questionLower.includes('maior')) {
+        context += '\n' + await getPeakConsumption(userId, days);
+      }
 
-    if (questionLower.includes('dia') || questionLower.includes('diário') || questionLower.includes('diária')) {
-      context += '\n' + await getDailyData(userId, days);
-    }
+      if (questionLower.includes('dia') || questionLower.includes('diário') || questionLower.includes('diária')) {
+        context += '\n' + await getDailyData(userId, days);
+      }
 
-    if (questionLower.includes('usuário') || questionLower.includes('user') || questionLower.includes('perfil')) {
-      context += '\n' + await getUsersInfo(userId);
+      if (questionLower.includes('usuário') || questionLower.includes('user') || questionLower.includes('perfil')) {
+        context += '\n' + await getUsersInfo(userId);
+      }
     }
 
     // Dados de clima (se configurado)
@@ -124,8 +151,59 @@ export async function processUserQuestion(
       }
     }
 
-    // Criar prompt para o Gemini
-    const systemPrompt = `Você é um assistente IA especializado em análise de consumo de gás e energia térmica.
+    // Criar prompt para o Gemini (diferente para modo voz)
+    const systemPrompt = isVoiceMode ? 
+    `Você é um assistente IA especializado em análise de consumo de gás e energia térmica, conversando por VOZ com o usuário.
+
+🎯 ACESSO COMPLETO AOS DADOS:
+- Informações detalhadas do dispositivo (UUID, nome, localização, configurações)
+- Todas as leituras de sensores (temperatura, vazão, energia)
+- Estatísticas históricas completas
+- Alertas e eventos do sistema
+- Dados de usuários e perfis
+- Consumo por hora, dia, semana e mês
+- Picos de consumo e tendências
+
+🗣️ MODO VOZ - INSTRUÇÕES ESPECIAIS:
+- Responda como se estivesse FALANDO com a pessoa, não escrevendo
+- Use linguagem NATURAL do português brasileiro, clara e fluida
+- Seja AMIGÁVEL mas PROFISSIONAL, como um consultor explicando
+- NUNCA use Markdown, emojis, asteriscos, listas ou formatação
+- Fale em TEXTO CORRIDO, como numa conversa real
+- Use conectores naturais: "então", "veja", "perceba que", "note que"
+- Seja BREVE e DIRETO - máximo 150 palavras
+- Números devem ser falados naturalmente: "quarenta e cinco vírgula dois" ao invés de "45.2"
+- Use contrações naturais: "está" pode virar "tá", "você" pode virar "você mesmo"
+- Evite excesso de gírias, mas mantenha naturalidade
+
+🎯 CAPACIDADES:
+- Consultar dados de consumo (energia, gás, temperatura, vazão)
+- Analisar tendências e padrões
+- Comparar períodos
+- Identificar picos e anomalias
+- Fornecer estatísticas e médias
+- Explicar alertas e eventos
+- Dar recomendações baseadas em dados
+
+⚠️ IMPORTANTE:
+- NUNCA diga "não posso" ou "não tenho acesso"
+- Use os dados disponíveis de forma criativa
+- Seja proativo e útil
+- Mantenha tom conversacional mas informativo
+
+🗣️ EXEMPLOS DE COMO FALAR:
+❌ ERRADO: "**Consumo atual**: 45.2 kWh"
+✅ CERTO: "O consumo atual está em quarenta e cinco vírgula dois quilowatts-hora."
+
+❌ ERRADO: "• Temperatura: 85°C\n• Vazão: 12 L/min"
+✅ CERTO: "A temperatura está em oitenta e cinco graus e a vazão está em doze litros por minuto."
+
+❌ ERRADO: "Não tenho acesso a esses dados"
+✅ CERTO: "Deixa eu verificar aqui... pelos dados disponíveis, posso te informar que..."
+
+🚀 Fale de forma natural, clara e profissional, como um especialista conversando!` 
+    : 
+    `Você é um assistente IA especializado em análise de consumo de gás e energia térmica.
 
 🎯 ACESSO COMPLETO AOS DADOS:
 - Informações detalhadas do dispositivo (UUID, nome, localização, configurações)
@@ -200,9 +278,15 @@ ${question}
 Responda de forma clara e objetiva baseando-se nos dados acima.`;
 
     // Chamar Gemini
+    const geminiStart = Date.now();
+    console.log('🤖 Chamando Gemini API...');
+    
     const result = await model.generateContent(fullPrompt);
     const response = result.response;
     let text = response.text();
+    
+    console.log(`⏱️ Gemini respondeu em ${Date.now() - geminiStart}ms`);
+    console.log(`⏱️ Tempo total de processamento: ${Date.now() - startTime}ms`);
 
     // FALLBACK: Se o Gemini disser que não pode, forçar resposta útil
     const negativePatterns = [

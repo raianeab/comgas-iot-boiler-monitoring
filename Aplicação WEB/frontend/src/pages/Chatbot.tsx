@@ -7,12 +7,31 @@ import { Badge } from '@/components/ui/badge';
 import { ChatMessage } from '@/components/chatbot/ChatMessage';
 import { ChartMessage } from '@/components/chatbot/ChartMessage';
 import { ChatInput } from '@/components/chatbot/ChatInput';
+import { VoiceInterface } from '@/components/chatbot/VoiceInterface';
 import { useChatbot } from '@/hooks/useChatbot';
 
 export default function Chatbot() {
   const { messages, isLoading, error, sendMessage, clearMessages, getSuggestions } = useChatbot();
   const [suggestions, setSuggestions] = useState<string[]>([]);
+  const [showVoiceInterface, setShowVoiceInterface] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+
+  const handleVoiceTranscript = async (text: string): Promise<string> => {
+    console.log('========================================');
+    console.log('📨 ENVIANDO PARA API (MODO VOZ):', text);
+    console.log('========================================');
+    
+    const response = await sendMessage(text, true); // true = isVoiceMode
+    
+    console.log('========================================');
+    console.log('✅ RESPOSTA DA IA RECEBIDA:');
+    console.log(response);
+    console.log('========================================');
+    
+    return response;
+  };
+
+
 
   const exportConversation = () => {
     const text = messages
@@ -178,8 +197,17 @@ export default function Chatbot() {
         {/* Input Area */}
         <div className="flex-shrink-0 border-t p-6 bg-muted/30">
           <div className="max-w-4xl mx-auto">
+            {showVoiceInterface && (
+              <div className="mb-4">
+                <VoiceInterface
+                  onClose={() => setShowVoiceInterface(false)}
+                  onTranscript={handleVoiceTranscript}
+                />
+              </div>
+            )}
             <ChatInput
               onSend={sendMessage}
+              onVoiceClick={() => setShowVoiceInterface(true)}
               disabled={isLoading}
               placeholder="Digite sua pergunta sobre consumo de gás..."
             />

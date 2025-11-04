@@ -8,7 +8,7 @@ dotenv.config();
 
 const MQTT_BROKER_URL = process.env.MQTT_BROKER_URL || 'mqtt://localhost:1883';
 const TELEMETRY_TOPIC = 'comgas/prototype/+/telemetry';
-// ALERTS_TOPIC removido - alarmes são gerados internamente pelo backend
+
 
 let client: MqttClient;
 
@@ -20,7 +20,7 @@ export const startMqttClient = (): void => {
 
   client.on('connect', () => {
     console.log(`Conectado ao broker MQTT: ${MQTT_BROKER_URL}`);
-    
+
     // Assinar tópico de telemetria
     client.subscribe(TELEMETRY_TOPIC, (err) => {
       if (err) {
@@ -52,32 +52,32 @@ export const startMqttClient = (): void => {
       const device_uuid = topicParts[2];
       const messageType = topicParts[3]; // 'telemetry'
       const payload = message.toString();
-      
+
       // Parsear payload JSON
       const parsedData = JSON.parse(payload);
 
       if (messageType === 'telemetry') {
         console.log(`📊 Telemetria recebida do dispositivo ${device_uuid}`);
-        
+
         // Atualizar heartbeat do dispositivo (última vez que enviou dados)
         await updateDeviceHeartbeat(device_uuid);
-        
+
         // Salvar telemetria no banco de dados
         const success = await saveTelemetryData(device_uuid, parsedData);
-        
+
         if (success) {
           console.log(`✅ Telemetria processada com sucesso para ${device_uuid}`);
-          
+
           // Buscar device_id para avaliar regras
           try {
             const deviceResult = await pool.query(
               'SELECT id FROM devices WHERE device_uuid = $1',
               [device_uuid]
             );
-            
+
             if (deviceResult.rows.length > 0) {
               const deviceId = deviceResult.rows[0].id;
-              
+
               // Avaliar regras de alarme personalizadas
               await evaluateAlertRules(deviceId, parsedData);
             }

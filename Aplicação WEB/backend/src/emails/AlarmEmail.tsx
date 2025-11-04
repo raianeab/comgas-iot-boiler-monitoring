@@ -1,4 +1,4 @@
-import * as React from 'react';
+import * as React from "react";
 import {
   Body,
   Container,
@@ -11,7 +11,7 @@ import {
   Section,
   Text,
   Hr,
-} from '@react-email/components';
+} from "@react-email/components";
 
 interface AlarmEmailProps {
   alarmName: string;
@@ -20,22 +20,22 @@ interface AlarmEmailProps {
   condition: string;
   threshold: string;
   currentValue: number;
-  severity: 'critical' | 'high' | 'medium' | 'low';
+  severity: "critical" | "high" | "medium" | "low";
   timestamp: string;
   dashboardUrl?: string;
 }
 
 // Cores da Comgas
-const COMGAS_BLUE = '#003d82';
-const COMGAS_GREEN = '#00a859';
-const COMGAS_DARK_BLUE = '#001f42';
+const COMGAS_BLUE = "#003d82";
+const COMGAS_GREEN = "#00a859";
+const COMGAS_DARK_BLUE = "#001f42";
 
 // Configuração por severidade
 const severityConfig = {
-  critical: { label: 'CRÍTICO', color: '#dc2626' },
-  high: { label: 'ALTO', color: '#ea580c' },
-  medium: { label: 'MÉDIO', color: '#eab308' },
-  low: { label: 'BAIXO', color: '#3b82f6' },
+  critical: { label: "CRÍTICO", color: "#dc2626" },
+  high: { label: "ALTO", color: "#ea580c" },
+  medium: { label: "MÉDIO", color: "#eab308" },
+  low: { label: "BAIXO", color: "#3b82f6" },
 };
 
 export const AlarmEmail = ({
@@ -47,14 +47,16 @@ export const AlarmEmail = ({
   currentValue,
   severity,
   timestamp,
-  dashboardUrl = 'http://localhost:5173/dashboard',
+  dashboardUrl = "http://localhost:5173/dashboard",
 }: AlarmEmailProps) => {
   const config = severityConfig[severity];
 
   return (
     <Html>
       <Head />
-      <Preview>Alarme {config.label}: {alarmName}</Preview>
+      <Preview>
+        Alarme {config.label}: {alarmName}
+      </Preview>
       <Body style={main}>
         <Container style={container}>
           {/* Header */}
@@ -76,7 +78,8 @@ export const AlarmEmail = ({
           <Section style={valueSection}>
             <Text style={valueLabel}>Valor Atual</Text>
             <Text style={{ ...valueNumber, color: config.color }}>
-              {currentValue}{metric.includes('temp') ? '°C' : ''}
+              {currentValue}
+              {metric.includes("temp") ? "°C" : ""}
             </Text>
           </Section>
 
@@ -137,164 +140,165 @@ export default AlarmEmail;
 
 // Styles
 const main = {
-  backgroundColor: '#f5f5f5',
-  fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-  padding: '40px 20px',
+  backgroundColor: "#f5f5f5",
+  fontFamily:
+    '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+  padding: "40px 20px",
 };
 
 const container = {
-  backgroundColor: '#ffffff',
-  borderRadius: '8px',
-  maxWidth: '600px',
-  margin: '0 auto',
-  border: '1px solid #e0e0e0',
+  backgroundColor: "#ffffff",
+  borderRadius: "8px",
+  maxWidth: "600px",
+  margin: "0 auto",
+  border: "1px solid #e0e0e0",
 };
 
 const header = {
   backgroundColor: COMGAS_DARK_BLUE,
-  padding: '30px',
-  textAlign: 'center' as const,
+  padding: "30px",
+  textAlign: "center" as const,
 };
 
 const logoImage = {
-  display: 'block',
-  margin: '0 auto 10px',
-  maxWidth: '100%',
-  height: 'auto',
+  display: "block",
+  margin: "0 auto 10px",
+  maxWidth: "100%",
+  height: "auto",
 };
 
 const title = {
-  color: '#ffffff',
-  fontSize: '32px',
-  fontWeight: '700',
-  margin: '0 0 5px',
-  letterSpacing: '2px',
+  color: "#ffffff",
+  fontSize: "32px",
+  fontWeight: "700",
+  margin: "0 0 5px",
+  letterSpacing: "2px",
 };
 
 const subtitle = {
-  color: 'rgba(255, 255, 255, 0.8)',
-  fontSize: '14px',
-  margin: '0',
-  fontWeight: '400',
+  color: "rgba(255, 255, 255, 0.8)",
+  fontSize: "14px",
+  margin: "0",
+  fontWeight: "400",
 };
 
 const alertSection = {
-  padding: '30px',
-  textAlign: 'center' as const,
-  borderBottom: '1px solid #e0e0e0',
+  padding: "30px",
+  textAlign: "center" as const,
+  borderBottom: "1px solid #e0e0e0",
 };
 
 const severityBadge = {
-  display: 'inline-block',
-  color: '#ffffff',
-  padding: '6px 16px',
-  borderRadius: '4px',
-  fontSize: '12px',
-  fontWeight: '700',
-  letterSpacing: '1px',
-  margin: '0 0 15px',
+  display: "inline-block",
+  color: "#ffffff",
+  padding: "6px 16px",
+  borderRadius: "4px",
+  fontSize: "12px",
+  fontWeight: "700",
+  letterSpacing: "1px",
+  margin: "0 0 15px",
 };
 
 const alertTitle = {
-  color: '#1a1a1a',
-  fontSize: '24px',
-  fontWeight: '600',
-  margin: '0 0 10px',
+  color: "#1a1a1a",
+  fontSize: "24px",
+  fontWeight: "600",
+  margin: "0 0 10px",
 };
 
 const alarmNameStyle = {
-  color: '#4a4a4a',
-  fontSize: '16px',
-  margin: '0',
-  fontWeight: '500',
+  color: "#4a4a4a",
+  fontSize: "16px",
+  margin: "0",
+  fontWeight: "500",
 };
 
 const valueSection = {
-  padding: '30px',
-  textAlign: 'center' as const,
-  backgroundColor: '#fafafa',
-  borderBottom: '1px solid #e0e0e0',
+  padding: "30px",
+  textAlign: "center" as const,
+  backgroundColor: "#fafafa",
+  borderBottom: "1px solid #e0e0e0",
 };
 
 const valueLabel = {
-  color: '#666666',
-  fontSize: '14px',
-  fontWeight: '600',
-  textTransform: 'uppercase' as const,
-  letterSpacing: '1px',
-  margin: '0 0 10px',
+  color: "#666666",
+  fontSize: "14px",
+  fontWeight: "600",
+  textTransform: "uppercase" as const,
+  letterSpacing: "1px",
+  margin: "0 0 10px",
 };
 
 const valueNumber = {
-  fontSize: '48px',
-  fontWeight: '700',
-  margin: '0',
-  lineHeight: '1',
+  fontSize: "48px",
+  fontWeight: "700",
+  margin: "0",
+  lineHeight: "1",
 };
 
 const infoSection = {
-  padding: '30px',
-  borderBottom: '1px solid #e0e0e0',
+  padding: "30px",
+  borderBottom: "1px solid #e0e0e0",
 };
 
 const infoTable = {
-  width: '100%',
-  borderCollapse: 'collapse' as const,
+  width: "100%",
+  borderCollapse: "collapse" as const,
 };
 
 const infoLabel = {
-  color: '#666666',
-  fontSize: '14px',
-  fontWeight: '600',
-  padding: '10px 0',
-  width: '40%',
-  verticalAlign: 'top' as const,
+  color: "#666666",
+  fontSize: "14px",
+  fontWeight: "600",
+  padding: "10px 0",
+  width: "40%",
+  verticalAlign: "top" as const,
 };
 
 const infoValue = {
-  color: '#1a1a1a',
-  fontSize: '14px',
-  fontWeight: '400',
-  padding: '10px 0',
-  verticalAlign: 'top' as const,
+  color: "#1a1a1a",
+  fontSize: "14px",
+  fontWeight: "400",
+  padding: "10px 0",
+  verticalAlign: "top" as const,
 };
 
 const actionSection = {
-  padding: '30px',
-  textAlign: 'center' as const,
+  padding: "30px",
+  textAlign: "center" as const,
 };
 
 const actionText = {
-  color: '#4a4a4a',
-  fontSize: '14px',
-  margin: '0 0 20px',
-  lineHeight: '1.5',
+  color: "#4a4a4a",
+  fontSize: "14px",
+  margin: "0 0 20px",
+  lineHeight: "1.5",
 };
 
 const button = {
-  display: 'inline-block',
+  display: "inline-block",
   backgroundColor: COMGAS_BLUE,
-  color: '#ffffff',
-  padding: '12px 30px',
-  textDecoration: 'none',
-  borderRadius: '4px',
-  fontWeight: '600',
-  fontSize: '14px',
+  color: "#ffffff",
+  padding: "12px 30px",
+  textDecoration: "none",
+  borderRadius: "4px",
+  fontWeight: "600",
+  fontSize: "14px",
 };
 
 const divider = {
-  borderColor: '#e0e0e0',
-  margin: '0',
+  borderColor: "#e0e0e0",
+  margin: "0",
 };
 
 const footer = {
-  padding: '20px 30px',
-  textAlign: 'center' as const,
+  padding: "20px 30px",
+  textAlign: "center" as const,
 };
 
 const footerText = {
-  color: '#999999',
-  fontSize: '12px',
-  lineHeight: '1.6',
-  margin: '0',
+  color: "#999999",
+  fontSize: "12px",
+  lineHeight: "1.6",
+  margin: "0",
 };
