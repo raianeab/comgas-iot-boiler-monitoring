@@ -38,6 +38,49 @@ const severityConfig = {
   low: { label: "BAIXO", color: "#3b82f6" },
 };
 
+// Traduzir métricas técnicas para linguagem natural
+const translateMetric = (metric: string): string => {
+  const translations: Record<string, string> = {
+    temp_ida: "Temperatura de Ida",
+    temp_retorno: "Temperatura de Retorno",
+    vazao: "Vazão",
+    energia: "Energia Consumida",
+    gas: "Gás Consumido",
+    delta_t: "Diferença de Temperatura (ΔT)",
+  };
+  return translations[metric] || metric;
+};
+
+// Traduzir condições para linguagem natural
+const translateCondition = (condition: string, metric: string, threshold: string, currentValue: number): string => {
+  const metricName = translateMetric(metric);
+  const unit = getUnit(metric);
+  
+  const translations: Record<string, string> = {
+    "greater_than": `${metricName} ultrapassou o limite de ${threshold}${unit}`,
+    "less_than": `${metricName} está abaixo do mínimo de ${threshold}${unit}`,
+    "equals": `${metricName} atingiu exatamente ${threshold}${unit}`,
+    "not_equals": `${metricName} está diferente de ${threshold}${unit}`,
+    "greater_than_or_equal": `${metricName} atingiu ou ultrapassou ${threshold}${unit}`,
+    "less_than_or_equal": `${metricName} está em ${threshold}${unit} ou abaixo`,
+  };
+  
+  return translations[condition] || `${metricName} ${condition} ${threshold}${unit}`;
+};
+
+// Obter unidade da métrica
+const getUnit = (metric: string): string => {
+  const units: Record<string, string> = {
+    temp_ida: "°C",
+    temp_retorno: "°C",
+    delta_t: "°C",
+    vazao: " L/min",
+    energia: " kWh",
+    gas: " m³",
+  };
+  return units[metric] || "";
+};
+
 export const AlarmEmail = ({
   alarmName,
   deviceName,
@@ -50,6 +93,9 @@ export const AlarmEmail = ({
   dashboardUrl = "http://localhost:5173/dashboard",
 }: AlarmEmailProps) => {
   const config = severityConfig[severity];
+  const translatedMetric = translateMetric(metric);
+  const translatedCondition = translateCondition(condition, metric, threshold, currentValue);
+  const unit = getUnit(metric);
 
   return (
     <Html>
@@ -68,18 +114,20 @@ export const AlarmEmail = ({
           {/* Alerta */}
           <Section style={alertSection}>
             <Text style={{ ...severityBadge, backgroundColor: config.color }}>
-              {config.label}
+              ⚠️ {config.label}
             </Text>
             <Heading style={alertTitle}>Alarme Disparado</Heading>
             <Text style={alarmNameStyle}>{alarmName}</Text>
+            <Text style={alertDescription}>
+              {translatedCondition}
+            </Text>
           </Section>
 
           {/* Valor Atual */}
           <Section style={valueSection}>
             <Text style={valueLabel}>Valor Atual</Text>
             <Text style={{ ...valueNumber, color: config.color }}>
-              {currentValue}
-              {metric.includes("temp") ? "°C" : ""}
+              {currentValue.toFixed(2)}{unit}
             </Text>
           </Section>
 
@@ -93,19 +141,22 @@ export const AlarmEmail = ({
                 </tr>
                 <tr>
                   <td style={infoLabel}>Métrica:</td>
-                  <td style={infoValue}>{metric}</td>
+                  <td style={infoValue}>{translatedMetric}</td>
                 </tr>
                 <tr>
                   <td style={infoLabel}>Condição:</td>
-                  <td style={infoValue}>{condition}</td>
+                  <td style={infoValue}>{translatedCondition}</td>
                 </tr>
                 <tr>
-                  <td style={infoLabel}>Limite:</td>
-                  <td style={infoValue}>{threshold}</td>
+                  <td style={infoLabel}>Limite Configurado:</td>
+                  <td style={infoValue}>{threshold}{unit}</td>
                 </tr>
                 <tr>
                   <td style={infoLabel}>Data/Hora:</td>
-                  <td style={infoValue}>{timestamp}</td>
+                  <td style={infoValue}>{new Date(timestamp).toLocaleString('pt-BR', { 
+                    dateStyle: 'short', 
+                    timeStyle: 'medium' 
+                  })}</td>
                 </tr>
               </tbody>
             </table>
@@ -209,8 +260,16 @@ const alertTitle = {
 const alarmNameStyle = {
   color: "#4a4a4a",
   fontSize: "16px",
-  margin: "0",
+  margin: "0 0 15px",
   fontWeight: "500",
+};
+
+const alertDescription = {
+  color: "#666666",
+  fontSize: "14px",
+  margin: "0",
+  lineHeight: "1.5",
+  fontStyle: "italic" as const,
 };
 
 const valueSection = {

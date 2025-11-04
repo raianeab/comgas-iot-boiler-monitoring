@@ -122,3 +122,23 @@ All colors MUST be HSL.
     @apply bg-background text-foreground;
   }
 }
+
+/* Mobile Chart Optimizations */
+@media (max-width: 768px) {
+  /* Melhorar touch na área do gráfico */
+  .touch-pan-x {
+    touch-action: pan-x;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  
+  /* Prevenir zoom duplo-toque em gráficos */
+  .recharts-wrapper {
+    touch-action: pan-x;
+  }
+  
+  /* Melhorar performance de animações em mobile */
+  .recharts-surface {
+    will-change: transform;
+  }
+}

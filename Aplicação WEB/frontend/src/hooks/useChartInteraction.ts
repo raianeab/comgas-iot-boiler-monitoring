@@ -5,20 +5,35 @@ interface ChartInteractionState {
   panOffset: number;
   visibleRange: { start: number; end: number };
   isInteracting: boolean; // Flag para indicar se está interagindo
+  isMobile: boolean;
 }
 
 export function useChartInteraction(dataLength: number) {
+  // Detectar se é mobile
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+  
+  // Zoom inicial maior em mobile para melhor visualização
+  const initialZoom = isMobile ? 3 : 1;
+  
   const [state, setState] = useState<ChartInteractionState>({
-    zoomLevel: 1,
+    zoomLevel: initialZoom,
     panOffset: 0,
-    visibleRange: { start: 0, end: dataLength },
+    visibleRange: { 
+      start: 0, 
+      end: isMobile ? Math.floor(dataLength / initialZoom) : dataLength 
+    },
     isInteracting: false,
+    isMobile,
   });
 
   const containerRef = useRef<HTMLDivElement>(null);
   const rafRef = useRef<number>();
   const interactionTimeoutRef = useRef<NodeJS.Timeout>();
   const pendingUpdateRef = useRef<((prev: ChartInteractionState) => ChartInteractionState) | null>(null);
+  
+  // Para touch gestures
+  const touchStartRef = useRef<{ x: number; time: number } | null>(null);
+  const lastTouchRef = useRef<{ x: number; time: number } | null>(null);
 
   // Usar requestAnimationFrame para garantir apenas 1 update por frame
   const scheduleUpdate = useCallback(() => {
@@ -112,10 +127,69 @@ export function useChartInteraction(dataLength: number) {
       }
     };
 
+    // Touch handlers para mobile
+    const handleTouchStart = (e: TouchEvent) => {
+      if (e.touches.length === 1) {
+        const touch = e.touches[0];
+        touchStartRef.current = { x: touch.clientX, time: Date.now() };
+        lastTouchRef.current = { x: touch.clientX, time: Date.now() };
+      }
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (e.touches.length === 1 && touchStartRef.current && lastTouchRef.current) {
+        e.preventDefault(); // Prevenir scroll da página
+        
+        const touch = e.touches[0];
+        const deltaX = lastTouchRef.current.x - touch.clientX;
+        lastTouchRef.current = { x: touch.clientX, time: Date.now() };
+        
+        throttledSetState((prev) => {
+          // Sensibilidade do pan em mobile
+          const panSpeed = prev.isMobile ? 0.5 : 1;
+          const panDelta = deltaX * panSpeed;
+          
+          const visibleCount = Math.floor(dataLength / prev.zoomLevel);
+          const maxOffset = Math.max(0, dataLength - visibleCount);
+          const newOffset = Math.max(0, Math.min(prev.panOffset + panDelta, maxOffset));
+          
+          return {
+            ...prev,
+            panOffset: newOffset,
+            visibleRange: {
+              start: Math.floor(newOffset),
+              end: Math.min(dataLength, Math.floor(newOffset + visibleCount)),
+            },
+          };
+        });
+      }
+    };
+
+    const handleTouchEnd = () => {
+      touchStartRef.current = null;
+      lastTouchRef.current = null;
+    };
+
     container.addEventListener('wheel', handleWheel, { passive: false });
+    
+    // Adicionar touch listeners apenas em mobile
+    if (isMobile) {
+      container.addEventListener('touchstart', handleTouchStart, { passive: false });
+      container.addEventListener('touchmove', handleTouchMove, { passive: false });
+      container.addEventListener('touchend', handleTouchEnd);
+      container.addEventListener('touchcancel', handleTouchEnd);
+    }
 
     return () => {
       container.removeEventListener('wheel', handleWheel);
+      
+      if (isMobile) {
+        container.removeEventListener('touchstart', handleTouchStart);
+        container.removeEventListener('touchmove', handleTouchMove);
+        container.removeEventListener('touchend', handleTouchEnd);
+        container.removeEventListener('touchcancel', handleTouchEnd);
+      }
+      
       if (rafRef.current) {
         cancelAnimationFrame(rafRef.current);
       }
@@ -123,24 +197,34 @@ export function useChartInteraction(dataLength: number) {
         clearTimeout(interactionTimeoutRef.current);
       }
     };
-  }, [dataLength, throttledSetState]);
+  }, [dataLength, throttledSetState, isMobile]);
 
   // Resetar quando o tamanho dos dados mudar
   useEffect(() => {
+    const zoom = isMobile ? 3 : 1;
     setState({
-      zoomLevel: 1,
+      zoomLevel: zoom,
       panOffset: 0,
-      visibleRange: { start: 0, end: dataLength },
+      visibleRange: { 
+        start: 0, 
+        end: isMobile ? Math.floor(dataLength / zoom) : dataLength 
+      },
       isInteracting: false,
+      isMobile,
     });
-  }, [dataLength]);
+  }, [dataLength, isMobile]);
 
   const resetView = () => {
+    const zoom = isMobile ? 3 : 1;
     setState({
-      zoomLevel: 1,
+      zoomLevel: zoom,
       panOffset: 0,
-      visibleRange: { start: 0, end: dataLength },
+      visibleRange: { 
+        start: 0, 
+        end: isMobile ? Math.floor(dataLength / zoom) : dataLength 
+      },
       isInteracting: false,
+      isMobile,
     });
   };
 

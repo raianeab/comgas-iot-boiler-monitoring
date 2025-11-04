@@ -865,11 +865,20 @@ export function AdvancedChart({
 
       <CardContent>
         <div className="relative">
-          {/* Instruções de interação */}
+          {/* Instruções de interação - Desktop vs Mobile */}
           <div className="absolute top-2 left-2 z-10 bg-background/80 backdrop-blur-sm rounded-md px-3 py-2 text-xs text-muted-foreground">
             <div className="flex flex-col gap-1">
-              <span>⌨️ <kbd className="px-1 py-0.5 bg-muted rounded">Shift</kbd> + Scroll = Pan horizontal</span>
-              <span>⌨️ <kbd className="px-1 py-0.5 bg-muted rounded">Ctrl</kbd> + Scroll = Zoom</span>
+              {typeof window !== 'undefined' && window.innerWidth < 768 ? (
+                <>
+                  <span>👆 Arraste para navegar</span>
+                  <span className="text-primary">📊 Zoom 3x ativo</span>
+                </>
+              ) : (
+                <>
+                  <span>⌨️ <kbd className="px-1 py-0.5 bg-muted rounded">Shift</kbd> + Scroll = Pan horizontal</span>
+                  <span>⌨️ <kbd className="px-1 py-0.5 bg-muted rounded">Ctrl</kbd> + Scroll = Zoom</span>
+                </>
+              )}
             </div>
           </div>
 
@@ -889,14 +898,14 @@ export function AdvancedChart({
               className="bg-background/80 backdrop-blur-sm"
             >
               <RotateCcw className="h-4 w-4 mr-1" />
-              Resetar Zoom
+              {typeof window !== 'undefined' && window.innerWidth < 768 ? 'Reset' : 'Resetar Zoom'}
             </Button>
           </div>
 
           <div 
             ref={containerRef} 
-            className="cursor-grab active:cursor-grabbing"
-            style={{ willChange: 'transform' }}
+            className={typeof window !== 'undefined' && window.innerWidth < 768 ? "touch-pan-x" : "cursor-grab active:cursor-grabbing"}
+            style={{ willChange: 'transform', touchAction: 'pan-x' }}
           >
             <ResponsiveContainer width="100%" height={400}>
               <LineChart
