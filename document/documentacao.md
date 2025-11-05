@@ -569,7 +569,13 @@ Esta política de privacidade é válida a partir de outubro 2025.
 
 ### 3.2.1. Personas
 
-&emsp; As personas são representações fictícias e detalhadas de usuários, baseadas em dados reais, usadas para entender suas necessidades, comportamentos e desafios. Elas ajudam a equipe a focar em um público-alvo específico, guiando decisões de design e desenvolvimento. No projeto, personas como as representadas abaixo demonstram profissionais responsáveis pela gestão e manutenção de sistemas prediais — neste caso, síndicos e zeladores —, o que orienta a criação de uma aplicação que atenda melhor às suas necessidades no dia a dia, especialmente no monitoramento de caldeiras a gás.
+&emsp; Antes de apresentar as personas criadas, é importante contextualizar o conceito e sua relevância.  
+**Personas** são representações semifictícias de usuários ideais, baseadas em dados reais, pesquisas e observações de comportamento.  
+Elas ajudam a **humanizar o público-alvo**, facilitando o design de soluções centradas nas necessidades e expectativas dos usuários (Nielsen Norman Group, 2014).  
+De acordo com Alan Cooper (1999), criador do conceito, personas permitem que equipes projetem produtos “para alguém específico”, evitando generalizações e aumentando a empatia no processo de design. Com base nesses conceitos, foram desenvolvidas as personas apresentadas a seguir, que representam os principais perfis envolvidos no projeto. 
+
+**As personas completas podem ser acessadas neste link:** [Link para o documento ou protótipo de personas](https://www.canva.com/design/DAG2iTNgHFc/lF--HefvWf7WDTctiKr1Zw/edit?utm_content=DAG2iTNgHFc&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
+
 
 ---
 
@@ -590,10 +596,10 @@ Esta política de privacidade é válida a partir de outubro 2025.
 - **Localização:** São Paulo – SP  
 - **Perfil socioeconômico:** Classe média alta  
 - **Formação:** Bacharel em Administração de Empresas  
-- **Estado civil:** Casado, dois filhos adolescentes  
+- **Letramento digital:** Avançado  
 
 ### Background:
-George atua há mais de 10 anos como síndico profissional e administra três condomínios residenciais. É organizado, comunicativo e preocupado com a transparência da gestão. Gosta de acompanhar relatórios e indicadores que o ajudem a justificar gastos e otimizar o uso dos recursos do condomínio. Nos fins de semana, pratica tênis e aprecia leitura sobre gestão e finanças pessoais.  
+George é um síndico experiente, responsável pela gestão de diversos condomínios residenciais. Seu foco é garantir o bom funcionamento das estruturas prediais, reduzir custos e manter a transparência com os condôminos. Ele valoriza soluções tecnológicas que simplificam a rotina de gestão, fornecendo dados confiáveis e de fácil interpretação. Preza por eficiência, agilidade e comunicação clara com todos os envolvidos.
 
  ### Dores, necessidades e desejos:
 
@@ -621,7 +627,7 @@ George utilizara o sistema no escritório do condomínio ou em casa, via noteboo
  Médio – familiarizado com planilhas e aplicativos de gestão, mas prefere interfaces simples e objetivas.  
 
 ###  Citação direta:
-> “Preciso de informações confiáveis e fáceis de entender para tomar decisões rápidas e mostrar transparência aos moradores.”  
+“Preciso de informações confiáveis e fáceis de entender para tomar decisões rápidas e mostrar transparência aos moradores.”  
 
 
 ---
@@ -638,14 +644,13 @@ George utilizara o sistema no escritório do condomínio ou em casa, via noteboo
 
 -  **Idade:** 46 anos  
 - **Profissão:** Zelador de condomínio  
-- **Localização:** São paulo – SP  
+- **Localização:** São Paulo – SP  
 - **Perfil socioeconômico:** Classe média baixa  
 - **Formação:** Ensino médio completo  
-- **Estado civil:** Casado
+- **Letramento digital:** Intermediario
 
 ###  Background:
-Juveal trabalha há mais de 8 anos no mesmo condomínio, cuidando da manutenção geral e acompanhando prestadores de serviço. Aprendeu na prática a lidar com equipamentos e sistemas prediais. É comprometido e atento, mas sente falta de ferramentas que facilitem seu dia a dia e evitem deslocamentos desnecessários até a casa de máquinas. Gosta de futebol e de mexer em eletrônicos simples nas horas vagas.  
-
+Juvenal é responsável pela manutenção e pelo bom funcionamento diário do prédio. Ele realiza inspeções nas caldeiras, acompanha prestadores de serviço e garante que todos os sistemas operem corretamente. Apesar de não ter formação técnica, domina a rotina prática do edifício e busca ferramentas simples e visuais que facilitem seu trabalho. É reconhecido pelos moradores como alguém confiável, dedicado e sempre disposto a resolver problemas rapidamente.
 ### Dores, necessidades e desejos:
 
 **Dores:**  
@@ -658,13 +663,12 @@ Juveal trabalha há mais de 8 anos no mesmo condomínio, cuidando da manutençã
 - Acesso rápido ao status das caldeiras e consumo.  
 - Histórico de falhas que o ajude a identificar padrões de problemas.  
 
-**Desejos:**  
+**Objetivos:**  
 - Ter mais autonomia para agir antes que ocorram reclamações.  
 - Evitar emergências e retrabalhos.  
 - Ser reconhecido pelo bom desempenho e cuidado preventivo.  
 
 ### Cenários de interação:
----
 Juveal acessa o sistema principalmente pelo celular enquanto faz suas rondas diárias. Recebe notificações instantâneas sobre falhas e consulta o histórico de consumo para reportar ao síndico.  
 
 
@@ -672,14 +676,77 @@ Juveal acessa o sistema principalmente pelo celular enquanto faz suas rondas di�
 Baixo a médio – sabe usar smartphone e aplicativos simples, mas tem dificuldade com sistemas complexos.  
 
 ### Citação direta:
-> “Quero saber quando algo dá problema antes que o morador venha reclamar que ficou sem água quente.”  
-
+ “Quero saber quando algo dá problema antes que o morador venha reclamar que ficou sem água quente.”  
 
 
 ---
+<div align="center" style="margin-bottom: 1em;">
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - Persona 3 - Comgás</p>
+<img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/Carlospersona"><br />
+<p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
+    Font: Grupo 4, Faculdade Inteli 2025.
+</p>
+</div>
 
-&emsp; Observa-se, nas figuras x e x, a representação de personas com diferentes papéis e responsabilidades dentro do condomínio. Enquanto o **síndico** tem uma visão mais estratégica e busca dados para tomada de decisão e transparência com os condôminos, o **zelador** atua de forma mais operacional, precisando de ferramentas práticas que o auxiliem na manutenção preventiva.  
-&emsp; Dessa forma, a criação dessas personas permite que a equipe visualize de maneira mais próxima e empática as dores, necessidades e expectativas dos principais usuários, favorecendo o desenvolvimento de uma solução mais assertiva e alinhada à realidade do parceiro **Comgás** e dos condomínios atendidos.
+### **Persona 3 – Carlos Andrade (Engenheiro de Operações da Comgás)**
+
+- **Idade:** 42 anos  
+- **Profissão:** Engenheiro de Operações da Comgás  
+- **Localização:** São Paulo – SP  
+- **Perfil socioeconômico:** Classe média alta  
+- **Formação:** Engenharia Mecânica  
+- **Letramento digital:** Avançado  
+
+### Background:
+Carlos atua na Comgás há mais de 10 anos e é responsável por supervisionar a operação e manutenção dos sistemas de gás em condomínios residenciais e comerciais. Ele garante a segurança, eficiência e confiabilidade das instalações, além de atuar como o principal ponto de contato técnico entre a empresa e os condomínios.  
+É metódico, comunicativo e valoriza soluções digitais que otimizem o monitoramento remoto, permitindo agir de forma preventiva. Para ele, a colaboração com síndicos e zeladores é essencial para evitar riscos e melhorar a transparência do serviço. Carlos é reconhecido internamente por sua postura colaborativa e foco em resultados.  
+
+### Dores, necessidades e desejos:
+
+**Dores:**  
+- Dificuldade em obter informações atualizadas sobre o consumo e o status dos sistemas.  
+- Falhas na comunicação entre técnicos, síndicos e zeladores.  
+- Falta de padronização nos relatórios enviados pelos condomínios.  
+- Resistência de alguns clientes à adoção de novas tecnologias.  
+
+**Necessidades:**  
+- Sistema centralizado com dados de consumo e manutenção.  
+- Alertas automáticos e históricos digitais de falhas.  
+- Acesso remoto e interface intuitiva, inclusive para não técnicos.  
+- Integração entre as informações da Comgás e dos condomínios.  
+
+**Objetivos:**  
+- Aumentar a eficiência das operações com menos deslocamentos.  
+- Melhorar a relação e o suporte técnico oferecido aos condomínios.  
+- Garantir confiabilidade e transparência nos serviços da Comgás.  
+- Ser reconhecido como referência em inovação e segurança operacional.  
+
+### Cenários de interação:
+---
+Carlos utiliza o sistema da Comgás tanto no notebook quanto no celular durante inspeções. Ele acompanha alertas de consumo anormal, consulta o histórico de falhas e entra em contato com o síndico (George) ou o zelador (Juvenal) quando identifica irregularidades. Também usa relatórios automáticos para orientar equipes de manutenção e apresentar resultados à gerência.  
+
+### Nível de letramento digital:
+Alto – domina softwares de monitoramento e análise de dados, utiliza dashboards e aplicativos corporativos com facilidade.  
+
+### Citação direta:
+> “Segurança e eficiência andam juntas — o desafio é garantir que o cliente entenda isso com clareza e confie nas soluções que oferecemos.”  
+---
+---
+
+### **Síntese final das personas**
+
+As três personas representam diferentes perspectivas dentro do ecossistema de monitoramento de caldeiras e consumo de gás em condomínios, mas compartilham o mesmo objetivo: **garantir o funcionamento seguro, eficiente e transparente do sistema**.
+
+O **síndico George** busca **autonomia e confiabilidade nas informações**, para tomar decisões assertivas e prestar contas aos moradores com clareza.  
+O **zelador Juvenal**, por sua vez, precisa de **ferramentas práticas e visuais** que facilitem seu trabalho diário, permitindo agir de forma preventiva sem depender de relatórios complexos.  
+Já o **engenheiro Carlos**, representante da **Comgás**, é o elo técnico e institucional que conecta o condomínio à empresa, garantindo **segurança, padronização e suporte especializado**.
+
+Enquanto George e Juvenal compartilham a necessidade de **simplicidade e acessibilidade nas interfaces**, Carlos exige **dados mais técnicos e estruturados** para tomada de decisão e integração com os sistemas corporativos da Comgás.  
+Essas diferenças reforçam a importância de um **sistema flexível e colaborativo**, que atenda tanto às demandas operacionais do condomínio quanto às exigências técnicas da empresa.
+
+Em conjunto, as personas revelam um ecossistema interdependente, onde **comunicação eficiente e acesso à informação** são fatores essenciais para o sucesso da solução. Essa compreensão orienta o design do produto e as próximas etapas do projeto, como o mapeamento da jornada do usuário e a definição de requisitos funcionais.
+
+
 
 ---
 
