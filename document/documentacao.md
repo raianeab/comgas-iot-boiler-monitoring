@@ -1031,7 +1031,8 @@ O storyboard é uma ferramenta visual utilizada para comunicar uma história por
 
 Na ThermoFlow, solução que está sendo desenvolvida pelo grupo ComIoT, o storyboard representa visualmente o papel de cada persona (zelador e síndico) ao interagir com o dispositivo IoT e estão representados a seguir:
 
-_Estrutura/Sequência de cada storyboard:_
+**Storyboard 1 - Síndico**
+
 <div align="center" style="margin-bottom: 1em;">
 <p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - StoryBoard Persona 1 - Comgás</p>
 <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/StoryBoardPersona1"><br />
@@ -1040,45 +1041,16 @@ _Estrutura/Sequência de cada storyboard:_
 </p>
 </div>
 
-**Storyboard 1 - Síndico**
-
-Persona: George Menezes, síndico profissional
-
-Cenário: George monitora várias caldeiras do condomínio, recebe relatórios e alertas para garantir eficiência e transparência.
-
-Quadro 1
-
-Desenho: George em seu escritório consultando um laptop ou smartphone com dashboard mostrando gráficos.
-
-Legenda: "George recebe relatório semanal com gráficos sobre consumo e manutenção das caldeiras."
-
-Quadro 2
-
-Desenho: Tela do dispositivo com gráficos comparativos e alertas destacados em vermelho.
-
-Legenda: "Ele identifica tendências e possíveis falhas pelo dashboard intuitivo."
-
-Quadro 3
-
-Desenho: George conversando ao telefone ou com zelador, mostrando preocupação.
-
-Legenda: "Ele entra em contato com o zelador para orientações sobre a situação de falha detectada."
-
-Quadro 4
-
-Desenho: George em reunião de assembleia, apresentando dados no projetor para moradores atentos.
-
-Legenda: "Em assembleia, George usa relatórios claros para justificar ações e gastos."
-
-Quadro 5
-
-Desenho: George sorrindo satisfeito diante do computador, sinalizando resultados positivos.
-
-Legenda: "A transparência com os moradores reforça sua credibilidade e a confiança na gestão do condomínio."
-
----
 
 **Storyboard 2 - Zelador Situação 1 (Resolve o problema sozinho)**
+
+<div align="center" style="margin-bottom: 1em;">
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - StoryBoard Persona 2 - Comgás</p>
+<img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/StoryBoard2"><br />
+<p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
+    Font: Grupo 4, Faculdade Inteli 2025.
+</p>
+</div>
 
 Persona: Juvenal Silva, zelador
 
