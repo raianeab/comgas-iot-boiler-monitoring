@@ -1219,6 +1219,20 @@ Na imagem abaixo temos um registro de todo o hardware:
 DOCUMENTAR O CÓDIGO
 
 
+| #  | Bloco                  | Componente de entrada                | Leitura da entrada                       | Componente de saída           | Leitura da saída                                | Descrição                                                                                   |
+|----|----------------------------------------|--------------------------------------|------------------------------------------|-------------------------------|-------------------------------------------------|---------------------------------------------------------------------------------------------|
+| 01 | Medição de temperatura                 | 2 sensores analógicos de temperatura | Ambos ativos, simular leitura            | LCD                           | Exibe medição de temperatura                     | Quando ambos sensores estão funcionando, exibe a medição de temperatura no LCD.              |
+| 02 | Medição de vazão de água               | Sensor de vazão de água              | Sistema ligado, medir nível entre entradas| LCD                           | Exibe valor de vazão                             | O sistema mede a vazão entre entradas e exibe o valor de vazão de água.                      |
+| 03 | Visualização no LCD                    | Botão do LCD                         | Pressionado                              | LCD                           | Mudança de visualização esperada ou falha        | Pressionar o botão alterna entre 3 telas no LCD. Se falhar, pode ser mau contato do jumper.  |
+| 04 | Alerta RGB         | Sensor de vazão/temperatura          | Vazão = 0 ou delta T = 0                 | RGB                           | Verde para vermelho (alerta)                     | Se vazão ou delta T forem zero, RGB muda de verde (normal) para vermelho (alerta).           |
+| 05 | Atenção RGB              | Sensor de vazão/temperatura          | delta T ≤ 5                              | RGB                           | Oscilação amarela                                | Se delta T ≤ 5, o RGB oscila em amarelo (atenção).                                          |
+| 06 | Alerta Buzzer                          | Sensor de vazão/temperatura          | Vazão = 0 ou delta T = 0                 | Buzzer                        | Som constante                                    | Se vazão ou delta T forem zero, o buzzer emite som constante (alerta).                       |
+| 07 | Atenção Buzzer                         | Sensor de vazão/temperatura          | delta T ≤ 5                              | Buzzer                        | Som oscila a cada 2 segundos                     | Se delta T ≤ 5, o buzzer oscila som a cada 2 segundos (atenção).                             |
+| 08 | Mute do Buzzer                         | Botão mute                           | Pressionado por até 3s                   | Buzzer                        | Som interrompido                                 | Ao pressionar botão mute por até 3s, buzzer para o som (atenção ou alerta).                  |
+| 09 | Exibição no display               | ESP alimentação                      | Conectar ESP à fonte de energia          | LCD                           | "olá, aperte o botão para mais informações"      | Ao conectar ESP, display liga e exibe mensagem de boas-vindas.                               |
+
+
+
 Durante o desenvolvimento, foram aplicados os princípios de prototipagem rápida e testes incrementais, começando pela montagem dos sensores simulados, seguida da integração dos atuadores visuais e sonoros e, por fim, da configuração do display para exibir os dados de forma compreensível. Essa abordagem permitiu validar o fluxo de dados e o funcionamento lógico do sistema antes da integração com a nuvem, etapa prevista para as próximas fases do projeto. O protótipo físico, portanto, demonstra de forma acessível como um sistema IoT pode coletar, processar e exibir dados de forma automática e em tempo real, auxiliando na gestão eficiente e sustentável de recursos energéticos.
 
 
