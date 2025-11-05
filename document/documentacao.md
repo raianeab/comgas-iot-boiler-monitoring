@@ -624,9 +624,8 @@ George utilizara o sistema no escritório do condomínio ou em casa, via noteboo
  Médio – familiarizado com planilhas e aplicativos de gestão, mas prefere interfaces simples e objetivas.  
 
 ###  Citação direta:
-> “Preciso de informações confiáveis e fáceis de entender para tomar decisões rápidas e mostrar transparência aos moradores.”  
+“Preciso de informações confiáveis e fáceis de entender para tomar decisões rápidas e mostrar transparência aos moradores.”  
 
----
 
 ---
 
@@ -667,7 +666,6 @@ Juvenal é responsável pela manutenção e pelo bom funcionamento diário do pr
 - Ser reconhecido pelo bom desempenho e cuidado preventivo.  
 
 ### Cenários de interação:
----
 Juveal acessa o sistema principalmente pelo celular enquanto faz suas rondas diárias. Recebe notificações instantâneas sobre falhas e consulta o histórico de consumo para reportar ao síndico.  
 
 
@@ -675,14 +673,13 @@ Juveal acessa o sistema principalmente pelo celular enquanto faz suas rondas di�
 Baixo a médio – sabe usar smartphone e aplicativos simples, mas tem dificuldade com sistemas complexos.  
 
 ### Citação direta:
-> “Quero saber quando algo dá problema antes que o morador venha reclamar que ficou sem água quente.”  
+ “Quero saber quando algo dá problema antes que o morador venha reclamar que ficou sem água quente.”  
 
----
 
 ---
 <div align="center" style="margin-bottom: 1em;">
 <p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - Persona 3 - Comgás</p>
-<img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/Juvenalpersona_llhp0t"><br />
+<img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/Carlospersona"><br />
 <p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
     Font: Grupo 4, Faculdade Inteli 2025.
 </p>
