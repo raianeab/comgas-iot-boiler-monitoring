@@ -571,6 +571,8 @@ Esta política de privacidade é válida a partir de outubro 2025.
 Elas ajudam a **humanizar o público-alvo**, facilitando o design de soluções centradas nas necessidades e expectativas dos usuários (Nielsen Norman Group, 2014).  
 De acordo com Alan Cooper (1999), criador do conceito, personas permitem que equipes projetem produtos “para alguém específico”, evitando generalizações e aumentando a empatia no processo de design. Com base nesses conceitos, foram desenvolvidas as personas apresentadas a seguir, que representam os principais perfis envolvidos no projeto. 
 
+**As personas completas podem ser acessadas neste link:** [Link para o documento ou protótipo de personas](https://www.canva.com/design/DAG2iTNgHFc/lF--HefvWf7WDTctiKr1Zw/edit?utm_content=DAG2iTNgHFc&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
+
 
 ---
 
