@@ -3,8 +3,29 @@ import fetch from 'node-fetch';
 
 const router = Router();
 
-// Usar chave específica para TTS
-const GOOGLE_TTS_API_KEY = process.env.GOOGLE_TTS_API_KEY || '';
+// Múltiplas chaves de API para distribuir requisições (até 8 chaves)
+const TTS_API_KEYS = [
+  process.env.GOOGLE_TTS_API_KEY,
+  process.env.GOOGLE_TTS_API_KEY_2,
+  process.env.GOOGLE_TTS_API_KEY_3,
+  process.env.GOOGLE_TTS_API_KEY_4,
+  process.env.GOOGLE_TTS_API_KEY_5,
+  process.env.GOOGLE_TTS_API_KEY_6,
+  process.env.GOOGLE_TTS_API_KEY_7,
+  process.env.GOOGLE_TTS_API_KEY_8,
+].filter(Boolean) as string[];
+
+let currentKeyIndex = 0;
+
+// Função para obter próxima chave (round-robin)
+function getNextApiKey(): string {
+  if (TTS_API_KEYS.length === 0) {
+    throw new Error('Nenhuma chave TTS configurada');
+  }
+  const key = TTS_API_KEYS[currentKeyIndex];
+  currentKeyIndex = (currentKeyIndex + 1) % TTS_API_KEYS.length;
+  return key;
+}
 
 // Função para converter PCM para WAV
 function pcmToWav(pcmBuffer: Buffer, sampleRate: number, channels: number, bitDepth: number): Buffer {
@@ -48,12 +69,9 @@ router.post('/generate-speech', async (req, res) => {
       return res.status(400).json({ error: 'Texto é obrigatório' });
     }
 
-    if (!GOOGLE_TTS_API_KEY) {
-      console.error('❌ GOOGLE_TTS_API_KEY não configurada');
-      return res.status(500).json({ error: 'API Key TTS não configurada' });
-    }
-
-    console.log('🔊 Gerando áudio com Gemini TTS...');
+    // Obter próxima chave disponível
+    const apiKey = getNextApiKey();
+    console.log(`🔊 Gerando áudio com Gemini TTS (usando chave ${currentKeyIndex}/${TTS_API_KEYS.length})...`);
     console.log('📝 Texto:', text.substring(0, 100) + '...');
 
     const apiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent';
@@ -67,20 +85,18 @@ router.post('/generate-speech', async (req, res) => {
         speechConfig: {
           voiceConfig: {
             prebuiltVoiceConfig: {
-              voiceName: 'Sadaltager'
+              voiceName: 'Kore'
             },
           },
         },
       },
     };
 
-    console.log('📤 Request body:', JSON.stringify(requestBody, null, 2));
-
     const response = await fetch(apiUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-goog-api-key': GOOGLE_TTS_API_KEY,
+        'x-goog-api-key': apiKey,
       },
       body: JSON.stringify(requestBody),
     });

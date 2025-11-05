@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Mic, X, Volume2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { ParallelTTSPlayer } from '@/utils/parallelTTS';
 
 interface VoiceInterfaceProps {
   onClose: () => void;
@@ -23,6 +24,7 @@ export function VoiceInterface({ onClose, onTranscript }: VoiceInterfaceProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const isProcessingRef = useRef(false);
   const lastSpeechTimeRef = useRef<number>(Date.now());
+  const parallelTTSRef = useRef<ParallelTTSPlayer | null>(null);
   
   // Timers para debug
   const timerStartSpeech = useRef<number>(0);
@@ -290,92 +292,25 @@ export function VoiceInterface({ onClose, onTranscript }: VoiceInterfaceProps) {
   };
 
   const speakText = async (text: string): Promise<void> => {
-    return new Promise(async (resolve, reject) => {
-      try {
-        const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
-        
-        const ttsApiStart = Date.now();
-        console.log('🔊 [TIMER] Chamando Gemini TTS API...');
-        
-        const response = await fetch(`${API_URL}/api/gemini-tts/generate-speech`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ text }),
-        });
-
-        const ttsApiEnd = Date.now();
-        console.log(`⏱️ [TIMER] Tempo de chamada TTS API: ${ttsApiEnd - ttsApiStart}ms`);
-
-        if (!response.ok) {
-          const errorData = await response.json();
-          console.error('❌ Erro da API:', errorData);
-          
-          // Se for rate limit (429), usar fallback
-          if (response.status === 429) {
-            console.log('⚠️ Rate limit atingido, usando voz do navegador como fallback');
-            return useBrowserTTS(text, resolve, reject);
-          }
-          
-          throw new Error('Erro ao gerar áudio');
-        }
-
-        const blobStart = Date.now();
-        const audioBlob = await response.blob();
-        console.log(`⏱️ [TIMER] Tempo para criar blob: ${Date.now() - blobStart}ms`);
-        
-        const audioUrl = URL.createObjectURL(audioBlob);
-        const audio = new Audio(audioUrl);
-        audioRef.current = audio;
-
-        const playStart = Date.now();
-        console.log('▶️ [TIMER] Iniciando reprodução de áudio Gemini...');
-
-        audio.onended = () => {
-          const playEnd = Date.now();
-          console.log(`✅ [TIMER] Áudio finalizado após ${playEnd - playStart}ms de reprodução`);
-          URL.revokeObjectURL(audioUrl);
-          audioRef.current = null;
-          resolve();
-        };
-
-        audio.onerror = (e) => {
-          console.error('❌ Erro ao reproduzir:', e);
-          URL.revokeObjectURL(audioUrl);
-          audioRef.current = null;
-          // Tentar fallback
-          console.log('⚠️ Erro ao reproduzir, usando voz do navegador');
-          useBrowserTTS(text, resolve, reject);
-        };
-
-        await audio.play();
-      } catch (error) {
-        console.error('❌ Erro no speakText:', error);
-        // Tentar fallback
-        console.log('⚠️ Usando voz do navegador como fallback');
-        useBrowserTTS(text, resolve, reject);
-      }
-    });
-  };
-
-  const useBrowserTTS = (text: string, resolve: () => void, reject: (error: any) => void) => {
     try {
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = 'pt-BR';
-      utterance.rate = 1.0;
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
       
-      utterance.onend = () => {
-        console.log('✅ Voz do navegador finalizada');
-        resolve();
-      };
+      // Inicializar player paralelo
+      if (!parallelTTSRef.current) {
+        parallelTTSRef.current = new ParallelTTSPlayer(API_URL);
+      }
+
+      const ttsApiStart = Date.now();
+      console.log('🔊 [TIMER] Iniciando TTS paralelo...');
       
-      utterance.onerror = (e) => {
-        console.error('❌ Erro na voz do navegador:', e);
-        reject(e);
-      };
+      // Reproduzir com sistema paralelo
+      await parallelTTSRef.current.play(text);
       
-      window.speechSynthesis.speak(utterance);
+      const ttsApiEnd = Date.now();
+      console.log(`⏱️ [TIMER] TTS paralelo concluído em: ${ttsApiEnd - ttsApiStart}ms`);
     } catch (error) {
-      reject(error);
+      console.error('❌ Erro no TTS paralelo:', error);
+      throw error;
     }
   };
 
@@ -383,6 +318,10 @@ export function VoiceInterface({ onClose, onTranscript }: VoiceInterfaceProps) {
     if (audioRef.current) {
       audioRef.current.pause();
       audioRef.current = null;
+    }
+    if (parallelTTSRef.current) {
+      parallelTTSRef.current.cleanup();
+      parallelTTSRef.current = null;
     }
     if (recognitionRef.current) {
       recognitionRef.current.stop();
