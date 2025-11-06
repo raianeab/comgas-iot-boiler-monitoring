@@ -1228,7 +1228,7 @@ A tabela a seguir detalha os testes realizados para validar a lógica do protót
 | 08    | Recuperação (Erro -> Normal) | 1. Pots em Erro<br>2. Pots ajustados para Normal          | 2. T_Ida > T_Retorno + 5°C                             | 1. LED RGB<br>2. Buzzer                   | 1. Muda para Verde Sólido<br>2. Silencia (e reseta flag buzzerMuted)                 | Teste de Sucesso (Recuperação): A condição de erro é corrigida. O sistema retorna ao estado Normal e reseta a lógica de silêncio.        |
 
 
-### 3.4.2. Protótipo Físico do Projeto (offline) (sprint 2)	
+### 3.4.2. Protótipo Físico do Projeto (offline)
 
 Para validar o conceito do sistema IoT proposto, foi desenvolvido um protótipo físico funcional utilizando componentes eletrônicos de fácil integração com o microcontrolador ESP32. O protótipo físico desenvolvido tem como objetivo representar, de forma prática, a prova de conceito (MVP) de um sistema IoT para monitorar o funcionamento de caldeiras a gás, projeto proposto em parceria com a Comgás. Esse sistema visa medir e acompanhar, em tempo real, as temperaturas da água de ida e de retorno e a vazão do fluido, permitindo calcular a energia térmica gerada e, com isso, estimar o consumo de gás e a eficiência do equipamento.
 
@@ -1241,42 +1241,53 @@ O ESP32 converte as leituras analógicas em valores de temperatura (em °C) e va
 
 O resultado é exibido em um display LCD, onde o usuário pode visualizar informações como as temperaturas, a taxa de vazão e a potência térmica estimada (em kW).  O display LCD foi conectado nos seguintes pinos: GND; CVV ; SDA (GPIO 21); SCL (GPIO 22). A escolha desse modelo se deve à sua compatibilidade com o ESP32, baixo consumo e boa resolução, ideais para demonstração do MVP.
 
+Além do display, o protótipo conta com um LED RGB e um buzzer que funcionam como indicadores de alerta.  O LED RGB foi conectado aos pinos GPIO 13 (vermelho), GPIO 12 (verde) e GPIO 14 (azul). Cada cor tem um resistor de proteção independente, com valor aproximado de 220 Ω, limitando a corrente e prevenindo danos tanto ao LED quanto ao ESP32. O uso de resistores individuais foi uma decisão do projeto para garantir brilho equilibrado entre as cores e proteger os pinos de saída do ESP32, já que cada canal de cor consome corrente diferente. As conexões foram realizadas da seguinte forma:
 
-ADICIONA TEXTO SOBRE LED
+Pino vermelho → GPIO 13 → resistor de 220 Ω → cátodo comum (GND);
+Pino verde → GPIO 12 → resistor de 220 Ω → GND;
+Pino azul → GPIO 14 → resistor de 220 Ω → GND.
 
-BOTÃO 
+Essa configuração permite acionar cada cor separadamente ou em combinação, assim o LED muda de cor conforme a condição do sistema, por exemplo, verde indica funcionamento normal, amarelo sinaliza um alerta quando há alguma inconsistência e vermelho representa alertas críticos de mau funcionamento.
+Um botão foi conectado ao GPIO 27, onde a função principal do botão é passar as informações no display, o que auxilia na usabilidade do cliente.
+O buzzer ativo foi conectado ao GPIO 25 com o terminal negativo ligado ao GND. Ele é acionado quando as temperaturas ultrapassam o limite configurado, emitindo um som contínuo de alerta. A escolha de um buzzer ativo (em vez de passivo) foi feita porque ele não exige modulação de frequência via PWM, facilitando o controle direto via código.
 
-BUZZER
 
 
-Na imagem abaixo temos um registro de todo o hardware:
+#### Na imagem abaixo temos um registro de todo o hardware:
 
 <div style="text-align: center;">
   <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Protótipo Físico</p>
-  <img src="../assets/prototipo_fisico.png" alt="Descrição da imagem" />
+  <img src="../assets/fotoprototipo.jpg" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
+--- 
 
-DOCUMENTAR O CÓDIGO
+#### A seguir os casos de teste: 
+
+---
+
+| **#** | **Descrição**                                                                                   | **Pré-condição**                                   | **Procedimento de teste**                                                           | **Pós-condição/Resultado esperado**                                                            | **Observações** (opcional) |
+| ----- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | -------------------------- |
+| 01    | Verificação da leitura simultânea de dois sensores analógicos de temperatura e exibição no LCD. | Ambos sensores conectados e operando corretamente. | Ativar o sistema e observar o valor de temperatura exibido no LCD.                  | O LCD exibe a medição de temperatura com base nas leituras simultâneas dos sensores.           | Teste bem sucedido.        |
+| 02    | Validação da medição de vazão de água e exibição correta no display.                            | Sistema e sensor de vazão ligados.                 | Simular o fluxo de água e observar o valor de vazão no LCD.                         | O LCD exibe o valor de vazão de forma contínua e precisa.                                      | Teste bem sucedido.        |
+| 03    | Teste do botão de alternância de telas no LCD.                                                  | Sistema ligado e LCD funcional.                    | Pressionar o botão do LCD e observar a alternância entre as três telas disponíveis. | O display alterna entre as telas a cada clique; falhas indicam possível mau contato no jumper. | Teste bem sucedido.        |
+| 04    | Verificação da mudança de cor do LED RGB em condição de alerta (vazão = 0 ou ΔT = 0).           | Sistema e sensores ativos.                         | Simular vazão igual a 0 ou ΔT igual a 0.                                            | O LED RGB muda de verde (normal) para vermelho (alerta).                                       | Teste bem sucedido.        |
+| 05    | Teste do LED RGB em condição de atenção (ΔT ≤ 5).                                               | Sistema e sensores ativos.                         | Simular uma diferença de temperatura menor ou igual a 5 °C.                         | O LED RGB oscila na cor amarela indicando estado de atenção.                                   | Teste bem sucedido.        |
+| 06    | Verificação do acionamento do buzzer em condição de alerta (vazão = 0 ou ΔT = 0).               | Sistema e sensores ativos.                         | Simular vazão igual a 0 ou ΔT igual a 0.                                            | O buzzer emite som constante indicando estado de alerta.                                       | Teste bem sucedido.        |
+| 07    | Teste do comportamento do buzzer em condição de atenção (ΔT ≤ 5).                               | Sistema e sensores ativos.                         | Simular ΔT menor ou igual a 5 °C e observar o padrão de som.                        | O buzzer emite som intermitente a cada 2 segundos, indicando atenção.                          | Teste bem sucedido.        |
+| 08    | Validação do botão de “mute” do buzzer.                                                         | Sistema ligado e buzzer emitindo som.              | Pressionar o botão “mute” por até 3 segundos e observar o comportamento do buzzer.  | O som do buzzer é interrompido, cessando o alerta ou atenção sonora.                           | Teste bem sucedido.        |
+| 09    | Verificação da inicialização do display LCD ao conectar o ESP à fonte de energia.               | ESP desconectado de energia.                       | Conectar o ESP à fonte e observar o display.                                        | O display liga e exibe a mensagem “Olá, aperte o botão para mais informações”.                 | Teste bem sucedido.        |
 
 
-| #  | Bloco                  | Componente de entrada                | Leitura da entrada                       | Componente de saída           | Leitura da saída                                | Descrição                                                                                   |
-|----|----------------------------------------|--------------------------------------|------------------------------------------|-------------------------------|-------------------------------------------------|---------------------------------------------------------------------------------------------|
-| 01 | Medição de temperatura                 | 2 sensores analógicos de temperatura | Ambos ativos, simular leitura            | LCD                           | Exibe medição de temperatura                     | Quando ambos sensores estão funcionando, exibe a medição de temperatura no LCD.              |
-| 02 | Medição de vazão de água               | Sensor de vazão de água              | Sistema ligado, medir nível entre entradas| LCD                           | Exibe valor de vazão                             | O sistema mede a vazão entre entradas e exibe o valor de vazão de água.                      |
-| 03 | Visualização no LCD                    | Botão do LCD                         | Pressionado                              | LCD                           | Mudança de visualização esperada ou falha        | Pressionar o botão alterna entre 3 telas no LCD. Se falhar, pode ser mau contato do jumper.  |
-| 04 | Alerta RGB         | Sensor de vazão/temperatura          | Vazão = 0 ou delta T = 0                 | RGB                           | Verde para vermelho (alerta)                     | Se vazão ou delta T forem zero, RGB muda de verde (normal) para vermelho (alerta).           |
-| 05 | Atenção RGB              | Sensor de vazão/temperatura          | delta T ≤ 5                              | RGB                           | Oscilação amarela                                | Se delta T ≤ 5, o RGB oscila em amarelo (atenção).                                          |
-| 06 | Alerta Buzzer                          | Sensor de vazão/temperatura          | Vazão = 0 ou delta T = 0                 | Buzzer                        | Som constante                                    | Se vazão ou delta T forem zero, o buzzer emite som constante (alerta).                       |
-| 07 | Atenção Buzzer                         | Sensor de vazão/temperatura          | delta T ≤ 5                              | Buzzer                        | Som oscila a cada 2 segundos                     | Se delta T ≤ 5, o buzzer oscila som a cada 2 segundos (atenção).                             |
-| 08 | Mute do Buzzer                         | Botão mute                           | Pressionado por até 3s                   | Buzzer                        | Som interrompido                                 | Ao pressionar botão mute por até 3s, buzzer para o som (atenção ou alerta).                  |
-| 09 | Exibição no display               | ESP alimentação                      | Conectar ESP à fonte de energia          | LCD                           | "olá, aperte o botão para mais informações"      | Ao conectar ESP, display liga e exibe mensagem de boas-vindas.                               |
+ Os **casos de teste.** foram registrados em vídeo estão disponíveis neste [link](https://drive.google.com/drive/u/0/folders/1ERzODHHnysajaZ-oC62v-DSnM8Oq37WY).
 
 
+Durante o desenvolvimento, foram aplicados os princípios de prototipagem rápida e testes incrementais, iniciando pela montagem dos sensores simulados, seguida da integração dos atuadores visuais e sonoros, e finalizando com a configuração do display para apresentação compreensível dos dados.
 
-Durante o desenvolvimento, foram aplicados os princípios de prototipagem rápida e testes incrementais, começando pela montagem dos sensores simulados, seguida da integração dos atuadores visuais e sonoros e, por fim, da configuração do display para exibir os dados de forma compreensível. Essa abordagem permitiu validar o fluxo de dados e o funcionamento lógico do sistema antes da integração com a nuvem, etapa prevista para as próximas fases do projeto. O protótipo físico, portanto, demonstra de forma acessível como um sistema IoT pode coletar, processar e exibir dados de forma automática e em tempo real, auxiliando na gestão eficiente e sustentável de recursos energéticos.
+Essa abordagem possibilitou validar o fluxo de dados e o funcionamento lógico do sistema antes da integração com a nuvem, etapa planejada para as próximas fases do projeto.
 
+O protótipo físico demonstra, de forma acessível, como um sistema IoT pode coletar, processar e exibir dados automaticamente e em tempo real, contribuindo para uma gestão mais eficiente e sustentável dos recursos energéticos.
 
 ### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)	
 
@@ -1385,4 +1396,3 @@ Disponível em: https://www.epe.gov.br/pt/publicacoes-dados-abertos/publicacoes/
 
 SOMOS TERA. Canvas de proposta de valor: o que é e como usar no seu produto. Disponível em: https://blog.somostera.com/product-management/canvas-de-proposta-de-valor
 . Acesso em: 20 out. 2025.
-
