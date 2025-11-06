@@ -755,6 +755,10 @@ Em conjunto, as personas revelam um ecossistema interdependente, onde **comunica
 
 ### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)	
 
+A **Jornada do Usuário** é uma ferramenta essencial para mapear o caminho completo que um usuário percorre ao interagir com um produto, desde o primeiro contato até a sua utilização contínua. Ela nos permite visualizar não apenas as ações, mas também os pensamentos, sentimentos e pontos de contato do usuário em cada etapa. Ao compreender essas experiências, podemos identificar oportunidades de melhoria, atender às suas necessidades de forma mais eficaz e delimitar as responsabilidades da equipe em cada fase do processo.
+
+A seguir, são apresentadas as jornadas das personas desenvolvidas para o projeto ThermoFlow.
+
 # JORNADA DO USUÁRIO - GEORGE MENEZES (SÍNDICO)
 
 <div align="center" style="margin-bottom: 1em;">
@@ -1024,12 +1028,11 @@ Pico: satisfação e engajamento como defensor da solução.
 **Equipe de Suporte da Comgás:** disponibilizar treinamento prático e vídeos explicativos.  
 **Equipe de Produto:** incluir notificações sonoras e melhorias de acessibilidade.
 
+### 3.2.3. Storyboard
 
-### Storyboard
+O **storyboard** é uma ferramenta visual que utiliza uma sequência de imagens para contar uma história, ilustrando como os usuários interagem com um sistema em cenários específicos. No contexto de UX, ele é fundamental para comunicar ideias de forma clara e acessível, facilitando o alinhamento da equipe em torno das necessidades e dores dos usuários.
 
-O storyboard é uma ferramenta visual utilizada para comunicar uma história por meio de uma sequência de imagens, permitindo mapear de forma cronológica os principais eventos de um cenário específico (NNGROUP, 2020). No contexto de UX, storyboards são fundamentais para ilustrar, de modo acessível, como os usuários interagem com sistemas, facilitando a compreensão e o alinhamento de equipes multidisciplinares em torno das necessidades e dores dos usuários de determinada solução.
-
-Na ThermoFlow, solução que está sendo desenvolvida pelo grupo ComIoT, o storyboard representa visualmente o papel de cada persona (zelador e síndico) ao interagir com o dispositivo IoT e estão representados a seguir:
+Para o projeto ThermoFlow, os storyboards a seguir representam visualmente as interações das personas (zelador e síndico) com o dispositivo IoT, demonstrando o valor da solução em situações do dia a dia.
 
 **Storyboard 1 - Síndico**
 
@@ -1040,6 +1043,25 @@ Na ThermoFlow, solução que está sendo desenvolvida pelo grupo ComIoT, o story
     Font: Grupo 4, Faculdade Inteli 2025.
 </p>
 </div>
+
+**Cenário:** George recebe relatórios e alertas das caldeiras, orienta o zelador para a correção e presta contas aos condôminos com dados claros.
+
+**Quadro 1:** George no escritório consultando laptop/smartphone com um dashboard de gráficos.
+*Legenda: “George recebe relatório semanal com gráficos sobre consumo e manutenção das caldeiras.”*
+
+**Quadro 2:** Close na tela com gráficos comparativos, indicadores e alertas visuais.
+*Legenda: “Ele identifica tendências e possíveis falhas pelo dashboard intuitivo.”*
+
+**Quadro 3:** George ao telefone, com telas ao fundo, orientando o zelador.
+*Legenda: “Ele entra em contato com o zelador para orientações sobre a situação de falha detectada.”*
+
+**Quadro 4:** George apresentando dados em uma assembleia (gráficos no projetor, moradores atentos).
+*Legenda: “Em assembleia, George usa relatórios claros para justificar ações e gastos.”*
+
+**Quadro 5:** George sorrindo diante do computador, tela com check/indicadores positivos ao fundo.
+*Legenda: “A transparência com os moradores reforça sua credibilidade e a confiança na gestão do condomínio, apoiada pelos dados da solução.”*
+
+
 
 
 **Storyboard 2 - Zelador Situação 1 (Resolve o problema sozinho)**
@@ -1052,45 +1074,25 @@ Na ThermoFlow, solução que está sendo desenvolvida pelo grupo ComIoT, o story
 </p>
 </div>
 
-Persona: Juvenal Silva, zelador
+**Cenário:** Juvenal recebe alerta das caldeiras e segue os protocolos para resolver o problema.
 
-Cenário: Juvenal recebe alerta, confere plataforma, consulta manual, vai até caldeira, ajusta e resolve o problema.
+**Quadro 1:** Juvenal com celular/tablet na mão, ícone de alerta visível, expressão de atenção.
+*Legenda: “Juvenal recebe notificação de possível falha em uma caldeira pelo sistema.”*
 
-Quadro 1
+**Quadro 2:** Close no dispositivo com a plataforma aberta, status das caldeiras e destaque para a unidade com problema.
+*Legenda: “Ele abre a plataforma para monitorar detalhes da caldeira com problema.”*
 
-Desenho: Juvenal recebe alerta no celular ou tablet, expressão de atenção.
+**Quadro 3:** Juvenal consultando o manual digital no próprio dispositivo, concentrado.
+*Legenda: “Consulta o manual de instruções para entender como proceder.”*
 
-Legenda: "Juvenal recebe notificação de possível falha em uma caldeira pelo sistema."
+**Quadro 4:** Juvenal caminhando até a sala da caldeira com ferramentas e o dispositivo em mãos.
+*Legenda: “Segue até a caldeira indicada para realizar a verificação.”*
 
-Quadro 2
+**Quadro 5:** Juvenal fazendo um ajuste prático (ex.: regulagem de temperatura/pressão) na caldeira.
+*Legenda: “Identifica o problema e corrige, por exemplo, regulando a temperatura.”*
 
-Desenho: Tela do dispositivo mostrando o painel da plataforma, com status das caldeiras colorido.
-
-Legenda: "Ele abre a plataforma para monitorar detalhes da caldeira com problema."
-
-Quadro 3
-
-Desenho: Juvenal consulta o manual digital no dispositivo móvel, visivelmente concentrado.
-
-Legenda: "Consulta o manual de instruções para entender como proceder."
-
-Quadro 4
-
-Desenho: Juvenal caminhando em direção à caldeira com ferramentas, manual em mãos.
-
-Legenda: "Segue até a caldeira indicada para realizar a verificação."
-
-Quadro 5
-
-Desenho: Juvenal ajusta regulagem na caldeira, mostrando ação prática sobre um botão ou controle.
-
-Legenda: "Identifica o problema e corrige, por exemplo, regulando a temperatura."
-
-Quadro 6
-
-Desenho: Juvenal atualiza a plataforma, digitando no dispositivo, com semblante de satisfação.
-
-Legenda: "Registra a resolução do problema no sistema, concluindo sua tarefa."
+**Quadro 6:** Juvenal registrando no dispositivo, tela com confirmação/check.
+*Legenda: “Registra a resolução do problema no sistema, concluindo sua tarefa.”*
 
 ---
 
