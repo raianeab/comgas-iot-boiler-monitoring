@@ -1228,26 +1228,45 @@ A tabela a seguir detalha os testes realizados para validar a lógica do protót
 | 08    | Recuperação (Erro -> Normal) | 1. Pots em Erro<br>2. Pots ajustados para Normal          | 2. T_Ida > T_Retorno + 5°C                             | 1. LED RGB<br>2. Buzzer                   | 1. Muda para Verde Sólido<br>2. Silencia (e reseta flag buzzerMuted)                 | Teste de Sucesso (Recuperação): A condição de erro é corrigida. O sistema retorna ao estado Normal e reseta a lógica de silêncio.        |
 
 
-### 3.4.2. Protótipo Físico do Projeto (offline) (sprint 2)	
+### 3.4.2. Protótipo Físico do Projeto (offline)
 
-Para validar o conceito do sistema IoT proposto, foi desenvolvido um protótipo físico funcional utilizando componentes eletrônicos de fácil integração com o microcontrolador ESP32. O protótipo físico desenvolvido tem como objetivo representar, de forma prática, a prova de conceito (MVP) de um sistema IoT para monitorar o funcionamento de caldeiras a gás, projeto proposto em parceria com a Comgás. Esse sistema visa medir e acompanhar, em tempo real, as temperaturas da água de ida e de retorno e a vazão do fluido, permitindo calcular a energia térmica gerada e, com isso, estimar o consumo de gás e a eficiência do equipamento.
+Para validar o conceito do sistema IoT proposto, foi desenvolvido um protótipo físico funcional utilizando componentes eletrônicos de fácil integração com o microcontrolador ESP32. O protótipo físico desenvolvido tem como objetivo representar, de forma prática, a prova de conceito de um sistema IoT para monitorar o funcionamento de caldeiras a gás, projeto proposto em parceria com a Comgás. Esse sistema visa medir e acompanhar, em tempo real, as temperaturas da água de ida e de retorno e a vazão do fluido, permitindo calcular a energia térmica gerada e, com isso, estimar o consumo de gás e a eficiência do equipamento.
 
 O circuito foi montado com base protótipo inicial no simulador Wokwi utilizando uma placa ESP32, responsável por processar os dados coletados e se comunicar com os demais componentes do sistema.  No lugar dos três potenciômetros utilizados na simulação, foram implementados 3 sensores: dois sensores de temperatura (ida e retorno da água), e o terceiro sendo o sensor de vazão, responsável por medir a quantidade de água que circula na caldeira. Esses foram conectados às entradas analógicas do ESP32 (pinos GPIO xx,xx,xx). Cada um gera um valor entre 0 e 5V, que é lido pela função analogRead(). Esses valores representam, respectivamente:
-- Temperatura de ida (T₁) - GPIO 10;
-- Temperatura de retorno (T₂) - GPIO 16;
+- Temperatura de ida (T₁) - GPIO 16;
+- Temperatura de retorno (T₂) - GPIO 18;
 - Vazão (Q) - GPIO 19 .
 
 O ESP32 converte as leituras analógicas em valores de temperatura (em °C) e vazão (em L/min) por meio de funções de mapeamento. Essas leituras são processadas pelo ESP32, que realiza o cálculo da energia térmica instantânea com base nas variações de temperatura e na vazão simulada. 
 
 O resultado é exibido em um display LCD, onde o usuário pode visualizar informações como as temperaturas, a taxa de vazão e a potência térmica estimada (em kW).  O display LCD foi conectado nos seguintes pinos: GND; CVV ; SDA (GPIO 21); SCL (GPIO 22). A escolha desse modelo se deve à sua compatibilidade com o ESP32, baixo consumo e boa resolução, ideais para demonstração do MVP.
 
+Para sinalização visual do estado operacional do sistema, foi implementado um LED RGB conectado ao ESP32. Este componente permite indicar três estados distintos através de cores diferentes: 
+- Verde para operação normal, 
+- Amarelo para situação de atenção,
+- Vermelho para condições de erro ou urgência.
 
-ADICIONA TEXTO SOBRE LED
+O LED RGB foi conectado em três pinos digitais do ESP32, onde cada pino controla uma das cores primárias (vermelho, verde e azul):
 
-BOTÃO 
+LED Vermelho - GPIO 13;
 
-BUZZER
+LED Verde - GPIO 12;
 
+LED Azul - GPIO 14.
+
+
+Além disso, dois botões push-button foram integrados ao sistema para permitir interação do usuário com a interface. Esses botões possibilitam o controle manual de funções específicas sem necessidade de reprogramação ou acesso ao código-fonte.
+
+Os botões foram conectados aos seguintes pinos digitais do ESP32, configurados com resistores pull-up internos:
+
+- Botão MUTE (silenciamento) - GPIO 26;
+- Botão DISPLAY (troca de telas) - GPIO 27.
+
+O botão MUTE permite ao usuário silenciar o alarme sonoro em situações de atenção ou erro, sendo necessário mantê-lo pressionado por 3 segundos para ativar a função. 
+
+Já o botão DISPLAY possibilita a navegação entre as três telas disponíveis no LCD (vazão/potência, temperaturas e energia acumulada). Ambos os botões utilizam debounce por software (300ms) para evitar leituras múltiplas acidentais causadas por ruídos elétricos ou trepidações mecânicas.
+
+Por último, para alertas sonoros em situações que requerem atenção do operador, foi incorporado um buzzer passivo ao sistema. Este componente é capaz de emitir diferentes padrões de som através de sinal PWM, permitindo diferenciar o tipo de alerta apenas pela característica sonora, conectado no GPIO 25.
 
 Na imagem abaixo temos um registro de todo o hardware:
 
@@ -1257,9 +1276,7 @@ Na imagem abaixo temos um registro de todo o hardware:
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
-
-DOCUMENTAR O CÓDIGO
-
+Caso queira aprofundar na estrutura do código, acesse **`outros/doc-code.md`** ou [clique aqui](../document/outros/doc-code.md).
 
 | #  | Bloco                  | Componente de entrada                | Leitura da entrada                       | Componente de saída           | Leitura da saída                                | Descrição                                                                                   |
 |----|----------------------------------------|--------------------------------------|------------------------------------------|-------------------------------|-------------------------------------------------|---------------------------------------------------------------------------------------------|
