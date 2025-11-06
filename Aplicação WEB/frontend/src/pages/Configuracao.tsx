@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Settings, Upload, Save } from "lucide-react";
+import { Settings, Upload, Save, Rocket, Trash2, Download, CheckCircle, Loader2, AlertCircle as AlertCircleIcon } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/contexts/AuthContext";
 import { useDevices, useDeviceConfig, useUpdateDeviceConfig, useTriggerOTA } from "@/hooks/useDevices";
@@ -12,6 +12,305 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { AlertCircle } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
+
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+
+interface Firmware {
+  filename: string;
+  size: number;
+  uploadDate: string;
+  url: string;
+}
+
+// Componente OTA Section
+function OTASection({ deviceUuid }: { deviceUuid: string }) {
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [uploading, setUploading] = useState(false);
+  const [deploying, setDeploying] = useState(false);
+  const [firmwares, setFirmwares] = useState<Firmware[]>([]);
+  const [version, setVersion] = useState('');
+  const [uploadedFirmwareUrl, setUploadedFirmwareUrl] = useState('');
+
+  // Carregar lista de firmwares
+  const loadFirmwares = async () => {
+    try {
+      const response = await fetch(`${API_URL}/api/ota/list`);
+      const data = await response.json();
+      setFirmwares(data.firmwares || []);
+    } catch (error) {
+      console.error('Erro ao carregar firmwares:', error);
+    }
+  };
+
+  useEffect(() => {
+    loadFirmwares();
+  }, []);
+
+  // Selecionar arquivo
+  const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      if (!file.name.endsWith('.bin')) {
+        toast.error('Apenas arquivos .bin são permitidos');
+        return;
+      }
+      setSelectedFile(file);
+    }
+  };
+
+  // Upload do firmware para servidor local
+  const handleUpload = async () => {
+    if (!selectedFile) {
+      toast.error('Selecione um arquivo .bin primeiro');
+      return;
+    }
+
+    setUploading(true);
+
+    try {
+      const formData = new FormData();
+      formData.append('firmware', selectedFile);
+
+      // Upload para servidor local
+      const response = await fetch(`${API_URL}/api/ota/upload`, {
+        method: 'POST',
+        body: formData,
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        setUploadedFirmwareUrl(data.firmwareUrl);
+        toast.success(`✅ Firmware enviado com sucesso!`);
+        console.log('Firmware URL:', data.firmwareUrl);
+        loadFirmwares();
+      } else {
+        throw new Error(data.error || data.message || 'Erro no upload');
+      }
+    } catch (error: any) {
+      toast.error(error.message);
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  // Deploy OTA
+  const handleDeploy = async (firmwareUrl?: string) => {
+    const urlToUse = firmwareUrl || uploadedFirmwareUrl;
+
+    if (!urlToUse) {
+      toast.error('Faça upload de um firmware primeiro');
+      return;
+    }
+
+    console.log('🚀 [OTA Deploy] Iniciando...');
+    console.log('Device UUID:', deviceUuid);
+    console.log('Firmware URL:', urlToUse);
+    console.log('Version:', version);
+    console.log('API URL:', `${API_URL}/api/ota/deploy`);
+
+    setDeploying(true);
+
+    try {
+      const requestBody = {
+        deviceUuid,
+        firmwareUrl: urlToUse,
+        version: version || 'unknown',
+      };
+      
+      console.log('Request body:', requestBody);
+
+      const response = await fetch(`${API_URL}/api/ota/deploy`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(requestBody),
+      });
+
+      console.log('Response status:', response.status);
+      const data = await response.json();
+      console.log('Response data:', data);
+
+      if (data.success) {
+        toast.success(`✅ Comando OTA enviado ao dispositivo!`);
+        console.log('✅ Deploy bem-sucedido');
+      } else {
+        throw new Error(data.error || 'Erro no deploy');
+      }
+    } catch (error: any) {
+      console.error('❌ Erro no deploy:', error);
+      toast.error(error.message);
+    } finally {
+      setDeploying(false);
+    }
+  };
+
+  // Remover firmware
+  const handleDelete = async (filename: string) => {
+    if (!confirm(`Deseja remover o firmware ${filename}?`)) {
+      return;
+    }
+
+    try {
+      const response = await fetch(`${API_URL}/api/ota/firmware/${filename}`, {
+        method: 'DELETE',
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        toast.success(`${filename} foi removido`);
+        loadFirmwares();
+      }
+    } catch (error: any) {
+      toast.error(error.message);
+    }
+  };
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <Rocket className="w-5 h-5" />
+          Atualização OTA (Over-The-Air)
+        </CardTitle>
+        <CardDescription>
+          Atualize o firmware do dispositivo remotamente
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        {/* Upload e Deploy em uma linha */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {/* Upload */}
+          <div className="space-y-3">
+            <Label>1. Selecione o firmware (.bin)</Label>
+            <div className="relative">
+              <input
+                id="firmware-file"
+                type="file"
+                accept=".bin"
+                onChange={handleFileSelect}
+                disabled={uploading}
+                className="hidden"
+              />
+              <Button
+                variant="outline"
+                className="w-full justify-start"
+                onClick={() => document.getElementById('firmware-file')?.click()}
+                disabled={uploading}
+              >
+                <Upload className="w-4 h-4 mr-2" />
+                {selectedFile ? selectedFile.name : 'Escolher arquivo .bin'}
+              </Button>
+            </div>
+            {selectedFile && (
+              <p className="text-xs text-muted-foreground">
+                {(selectedFile.size / 1024).toFixed(2)} KB
+              </p>
+            )}
+            <Button
+              onClick={handleUpload}
+              disabled={!selectedFile || uploading}
+              className="w-full"
+              size="sm"
+            >
+              {uploading ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  Enviando...
+                </>
+              ) : (
+                <>
+                  <Upload className="w-4 h-4 mr-2" />
+                  Fazer Upload
+                </>
+              )}
+            </Button>
+          </div>
+
+          {/* Deploy */}
+          <div className="space-y-3">
+            <Label>2. Enviar para o dispositivo</Label>
+            {uploadedFirmwareUrl && (
+              <div className="p-2 bg-muted rounded text-xs break-all">
+                {uploadedFirmwareUrl}
+              </div>
+            )}
+            <Button
+              onClick={() => handleDeploy()}
+              disabled={!uploadedFirmwareUrl || deploying}
+              className="w-full"
+              size="sm"
+            >
+              {deploying ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  Enviando...
+                </>
+              ) : (
+                <>
+                  <Rocket className="w-4 h-4 mr-2" />
+                  Iniciar OTA
+                </>
+              )}
+            </Button>
+          </div>
+        </div>
+
+        {/* Status */}
+        {uploadedFirmwareUrl && (
+          <Alert>
+            <CheckCircle className="w-4 h-4" />
+            <AlertDescription className="text-xs">
+              Firmware pronto para deploy
+            </AlertDescription>
+          </Alert>
+        )}
+
+        {/* Histórico compacto */}
+        {firmwares.length > 0 && (
+          <div className="pt-4 border-t">
+            <Label className="text-sm mb-2 block">Firmwares anteriores</Label>
+            <div className="space-y-2 max-h-48 overflow-y-auto">
+              {firmwares.slice(0, 5).map((firmware) => (
+                <div
+                  key={firmware.filename}
+                  className="flex items-center justify-between p-2 border rounded text-sm"
+                >
+                  <div className="flex-1 min-w-0">
+                    <p className="font-medium truncate">{firmware.filename}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {(firmware.size / 1024).toFixed(0)} KB
+                    </p>
+                  </div>
+                  <div className="flex gap-1 ml-2">
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => handleDeploy(firmware.url)}
+                      className="h-8 px-2"
+                    >
+                      <Rocket className="w-3 h-3" />
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => handleDelete(firmware.filename)}
+                      className="h-8 px-2"
+                    >
+                      <Trash2 className="w-3 h-3" />
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
 
 export default function Configuracao() {
   const { user } = useAuth();
@@ -246,24 +545,7 @@ export default function Configuracao() {
             </CardContent>
           </Card>
 
-          <Card>
-            <CardHeader>
-              <CardTitle>Atualização OTA</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <p className="text-sm text-muted-foreground">
-                Envie uma atualização de firmware para o dispositivo remotamente.
-              </p>
-              <Button 
-                onClick={handleOtaUpdate}
-                disabled={triggerOTA.isPending}
-                variant="secondary"
-              >
-                <Upload className="h-4 w-4 mr-2" />
-                {triggerOTA.isPending ? 'Iniciando...' : 'Iniciar Atualização OTA'}
-              </Button>
-            </CardContent>
-          </Card>
+          <OTASection deviceUuid={firstDevice.device_uuid} />
         </>
       )}
     </div>

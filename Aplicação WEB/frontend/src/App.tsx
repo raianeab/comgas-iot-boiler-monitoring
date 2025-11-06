@@ -14,6 +14,7 @@ import Chatbot from "./pages/Chatbot";
 import Configuracao from "./pages/Configuracao";
 import Exportar from "./pages/Exportar";
 import GerenciarAlarmes from "./pages/GerenciarAlarmes";
+import OTAManager from "./pages/OTAManager";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -93,6 +94,16 @@ function AppRoutes() {
           <ProtectedRoute>
             <MainLayout>
               <GerenciarAlarmes />
+            </MainLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/ota"
+        element={
+          <ProtectedRoute>
+            <MainLayout>
+              <OTAManager />
             </MainLayout>
           </ProtectedRoute>
         }

@@ -12,6 +12,7 @@ import chatbotRoutes from './routes/chatbotRoutes';
 import deviceLocationRoutes from './routes/deviceLocationRoutes';
 import testRoutes from './routes/testRoutes';
 import geminiTtsRoutes from './routes/geminiTts';
+import otaRoutes from './routes/ota';
 import { startMqttClient } from './services/mqttService';
 import { startAlarmMonitoring } from './services/alarmMonitor';
 import { testEmailConfiguration } from './services/emailService';
@@ -49,6 +50,9 @@ app.use('/auth', authRoutes);
 // Rota Gemini TTS SEM autenticação
 app.use('/api/gemini-tts', geminiTtsRoutes);
 console.log('✅ /api/gemini-tts/generate-speech registrado (SEM autenticação)');
+// Rota OTA SEM autenticação
+app.use('/api/ota', otaRoutes);
+console.log('✅ /api/ota registrado (upload, deploy, firmware)');
 // Rotas específicas ANTES de /api genérico
 app.use('/api/chatbot', chatbotRoutes);
 console.log('✅ /api/chatbot registrado');
