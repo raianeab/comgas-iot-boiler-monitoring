@@ -1,0 +1,424 @@
+import pool from '../config/supabaseClient';
+
+/**
+ * Busca informações completas do dispositivo
+ */
+export async function getDeviceInfo(userId: string): Promise<string> {
+  try {
+    const query = `
+      SELECT 
+        d.id,
+        d.device_uuid,
+        d.name,
+        d.location,
+        d.created_at,
+        dc.efficiency,
+        dc.calorific_value,
+        dc.reading_interval_sec,
+        dc.sending_interval_sec,
+        dc.updated_at as config_updated_at
+      FROM devices d
+      LEFT JOIN device_configs dc ON d.id = dc.device_id
+      ORDER BY d.created_at DESC
+      LIMIT 1
+    `;
+
+    const result = await pool.query(query);
+    
+    if (result.rows.length === 0) {
+      return 'Nenhum dispositivo encontrado.';
+    }
+
+    const device = result.rows[0];
+    
+    return `
+INFORMAÇÕES DO DISPOSITIVO:
+- ID: ${device.id}
+- UUID: ${device.device_uuid}
+- Nome: ${device.name || 'Não definido'}
+- Localização: ${device.location || 'Não definida'}
+- Registrado em: ${new Date(device.created_at).toLocaleString('pt-BR')}
+
+CONFIGURAÇÕES DO DISPOSITIVO:
+- Eficiência: ${(device.efficiency * 100).toFixed(1)}%
+- Valor Calorífico: ${device.calorific_value} kWh/m³
+- Intervalo de Leitura: ${device.reading_interval_sec} segundos
+- Intervalo de Envio: ${device.sending_interval_sec} segundos
+- Última Atualização: ${device.config_updated_at ? new Date(device.config_updated_at).toLocaleString('pt-BR') : 'N/A'}
+`;
+  } catch (error) {
+    console.error('Erro ao buscar informações do dispositivo:', error);
+    return 'Erro ao recuperar informações do dispositivo.';
+  }
+}
+
+/**
+ * Busca estatísticas gerais do sistema
+ */
+export async function getSystemStats(userId: string): Promise<string> {
+  try {
+    const query = `
+      SELECT 
+        COUNT(*) as total_readings,
+        MIN(time) as first_reading,
+        MAX(time) as last_reading,
+        AVG(temperature_ida) as avg_temp_ida,
+        AVG(temperature_retorno) as avg_temp_retorno,
+        AVG(flow_rate_lpm) as avg_flow,
+        SUM(calculated_kwh) as total_kwh,
+        MAX(temperature_ida) as max_temp_ida,
+        MIN(temperature_ida) as min_temp_ida
+      FROM sensor_readings
+    `;
+
+    const result = await pool.query(query);
+    const stats = result.rows[0];
+
+    if (!stats || stats.total_readings === '0') {
+      return 'Nenhuma estatística disponível.';
+    }
+
+    return `
+ESTATÍSTICAS GERAIS DO SISTEMA:
+- Total de leituras registradas: ${stats.total_readings}
+- Primeira leitura: ${new Date(stats.first_reading).toLocaleString('pt-BR')}
+- Última leitura: ${new Date(stats.last_reading).toLocaleString('pt-BR')}
+- Temperatura média de ida: ${parseFloat(stats.avg_temp_ida).toFixed(2)} °C
+- Temperatura média de retorno: ${parseFloat(stats.avg_temp_retorno).toFixed(2)} °C
+- Vazão média: ${parseFloat(stats.avg_flow).toFixed(2)} L/min
+- Energia total acumulada: ${parseFloat(stats.total_kwh).toFixed(2)} kWh
+- Temperatura máxima registrada: ${parseFloat(stats.max_temp_ida).toFixed(2)} °C
+- Temperatura mínima registrada: ${parseFloat(stats.min_temp_ida).toFixed(2)} °C
+`;
+  } catch (error) {
+    console.error('Erro ao buscar estatísticas:', error);
+    return 'Erro ao recuperar estatísticas do sistema.';
+  }
+}
+
+/**
+ * Busca dados de consumo do dispositivo (MVP - sem filtro de usuário)
+ */
+export async function getUserConsumptionData(
+  userId: string,
+  days: number = 7
+): Promise<string> {
+  try {
+    const startDate = new Date();
+    startDate.setDate(startDate.getDate() - days);
+
+    // 1. Buscar última leitura (para status atual)
+    const latestQuery = `
+      SELECT 
+        time,
+        calculated_kwh as kwh,
+        temperature_ida as temp_ida,
+        temperature_retorno as temp_retorno,
+        flow_rate_lpm as vazao
+      FROM sensor_readings
+      ORDER BY time DESC
+      LIMIT 1
+    `;
+    const latestResult = await pool.query(latestQuery);
+    const latest = latestResult.rows[0];
+
+    // 2. Buscar dados do período atual
+    const currentQuery = `
+      SELECT 
+        sr.time,
+        sr.calculated_kwh as kwh,
+        COALESCE(sr.gas_m3, 0) as m3,
+        sr.temperature_ida as temp_ida,
+        sr.temperature_retorno as temp_retorno,
+        sr.flow_rate_lpm as vazao
+      FROM sensor_readings sr
+      WHERE sr.time >= $1
+      ORDER BY sr.time DESC
+    `;
+    const currentResult = await pool.query(currentQuery, [startDate.toISOString()]);
+    
+    if (currentResult.rows.length === 0) {
+      return 'Nenhum dado de consumo encontrado para este período.';
+    }
+
+    // 3. Buscar dados do período anterior (para comparação)
+    const prevStartDate = new Date();
+    prevStartDate.setDate(prevStartDate.getDate() - (days * 2));
+    const prevEndDate = new Date();
+    prevEndDate.setDate(prevEndDate.getDate() - days);
+
+    const prevQuery = `
+      SELECT 
+        SUM(calculated_kwh) as total_kwh
+      FROM sensor_readings
+      WHERE time >= $1 AND time < $2
+    `;
+    const prevResult = await pool.query(prevQuery, [prevStartDate.toISOString(), prevEndDate.toISOString()]);
+    const prevTotal = parseFloat(prevResult.rows[0]?.total_kwh || 0);
+
+    // Calcular estatísticas do período atual
+    const totalKwh = currentResult.rows.reduce((sum, r) => sum + (r.kwh || 0), 0);
+    const totalM3 = currentResult.rows.reduce((sum, r) => sum + (r.m3 || 0), 0);
+    const avgTempIda = currentResult.rows.reduce((sum, r) => sum + (r.temp_ida || 0), 0) / currentResult.rows.length;
+    const avgTempRetorno = currentResult.rows.reduce((sum, r) => sum + (r.temp_retorno || 0), 0) / currentResult.rows.length;
+    const avgVazao = currentResult.rows.reduce((sum, r) => sum + (r.vazao || 0), 0) / currentResult.rows.length;
+    const maxKwh = Math.max(...currentResult.rows.map(r => r.kwh || 0));
+    const minKwh = Math.min(...currentResult.rows.map(r => r.kwh || 0));
+
+    // Calcular variação
+    const variation = prevTotal > 0 ? ((totalKwh - prevTotal) / prevTotal * 100).toFixed(1) : 'N/A';
+
+    // Formatar contexto para o LLM
+    const context = `
+ÚLTIMA LEITURA (Status Atual):
+- Data/Hora: ${new Date(latest.time).toLocaleString('pt-BR')}
+- Temperatura de ida ATUAL: ${latest.temp_ida.toFixed(2)} °C
+- Temperatura de retorno ATUAL: ${latest.temp_retorno.toFixed(2)} °C
+- Vazão ATUAL: ${latest.vazao.toFixed(2)} L/min
+- Energia ATUAL: ${latest.kwh.toFixed(2)} kWh
+
+DADOS DO PERÍODO (Últimos ${days} dias):
+- Total de leituras: ${currentResult.rows.length} leituras
+- Energia térmica total: ${totalKwh.toFixed(2)} kWh
+- **GÁS TOTAL CONSUMIDO: ${totalM3.toFixed(4)} m³** ⚠️ USE ESTE VALOR!
+- Temperatura média de ida: ${avgTempIda.toFixed(2)} °C
+- Temperatura média de retorno: ${avgTempRetorno.toFixed(2)} °C
+- Vazão média: ${avgVazao.toFixed(2)} L/min
+- Pico de energia: ${maxKwh.toFixed(2)} kWh
+- Menor energia: ${minKwh.toFixed(2)} kWh
+
+COMPARAÇÃO COM PERÍODO ANTERIOR:
+- Período anterior (${days} dias antes): ${prevTotal.toFixed(2)} kWh
+- Período atual: ${totalKwh.toFixed(2)} kWh
+- Variação: ${variation !== 'N/A' ? (parseFloat(variation) > 0 ? '+' : '') + variation + '%' : 'N/A'}
+- Tendência: ${variation !== 'N/A' ? (parseFloat(variation) > 0 ? 'AUMENTO' : 'DIMINUIÇÃO') : 'N/A'}
+
+Período: ${startDate.toLocaleDateString('pt-BR')} até ${new Date().toLocaleDateString('pt-BR')}
+`;
+
+    return context;
+  } catch (error) {
+    console.error('Erro ao buscar dados de consumo:', error);
+    return 'Erro ao recuperar dados de consumo. Verifique se o banco de dados está acessível.';
+  }
+}
+
+/**
+ * Busca alertas (MVP - sem filtro de usuário)
+ */
+export async function getUserAlerts(
+  userId: string,
+  days: number = 7
+): Promise<string> {
+  try {
+    const startDate = new Date();
+    startDate.setDate(startDate.getDate() - days);
+
+    const query = `
+      SELECT 
+        a.timestamp,
+        a.message,
+        a.severity,
+        ar.metric
+      FROM alerts a
+      INNER JOIN alert_rules ar ON a.rule_id = ar.id
+      WHERE a.timestamp >= $1
+      ORDER BY a.timestamp DESC
+      LIMIT 20
+    `;
+
+    const result = await pool.query(query, [startDate.toISOString()]);
+    
+    if (result.rows.length === 0) {
+      return 'Nenhum alerta registrado no período.';
+    }
+
+    let context = `\nALERTAS RECENTES (${result.rows.length} alertas):\n`;
+    result.rows.forEach((alert, index) => {
+      const date = new Date(alert.timestamp).toLocaleString('pt-BR');
+      context += `${index + 1}. [${alert.severity}] ${alert.message} - ${date}\n`;
+    });
+
+    return context;
+  } catch (error) {
+    console.error('Erro ao buscar alertas:', error);
+    return 'Nenhum alerta encontrado.';
+  }
+}
+
+/**
+ * Busca dados detalhados por hora do dia
+ */
+export async function getHourlyData(userId: string, days: number = 1): Promise<string> {
+  try {
+    const startDate = new Date();
+    startDate.setDate(startDate.getDate() - days);
+
+    const query = `
+      SELECT 
+        EXTRACT(HOUR FROM time) as hour,
+        AVG(calculated_kwh) as avg_kwh,
+        AVG(temperature_ida) as avg_temp_ida,
+        AVG(flow_rate_lpm) as avg_flow,
+        COUNT(*) as readings_count
+      FROM sensor_readings
+      WHERE time >= $1
+      GROUP BY EXTRACT(HOUR FROM time)
+      ORDER BY hour
+    `;
+
+    const result = await pool.query(query, [startDate.toISOString()]);
+    
+    if (result.rows.length === 0) {
+      return 'Nenhum dado horário disponível.';
+    }
+
+    let context = `\nDADOS POR HORA (Últimas ${days * 24} horas):\n`;
+    result.rows.forEach(row => {
+      context += `- ${row.hour}h: ${parseFloat(row.avg_kwh).toFixed(2)} kWh, Temp: ${parseFloat(row.avg_temp_ida).toFixed(1)}°C, Vazão: ${parseFloat(row.avg_flow).toFixed(1)} L/min (${row.readings_count} leituras)\n`;
+    });
+
+    return context;
+  } catch (error) {
+    console.error('Erro ao buscar dados horários:', error);
+    return '';
+  }
+}
+
+/**
+ * Busca picos de consumo
+ */
+export async function getPeakConsumption(userId: string, days: number = 30): Promise<string> {
+  try {
+    const startDate = new Date();
+    startDate.setDate(startDate.getDate() - days);
+
+    const query = `
+      SELECT 
+        time,
+        calculated_kwh as kwh,
+        COALESCE(gas_m3, 0) as gas_m3,
+        temperature_ida,
+        temperature_retorno,
+        flow_rate_lpm
+      FROM sensor_readings
+      WHERE time >= $1
+      ORDER BY calculated_kwh DESC
+      LIMIT 5
+    `;
+
+    const result = await pool.query(query, [startDate.toISOString()]);
+    
+    if (result.rows.length === 0) {
+      return '';
+    }
+
+    let context = `\nPICOS DE CONSUMO (Top 5 nos últimos ${days} dias):\n`;
+    result.rows.forEach((row, index) => {
+      context += `${index + 1}. ${new Date(row.time).toLocaleString('pt-BR')}: ${parseFloat(row.kwh).toFixed(2)} kWh | ${parseFloat(row.gas_m3).toFixed(4)} m³ de gás (Temp: ${parseFloat(row.temperature_ida).toFixed(1)}°C, Vazão: ${parseFloat(row.flow_rate_lpm).toFixed(1)} L/min)\n`;
+    });
+
+    return context;
+  } catch (error) {
+    console.error('Erro ao buscar picos:', error);
+    return '';
+  }
+}
+
+/**
+ * Busca dados agregados por dia
+ */
+export async function getDailyData(userId: string, days: number = 30): Promise<string> {
+  try {
+    const startDate = new Date();
+    startDate.setDate(startDate.getDate() - days);
+
+    const query = `
+      SELECT 
+        DATE(time) as date,
+        SUM(calculated_kwh) as total_kwh,
+        SUM(COALESCE(gas_m3, 0)) as total_gas_m3,
+        AVG(temperature_ida) as avg_temp_ida,
+        AVG(temperature_retorno) as avg_temp_retorno,
+        AVG(flow_rate_lpm) as avg_flow,
+        COUNT(*) as readings_count
+      FROM sensor_readings
+      WHERE time >= $1
+      GROUP BY DATE(time)
+      ORDER BY date DESC
+      LIMIT 10
+    `;
+
+    const result = await pool.query(query, [startDate.toISOString()]);
+    
+    if (result.rows.length === 0) {
+      return '';
+    }
+
+    let context = `\nCONSUMO DIÁRIO (Últimos ${Math.min(10, days)} dias):\n`;
+    result.rows.forEach(row => {
+      const date = new Date(row.date).toLocaleDateString('pt-BR');
+      context += `- ${date}: ${parseFloat(row.total_kwh).toFixed(2)} kWh | ${parseFloat(row.total_gas_m3).toFixed(4)} m³ de gás, Temp Média: ${parseFloat(row.avg_temp_ida).toFixed(1)}°C, ${row.readings_count} leituras\n`;
+    });
+
+    return context;
+  } catch (error) {
+    console.error('Erro ao buscar dados diários:', error);
+    return '';
+  }
+}
+
+/**
+ * Busca informações de usuários (sem senhas)
+ */
+export async function getUsersInfo(userId: string): Promise<string> {
+  try {
+    const query = `
+      SELECT 
+        id,
+        email,
+        full_name,
+        role,
+        can_access_device_id,
+        created_at
+      FROM user_profiles
+      ORDER BY created_at DESC
+    `;
+
+    const result = await pool.query(query);
+    
+    if (result.rows.length === 0) {
+      return '';
+    }
+
+    let context = `\nUSUÁRIOS DO SISTEMA (${result.rows.length} usuários):\n`;
+    result.rows.forEach((user, index) => {
+      context += `${index + 1}. ${user.full_name || user.email} (${user.role}) - Criado em ${new Date(user.created_at).toLocaleDateString('pt-BR')}\n`;
+    });
+
+    return context;
+  } catch (error) {
+    console.error('Erro ao buscar usuários:', error);
+    return '';
+  }
+}
+
+/**
+ * Detecta o período mencionado na pergunta
+ */
+export function detectPeriod(question: string): number {
+  const questionLower = question.toLowerCase();
+  
+  if (questionLower.includes('hoje') || questionLower.includes('24 horas')) {
+    return 1;
+  } else if (questionLower.includes('ontem')) {
+    return 2;
+  } else if (questionLower.includes('semana') || questionLower.includes('7 dias')) {
+    return 7;
+  } else if (questionLower.includes('mês') || questionLower.includes('30 dias')) {
+    return 30;
+  }
+  
+  // Padrão: 7 dias
+  return 7;
+}

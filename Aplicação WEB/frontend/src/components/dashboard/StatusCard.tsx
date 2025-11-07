@@ -1,0 +1,79 @@
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Activity } from "lucide-react";
+
+interface StatusCardProps {
+  status: "online" | "normal" | "warning" | "error" | "offline" | "unknown";
+  lastUpdate: string;
+  message?: string;
+}
+
+export function StatusCard({ status, lastUpdate, message }: StatusCardProps) {
+  const statusConfig = {
+    online: {
+      label: "Online",
+      variant: "default" as const,
+      className: "bg-green-500 text-white",
+      description: "Sistema operando normalmente",
+    },
+    normal: {
+      label: "Normal",
+      variant: "default" as const,
+      className: "bg-green-500 text-white",
+      description: "Sistema operando normalmente",
+    },
+    warning: {
+      label: "Atenção",
+      variant: "secondary" as const,
+      className: "bg-yellow-500 text-white",
+      description: "Comunicação lenta",
+    },
+    error: {
+      label: "Erro",
+      variant: "destructive" as const,
+      className: "bg-destructive text-destructive-foreground",
+      description: "Ação imediata necessária",
+    },
+    offline: {
+      label: "Offline",
+      variant: "destructive" as const,
+      className: "bg-red-600 text-white",
+      description: "Dispositivo sem comunicação",
+    },
+    unknown: {
+      label: "Desconhecido",
+      variant: "secondary" as const,
+      className: "bg-gray-500 text-white",
+      description: "Aguardando dados",
+    },
+  };
+
+  const config = statusConfig[status];
+  const updateTime = new Date(lastUpdate).toLocaleTimeString("pt-BR");
+
+  return (
+    <Card>
+      <CardHeader className="pb-3">
+        <CardTitle className="text-base flex items-center gap-2">
+          <Activity className="h-4 w-4" />
+          Status do Sistema
+        </CardTitle>
+      </CardHeader>
+      <CardContent>
+        <div className="flex flex-col gap-3">
+          <Badge className={config.className} variant={config.variant}>
+            {config.label}
+          </Badge>
+          <div>
+            <p className="text-sm text-muted-foreground">
+              {message || config.description}
+            </p>
+            <p className="text-xs text-muted-foreground mt-1">
+              Última atualização: {updateTime}
+            </p>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
