@@ -245,6 +245,23 @@ function extractParams(message: string, action: string): any {
     
     console.log(`📋 Alarme: "${name}" | Severidade: ${severityName}`);
     
+    // 5. EXTRAIR EMAIL (se fornecido)
+    let notificationEmail: string | undefined;
+    const emailPatterns = [
+      /(?:para|no|em|pro)\s+(?:o\s+)?(?:email|e-mail|e mail)\s*:?\s*([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/i,
+      /(?:envie|mande|notifique|avise)\s+(?:para|no|em|pro)\s+([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/i,
+      /([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/i, // Email sozinho
+    ];
+    
+    for (const pattern of emailPatterns) {
+      const emailMatch = message.match(pattern); // Usar message original (não lowercase)
+      if (emailMatch) {
+        notificationEmail = emailMatch[1];
+        console.log(`📧 Email detectado: ${notificationEmail}`);
+        break;
+      }
+    }
+    
     const params: any = {
       deviceId: 'auto',
       name,
@@ -258,6 +275,10 @@ function extractParams(message: string, action: string): any {
       params.thresholdMax = thresholdMax;
     } else {
       params.threshold = threshold;
+    }
+    
+    if (notificationEmail) {
+      params.notificationEmail = notificationEmail;
     }
     
     return params;

@@ -15,9 +15,11 @@ export class ParallelTTSPlayer {
   private currentIndex = 0;
   private isPlaying = false;
   private apiUrl: string;
+  private onStartSpeaking?: () => void;
 
-  constructor(apiUrl: string) {
+  constructor(apiUrl: string, onStartSpeaking?: () => void) {
     this.apiUrl = apiUrl;
+    this.onStartSpeaking = onStartSpeaking;
   }
 
   /**
@@ -132,7 +134,7 @@ export class ParallelTTSPlayer {
   }
 
   /**
-   * Reproduz todos os chunks em sequência, com carregamento paralelo
+   * Reproduz todos os chunks em sequência, com carregamento paralelo e buffering
    */
   async play(text: string): Promise<void> {
     console.log('🎬 [PARALLEL TTS] Iniciando...');
@@ -164,25 +166,39 @@ export class ParallelTTSPlayer {
     const timeToFirstAudio = Date.now() - overallStart;
     console.log(`⚡ [PARALLEL TTS] Primeiro áudio pronto em ${timeToFirstAudio}ms`);
 
-    // 5. Reproduzir chunks em sequência (enquanto outros carregam em paralelo)
+    // 5. Notificar que vai começar a falar (ANTES de reproduzir)
+    if (this.onStartSpeaking) {
+      console.log('🗣️ [PARALLEL TTS] Notificando início da fala...');
+      this.onStartSpeaking();
+    }
+
+    // 6. Reproduzir chunks em sequência com buffering (garantir próximo pronto)
     this.isPlaying = true;
     
     for (let i = 0; i < this.chunks.length; i++) {
       if (!this.isPlaying) break;
 
       const chunk = this.chunks[i];
+      const nextChunk = this.chunks[i + 1];
       
-      // Aguardar chunk estar pronto (se ainda não estiver)
+      // Aguardar chunk atual estar pronto (se ainda não estiver)
       if (chunk.status !== 'ready') {
         console.log(`⏳ [CHUNK ${i + 1}] Aguardando...`);
         await this.waitForChunk(chunk);
       }
 
-      // Reproduzir
+      // BUFFERING: Garantir que o próximo chunk esteja pronto antes de reproduzir o atual
+      if (nextChunk && nextChunk.status !== 'ready' && nextChunk.status !== 'error') {
+        console.log(`🔄 [BUFFERING] Aguardando chunk ${i + 2} antes de reproduzir ${i + 1}...`);
+        await this.waitForChunk(nextChunk);
+        console.log(`✅ [BUFFERING] Chunk ${i + 2} pronto, reproduzindo ${i + 1}`);
+      }
+
+      // Reproduzir chunk atual (próximo já está pronto)
       await this.playChunk(chunk);
     }
 
-    // 6. Aguardar todos os carregamentos terminarem (cleanup)
+    // 7. Aguardar todos os carregamentos terminarem (cleanup)
     await Promise.allSettled(loadPromises);
 
     const totalTime = Date.now() - overallStart;

@@ -249,25 +249,142 @@ export async function updateDeviceLocationFromCEP(deviceId: number, cep: string)
 }
 
 /**
- * Formata dados de clima para o chatbot
+ * Analisa impacto do clima no consumo de gás
+ */
+export function analyzeWeatherImpact(current: WeatherData | null, forecast: WeatherForecast[]): {
+  currentImpact: string;
+  forecastImpact: string;
+  recommendations: string[];
+} {
+  if (!current) {
+    return {
+      currentImpact: 'Dados de clima não disponíveis',
+      forecastImpact: '',
+      recommendations: []
+    };
+  }
+
+  const recommendations: string[] = [];
+  let currentImpact = '';
+  let forecastImpact = '';
+
+  // Análise do clima atual
+  if (current.temperature < 15) {
+    currentImpact = `🥶 **Temperatura baixa (${current.temperature}°C)**: Espera-se aumento significativo no consumo de gás para aquecimento de água. Banhos mais longos e água mais quente são comuns nesta temperatura.`;
+    recommendations.push('💡 Configure o aquecedor para temperatura moderada (38-40°C) para economizar');
+    recommendations.push('⏱️ Reduza o tempo de banho em 2-3 minutos para economizar até 30% de gás');
+  } else if (current.temperature < 20) {
+    currentImpact = `🌡️ **Temperatura amena (${current.temperature}°C)**: Consumo moderado esperado. Água ainda precisa de aquecimento, mas não tanto quanto em dias frios.`;
+    recommendations.push('💡 Temperatura ideal para banhos rápidos e econômicos');
+  } else if (current.temperature > 28) {
+    currentImpact = `☀️ **Temperatura alta (${current.temperature}°C)**: Consumo reduzido esperado. Muitos usuários optam por banhos mornos ou frios, reduzindo drasticamente o uso de gás.`;
+    recommendations.push('💰 Ótima oportunidade para economia! Considere banhos mornos');
+  } else {
+    currentImpact = `🌤️ **Temperatura agradável (${current.temperature}°C)**: Consumo normal esperado.`;
+  }
+
+  // Análise de umidade
+  if (current.humidity > 80) {
+    currentImpact += `\n💧 **Alta umidade (${current.humidity}%)**: Sensação térmica mais fria, pode aumentar ligeiramente o consumo.`;
+  } else if (current.humidity < 30) {
+    currentImpact += `\n🏜️ **Baixa umidade (${current.humidity}%)**: Ar seco pode causar desconforto, mas não afeta significativamente o consumo.`;
+  }
+
+  // Análise de vento
+  if (current.windSpeed > 20) {
+    currentImpact += `\n🌬️ **Vento forte (${current.windSpeed} m/s)**: Aumenta sensação de frio, pode elevar consumo em 10-15%.`;
+    recommendations.push('🪟 Feche janelas durante o banho para manter o calor');
+  }
+
+  // Análise da previsão (próximos 3 dias)
+  if (forecast.length >= 3) {
+    const next3Days = forecast.slice(0, 3);
+    const avgTempMin = next3Days.reduce((sum, day) => sum + day.tempMin, 0) / 3;
+    const avgTempMax = next3Days.reduce((sum, day) => sum + day.tempMax, 0) / 3;
+    const totalPrecipitation = next3Days.reduce((sum, day) => sum + day.precipitation, 0);
+    
+    forecastImpact = `📊 **ANÁLISE DOS PRÓXIMOS 3 DIAS**\n`;
+    forecastImpact += `🌡️ Temperatura média: ${avgTempMin.toFixed(1)}°C - ${avgTempMax.toFixed(1)}°C\n`;
+    
+    if (avgTempMin < 15) {
+      forecastImpact += `❄️ **Alerta de frio**: Prepare-se para aumento de 40-60% no consumo de gás\n`;
+      recommendations.push('📅 Planeje banhos mais curtos nos próximos dias');
+      recommendations.push('🔥 Considere aquecer apenas a quantidade de água necessária');
+    } else if (avgTempMax > 28) {
+      forecastImpact += `☀️ **Período quente**: Oportunidade de economia de 30-50% no consumo\n`;
+      recommendations.push('💰 Aproveite para reduzir gastos com aquecimento');
+    }
+    
+    if (totalPrecipitation > 150) {
+      forecastImpact += `🌧️ **Muita chuva prevista (${totalPrecipitation.toFixed(0)}%)**: Dias chuvosos tendem a aumentar consumo em 15-20%\n`;
+      recommendations.push('☔ Em dias chuvosos, evite banhos muito longos');
+    }
+    
+    // Identificar dia mais frio e mais quente
+    const coldestDay = next3Days.reduce((min, day) => day.tempMin < min.tempMin ? day : min);
+    const hottestDay = next3Days.reduce((max, day) => day.tempMax > max.tempMax ? day : max);
+    
+    const coldestDate = coldestDay.date.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'short' });
+    const hottestDate = hottestDay.date.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'short' });
+    
+    forecastImpact += `\n🥶 **Dia mais frio**: ${coldestDate} (${coldestDay.tempMin}°C) - Maior consumo esperado\n`;
+    forecastImpact += `☀️ **Dia mais quente**: ${hottestDate} (${hottestDay.tempMax}°C) - Menor consumo esperado\n`;
+  }
+
+  return {
+    currentImpact,
+    forecastImpact,
+    recommendations
+  };
+}
+
+/**
+ * Formata dados de clima para o chatbot com análise profunda
  */
 export function formatWeatherForChatbot(current: WeatherData | null, forecast: WeatherForecast[]): string {
   if (!current) {
     return '⚠️ Dados de clima não disponíveis. Configure o CEP do dispositivo.';
   }
   
-  let text = `🌤️ **CLIMA ATUAL** (${current.city})\n`;
-  text += `🌡️ Temperatura: ${current.temperature}°C (sensação: ${current.feelsLike}°C)\n`;
-  text += `💧 Umidade: ${current.humidity}%\n`;
-  text += `🌬️ Vento: ${current.windSpeed} m/s\n`;
-  text += `☁️ Nebulosidade: ${current.cloudiness}%\n`;
-  text += `📝 Condição: ${current.description}\n\n`;
+  // Análise de impacto
+  const analysis = analyzeWeatherImpact(current, forecast);
   
+  let text = `🌤️ **CLIMA E CONSUMO DE GÁS**\n\n`;
+  
+  // Clima atual
+  text += `📍 **${current.city}** - Agora\n`;
+  text += `🌡️ ${current.temperature}°C (sensação: ${current.feelsLike}°C)\n`;
+  text += `💧 Umidade: ${current.humidity}% | 🌬️ Vento: ${current.windSpeed} m/s\n`;
+  text += `📝 ${current.description}\n\n`;
+  
+  // Impacto atual
+  text += `${analysis.currentImpact}\n\n`;
+  
+  // Previsão com análise
   if (forecast.length > 0) {
-    text += `📅 **PREVISÃO (próximos ${forecast.length} dias)**\n`;
-    forecast.forEach((day, i) => {
+    text += `${analysis.forecastImpact}\n`;
+    
+    text += `📅 **PREVISÃO DETALHADA**\n`;
+    forecast.slice(0, 5).forEach((day, i) => {
       const date = day.date.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit' });
-      text += `${i + 1}. ${date}: ${day.tempMin}°C - ${day.tempMax}°C | ${day.description} | 💧${day.humidity}% | 🌧️${day.precipitation}%\n`;
+      const tempRange = `${day.tempMin}°C - ${day.tempMax}°C`;
+      
+      // Emoji baseado na temperatura
+      let emoji = '🌤️';
+      if (day.tempMin < 15) emoji = '🥶';
+      else if (day.tempMax > 28) emoji = '☀️';
+      else if (day.precipitation > 70) emoji = '🌧️';
+      
+      text += `${emoji} ${date}: ${tempRange} | ${day.description}\n`;
+      text += `   💧 ${day.humidity}% umidade | 🌧️ ${day.precipitation}% chance de chuva\n`;
+    });
+  }
+  
+  // Recomendações
+  if (analysis.recommendations.length > 0) {
+    text += `\n💡 **RECOMENDAÇÕES PARA ECONOMIA**\n`;
+    analysis.recommendations.forEach(rec => {
+      text += `${rec}\n`;
     });
   }
   

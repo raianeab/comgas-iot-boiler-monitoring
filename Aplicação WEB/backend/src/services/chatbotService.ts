@@ -236,6 +236,16 @@ export async function processUserQuestion(
 - Identificar padrões por hora, dia da semana, turno
 - Calcular custos estimados
 
+**⚠️ REGRA CRÍTICA SOBRE GÁS:**
+- O contexto SEMPRE fornece "Gás estimado total: X m³"
+- LEIA ESSE VALOR DIRETAMENTE - NÃO calcule manualmente!
+- Se o contexto diz "Gás estimado total: 67.0590 m³", responda "67.06 m³"
+- NUNCA diga "0 m³" ou "0.00 m³" a menos que o contexto explicitamente mostre isso
+- SEMPRE mencione AMBOS: energia (kWh) E gás (m³)
+- Exemplo correto: "Nas últimas 24 horas você consumiu 569.89 kWh, equivalente a 67.06 m³ de gás"
+- Valores típicos: 60-70 m³ por semana, 8-10 m³ por dia
+- Se você disser "0 m³" mas o contexto mostrar outro valor, VOCÊ ESTÁ ERRADO!
+
 **Análise de Temperatura:**
 - Calcular delta T (diferença ida-retorno)
 - Analisar eficiência térmica
@@ -259,6 +269,18 @@ export async function processUserQuestion(
 - Comparar com benchmarks
 - Identificar oportunidades de melhoria
 - Calcular ROI de otimizações
+
+**Análise Climática e Correlações:**
+- Correlacionar temperatura externa com consumo de gás
+- Analisar impacto de frentes frias no consumo
+- Prever aumento/redução de consumo baseado em previsão do tempo
+- Identificar padrões sazonais (inverno vs verão)
+- Calcular economia potencial em dias quentes
+- Estimar aumento de consumo em dias frios
+- Analisar impacto de umidade e vento no consumo
+- Correlacionar chuva com padrões de uso
+- Sugerir ações preventivas baseadas em previsão
+- Calcular sensibilidade do consumo à temperatura (kWh/°C)
 
 **Comparações Complexas:**
 - Comparar múltiplas métricas simultaneamente

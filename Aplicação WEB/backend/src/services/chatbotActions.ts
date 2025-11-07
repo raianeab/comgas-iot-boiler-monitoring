@@ -28,13 +28,16 @@ export async function createAlertRule(params: {
   thresholdMax?: number;
   severity: string;
   deviceId: number;
+  notificationEmail?: string;
 }): Promise<ActionResult> {
   try {
-    const { name, metric, condition, threshold, thresholdMin, thresholdMax, severity, deviceId } = params;
+    const { name, metric, condition, threshold, thresholdMin, thresholdMax, severity, deviceId, notificationEmail } = params;
     
-    // Query com suporte a intervalos
-    const query = `INSERT INTO alert_rules (device_id, name, metric, condition, threshold_value, threshold_min, threshold_max, severity, is_active) 
-                   VALUES ($1, $2, $3, $4, $5, $6, $7, $8, true) RETURNING *`;
+    console.log('📧 Criando alarme com email:', notificationEmail);
+    
+    // Query com suporte a intervalos e email
+    const query = `INSERT INTO alert_rules (device_id, name, metric, condition, threshold_value, threshold_min, threshold_max, severity, notification_email, is_active) 
+                   VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, true) RETURNING *`;
     
     const result = await pool.query(query, [
       deviceId, 
@@ -44,10 +47,12 @@ export async function createAlertRule(params: {
       threshold || null,
       thresholdMin || null,
       thresholdMax || null,
-      severity
+      severity,
+      notificationEmail || null
     ]);
     
-    return { success: true, message: `✅ Alarme criado! ID: ${result.rows[0].id}`, data: result.rows[0] };
+    const emailMsg = notificationEmail ? ` Notificações serão enviadas para: ${notificationEmail}` : '';
+    return { success: true, message: `✅ Alarme criado! ID: ${result.rows[0].id}.${emailMsg}`, data: result.rows[0] };
   } catch (error: any) {
     return { success: false, message: `❌ Erro: ${error.message}` };
   }

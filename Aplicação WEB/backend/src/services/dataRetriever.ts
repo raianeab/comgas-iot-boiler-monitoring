@@ -127,7 +127,7 @@ export async function getUserConsumptionData(
       SELECT 
         sr.time,
         sr.calculated_kwh as kwh,
-        0 as m3,
+        COALESCE(sr.gas_m3, 0) as m3,
         sr.temperature_ida as temp_ida,
         sr.temperature_retorno as temp_retorno,
         sr.flow_rate_lpm as vazao
@@ -180,7 +180,7 @@ export async function getUserConsumptionData(
 DADOS DO PERÍODO (Últimos ${days} dias):
 - Total de leituras: ${currentResult.rows.length} leituras
 - Energia térmica total: ${totalKwh.toFixed(2)} kWh
-- Gás estimado total: ${totalM3.toFixed(4)} m³
+- **GÁS TOTAL CONSUMIDO: ${totalM3.toFixed(4)} m³** ⚠️ USE ESTE VALOR!
 - Temperatura média de ida: ${avgTempIda.toFixed(2)} °C
 - Temperatura média de retorno: ${avgTempRetorno.toFixed(2)} °C
 - Vazão média: ${avgVazao.toFixed(2)} L/min
@@ -297,6 +297,7 @@ export async function getPeakConsumption(userId: string, days: number = 30): Pro
       SELECT 
         time,
         calculated_kwh as kwh,
+        COALESCE(gas_m3, 0) as gas_m3,
         temperature_ida,
         temperature_retorno,
         flow_rate_lpm
@@ -314,7 +315,7 @@ export async function getPeakConsumption(userId: string, days: number = 30): Pro
 
     let context = `\nPICOS DE CONSUMO (Top 5 nos últimos ${days} dias):\n`;
     result.rows.forEach((row, index) => {
-      context += `${index + 1}. ${new Date(row.time).toLocaleString('pt-BR')}: ${parseFloat(row.kwh).toFixed(2)} kWh (Temp: ${parseFloat(row.temperature_ida).toFixed(1)}°C, Vazão: ${parseFloat(row.flow_rate_lpm).toFixed(1)} L/min)\n`;
+      context += `${index + 1}. ${new Date(row.time).toLocaleString('pt-BR')}: ${parseFloat(row.kwh).toFixed(2)} kWh | ${parseFloat(row.gas_m3).toFixed(4)} m³ de gás (Temp: ${parseFloat(row.temperature_ida).toFixed(1)}°C, Vazão: ${parseFloat(row.flow_rate_lpm).toFixed(1)} L/min)\n`;
     });
 
     return context;
@@ -336,6 +337,7 @@ export async function getDailyData(userId: string, days: number = 30): Promise<s
       SELECT 
         DATE(time) as date,
         SUM(calculated_kwh) as total_kwh,
+        SUM(COALESCE(gas_m3, 0)) as total_gas_m3,
         AVG(temperature_ida) as avg_temp_ida,
         AVG(temperature_retorno) as avg_temp_retorno,
         AVG(flow_rate_lpm) as avg_flow,
@@ -356,7 +358,7 @@ export async function getDailyData(userId: string, days: number = 30): Promise<s
     let context = `\nCONSUMO DIÁRIO (Últimos ${Math.min(10, days)} dias):\n`;
     result.rows.forEach(row => {
       const date = new Date(row.date).toLocaleDateString('pt-BR');
-      context += `- ${date}: ${parseFloat(row.total_kwh).toFixed(2)} kWh, Temp Média: ${parseFloat(row.avg_temp_ida).toFixed(1)}°C, ${row.readings_count} leituras\n`;
+      context += `- ${date}: ${parseFloat(row.total_kwh).toFixed(2)} kWh | ${parseFloat(row.total_gas_m3).toFixed(4)} m³ de gás, Temp Média: ${parseFloat(row.avg_temp_ida).toFixed(1)}°C, ${row.readings_count} leituras\n`;
     });
 
     return context;
