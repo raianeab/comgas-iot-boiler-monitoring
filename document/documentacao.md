@@ -378,7 +378,7 @@ Assim, a matriz de riscos serve como um instrumento essencial para garantir **a 
 
 **POLÍTICA DE PRIVACIDADE — COMPANHIA DE GAS DE SAO PAULO COMGAS**
 
-Esta Política de Privacidade (“Política de Privacidade”) destina-se a informá-lo sobre o modo como nós utilizamos e divulgamos informações coletadas em suas visitas à nossa plataforma IoT de monitoramento e em mensagens que trocamos com você (“Comunicações”).
+Esta Política de Privacidade destina-se a informá-lo sobre o modo como nós utilizamos e divulgamos informações coletadas em suas visitas à nossa plataforma IoT de monitoramento e em mensagens que trocamos com você.
 
 AO ACESSAR A PLATAFORMA, ENVIAR COMUNICAÇÕES OU FORNECER QUALQUER TIPO DE DADO PESSOAL, VOCÊ DECLARA ESTAR CIENTE E DE ACORDO COM ESTA POLÍTICA DE PRIVACIDADE, A QUAL DESCREVE AS FINALIDADES E FORMAS DE TRATAMENTO DE SEUS DADOS PESSOAIS QUE VOCÊ DISPONIBILIZAR NA PLATAFORMA.
 
@@ -400,7 +400,7 @@ Para os fins desta Política de Privacidade:
 
 #### 3.1.6.1 Informações gerais sobre a empresa / organização
 
-A COMPANHIA DE GAS DE SAO PAULO COMGAS, pessoa jurídica de direito privado, com sede na BRIG FARIA LIMA 3732 ANDAR 27 SALA 01 ITAIM BIBI SAO PAULO SP 04538132, inscrita no CNPJ/MF sob o nº 61856571000117 (“Lojista” ou “nós”) leva a sua privacidade a sério e zela pela segurança e proteção de dados de todos os seus clientes, parceiros, fornecedores e usuários (“Usuários” ou “você”) do site https://www.comgas.com.br/ e qualquer outro site, plataforma, aplicativo operado pelo Lojista (aqui designados, simplesmente, “plataforma”).
+A COMPANHIA DE GAS DE SAO PAULO COMGAS, pessoa jurídica de direito privado, com sede na BRIG FARIA LIMA 3732 ANDAR 27 SALA 01 ITAIM BIBI SAO PAULO SP 04538132, inscrita no CNPJ/MF sob o nº 61856571000117. Nós levamos a sua privacidade a sério e zelamos pela segurança e proteção de dados de todos os seus clientes, parceiros, fornecedores e usuários do site https://www.comgas.com.br/ e qualquer outro site, plataforma, aplicativo operado pelo usuário.
 
 
 #### 3.1.6.2 Informações sobre o tratamento de dados
