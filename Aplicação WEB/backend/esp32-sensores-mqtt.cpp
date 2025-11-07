@@ -19,7 +19,7 @@
  * - Alertas visuais e sonoros
  * - 3 telas de informação no LCD
  * 
- * AUTOR: Sistema Comgás
+ * AUTOR: Sistema ThermoFlow
  * VERSÃO: 2.0
  * DATA: 2024
  */

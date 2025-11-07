@@ -1,46 +1,38 @@
-# Dependencies
-node_modules/
-**/node_modules/
+# Prerequisites
+*.d
 
-# Build outputs
-dist/
-build/
-**/dist/
-**/build/
+# Databases
+*.csv
+*.tsv
+*.xls
+*.xlsx
 
-# Environment variables
-.env
-.env.local
-.env.*.local
-**/.env
+# Compiled Object files
+*.slo
+*.lo
+*.o
+*.obj
 
-# Logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-logs/
+# Precompiled Headers
+*.gch
+*.pch
 
-# OS files
-.DS_Store
-Thumbs.db
-desktop.ini
+# Compiled Dynamic libraries
+*.so
+*.dylib
+*.dll
 
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
+# Fortran module files
+*.mod
+*.smod
 
-# Testing
-coverage/
+# Compiled Static libraries
+*.lai
+*.la
+*.a
+*.lib
 
-# Temporary files
-*.tmp
-*.temp
-
-# Lock files (opcional - remova se quiser commitá-los)
-# package-lock.json
-# yarn.lock
-# bun.lockb
+# Executables
+*.exe
+*.out
+*.app
