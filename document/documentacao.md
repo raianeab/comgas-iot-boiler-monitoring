@@ -378,7 +378,7 @@ Assim, a matriz de riscos serve como um instrumento essencial para garantir **a 
 
 **POLÍTICA DE PRIVACIDADE — COMPANHIA DE GAS DE SAO PAULO COMGAS**
 
-Esta Política de Privacidade (“Política de Privacidade”) destina-se a informá-lo sobre o modo como nós utilizamos e divulgamos informações coletadas em suas visitas à nossa plataforma IoT de monitoramento e em mensagens que trocamos com você (“Comunicações”).
+Esta Política de Privacidade destina-se a informá-lo sobre o modo como nós utilizamos e divulgamos informações coletadas em suas visitas à nossa plataforma IoT de monitoramento e em mensagens que trocamos com você.
 
 AO ACESSAR A PLATAFORMA, ENVIAR COMUNICAÇÕES OU FORNECER QUALQUER TIPO DE DADO PESSOAL, VOCÊ DECLARA ESTAR CIENTE E DE ACORDO COM ESTA POLÍTICA DE PRIVACIDADE, A QUAL DESCREVE AS FINALIDADES E FORMAS DE TRATAMENTO DE SEUS DADOS PESSOAIS QUE VOCÊ DISPONIBILIZAR NA PLATAFORMA.
 
@@ -400,7 +400,7 @@ Para os fins desta Política de Privacidade:
 
 #### 3.1.6.1 Informações gerais sobre a empresa / organização
 
-A COMPANHIA DE GAS DE SAO PAULO COMGAS, pessoa jurídica de direito privado, com sede na BRIG FARIA LIMA 3732 ANDAR 27 SALA 01 ITAIM BIBI SAO PAULO SP 04538132, inscrita no CNPJ/MF sob o nº 61856571000117 (“Lojista” ou “nós”) leva a sua privacidade a sério e zela pela segurança e proteção de dados de todos os seus clientes, parceiros, fornecedores e usuários (“Usuários” ou “você”) do site https://www.comgas.com.br/ e qualquer outro site, plataforma, aplicativo operado pelo Lojista (aqui designados, simplesmente, “plataforma”).
+A COMPANHIA DE GAS DE SAO PAULO COMGAS, pessoa jurídica de direito privado, com sede na BRIG FARIA LIMA 3732 ANDAR 27 SALA 01 ITAIM BIBI SAO PAULO SP 04538132, inscrita no CNPJ/MF sob o nº 61856571000117. Nós levamos a sua privacidade a sério e zelamos pela segurança e proteção de dados de todos os seus clientes, parceiros, fornecedores e usuários do site https://www.comgas.com.br/ e qualquer outro site, plataforma, aplicativo operado pelo usuário.
 
 
 #### 3.1.6.2 Informações sobre o tratamento de dados
@@ -755,6 +755,10 @@ Em conjunto, as personas revelam um ecossistema interdependente, onde **comunica
 
 ### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)	
 
+A **Jornada do Usuário** é uma ferramenta essencial para mapear o caminho completo que um usuário percorre ao interagir com um produto, desde o primeiro contato até a sua utilização contínua. Ela nos permite visualizar não apenas as ações, mas também os pensamentos, sentimentos e pontos de contato do usuário em cada etapa. Ao compreender essas experiências, podemos identificar oportunidades de melhoria, atender às suas necessidades de forma mais eficaz e delimitar as responsabilidades da equipe em cada fase do processo.
+
+A seguir, são apresentadas as jornadas das personas desenvolvidas para o projeto ThermoFlow.
+
 # JORNADA DO USUÁRIO - GEORGE MENEZES (SÍNDICO)
 
 <div align="center" style="margin-bottom: 1em;">
@@ -1024,12 +1028,11 @@ Pico: satisfação e engajamento como defensor da solução.
 **Equipe de Suporte da Comgás:** disponibilizar treinamento prático e vídeos explicativos.  
 **Equipe de Produto:** incluir notificações sonoras e melhorias de acessibilidade.
 
+### 3.2.3. Storyboard
 
-### Storyboard
+O **storyboard** é uma ferramenta visual que utiliza uma sequência de imagens para contar uma história, ilustrando como os usuários interagem com um sistema em cenários específicos. No contexto de UX, ele é fundamental para comunicar ideias de forma clara e acessível, facilitando o alinhamento da equipe em torno das necessidades e dores dos usuários.
 
-O storyboard é uma ferramenta visual utilizada para comunicar uma história por meio de uma sequência de imagens, permitindo mapear de forma cronológica os principais eventos de um cenário específico (NNGROUP, 2020). No contexto de UX, storyboards são fundamentais para ilustrar, de modo acessível, como os usuários interagem com sistemas, facilitando a compreensão e o alinhamento de equipes multidisciplinares em torno das necessidades e dores dos usuários de determinada solução.
-
-Na ThermoFlow, solução que está sendo desenvolvida pelo grupo ComIoT, o storyboard representa visualmente o papel de cada persona (zelador e síndico) ao interagir com o dispositivo IoT e estão representados a seguir:
+Para o projeto ThermoFlow, os storyboards a seguir representam visualmente as interações das personas (zelador e síndico) com o dispositivo IoT, demonstrando o valor da solução em situações do dia a dia.
 
 **Storyboard 1 - Síndico**
 
@@ -1040,6 +1043,25 @@ Na ThermoFlow, solução que está sendo desenvolvida pelo grupo ComIoT, o story
     Font: Grupo 4, Faculdade Inteli 2025.
 </p>
 </div>
+
+**Cenário:** George recebe relatórios e alertas das caldeiras, orienta o zelador para a correção e presta contas aos condôminos com dados claros.
+
+**Quadro 1:** George no escritório consultando laptop/smartphone com um dashboard de gráficos.
+*Legenda: “George recebe relatório semanal com gráficos sobre consumo e manutenção das caldeiras.”*
+
+**Quadro 2:** Close na tela com gráficos comparativos, indicadores e alertas visuais.
+*Legenda: “Ele identifica tendências e possíveis falhas pelo dashboard intuitivo.”*
+
+**Quadro 3:** George ao telefone, com telas ao fundo, orientando o zelador.
+*Legenda: “Ele entra em contato com o zelador para orientações sobre a situação de falha detectada.”*
+
+**Quadro 4:** George apresentando dados em uma assembleia (gráficos no projetor, moradores atentos).
+*Legenda: “Em assembleia, George usa relatórios claros para justificar ações e gastos.”*
+
+**Quadro 5:** George sorrindo diante do computador, tela com check/indicadores positivos ao fundo.
+*Legenda: “A transparência com os moradores reforça sua credibilidade e a confiança na gestão do condomínio, apoiada pelos dados da solução.”*
+
+
 
 
 **Storyboard 2 - Zelador Situação 1 (Resolve o problema sozinho)**
@@ -1052,45 +1074,25 @@ Na ThermoFlow, solução que está sendo desenvolvida pelo grupo ComIoT, o story
 </p>
 </div>
 
-Persona: Juvenal Silva, zelador
+**Cenário:** Juvenal recebe alerta das caldeiras e segue os protocolos para resolver o problema.
 
-Cenário: Juvenal recebe alerta, confere plataforma, consulta manual, vai até caldeira, ajusta e resolve o problema.
+**Quadro 1:** Juvenal com celular/tablet na mão, ícone de alerta visível, expressão de atenção.
+*Legenda: “Juvenal recebe notificação de possível falha em uma caldeira pelo sistema.”*
 
-Quadro 1
+**Quadro 2:** Close no dispositivo com a plataforma aberta, status das caldeiras e destaque para a unidade com problema.
+*Legenda: “Ele abre a plataforma para monitorar detalhes da caldeira com problema.”*
 
-Desenho: Juvenal recebe alerta no celular ou tablet, expressão de atenção.
+**Quadro 3:** Juvenal consultando o manual digital no próprio dispositivo, concentrado.
+*Legenda: “Consulta o manual de instruções para entender como proceder.”*
 
-Legenda: "Juvenal recebe notificação de possível falha em uma caldeira pelo sistema."
+**Quadro 4:** Juvenal caminhando até a sala da caldeira com ferramentas e o dispositivo em mãos.
+*Legenda: “Segue até a caldeira indicada para realizar a verificação.”*
 
-Quadro 2
+**Quadro 5:** Juvenal fazendo um ajuste prático (ex.: regulagem de temperatura/pressão) na caldeira.
+*Legenda: “Identifica o problema e corrige, por exemplo, regulando a temperatura.”*
 
-Desenho: Tela do dispositivo mostrando o painel da plataforma, com status das caldeiras colorido.
-
-Legenda: "Ele abre a plataforma para monitorar detalhes da caldeira com problema."
-
-Quadro 3
-
-Desenho: Juvenal consulta o manual digital no dispositivo móvel, visivelmente concentrado.
-
-Legenda: "Consulta o manual de instruções para entender como proceder."
-
-Quadro 4
-
-Desenho: Juvenal caminhando em direção à caldeira com ferramentas, manual em mãos.
-
-Legenda: "Segue até a caldeira indicada para realizar a verificação."
-
-Quadro 5
-
-Desenho: Juvenal ajusta regulagem na caldeira, mostrando ação prática sobre um botão ou controle.
-
-Legenda: "Identifica o problema e corrige, por exemplo, regulando a temperatura."
-
-Quadro 6
-
-Desenho: Juvenal atualiza a plataforma, digitando no dispositivo, com semblante de satisfação.
-
-Legenda: "Registra a resolução do problema no sistema, concluindo sua tarefa."
+**Quadro 6:** Juvenal registrando no dispositivo, tela com confirmação/check.
+*Legenda: “Registra a resolução do problema no sistema, concluindo sua tarefa.”*
 
 ---
 
@@ -1115,7 +1117,7 @@ Segue abaixo a tabela comos requisitos funcionais e as regras de negócio:
 | RF05 | O sistema deve garantir a identificação única e autenticação segura de cada dispositivo IoT. | A identificação e autenticação seguras asseguram a todas as personas que os dados exibidos são confiáveis, pertencem ao equipamento correto e não foram adulterados, garantindo a integridade da informação para tomada de decisão. |
 | RF06 | A plataforma nuvem deve armazenar os dados de telemetria recebidos, garantindo histórico e rastreabilidade. | O armazenamento histórico permite ao Engenheiro da Comgás analisar tendências de longo prazo e ao Síndico auditar consumos passados, justificar variações de custo e cumprir eventuais exigências de registro. |
 | RF07 | O sistema deve disponibilizar uma interface visual exibindo dados, gráficos e histórico de consumo. | A interface visual traduz dados técnicos em informações acessíveis, permitindo que o Síndico/Gestor monitore a performance, o Zelador verifique a operação diária e o Morador consulte seu consumo, promovendo a gestão eficiente e a transparência. |
-| RF08 | O sistema deve indicar visualmente o estado operacional do dispositivo através do LED RGB. | O LED de status fornece um diagnóstico visual imediato para o Zelador ou Técnico no local, permitindo identificar rapidamente se o sistema opera normalmente (Verde), requer atenção (Amarelo) ou está em falha (Vermelho), agilizando a resposta a problemas. |
+| RF08 | O sistema deve indicar visualmente o estado operacional do dispositivo através do LED RGB. | O LED de status fornece um diagnóstico visual imediato para o Zelador ou Técnico no local, permitindo identificar rapidamente se o sistema opera normalmente (Verde), requer atenção (Verde em modo intermitente) ou está em falha (Vermelho), agilizando a resposta a problemas. |
 | RF09 | O sistema deve fornecer alertas sonoros para indicar condições de Atenção ou Erro Crítico no dispositivo. | O alerta sonoro garante que o Zelador seja notificado imediatamente sobre condições que exigem atenção (Atenção/Erro), mesmo sem visualização direta do equipamento, possibilitando uma reação rápida a eventos críticos. |
 | RF10 | O sistema deve permitir que um usuário local silencie os alertas sonoros ativos através do Botão de Ação. | A função de silenciar o alarme permite que o Zelador/Técnico confirme o recebimento do alerta e investigue a causa sem o incômodo contínuo do som, melhorando a usabilidade e o foco durante a verificação ou manutenção. |
 | RF11 | O sistema deve implementar diferentes níveis de acesso à interface visual baseados em perfis de usuário. | Os níveis de acesso garantem que cada persona (Síndico, Zelador, Técnico) visualize apenas informações pertinentes à sua função e condomínio, protegendo dados sensíveis e a privacidade, ao mesmo tempo que oferece a transparência necessária a cada perfil. |
@@ -1123,14 +1125,32 @@ Segue abaixo a tabela comos requisitos funcionais e as regras de negócio:
 | RF13 | A plataforma deve identificar e sinalizar condições anômalas com base em regras estatísticas básicas. | A sinalização automática de anomalias fornece insights proativos ao Síndico/Gestor e Engenheiro da Comgás, direcionando a atenção para possíveis problemas (baixa eficiência, consumo atípico) e habilitando ações preventivas antes que resultem em custos elevados. |
 
 
+Os requisitos funcionais aqui descritos definem de forma clara e detalhada as funcionalidades essenciais que o sistema IoT deve oferecer para atender às necessidades operacionais da Comgás e de seus usuários finais. A correta implementação dessas funções garantirá que os dados coletados sejam confiáveis, seguros e apresentados de forma acessível, promovendo eficiência no monitoramento e na gestão do consumo de energia térmica. Além disso, as regras de negócio associadas asseguram que o sistema opere dentro dos parâmetros esperados, dando suporte à tomada de decisão e à manutenção preventiva, fortalecendo a transparência e a satisfação dos envolvidos.
+
+
+
 ### 3.3.2. Requisitos Não Funcionais (sprint 2)	
 
-_Descreva quais são os requisitos não funcionais e sua relação com aspectos de qualidade seguindo a norma ISO25010 (visão de aspectos de qualidade). Evolua estes requisitos conforme o desenvolvimento do projeto._
+Esta seção detalha os Requisitos Não-Funcionais (RNFs) do sistema de monitoramento IoT para a Comgás. Diferentemente dos Requisitos Funcionais (que descrevem o que o sistema faz), os RNFs descrevem como o sistema deve operar, definindo suas qualidades, restrições e atributos essenciais para garantir seu sucesso e adequação ao contexto de uso.
 
-| **RNF#** | **Descrição** | **Aspecto de qualidade** | 
-|----------|----------|----------|
-|RNF01|Ex. O painel dashboard deve estar disponível 99% do tempo|Ex. Disponibilidade|
-|RNF02|Preencha aqui seus requisitos|Preencha aqui o aspecto de qualidade|
+
+| **Código** | **Categoria** | **Nome** | **Descrição** | **Requisitos Funcionais Relacionados** |
+|-------------|---------------|-----------|----------------|-----------------------------------------|
+| **RNF01** | Segurança | Criptografia de Transporte | Toda a comunicação de telemetria entre o dispositivo IoT (ESP32) e a plataforma na nuvem (via MQTT) deve utilizar **criptografia de transporte** (ex: TLS 1.2 ou superior) para garantir a **confidencialidade** e **integridade** dos dados transmitidos contra interceptação ou adulteração. | **RF03** - Transmissão via MQTT<br>**RF05** - Autenticação de dispositivos |
+| **RNF02** | Segurança | Autenticação e Autorização de Usuários | O acesso à plataforma web deve ser protegido por **HTTPS** e senhas armazenadas com **hash**. Deve haver **controle de acesso baseado em papéis (RBAC)**, garantindo que cada perfil (Síndico, Zelador, Engenheiro) acesse apenas as funcionalidades e dados correspondentes ao seu condomínio. | **RF04** - Estimativa de consumo<br>**RF05** - Autenticação de dispositivos<br>**RF06** - Armazenamento histórico<br>**RF07** - Dashboard<br>**RF11** - Níveis de acesso<br>**RF12** - Exportação de dados |
+| **RNF03** | Confiabilidade | Conectividade e Buffer | O dispositivo IoT deve **operar autonomamente** e tentar **reconectar-se automaticamente** à rede (Wi-Fi/LoRa) e ao broker MQTT em caso de falha. Deve ter um **buffer local** capaz de armazenar dados por pelo menos **60 minutos** e reenviá-los automaticamente após a reconexão. | **RF01** - Leitura de sensores<br>**RF03** - Transmissão via MQTT<br>**RF09** - Alertas sonoros |
+| **RNF04** | Performance | Latência de Dados na Interface | Os dados exibidos no dashboard devem refletir o estado do sistema com **latência aceitável** (ex: atualização a cada 60 segundos), garantindo uma **visão atualizada e confiável** da operação. | **RF01** - Leitura de sensores<br>**RF02** - Cálculo de energia<br>**RF03** - Transmissão via MQTT<br>**RF07** - Dashboard<br>**RF13** - Detecção de anomalias |
+| **RNF05** | Performance | Consultas Históricas | As consultas de dados históricos (ex: gráficos mensais) devem ter **tempo de resposta < 5 segundos** em condições normais, garantindo **boa experiência de uso** e exigindo **otimização da API e do banco de dados**. | **RF04** - Estimativa de consumo<br>**RF06** - Armazenamento histórico<br>**RF12** - Exportação de dados<br>**RF13** - Detecção de anomalias |
+| **RNF06** | Manutenibilidade | Atualização Remota (OTA) | O firmware do dispositivo IoT deve suportar **atualizações remotas seguras (Over-the-Air)** para permitir **correções, melhorias e novas funcionalidades** sem necessidade de acesso físico. | **RF02** - Cálculo de energia<br>**RF13** - Detecção de anomalias |
+| **RNF07** | Usabilidade | HMI Local | A interface local (LED RGB, Buzzer, Botão) deve fornecer **indicações de status e alertas** de forma **clara e intuitiva**, permitindo **diagnóstico rápido** por Zeladores e Técnicos. | **RF08** - LED de status<br>**RF09** - Alertas sonoros<br>**RF10** - Silenciar alertas |
+| **RNF08** | Usabilidade | Interface Web | A interface web deve ser **responsiva** (desktop e mobile) e ter **navegação clara e intuitiva**, facilitando o acesso às informações e funcionalidades para todos os perfis de usuário. | **RF07** - Dashboard<br>**RF11** - Níveis de acesso |
+
+
+
+Os requisitos não funcionais detalhados nesta seção são imprescindíveis para garantir que o sistema não apenas funcione conforme esperado, mas também apresente atributos de segurança, confiabilidade, desempenho e usabilidade alinhados às melhores práticas tecnológicas. Estes aspectos contribuem para a robustez, atualização contínua e facilidade de uso do sistema, tornando-o adequado ao ambiente operacional e às demandas dos usuários. A atenção a esses requisitos assegura uma experiência consistente e segura, fomentando a durabilidade e a eficiência da solução IoT no contexto da Comgás.
+
+
+
 
 ### 3.3.3. Arquitetura da Solução (sprint 3)
 
@@ -1192,7 +1212,7 @@ O coração do sistema reside no firmware desenvolvido para o ESP32, que executa
 
 Para a visualização das informações processadas, o protótipo incorpora um display TFT ILI9341, conectado ao ESP32 através da interface SPI utilizando os pinos D15, D2, D4, D23 e D18. Este display apresenta continuamente todos os parâmetros relevantes: a vazão atual do sistema, as temperaturas de ida e retorno, e a potência térmica calculada. A interface foi projetada para oferecer uma leitura clara e imediata dos dados operacionais da caldeira.
 
-A interface homem-máquina foi desenvolvida com especial atenção à usabilidade e à comunicação eficaz do estado operacional do sistema. Um LED RGB de cátodo comum, controlado através dos pinos D12, D13 e D14, serve como indicador visual primário do status operacional. Quando o sistema opera em condições normais, caracterizadas por uma diferença de temperatura igual ou superior a 5°C, o LED permanece aceso em verde sólido, transmitindo confiança de que tudo funciona adequadamente. Caso a eficiência comece a degradar, evidenciada por um DeltaT entre 0°C e 5°C, o LED passa a piscar em amarelo, sinalizando que a situação requer atenção, embora não seja crítica. Em situações de erro crítico, onde o DeltaT é menor ou igual a zero, indicando possível falha nos sensores ou operação anômala, o LED acende em vermelho sólido.
+A interface homem-máquina foi desenvolvida com especial atenção à usabilidade e à comunicação eficaz do estado operacional do sistema. Um LED RGB de cátodo comum, controlado através dos pinos D12, D13 e D14, serve como indicador visual primário do status operacional. Quando o sistema opera em condições normais, caracterizadas por uma diferença de temperatura igual ou superior a 5°C, o LED permanece aceso em verde sólido, transmitindo confiança de que tudo funciona adequadamente. Caso a eficiência comece a degradar, evidenciada por um DeltaT entre 0°C e 5°C, o LED passa a piscar verde em modo intermitente, sinalizando que a situação requer atenção, embora não seja crítica. Em situações de erro crítico, onde o DeltaT é menor ou igual a zero, indicando possível falha nos sensores ou operação anômala, o LED acende em vermelho sólido.
 
 Toda a lógica de transição entre estados e controle da interface homem-máquina foi elegantemente encapsulada em uma classe denominada StatusMonitor. Esta classe gerencia as transições entre os três estados operacionais (NORMAL, WARNING e ERROR), controla o comportamento do LED RGB e do buzzer conforme o estado atual, e mantém o registro do estado de silenciamento do alarme. Esta abordagem orientada a objetos não apenas torna o código mais organizado e manutenível, mas também facilita futuras expansões e modificações do sistema.
 
@@ -1220,8 +1240,8 @@ A tabela a seguir detalha os testes realizados para validar a lógica do protót
 | ----- | ---------------------------- | --------------------------------------------------------- | ------------------------------------------------------ | ----------------------------------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | 01    | Inicialização                | (Nenhum, apenas energização)                              | Sistema é energizado                                   | 1. Display TFT<br>2. LED RGB              | 1. Exibe "Inicializando..."<br>2. Verde Sólido (após init)                           | Teste de Sucesso (Boot): Confirma que o ESP32 iniciou, o display foi detectado e a HMI entrou no estado Normal padrão.                   |
 | 02    | Operação Normal              | Potenciômetros (D34, D35, D32)                            | Ajustados para Vazao > 0 e T_Ida > T_Retorno + 5°C     | 1. Display TFT<br>2. LED RGB<br>3. Buzzer | 1. Exibe valores e Potencia > 0<br>2. Verde Sólido<br>3. Silencioso                  | Teste de Sucesso (Normal): Simula operação padrão. O sistema calcula a potência e indica status normal.                                  |
-| 03    | Atenção (Baixo dT)           | Potenciômetros (D34, D35, D32)                            | Ajustados para Vazao > 0 e 0 < T_Ida - T_Retorno < 5°C | 1. Display TFT<br>2. LED RGB<br>3. Buzzer | 1. Exibe valores e Potencia baixa<br>2. Amarelo Piscante (0.5s)<br>3. Beep a cada 2s | Teste de Sucesso (Warning): Simula baixa eficiência. O sistema calcula a potência e ativa os alertas visual e sonoro de Atenção.         |
-| 04    | Silenciar Atenção            | 1. Pots em Atenção (Teste 03)<br>2. Botão Silenciar (D25) | 2. Pressionado (LOW)                                   | 1. Buzzer<br>2. LED RGB                   | 1. Silencia<br>2. Continua Amarelo Piscante                                          | Teste de Sucesso (Interação): Usuário pressiona o botão durante o estado de Atenção. O alarme sonoro para, mas o alerta visual persiste. |
+| 03    | Atenção (Baixo dT)           | Potenciômetros (D34, D35, D32)                            | Ajustados para Vazao > 0 e 0 < T_Ida - T_Retorno < 5°C | 1. Display TFT<br>2. LED RGB<br>3. Buzzer | 1. Exibe valores e Potencia baixa<br>2. verde em modo intermitente (0.5s)<br>3. Beep a cada 2s | Teste de Sucesso (Warning): Simula baixa eficiência. O sistema calcula a potência e ativa os alertas visual e sonoro de Atenção.         |
+| 04    | Silenciar Atenção            | 1. Pots em Atenção (Teste 03)<br>2. Botão Silenciar (D25) | 2. Pressionado (LOW)                                   | 1. Buzzer<br>2. LED RGB                   | 1. Silencia<br>2. Continua verde em modo intermitente                                        | Teste de Sucesso (Interação): Usuário pressiona o botão durante o estado de Atenção. O alarme sonoro para, mas o alerta visual persiste. |
 | 05    | Erro (dT <= 0)               | Potenciômetros (D34, D35, D32)                            | Ajustados para T_Retorno >= T_Ida                      | 1. Display TFT<br>2. LED RGB<br>3. Buzzer | 1. Exibe valores e Potencia = 0.0<br>2. Vermelho Sólido<br>3. Tom Contínuo           | Teste de Falha (Sucesso na Detecção): Simula leitura inválida. O sistema zera a potência e ativa os alertas visual e sonoro de Erro.     |
 |06|Erro (Vazão <= 0)|Potenciômetro Vazão (D34)|Ajustado para Zero (Vazao = 0)|1. Display TFT 2. LED RGB 3. Buzzer|1. Exibe Vazao: 0.0 e Potencia = 0.0 2. Vermelho Sólido 3. Tom Contínuo|Teste de Falha (Sucesso na Detecção - Vazão): Simula ausência de fluxo. Sistema entra em Erro e ativa alertas visual e sonoro.|
 | 07    | Silenciar Erro               | 1. Pots em Erro (Teste 05)<br>2. Botão Silenciar (D25)    | 2. Pressionado (LOW)                                   | 1. Buzzer<br>2. LED RGB                   | 1. Silencia<br>2. Continua Vermelho Sólido                                           | Teste de Sucesso (Interação): Usuário pressiona o botão durante o estado de Erro. O alarme sonoro para, mas o alerta visual persiste.    |
@@ -1230,28 +1250,43 @@ A tabela a seguir detalha os testes realizados para validar a lógica do protót
 
 ### 3.4.2. Protótipo Físico do Projeto (offline)
 
-Para validar o conceito do sistema IoT proposto, foi desenvolvido um protótipo físico funcional utilizando componentes eletrônicos de fácil integração com o microcontrolador ESP32. O protótipo físico desenvolvido tem como objetivo representar, de forma prática, a prova de conceito (MVP) de um sistema IoT para monitorar o funcionamento de caldeiras a gás, projeto proposto em parceria com a Comgás. Esse sistema visa medir e acompanhar, em tempo real, as temperaturas da água de ida e de retorno e a vazão do fluido, permitindo calcular a energia térmica gerada e, com isso, estimar o consumo de gás e a eficiência do equipamento.
+Para validar o conceito do sistema IoT proposto, foi desenvolvido um protótipo físico funcional utilizando componentes eletrônicos de fácil integração com o microcontrolador ESP32. O protótipo físico desenvolvido tem como objetivo representar, de forma prática, a prova de conceito de um sistema IoT para monitorar o funcionamento de caldeiras a gás, projeto proposto em parceria com a Comgás. Esse sistema visa medir e acompanhar, em tempo real, as temperaturas da água de ida e de retorno e a vazão do fluido, permitindo calcular a energia térmica gerada e, com isso, estimar o consumo de gás e a eficiência do equipamento.
 
 O circuito foi montado com base protótipo inicial no simulador Wokwi utilizando uma placa ESP32, responsável por processar os dados coletados e se comunicar com os demais componentes do sistema.  No lugar dos três potenciômetros utilizados na simulação, foram implementados 3 sensores: dois sensores de temperatura (ida e retorno da água), e o terceiro sendo o sensor de vazão, responsável por medir a quantidade de água que circula na caldeira. Esses foram conectados às entradas analógicas do ESP32 (pinos GPIO xx,xx,xx). Cada um gera um valor entre 0 e 5V, que é lido pela função analogRead(). Esses valores representam, respectivamente:
-- Temperatura de ida (T₁) - GPIO 10;
-- Temperatura de retorno (T₂) - GPIO 16;
+- Temperatura de ida (T₁) - GPIO 16;
+- Temperatura de retorno (T₂) - GPIO 18;
 - Vazão (Q) - GPIO 19 .
 
 O ESP32 converte as leituras analógicas em valores de temperatura (em °C) e vazão (em L/min) por meio de funções de mapeamento. Essas leituras são processadas pelo ESP32, que realiza o cálculo da energia térmica instantânea com base nas variações de temperatura e na vazão simulada. 
 
 O resultado é exibido em um display LCD, onde o usuário pode visualizar informações como as temperaturas, a taxa de vazão e a potência térmica estimada (em kW).  O display LCD foi conectado nos seguintes pinos: GND; CVV ; SDA (GPIO 21); SCL (GPIO 22). A escolha desse modelo se deve à sua compatibilidade com o ESP32, baixo consumo e boa resolução, ideais para demonstração do MVP.
 
-Além do display, o protótipo conta com um LED RGB e um buzzer que funcionam como indicadores de alerta.  O LED RGB foi conectado aos pinos GPIO 13 (vermelho), GPIO 12 (verde) e GPIO 14 (azul). Cada cor tem um resistor de proteção independente, com valor aproximado de 220 Ω, limitando a corrente e prevenindo danos tanto ao LED quanto ao ESP32. O uso de resistores individuais foi uma decisão do projeto para garantir brilho equilibrado entre as cores e proteger os pinos de saída do ESP32, já que cada canal de cor consome corrente diferente. As conexões foram realizadas da seguinte forma:
+Para sinalização visual do estado operacional do sistema, foi implementado um LED RGB conectado ao ESP32. Este componente permite indicar três estados distintos através de cores diferentes: 
+- Verde para operação normal, 
+- Verde em modo intermitente para situação de atenção,
+- Vermelho para condições de erro ou urgência.
 
-Pino vermelho → GPIO 13 → resistor de 220 Ω → cátodo comum (GND);
-Pino verde → GPIO 12 → resistor de 220 Ω → GND;
-Pino azul → GPIO 14 → resistor de 220 Ω → GND.
+O LED RGB foi conectado em três pinos digitais do ESP32, onde cada pino controla uma das cores primárias (vermelho, verde e azul):
 
-Essa configuração permite acionar cada cor separadamente ou em combinação, assim o LED muda de cor conforme a condição do sistema, por exemplo, verde indica funcionamento normal, amarelo sinaliza um alerta quando há alguma inconsistência e vermelho representa alertas críticos de mau funcionamento.
-Um botão foi conectado ao GPIO 27, onde a função principal do botão é passar as informações no display, o que auxilia na usabilidade do cliente.
-O buzzer ativo foi conectado ao GPIO 25 com o terminal negativo ligado ao GND. Ele é acionado quando as temperaturas ultrapassam o limite configurado, emitindo um som contínuo de alerta. A escolha de um buzzer ativo (em vez de passivo) foi feita porque ele não exige modulação de frequência via PWM, facilitando o controle direto via código.
+LED Vermelho - GPIO 13;
+
+LED Verde - GPIO 12;
+
+LED Azul - GPIO 14.
 
 
+Além disso, dois botões push-button foram integrados ao sistema para permitir interação do usuário com a interface. Esses botões possibilitam o controle manual de funções específicas sem necessidade de reprogramação ou acesso ao código-fonte.
+
+Os botões foram conectados aos seguintes pinos digitais do ESP32, configurados com resistores pull-up internos:
+
+- Botão MUTE (silenciamento) - GPIO 26;
+- Botão DISPLAY (troca de telas) - GPIO 27.
+
+O botão MUTE permite ao usuário silenciar o alarme sonoro em situações de atenção ou erro, sendo necessário mantê-lo pressionado por 3 segundos para ativar a função. 
+
+Já o botão DISPLAY possibilita a navegação entre as três telas disponíveis no LCD (vazão/potência, temperaturas e energia acumulada). Ambos os botões utilizam debounce por software (300ms) para evitar leituras múltiplas acidentais causadas por ruídos elétricos ou trepidações mecânicas.
+
+Por último, para alertas sonoros em situações que requerem atenção do operador, foi incorporado um buzzer passivo ao sistema. Este componente é capaz de emitir diferentes padrões de som através de sinal PWM, permitindo diferenciar o tipo de alerta apenas pela característica sonora, conectado no GPIO 25.
 
 #### Na imagem abaixo temos um registro de todo o hardware:
 
@@ -1261,24 +1296,20 @@ O buzzer ativo foi conectado ao GPIO 25 com o terminal negativo ligado ao GND. E
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
---- 
 
-#### A seguir os casos de teste: 
+Caso queira aprofundar na estrutura do código, acesse **`outros/doc-code.md`** ou [clique aqui](../document/outros/doc-code.md).
 
----
-
-| **#** | **Descrição**                                                                                   | **Pré-condição**                                   | **Procedimento de teste**                                                           | **Pós-condição/Resultado esperado**                                                            | **Observações** (opcional) |
-| ----- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | -------------------------- |
-| 01    | Verificação da leitura simultânea de dois sensores analógicos de temperatura e exibição no LCD. | Ambos sensores conectados e operando corretamente. | Ativar o sistema e observar o valor de temperatura exibido no LCD.                  | O LCD exibe a medição de temperatura com base nas leituras simultâneas dos sensores.           | Teste bem sucedido.        |
-| 02    | Validação da medição de vazão de água e exibição correta no display.                            | Sistema e sensor de vazão ligados.                 | Simular o fluxo de água e observar o valor de vazão no LCD.                         | O LCD exibe o valor de vazão de forma contínua e precisa.                                      | Teste bem sucedido.        |
-| 03    | Teste do botão de alternância de telas no LCD.                                                  | Sistema ligado e LCD funcional.                    | Pressionar o botão do LCD e observar a alternância entre as três telas disponíveis. | O display alterna entre as telas a cada clique; falhas indicam possível mau contato no jumper. | Teste bem sucedido.        |
-| 04    | Verificação da mudança de cor do LED RGB em condição de alerta (vazão = 0 ou ΔT = 0).           | Sistema e sensores ativos.                         | Simular vazão igual a 0 ou ΔT igual a 0.                                            | O LED RGB muda de verde (normal) para vermelho (alerta).                                       | Teste bem sucedido.        |
-| 05    | Teste do LED RGB em condição de atenção (ΔT ≤ 5).                                               | Sistema e sensores ativos.                         | Simular uma diferença de temperatura menor ou igual a 5 °C.                         | O LED RGB oscila na cor amarela indicando estado de atenção.                                   | Teste bem sucedido.        |
-| 06    | Verificação do acionamento do buzzer em condição de alerta (vazão = 0 ou ΔT = 0).               | Sistema e sensores ativos.                         | Simular vazão igual a 0 ou ΔT igual a 0.                                            | O buzzer emite som constante indicando estado de alerta.                                       | Teste bem sucedido.        |
-| 07    | Teste do comportamento do buzzer em condição de atenção (ΔT ≤ 5).                               | Sistema e sensores ativos.                         | Simular ΔT menor ou igual a 5 °C e observar o padrão de som.                        | O buzzer emite som intermitente a cada 2 segundos, indicando atenção.                          | Teste bem sucedido.        |
-| 08    | Validação do botão de “mute” do buzzer.                                                         | Sistema ligado e buzzer emitindo som.              | Pressionar o botão “mute” por até 3 segundos e observar o comportamento do buzzer.  | O som do buzzer é interrompido, cessando o alerta ou atenção sonora.                           | Teste bem sucedido.        |
-| 09    | Verificação da inicialização do display LCD ao conectar o ESP à fonte de energia.               | ESP desconectado de energia.                       | Conectar o ESP à fonte e observar o display.                                        | O display liga e exibe a mensagem “Olá, aperte o botão para mais informações”.                 | Teste bem sucedido.        |
-
+| #  | Bloco                  | Componente de entrada                | Leitura da entrada                       | Componente de saída           | Leitura da saída                                | Descrição                                                                                   |
+|----|----------------------------------------|--------------------------------------|------------------------------------------|-------------------------------|-------------------------------------------------|---------------------------------------------------------------------------------------------|
+| 01 | Medição de temperatura                 | 2 sensores analógicos de temperatura | Ambos ativos, simular leitura            | LCD                           | Exibe medição de temperatura                     | Quando ambos sensores estão funcionando, exibe a medição de temperatura no LCD.              |
+| 02 | Medição de vazão de água               | Sensor de vazão de água              | Sistema ligado, medir nível entre entradas| LCD                           | Exibe valor de vazão                             | O sistema mede a vazão entre entradas e exibe o valor de vazão de água.                      |
+| 03 | Visualização no LCD                    | Botão do LCD                         | Pressionado                              | LCD                           | Mudança de visualização esperada ou falha        | Pressionar o botão alterna entre 3 telas no LCD. Se falhar, pode ser mau contato do jumper.  |
+| 04 | Alerta RGB         | Sensor de vazão/temperatura          | Vazão = 0 ou delta T = 0                 | RGB                           | Verde para vermelho (alerta)                     | Se vazão ou delta T forem zero, RGB muda de verde (normal) para vermelho (alerta).           |
+| 05 | Atenção RGB              | Sensor de vazão/temperatura          | delta T ≤ 5                              | RGB                           | Oscilação verde em modo intermitente                               | Se delta T ≤ 5, o RGB oscila em verde (atenção).                                          |
+| 06 | Alerta Buzzer                          | Sensor de vazão/temperatura          | Vazão = 0 ou delta T = 0                 | Buzzer                        | Som constante                                    | Se vazão ou delta T forem zero, o buzzer emite som constante (alerta).                       |
+| 07 | Atenção Buzzer                         | Sensor de vazão/temperatura          | delta T ≤ 5                              | Buzzer                        | Som oscila a cada 2 segundos                     | Se delta T ≤ 5, o buzzer oscila som a cada 2 segundos (atenção).                             |
+| 08 | Mute do Buzzer                         | Botão mute                           | Pressionado por até 3s                   | Buzzer                        | Som interrompido                                 | Ao pressionar botão mute por até 3s, buzzer para o som (atenção ou alerta).                  |
+| 09 | Exibição no display               | ESP alimentação                      | Conectar ESP à fonte de energia          | LCD                           | "olá, aperte o botão para mais informações"      | Ao conectar ESP, display liga e exibe mensagem de boas-vindas.                               |
 
  Os **casos de teste.** foram registrados em vídeo estão disponíveis neste [link](https://drive.google.com/drive/u/0/folders/1ERzODHHnysajaZ-oC62v-DSnM8Oq37WY).
 

@@ -1,0 +1,146 @@
+/* Estilos customizados para Markdown no chatbot */
+.chatbot-markdown {
+  line-height: 1.6;
+  color: inherit;
+}
+
+.chatbot-markdown p {
+  margin: 0.5em 0;
+  color: inherit;
+}
+
+.chatbot-markdown p:first-child {
+  margin-top: 0;
+}
+
+.chatbot-markdown p:last-child {
+  margin-bottom: 0;
+}
+
+.chatbot-markdown strong {
+  font-weight: 600;
+  color: hsl(var(--primary));
+}
+
+.dark .chatbot-markdown strong {
+  color: hsl(var(--primary));
+  filter: brightness(1.2);
+}
+
+.chatbot-markdown ul,
+.chatbot-markdown ol {
+  margin: 0.5em 0;
+  padding-left: 1.5em;
+}
+
+.chatbot-markdown li {
+  margin: 0.25em 0;
+  color: inherit;
+}
+
+.chatbot-markdown code {
+  background: rgba(0, 0, 0, 0.05);
+  padding: 0.125em 0.375em;
+  border-radius: 0.25em;
+  font-size: 0.9em;
+  font-family: 'Courier New', monospace;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.dark .chatbot-markdown code {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #e2e8f0;
+}
+
+.chatbot-markdown pre {
+  background: rgba(0, 0, 0, 0.05);
+  padding: 0.75em;
+  border-radius: 0.5em;
+  overflow-x: auto;
+  margin: 0.5em 0;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.dark .chatbot-markdown pre {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.chatbot-markdown pre code {
+  background: none;
+  padding: 0;
+  border: none;
+}
+
+.chatbot-markdown blockquote {
+  border-left: 3px solid hsl(var(--primary));
+  padding-left: 1em;
+  margin: 0.5em 0;
+  color: hsl(var(--muted-foreground));
+  opacity: 0.9;
+}
+
+.dark .chatbot-markdown blockquote {
+  opacity: 0.8;
+}
+
+.chatbot-markdown h1,
+.chatbot-markdown h2,
+.chatbot-markdown h3 {
+  margin: 0.75em 0 0.5em;
+  font-weight: 600;
+  color: inherit;
+}
+
+.chatbot-markdown h1 {
+  font-size: 1.25em;
+}
+
+.chatbot-markdown h2 {
+  font-size: 1.1em;
+}
+
+.chatbot-markdown h3 {
+  font-size: 1em;
+}
+
+.chatbot-markdown a {
+  color: hsl(var(--primary));
+  text-decoration: underline;
+}
+
+.dark .chatbot-markdown a {
+  filter: brightness(1.3);
+}
+
+.chatbot-markdown a:hover {
+  opacity: 0.8;
+}
+
+.chatbot-markdown table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.5em 0;
+}
+
+.chatbot-markdown th,
+.chatbot-markdown td {
+  border: 1px solid hsl(var(--border));
+  padding: 0.5em;
+  text-align: left;
+}
+
+.dark .chatbot-markdown th,
+.dark .chatbot-markdown td {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.chatbot-markdown th {
+  background: rgba(0, 0, 0, 0.05);
+  font-weight: 600;
+}
+
+.dark .chatbot-markdown th {
+  background: rgba(255, 255, 255, 0.05);
+}
