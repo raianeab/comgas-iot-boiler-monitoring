@@ -1,7 +1,10 @@
 /**
  * Sistema de TTS Paralelo com Streaming
  * Divide texto em chunks e processa em paralelo para reprodução mais rápida
+ * Inclui processamento de prosódia para pausas naturais
  */
+
+import { processProsody, calculateNaturalPause } from './prosodyProcessor';
 
 interface TTSChunk {
   index: number;
@@ -257,8 +260,12 @@ export class ParallelTTSPlayer {
     console.log('🎬 [PARALLEL TTS] Iniciando...');
     const overallStart = Date.now();
 
-    // 1. Dividir texto em chunks
-    const textChunks = this.splitText(text);
+    // 1. Processar prosódia (adicionar pausas naturais, preservar hesitações)
+    const processedText = processProsody(text);
+    console.log('🎭 [PROSODY] Texto processado com prosódia');
+
+    // 2. Dividir texto em chunks
+    const textChunks = this.splitText(processedText);
     console.log(`📦 [PARALLEL TTS] Dividido em ${textChunks.length} chunks`);
 
     // 2. Criar estrutura de chunks
@@ -328,6 +335,17 @@ export class ParallelTTSPlayer {
       // Reproduzir chunk atual (próximo já está pronto)
       try {
         await this.playChunk(chunk);
+        
+        // Adicionar pausa natural entre chunks (prosódia)
+        if (nextChunk && this.isPlaying) {
+          const pauseDuration = calculateNaturalPause(
+            chunk.text,
+            i === 0 ? 'start' : i === this.chunks.length - 1 ? 'end' : 'middle'
+          );
+          if (pauseDuration > 0) {
+            await new Promise(resolve => setTimeout(resolve, pauseDuration));
+          }
+        }
       } catch (error) {
         console.error(`❌ Erro ao reproduzir chunk ${chunk.index + 1}:`, error);
         // Continuar com próximo chunk mesmo se houver erro

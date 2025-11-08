@@ -30,6 +30,7 @@ export function useChartInteraction(dataLength: number) {
   const rafRef = useRef<number>();
   const interactionTimeoutRef = useRef<NodeJS.Timeout>();
   const pendingUpdateRef = useRef<((prev: ChartInteractionState) => ChartInteractionState) | null>(null);
+  const isInteractingRef = useRef(false); // Ref para rastrear interação sem causar re-renders
   
   // Para touch gestures
   const touchStartRef = useRef<{ x: number; time: number } | null>(null);
@@ -43,17 +44,23 @@ export function useChartInteraction(dataLength: number) {
 
     rafRef.current = requestAnimationFrame(() => {
       if (pendingUpdateRef.current) {
-        setState(pendingUpdateRef.current);
-        pendingUpdateRef.current = null;
+        // Usar função para acessar o estado atual (evita closure stale)
+        setState((currentState) => {
+          const newState = pendingUpdateRef.current!(currentState);
+          isInteractingRef.current = newState.isInteracting;
+          pendingUpdateRef.current = null;
+          return newState;
+        });
       }
       rafRef.current = undefined;
     });
   }, []);
 
-  // Throttle para limitar atualizações
+  // Throttle para limitar atualizações - removido dependência de state.isInteracting
   const throttledSetState = useCallback((updater: (prev: ChartInteractionState) => ChartInteractionState) => {
-    // Marcar como interagindo
-    if (!state.isInteracting) {
+    // Marcar como interagindo usando ref (não causa re-render)
+    if (!isInteractingRef.current) {
+      isInteractingRef.current = true;
       setState((prev) => ({ ...prev, isInteracting: true }));
     }
 
@@ -62,17 +69,24 @@ export function useChartInteraction(dataLength: number) {
       clearTimeout(interactionTimeoutRef.current);
     }
 
-    // Marcar como não interagindo após 150ms sem movimento
+    // Marcar como não interagindo após 200ms sem movimento (aumentado para mais suavidade)
     interactionTimeoutRef.current = setTimeout(() => {
+      isInteractingRef.current = false;
       setState((prev) => ({ ...prev, isInteracting: false }));
-    }, 150);
+    }, 200);
 
-    // Armazenar o update pendente
-    pendingUpdateRef.current = updater;
+    // Armazenar o update pendente (combinar com update anterior se existir)
+    const currentPending = pendingUpdateRef.current;
+    if (currentPending) {
+      // Combinar updates pendentes para evitar perda de dados
+      pendingUpdateRef.current = (prev) => updater(currentPending(prev));
+    } else {
+      pendingUpdateRef.current = updater;
+    }
     
     // Agendar update no próximo frame
     scheduleUpdate();
-  }, [scheduleUpdate, state.isInteracting]);
+  }, [scheduleUpdate]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -82,9 +96,11 @@ export function useChartInteraction(dataLength: number) {
       // Shift + Scroll = Pan horizontal
       if (e.shiftKey) {
         e.preventDefault();
+        e.stopPropagation();
         
         throttledSetState((prev) => {
-          const panSpeed = 5;
+          // Usar deltaY diretamente para melhor responsividade
+          const panSpeed = Math.abs(e.deltaY) * 0.5; // Mais suave e responsivo
           const direction = e.deltaY > 0 ? 1 : -1;
           const newOffset = prev.panOffset + direction * panSpeed;
           
@@ -100,15 +116,18 @@ export function useChartInteraction(dataLength: number) {
               start: Math.floor(clampedOffset),
               end: Math.min(dataLength, Math.floor(clampedOffset + visibleCount)),
             },
+            isInteracting: true,
           };
         });
       }
       // Ctrl + Scroll = Zoom
-      else if (e.ctrlKey) {
+      else if (e.ctrlKey || e.metaKey) { // Suporta Cmd no Mac
         e.preventDefault();
+        e.stopPropagation();
         
         throttledSetState((prev) => {
-          const zoomSpeed = 0.1;
+          // Zoom mais suave e responsivo
+          const zoomSpeed = Math.abs(e.deltaY) * 0.01; // Ajustado para melhor controle
           const direction = e.deltaY > 0 ? -1 : 1; // Invertido: scroll down = zoom out
           const newZoom = Math.max(0.5, Math.min(10, prev.zoomLevel + direction * zoomSpeed));
           
@@ -122,6 +141,7 @@ export function useChartInteraction(dataLength: number) {
             ...prev,
             zoomLevel: newZoom,
             visibleRange: { start: newStart, end: newEnd },
+            isInteracting: true,
           };
         });
       }
@@ -170,7 +190,8 @@ export function useChartInteraction(dataLength: number) {
       lastTouchRef.current = null;
     };
 
-    container.addEventListener('wheel', handleWheel, { passive: false });
+    // Usar capture phase para interceptar eventos antes de propagar
+    container.addEventListener('wheel', handleWheel, { passive: false, capture: true });
     
     // Adicionar touch listeners apenas em mobile
     if (isMobile) {
@@ -181,7 +202,7 @@ export function useChartInteraction(dataLength: number) {
     }
 
     return () => {
-      container.removeEventListener('wheel', handleWheel);
+      container.removeEventListener('wheel', handleWheel, { capture: true });
       
       if (isMobile) {
         container.removeEventListener('touchstart', handleTouchStart);

@@ -395,31 +395,38 @@ export function VoiceInterface({ onClose, onTranscript }: VoiceInterfaceProps) {
         silenceTimeoutRef.current = undefined;
       }
 
-      // Processar com mensagens rotativas
+      // Processar com mensagens rotativas (simulando pensamento)
       console.log('🟠 [STATUS] Mudando para PROCESSING (laranja)');
       setStatus('processing');
       const processingMessages = [
-        'Pensando',
-        'Buscando dados',
-        'Analisando a resposta',
-        'Processando informações',
-        'Consultando histórico',
-        'Preparando resposta'
+        '💭 Pensando...',
+        '🔍 Analisando dados...',
+        '📊 Consultando histórico...',
+        '🤔 Processando informações...',
+        '💡 Preparando resposta...',
+        '⚙️ Buscando informações...'
       ];
       let messageIndex = 0;
       setProcessingMessage(processingMessages[0]);
       
-      // Rotacionar mensagens a cada 1.5 segundos
+      // Rotacionar mensagens a cada 1.2 segundos (mais dinâmico)
       processingMessageIntervalRef.current = setInterval(() => {
         messageIndex = (messageIndex + 1) % processingMessages.length;
         setProcessingMessage(processingMessages[messageIndex]);
-      }, 1500);
+      }, 1200);
       
       const apiCallStart = Date.now();
       console.log('📡 [TIMER] Chamando API com streaming...');
       
       // Usar streaming para reduzir latência
       const aiResponse = await processStreamingMessageWithFallback(text);
+      
+      // Atualizar mensagem de processamento com preview do texto (se streaming estiver ativo)
+      // Isso simula "pensamento em tempo real"
+      if (aiResponse.length > 0 && aiResponse.length < 100) {
+        // Se a resposta for curta, mostrar preview
+        setProcessingMessage(`💭 ${aiResponse.substring(0, 50)}...`);
+      }
       
       // Limpar intervalo de mensagens
       if (processingMessageIntervalRef.current) {
