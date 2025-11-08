@@ -753,280 +753,48 @@ Em conjunto, as personas revelam um ecossistema interdependente, onde **comunica
 
 
 
-### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)	
+### 3.2.2. Jornada do Usuário	
 
 A **Jornada do Usuário** é uma ferramenta essencial para mapear o caminho completo que um usuário percorre ao interagir com um produto, desde o primeiro contato até a sua utilização contínua. Ela nos permite visualizar não apenas as ações, mas também os pensamentos, sentimentos e pontos de contato do usuário em cada etapa. Ao compreender essas experiências, podemos identificar oportunidades de melhoria, atender às suas necessidades de forma mais eficaz e delimitar as responsabilidades da equipe em cada fase do processo.
 
 A seguir, são apresentadas as jornadas das personas desenvolvidas para o projeto ThermoFlow.
 
-# JORNADA DO USUÁRIO - GEORGE MENEZES (SÍNDICO)
+#### Jornada — George Menezes (Síndico)
 
 <div align="center" style="margin-bottom: 1em;">
 <p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - JornadaUsuário-Persona 1 - Comgás</p>
 <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/User-Journey-Persona-1"><br />
 <p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
-    Font: Grupo 4, Faculdade Inteli 2025.
+   Fonte: Grupo 4, Faculdade Inteli 2025.
 </p>
 </div>
 
-**Cenário:** George precisa monitorar o consumo de gás e o funcionamento das caldeiras do condomínio, garantindo eficiência energética, transparência com os condôminos e prevenção de falhas.
+George, síndico de diversos condomínios, busca no ThermoFlow uma forma de dar transparência aos gastos com gás e reduzir reclamações. Ao conhecer a solução por meio de materiais e uma demonstração, percebe o potencial de consolidar consumo e estado das caldeiras em um único painel, diminuindo incertezas na gestão e facilitando a comunicação com os moradores.
 
----
+Após a aprovação e instalação, ele passa a acompanhar regularmente o painel, recebendo alertas em tempo hábil e relatórios que sustentam decisões do dia a dia. As reuniões de condomínio tornam‑se mais objetivas: gráficos e indicadores organizam a narrativa dos eventos, justificam intervenções e trazem previsibilidade ao orçamento.
 
-## FASE 1 - Conscientização
+Com o uso contínuo, cresce a confiança no processo. As interações com o zelador ficam mais diretas, apoiadas por evidências, e o histórico de consumo embasa negociações e planejamento de manutenção. Satisfeito com os resultados, George recomenda a solução a outros síndicos e encaminha sugestões, como integrações de rateio e materiais de onboarding mais simples.
 
-**Ações:**
-- Recebe reclamações de moradores sobre aumento na conta de gás.
-- Identifica a falta de informações claras sobre o consumo e manutenção das caldeiras.
-- Pesquisa soluções tecnológicas que possam melhorar o monitoramento.
-
-**Pensamento:**  
-“Preciso de uma forma prática de entender o que está acontecendo com as caldeiras e justificar os gastos.”
-
-**Sentimento:**  
-Frustrado, inseguro sobre a origem dos custos e pressionado pelos moradores.
-
-**Touchpoints:**  
-Site da Comgás, e-mail de divulgação, recomendação de outro síndico.
-
-**Pico/vale:**  
-Vale: sensação de incerteza e insatisfação com o sistema atual.
-
----
-
-## FASE 2 - Consideração
-
-**Ações:**
-- Entra em contato com a Comgás para entender como funciona a nova solução.
-- Participa de uma demonstração do sistema Thermo Flow.
-- Avalia custos e benefícios junto ao conselho do condomínio.
-
-**Pensamento:**  
-“Se essa plataforma realmente entregar relatórios claros e alertas automáticos, pode valer o investimento.”
-
-**Sentimento:**  
-Curioso e esperançoso, mas ainda cauteloso.
-
-**Touchpoints:**  
-Atendimento da Comgás, apresentação comercial, material de apoio digital.
-
-**Pico/vale:**  
-Leve pico: aumento da confiança após conhecer o sistema.
-
----
-
-## FASE 3 - Decisão
-
-**Ações:**
-- Aprova a instalação da solução no condomínio.
-- Recebe suporte técnico da Comgás durante a implementação.
-- Faz o primeiro acesso ao painel digital.
-
-**Pensamento:**  
-“Espero que o sistema funcione como prometido e me ajude a organizar as informações de forma visual.”
-
-**Sentimento:**  
-Ansioso, porém motivado pela expectativa de melhoria.
-
-**Touchpoints:**  
-Instalação física, app/web da Thermo Flow, treinamento remoto.
-
-**Pico/vale:**  
-Pico moderado: sensação positiva com a instalação e suporte.
-
----
-
-## FASE 4 - Uso
-
-**Ações:**
-- Acompanha relatórios semanais de consumo.
-- Recebe alertas automáticos sobre falhas nas caldeiras.
-- Usa o dashboard para justificar despesas nas reuniões de condomínio.
-
-**Pensamento:**  
-“Agora consigo explicar cada gasto com dados reais e evitar reclamações desnecessárias.”
-
-**Sentimento:**  
-Satisfeito e confiante.
-
-**Touchpoints:**  
-Dashboard online, aplicativo móvel, e-mails automáticos de alerta.
-
-**Pico/vale:**  
-Pico: alto nível de satisfação com a praticidade e clareza das informações.
-
----
-
-## FASE 5 - Defesa
-
-**Ações:**
-- Recomenda a solução para outros síndicos.
-- Envia feedback positivo à Comgás sobre a experiência.
-- Sugere novas funcionalidades, como integração com planilhas automáticas.
-
-**Pensamento:**  
-“Essa ferramenta trouxe transparência e eficiência para o condomínio. Vale compartilhar essa experiência.”
-
-**Sentimento:**  
-Orgulhoso, confiante e engajado.
-
-**Touchpoints:**  
-E-mail de feedback, grupo de síndicos, eventos da Comgás.
-
-**Pico/vale:**  
-Pico alto: satisfação e fidelização com a marca.
-
----
-
-## Oportunidades
-
-- Melhorar a comunicação visual dos relatórios (gráficos mais intuitivos).
-- Criar integração automática com planilhas de rateio.
-- Oferecer treinamento inicial mais simplificado para síndicos com menor familiaridade digital.
-
----
-
-## Responsabilidades
-
-**Equipe de Desenvolvimento:** melhorar UX do painel e simplificar navegação.  
-**Equipe de Suporte da Comgás:** oferecer treinamento remoto e suporte proativo.  
-**Equipe de Produto:** coletar feedback contínuo de síndicos e atualizar funcionalidades trimestralmente.
+Do ponto de vista de evolução, destacam‑se oportunidades de tornar relatórios ainda mais visuais e simplificar o treinamento inicial para perfis com menor familiaridade digital. Nessa frente, a equipe de Desenvolvimento pode evoluir a UX do painel, o Suporte atuar de modo proativo no acompanhamento e a área de Produto manter um ciclo contínuo de coleta de feedback e priorização.
 
 
-# JORNADA DO USUÁRIO - JUVENAL SILVA (ZELADOR)
+#### Jornada — Juvenal Silva (Zelador)
 
 <div align="center" style="margin-bottom: 1em;">
 <p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - JornadaUsuário-Persona 2 - Comgás</p>
 <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/User-Journey-Persona-2"><br />
 <p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
-    Font: Grupo 4, Faculdade Inteli 2025.
+   Fonte: Grupo 4, Faculdade Inteli 2025.
 </p>
 </div>
 
-**Cenário:**  
-Juvenal é responsável pela manutenção diária das caldeiras do condomínio. Ele precisa de uma forma simples e rápida de identificar falhas, monitorar o funcionamento dos equipamentos e evitar reclamações dos moradores.
+Juvenal precisa de sinais rápidos e compreensíveis para agir preventivamente. Com o ThermoFlow, encontra no aplicativo uma visão direta do estado das caldeiras e passa a receber notificações claras no celular, reduzindo deslocamentos desnecessários e respostas tardias a incidentes.
 
----
+Em síntese, as jornadas de George e Juvenal evidenciam como o ThermoFlow transforma dados operacionais em decisões práticas: para o síndico, transparência e previsibilidade; para o zelador, agilidade e autonomia. Essa compreensão orienta prioridades de UX — visualização clara, notificações oportunas e recursos de acessibilidade — e fundamenta metas de adoção e satisfação.
 
-## FASE 1 - Conscientização
+O monitoramento diário integra‑se naturalmente à rotina: alertas visuais e sonoros orientam intervenções simples, enquanto o registro de ocorrências gera evidências para dialogar com o síndico e acompanhar resultados ao longo do tempo. A autonomia conquistada aumenta sua confiança e a percepção de eficiência por parte dos moradores.
 
-**Ações:**
-- Percebe que precisa se deslocar várias vezes ao dia para verificar as caldeiras.
-- Nota que só descobre problemas após reclamações dos moradores.
-- Comenta com o síndico sobre a dificuldade em prever falhas e monitorar o sistema.
-
-**Pensamento:**  
-“Seria ótimo saber quando algo dá errado antes que os moradores percebam.”
-
-**Sentimento:**  
-Cansado e frustrado, sente que trabalha reativamente e não preventivamente.
-
-**Touchpoints:**  
-Conversas presenciais com o síndico, manutenção rotineira, relatórios em papel.
-
-**Pico/vale:**  
-Vale: sensação de sobrecarga e falta de controle.
-
----
-
-## FASE 2 - Consideração
-
-**Ações:**
-- O síndico apresenta o sistema Thermo Flow como solução de monitoramento.
-- Participa da demonstração do aplicativo e aprende que pode receber alertas automáticos.
-- Faz perguntas sobre o uso no celular e sobre a facilidade de entender os avisos.
-
-**Pensamento:**  
-“Se a plataforma for simples e me avisar na hora certa, vai facilitar demais o meu trabalho.”
-
-**Sentimento:**  
-Esperançoso, mas com receio de que o sistema seja difícil de usar.
-
-**Touchpoints:**  
-Demonstração do sistema, treinamento inicial, suporte técnico da Comgás.
-
-**Pico/vale:**  
-Pico leve: começa a visualizar uma solução para seu problema diário.
-
----
-
-## FASE 3 - Decisão
-
-**Ações:**
-- Começa a usar o aplicativo no celular após a instalação do sistema.
-- Aprende a interpretar os indicadores de status (LED, alertas sonoros e mensagens).
-- Testa o recebimento de notificações e percebe que consegue resolver falhas antes das reclamações.
-
-**Pensamento:**  
-“Agora sei o que está acontecendo com as caldeiras sem precisar ir até lá o tempo todo.”
-
-**Sentimento:**  
-Aliviado e mais confiante em seu trabalho.
-
-**Touchpoints:**  
-Aplicativo móvel, dashboard, alertas por e-mail e notificações push.
-
-**Pico/vale:**  
-Pico: satisfação ao perceber que o sistema funciona e economiza tempo.
-
----
-
-## FASE 4 - Uso
-
-**Ações:**
-- Monitora diariamente as caldeiras pelo celular.
-- Age preventivamente ao receber alertas visuais e sonoros.
-- Registra ocorrências e envia relatórios ao síndico com dados precisos.
-
-**Pensamento:**  
-“Com a plataforma, consigo agir antes que o problema vire uma emergência.”
-
-**Sentimento:**  
-Motivado e satisfeito com a autonomia que conquistou.
-
-**Touchpoints:**  
-Thermo Flow, LED RGB das caldeiras, notificações automáticas.
-
-**Pico/vale:**  
-Pico alto: sensação de controle e eficiência.
-
----
-
-## FASE 5 - Defesa
-
-**Ações:**
-- Relata sua boa experiência ao síndico e à equipe da Comgás.
-- Incentiva outros zeladores a adotarem a ferramenta.
-- Sugere melhorias, como um botão de ajuda dentro do aplicativo e mensagens de voz para alertas críticos.
-
-**Pensamento:**  
-“Esse sistema me ajuda de verdade, mas poderia ser ainda mais fácil para quem não entende muito de tecnologia.”
-
-**Sentimento:**  
-Orgulhoso e colaborativo, sente-se parte da melhoria contínua.
-
-**Touchpoints:**  
-Feedback por e-mail, grupos de zeladores, suporte técnico da Comgás.
-
-**Pico/vale:**  
-Pico: satisfação e engajamento como defensor da solução.
-
----
-
-## Oportunidades
-
-- Criar um modo simplificado no app, com ícones mais visuais e mensagens curtas.
-- Implementar alertas por áudio para situações críticas.
-- Oferecer vídeos tutoriais curtos explicando funções básicas do sistema.
-- Permitir acesso offline temporário em áreas com sinal fraco.
-
----
-
-## Responsabilidades
-
-**Equipe de Design e UX:** desenvolver interface mais acessível e visual.  
-**Equipe de Suporte da Comgás:** disponibilizar treinamento prático e vídeos explicativos.  
-**Equipe de Produto:** incluir notificações sonoras e melhorias de acessibilidade.
+A experiência revela melhorias relevantes para acessibilidade e inclusão: um modo simplificado com ícones mais expressivos, tutoriais curtos e suporte a alertas por áudio favorecem o uso em contextos de pressão e baixa conectividade. A equipe de Design e UX deve liderar esses ajustes, o Suporte disponibilizar materiais práticos e a área de Produto acompanhar métricas de adoção e entendimento para orientar próximos incrementos.
 
 ### 3.2.3. Storyboard
 
@@ -1034,65 +802,30 @@ O **storyboard** é uma ferramenta visual que utiliza uma sequência de imagens 
 
 Para o projeto ThermoFlow, os storyboards a seguir representam visualmente as interações das personas (zelador e síndico) com o dispositivo IoT, demonstrando o valor da solução em situações do dia a dia.
 
-**Storyboard 1 - Síndico**
+**Storyboard — Síndico**
 
 <div align="center" style="margin-bottom: 1em;">
 <p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - StoryBoard Persona 1 - Comgás</p>
 <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/StoryBoardPersona1"><br />
 <p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
-    Font: Grupo 4, Faculdade Inteli 2025.
+   Fonte: Grupo 4, Faculdade Inteli 2025.
 </p>
 </div>
 
-**Cenário:** George recebe relatórios e alertas das caldeiras, orienta o zelador para a correção e presta contas aos condôminos com dados claros.
-
-**Quadro 1:** George no escritório consultando laptop/smartphone com um dashboard de gráficos.
-*Legenda: “George recebe relatório semanal com gráficos sobre consumo e manutenção das caldeiras.”*
-
-**Quadro 2:** Close na tela com gráficos comparativos, indicadores e alertas visuais.
-*Legenda: “Ele identifica tendências e possíveis falhas pelo dashboard intuitivo.”*
-
-**Quadro 3:** George ao telefone, com telas ao fundo, orientando o zelador.
-*Legenda: “Ele entra em contato com o zelador para orientações sobre a situação de falha detectada.”*
-
-**Quadro 4:** George apresentando dados em uma assembleia (gráficos no projetor, moradores atentos).
-*Legenda: “Em assembleia, George usa relatórios claros para justificar ações e gastos.”*
-
-**Quadro 5:** George sorrindo diante do computador, tela com check/indicadores positivos ao fundo.
-*Legenda: “A transparência com os moradores reforça sua credibilidade e a confiança na gestão do condomínio, apoiada pelos dados da solução.”*
+No recorte do síndico, relatórios e alertas estruturam a tomada de decisão. George consulta um painel com gráficos e indicadores, identifica tendências e possíveis anomalias e, a partir dessa leitura, coordena ações com a equipe do condomínio. Em assembleias, os mesmos dados sustentam explicações objetivas sobre gastos e manutenções, reforçando a transparência e sua credibilidade perante os moradores.
 
 
-
-
-**Storyboard 2 - Zelador Situação 1 (Resolve o problema sozinho)**
+**Storyboard — Zelador**
 
 <div align="center" style="margin-bottom: 1em;">
 <p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - StoryBoard Persona 2 - Comgás</p>
 <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/StoryBoard2"><br />
 <p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
-    Font: Grupo 4, Faculdade Inteli 2025.
+   Fonte: Grupo 4, Faculdade Inteli 2025.
 </p>
 </div>
 
-**Cenário:** Juvenal recebe alerta das caldeiras e segue os protocolos para resolver o problema.
-
-**Quadro 1:** Juvenal com celular/tablet na mão, ícone de alerta visível, expressão de atenção.
-*Legenda: “Juvenal recebe notificação de possível falha em uma caldeira pelo sistema.”*
-
-**Quadro 2:** Close no dispositivo com a plataforma aberta, status das caldeiras e destaque para a unidade com problema.
-*Legenda: “Ele abre a plataforma para monitorar detalhes da caldeira com problema.”*
-
-**Quadro 3:** Juvenal consultando o manual digital no próprio dispositivo, concentrado.
-*Legenda: “Consulta o manual de instruções para entender como proceder.”*
-
-**Quadro 4:** Juvenal caminhando até a sala da caldeira com ferramentas e o dispositivo em mãos.
-*Legenda: “Segue até a caldeira indicada para realizar a verificação.”*
-
-**Quadro 5:** Juvenal fazendo um ajuste prático (ex.: regulagem de temperatura/pressão) na caldeira.
-*Legenda: “Identifica o problema e corrige, por exemplo, regulando a temperatura.”*
-
-**Quadro 6:** Juvenal registrando no dispositivo, tela com confirmação/check.
-*Legenda: “Registra a resolução do problema no sistema, concluindo sua tarefa.”*
+Do ponto de vista do zelador, a experiência se concentra na resposta ágil a incidentes. Ao receber uma notificação de falha, Juvenal acessa a plataforma pelo celular, consulta as instruções e segue até o equipamento para verificação. A indicação clara do problema e dos próximos passos possibilita correções simples e rápidas; ao final, ele registra a resolução no sistema, fechando o ciclo com evidências e aprendizado para ocorrências futuras.
 
 ---
 
