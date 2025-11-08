@@ -43,7 +43,7 @@ Atualmente, a Comgás enfrenta dificuldades no monitoramento de caldeiras de vap
 
 ## 1.1 Objetivos
 
-O projeto em parceria com a Comgás surge da necessidade de aprimorar essa gestão e o acompanhamento de sistemas que utilizam gás natural. A seguir, estão descritos os objetivos gerais e específicos que orientam essa iniciativa.
+O projeto em parceria com a Comgás surge da necessidade de aprimorar essa gestão e o acompanhamento de sistemas que utilizam gás natural. A área de concessão da Comgás abrange atualmente cerca de 96 municípios, atendendo mais de 2,5 milhões de clientes distribuídos em regiões como a Região Metropolitana de São Paulo, Região Administrativa de Campinas, Baixada Santista e Vale do Paraíba (Comgás RI, 2025; EnergiaHoje, 2023).
 
 ### 1.1.1 Objetivo geral
 O objetivo geral do projeto é desenvolver uma solução inteligente baseada em IoT para o monitoramento e análise de desempenho de caldeiras a gás, com a finalidade de otimizar o consumo energético, reduzir custos operacionais e aumentar a eficiência dos sistemas de aquecimento em condomínios e instalações comerciais. Essa solução permitirá à Comgás acompanhar indicadores em tempo real, antecipar falhas operacionais e propor estratégias preventivas, fortalecendo seu compromisso com a sustentabilidade, a inovação e a transparência com seus clientes.
@@ -131,9 +131,9 @@ Essa pressão é ampliada pelo custo do gás natural no Brasil, que é em média
 
 #### Modelo de Negócio:
 
-O modelo de negócio da Comgás assenta-se na operação de uma vasta rede de distribuição, com fornecimento médio diário em torno de 11,6 milhões m³ de gás natural (Relatório Comgás, 2024). A diversificação do portfólio de fornecedores, agora composto por empresas independentes e importadores além da Petrobras, resulta da abertura e regulação do Novo Mercado de Gás (ANP, 2025).
+O modelo de negócio da Comgás assenta-se na operação de uma vasta rede de distribuição, com fornecimento médio diário em torno de 11,6 milhões m³ de gás natural (Relatório Comgás, 2024).  A remuneração principal da distribuidora provém da Tarifa de Uso do Sistema de Distribuição de Gás (TUSDg), que remunera o serviço de distribuição local, enquanto o preço da molécula (gás natural) e a tarifa de transporte constituem receitas separadas e geralmente são repassadas ao longo da cadeia (ARSESP, 2025; Comgás, 2025).  A diversificação do portfólio de fornecedores, agora composto por empresas independentes e importadores além da Petrobras, resulta da abertura e regulação do Novo Mercado de Gás (ANP, 2025).
 
-Financeiramente, a empresa demonstrou saúde robusta ao reportar, em 2024, lucro líquido de ``R$ 1,79 bilhão (alta de 27%)``, receita líquida de ``R$ 15,4 bilhões`` e Ebitda de ``R$ 3,7 bilhões`` (Estadão, 2025; MZIQ, 2025). A estrutura de capital da companhia, com alavancagem controlada em 2,2 vezes dívidas brutas sobre EBITDA, garante capacidade para investimentos cripticamente planejados (MZIQ, 2025).
+Financeiramente, a empresa demonstrou saúde robusta ao reportar, em 2024, lucro líquido de ``R$ 1,79 bilhão (alta de 27%)``, receita líquida de ``R$ 15,4 bilhões`` e Ebitda de ``R$ 3,7 bilhões`` (Estadão, 2025; MZIQ, 2025). A estrutura de capital da companhia, com alavancagem controlada em 2,2 vezes dívidas brutas sobre EBITDA, garante capacidade para investimentos estrategicamente planejados (MZIQ, 2025).
 
 Adicionalmente, a previsão regulatória indica que a totalidade da rede urbana será equipada com medidores inteligentes até 2026, o que deverá resultar em ganhos importantes de eficiência e qualidade no serviço prestado (ARSESP, 2025).
 
@@ -141,7 +141,11 @@ Adicionalmente, a previsão regulatória indica que a totalidade da rede urbana 
 
 O setor brasileiro de distribuição de gás natural encontra-se em plena expansão e modernização, orientado pelas políticas públicas do Plano Nacional Integrado das Infraestruturas de Gás Natural e Biometano e pelo programa Gás para Todos (EPE, 2025; MME, 2025). Em agosto de 2025, a produção nacional alcançou 188,9 milhões de m³/dia, crescendo 18,2% em relação ao ano anterior, com o pré-sal respondendo por 78% dessa produção (ANP, 2025).
 
+É importante destacar que o biometano já está sendo integrado à rede de distribuição da Comgás como parte da estratégia para a diversificação da matriz energética e descarbonização do setor (Comgás – Relatório de Sustentabilidade 2023; Abiogás, 2025). Além disso, o hidrogênio, embora ainda em estágio embrionário, é considerado uma direção estratégica e inovadora para o futuro da infraestrutura de gás no Brasil (MME, 2025; Gesel/UFRJ, 2025).
+
 Porém, a pressão competitiva gerada pela eletricidade renovável e a contínua necessidade de sustentabilidade impõem desafios que demandam inovação e adaptação (G1, 2025). A adoção de soluções digitais, como sistemas de monitoramento remoto e análise de dados avançada, tornam-se indispensáveis para elevar o desempenho operacional e melhorar a experiência do consumidor (Megawhat Energy, 2025; ARSESP, 2025).
+
+Com a abertura do mercado livre, houve uma alteração significativa nas dinâmicas de poder de barganha, especialmente para grandes clientes industriais, que agora possuem maior capacidade de negociação direta, o que modula as relações comerciais com as distribuidoras locais (Comgás - Proposta Mercado Livre, 2023).
 
 Considerando esse contexto de mercado dinâmico, é fundamental examinar as pressões competitivas na indústria por meio da análise estruturada das Cinco Forças de Porter, que esclarece os desafios e oportunidades para a Comgás no atual cenário brasileiro.
 
@@ -173,11 +177,10 @@ Consumidores residenciais, comerciais e industriais têm baixo poder de barganha
 
 O suprimento de gás é concentrado em poucos grandes players — principalmente Petrobras, Shell e importadores independentes — que detêm mais de 85% do fornecimento nacional (ANP, 2025). Essa concentração dá a eles alto poder de negociação, influenciando preços, contratos e os custos operacionais da Comgás.
 
-#### Conclusão:
 
-A indústria de distribuição de gás natural no Brasil, liderada regionalmente pela Comgás em São Paulo, demonstra um equilíbrio entre uma estrutura de monopólio natural e as pressões competitivas trazidas pelo aumento da competição no mercado e pelas fontes energéticas substitutas.
+Portanto, a indústria de distribuição de gás natural no Brasil, liderada regionalmente pela Comgás em São Paulo, demonstra um equilíbrio entre uma estrutura de monopólio natural e as pressões competitivas trazidas pelo aumento da competição no mercado e pelas fontes energéticas substitutas.
 
-O domínio da Comgás, suportado por barreiras expressivas, precisão regulatória e forte base financeira, passa por desafios provocados pela expansão da eletricidade renovável e das demandas por descarbonização. Ainda assim, o setor oferece oportunidades de crescimento e inovação por meio das novas políticas públicas, digitalização e inserção de gases renováveis.
+O domínio da Comgás, suportado por barreiras expressivas, segurança regulatória e forte base financeira, passa por desafios provocados pela expansão da eletricidade renovável e das demandas por descarbonização. Ainda assim, o setor oferece oportunidades de crescimento e inovação por meio das novas políticas públicas, digitalização e inserção de gases renováveis.
 
 Deste modo, a capacidade da Comgás de se adaptar às forças competitivas, gerar eficiência e investir em tecnologia será essencial para sua sustentabilidade e liderança futura, oferecendo segurança energética e contribuindo para a competitividade industrial do país.
 
@@ -375,11 +378,11 @@ Assim, a matriz de riscos serve como um instrumento essencial para garantir **a 
 
 **POLÍTICA DE PRIVACIDADE — COMPANHIA DE GAS DE SAO PAULO COMGAS**
 
-Esta Política de Privacidade (“Política de Privacidade”) destina-se a informá-lo sobre o modo como nós utilizamos e divulgamos informações coletadas em suas visitas à nossa Loja e em mensagens que trocamos com você (“Comunicações”).
+Esta Política de Privacidade destina-se a informá-lo sobre o modo como nós utilizamos e divulgamos informações coletadas em suas visitas à nossa plataforma IoT de monitoramento e em mensagens que trocamos com você.
 
-AO ACESSAR A LOJA, ENVIAR COMUNICAÇÕES OU FORNECER QUALQUER TIPO DE DADO PESSOAL, VOCÊ DECLARA ESTAR CIENTE E DE ACORDO COM ESTA POLÍTICA DE PRIVACIDADE, A QUAL DESCREVE AS FINALIDADES E FORMAS DE TRATAMENTO DE SEUS DADOS PESSOAIS QUE VOCÊ DISPONIBILIZAR NA LOJA.
+AO ACESSAR A PLATAFORMA, ENVIAR COMUNICAÇÕES OU FORNECER QUALQUER TIPO DE DADO PESSOAL, VOCÊ DECLARA ESTAR CIENTE E DE ACORDO COM ESTA POLÍTICA DE PRIVACIDADE, A QUAL DESCREVE AS FINALIDADES E FORMAS DE TRATAMENTO DE SEUS DADOS PESSOAIS QUE VOCÊ DISPONIBILIZAR NA PLATAFORMA.
 
-Além disso, a Política de Privacidade não se aplica a quaisquer aplicativos, produtos, serviços, site ou recursos de mídia social de terceiros que possam ser oferecidos ou acessados por meio da Loja. O acesso a esses links fará com que você deixe a Loja e possa resultar na coleta ou compartilhamento de informações sobre você por terceiros. Nós não controlamos, endossamos ou fazemos quaisquer representações sobre esses sites de terceiros ou suas práticas de privacidade, que podem ser diferentes das nossas. Recomendamos que você revise a política de privacidade de qualquer site com o qual você interaja antes de permitir a coleta e o uso de seus Dados Pessoais.
+Além disso, a Política de Privacidade não se aplica a quaisquer aplicativos, produtos, serviços, site ou recursos de mídia social de terceiros que possam ser oferecidos ou acessados por meio da plataforma. O acesso a esses links fará com que você deixe a plataforma e possa resultar na coleta ou compartilhamento de informações sobre você por terceiros. Nós não controlamos, endossamos ou fazemos quaisquer representações sobre esses sites de terceiros ou suas práticas de privacidade, que podem ser diferentes das nossas. Recomendamos que você revise a política de privacidade de qualquer site com o qual você interaja antes de permitir a coleta e o uso de seus Dados Pessoais.
 
 Caso você nos envie Dados Pessoais referentes a outras pessoas físicas, você declara ter a competência para fazê-lo e declara ter obtido o consentimento necessário para autorizar o uso de tais informações nos termos desta Política de Privacidade.
 
@@ -397,7 +400,7 @@ Para os fins desta Política de Privacidade:
 
 #### 3.1.6.1 Informações gerais sobre a empresa / organização
 
-A COMPANHIA DE GAS DE SAO PAULO COMGAS, pessoa jurídica de direito privado, com sede na BRIG FARIA LIMA 3732 ANDAR 27 SALA 01 ITAIM BIBI SAO PAULO SP 04538132, inscrita no CNPJ/MF sob o nº 61856571000117 (“Lojista” ou “nós”) leva a sua privacidade a sério e zela pela segurança e proteção de dados de todos os seus clientes, parceiros, fornecedores e usuários (“Usuários” ou “você”) do site https://www.comgas.com.br/ e qualquer outro site, Loja, aplicativo operado pelo Lojista (aqui designados, simplesmente, “Loja”).
+A COMPANHIA DE GAS DE SAO PAULO COMGAS, pessoa jurídica de direito privado, com sede na BRIG FARIA LIMA 3732 ANDAR 27 SALA 01 ITAIM BIBI SAO PAULO SP 04538132, inscrita no CNPJ/MF sob o nº 61856571000117. Nós levamos a sua privacidade a sério e zelamos pela segurança e proteção de dados de todos os seus clientes, parceiros, fornecedores e usuários do site https://www.comgas.com.br/ e qualquer outro site, plataforma, aplicativo operado pelo usuário.
 
 
 #### 3.1.6.2 Informações sobre o tratamento de dados
@@ -408,12 +411,12 @@ A COMPANHIA DE GAS DE SAO PAULO COMGAS, pessoa jurídica de direito privado, com
 #### 3.1.6.3 Quais são os dados coletados
 
 
-Quando você visita a Loja, ela pode armazenar ou recuperar informações em seu navegador, seja na forma de cookies e de outras tecnologias semelhantes. Essas informações podem ser sobre você, suas preferências ou seu dispositivo e são usadas principalmente para que a Loja funcione como você espera. As informações geralmente não o identificam diretamente, mas podem oferecer uma experiência na internet mais personalizada.
+Quando você visita a plataforma, ela pode armazenar ou recuperar informações em seu navegador, seja na forma de cookies e de outras tecnologias semelhantes. Essas informações podem ser sobre você, suas preferências ou seu dispositivo e são usadas principalmente para que a plataforma funcione como você espera. As informações geralmente não o identificam diretamente, mas podem oferecer uma experiência na internet mais personalizada.
 
 De acordo com esta Política de Privacidade, nós e nossos prestadores de serviços terceirizados podemos coletar seus Dados Pessoais de diversas formas, incluindo, entre outros:
 
-Por meio do navegador ou do dispositivo: Algumas informações são coletadas pela maior parte dos navegadores ou automaticamente por meio de dispositivos de acesso à internet, como o tipo de computador, resolução da tela, nome e versão do sistema operacional, modelo e fabricante do dispositivo, idioma, tipo e versão do navegador de Internet que está utilizando. Podemos utilizar essas informações para assegurar que a Loja funcione adequadamente.
-Uso de cookies: Os cookies permitem a coleta de informações tais como o tipo de navegador, o tempo dispendido na Loja, as páginas visitadas, as preferências de idioma, e outros dados de tráfego anônimos. Nós e nossos prestadores de serviços podemos utilizar essas informações para, dentre outros, personalizar sua experiência ao utilizar a Loja, assim como para direcionar publicidade para você, de acordo com os seus interesses. Também coletamos informações estatísticas sobre o uso da Loja para aprimoramento contínuo do nosso design e funcionalidade.
+Por meio do navegador ou do dispositivo: Algumas informações são coletadas pela maior parte dos navegadores ou automaticamente por meio de dispositivos de acesso à internet, como o tipo de computador, resolução da tela, nome e versão do sistema operacional, modelo e fabricante do dispositivo, idioma, tipo e versão do navegador de Internet que está utilizando. Podemos utilizar essas informações para assegurar que a plataforma funcione adequadamente.
+Uso de cookies: Os cookies permitem a coleta de informações tais como o tipo de navegador, o tempo dispendido na plataforma, as páginas visitadas, as preferências de idioma, e outros dados de tráfego anônimos. Nós e nossos prestadores de serviços podemos utilizar essas informações para, dentre outros, personalizar sua experiência ao utilizar a plataforma, assim como para direcionar publicidade para você, de acordo com os seus interesses. Também coletamos informações estatísticas sobre o uso da plataforma para aprimoramento contínuo do nosso design e funcionalidade.
        
 
 Caso não deseje que suas informações sejam coletadas por meio de cookies, você pode configurar os cookies no menu "opções" ou "preferências" do seu browser. Nos links abaixo você encontra mais detalhes sobre como ajustar as preferências de cookies dos navegadores de internet mais populares:
@@ -433,50 +436,50 @@ Caso deseje saber um pouco mais sobre os cookies de publicidade e remarketing, q
 - Bing
 
 
-Uso de pixel tags e outras tecnologias similares: Pixel tags (também conhecidos como Web beacons e GIFs invisíveis) podem ser utilizados para rastrear ações de usuários da Loja (incluindo destinatários de e-mails), medir o sucesso das nossas campanhas de marketing e coletar dados estatísticos sobre o uso da Loja e taxas de resposta. Em caso de ter ativa a personalização de anúncios em ferramentas como Facebook, Google ou Bing, a informação pode ser usada para mostrar anúncios em seus serviços. No caso de você não desejar ser rastreado pode pedir para cada um dos serviços:
+Uso de pixel tags e outras tecnologias similares: Pixel tags (também conhecidos como Web beacons e GIFs invisíveis) podem ser utilizados para rastrear ações de usuários da plataforma (incluindo destinatários de e-mails), medir o sucesso das nossas campanhas de marketing e coletar dados estatísticos sobre o uso da plataforma e taxas de resposta. Em caso de ter ativa a personalização de anúncios em ferramentas como Facebook, Google ou Bing, a informação pode ser usada para mostrar anúncios em seus serviços. No caso de você não desejar ser rastreado pode pedir para cada um dos serviços:
 - Facebook
 - Google
 - Bing
 
-Podemos contratar empresas de publicidade comportamental, para obter relatórios sobre os anúncios da Loja em toda a internet. Para isso, essas empresas utilizam cookies, pixel tags e outras tecnologias para coletar informações sobre a sua utilização, ou sobre a utilização de outros usuários, da nossa Loja e de site de terceiros. Nós não somos responsáveis por pixel tags, cookies e outras tecnologias similares utilizadas por terceiros. Você pode configurar suas preferências no menu do seu browser. Esteja ciente de que se você mudar de computador ou navegador, ou usar vários computadores ou navegadores, você precisará repetir este processo para cada computador e cada navegador.
+Podemos contratar empresas de publicidade comportamental, para obter relatórios sobre os anúncios da plataforma em toda a internet. Para isso, essas empresas utilizam cookies, pixel tags e outras tecnologias para coletar informações sobre a sua utilização, ou sobre a utilização de outros usuários, da nossa plataforma e de site de terceiros. Nós não somos responsáveis por pixel tags, cookies e outras tecnologias similares utilizadas por terceiros. Você pode configurar suas preferências no menu do seu browser. Esteja ciente de que se você mudar de computador ou navegador, ou usar vários computadores ou navegadores, você precisará repetir este processo para cada computador e cada navegador.
 
-O público em geral poderá navegar na Loja sem necessidade de qualquer cadastro e envio de Dados Pessoais. No entanto, algumas das funcionalidades da Loja poderão depender de cadastro e envio de Dados Pessoais como concluir a compra/contratação do serviço e/ou a viabilizar a entrega do produto/prestação do serviço por nós.
+O público em geral poderá navegar na plataforma sem necessidade de qualquer cadastro e envio de Dados Pessoais. No entanto, algumas das funcionalidades da plataforma poderão depender de cadastro e envio de Dados Pessoais como concluir a compra/contratação do serviço e/ou a viabilizar a entrega do produto/prestação do serviço por nós.
 
-No contato a Loja, nós podemos coletar:
+No contato a plataforma, nós podemos coletar:
 - Dados de contato: Nome, sobrenome, número de telefone, cidade, Estado e endereço de e-mail;
 - Informações que você envia via formulário;
-- Dados de localização, preferências, dados de navegação na Loja, dados anônimos ou agregados, e outras informações que possam ser coletadas.
+- Dados de localização, preferências, dados de navegação na plataforma, dados anônimos ou agregados, e outras informações que possam ser coletadas.
 
 
 #### 3.1.6.4 Onde os dados são coletados 
 
-O público em geral poderá navegar na Loja sem necessidade de qualquer cadastro e envio de Dados Pessoais. No entanto, algumas das funcionalidades da Loja poderão depender de cadastro e envio de Dados Pessoais como concluir a compra/contratação do serviço e/ou a viabilizar a entrega do produto/prestação do serviço por nós.
+O público em geral poderá navegar na plataforma sem necessidade de qualquer cadastro e envio de Dados Pessoais. No entanto, algumas das funcionalidades da plataforma poderão depender de cadastro e envio de Dados Pessoais como concluir a compra/contratação do serviço e/ou a viabilizar a entrega do produto/prestação do serviço por nós.
 
-No contato a Loja, nós podemos coletar dados de contato como: Nome, sobrenome, número de telefone, cidade, Estado e endereço de e-mail. Além de Informações que você envia via formulário: dúvidas, reclamações, sugestões, críticas, elogios etc.
+No contato a plataforma, nós podemos coletar dados de contato como: Nome, sobrenome, número de telefone, cidade, Estado e endereço de e-mail. Além de Informações que você envia via formulário: dúvidas, reclamações, sugestões, críticas, elogios etc.
 
-Na navegação geral na Loja, nós poderemos coletar dados de localização de dados de geolocalização quando você acessa a Loja, bem como preferências, ou seja, informações sobre suas preferências e interesses em relação aos produtos/serviços (quando você nos diz o que eles são ou quando os deduzimos do que sabemos sobre você).
+Na navegação geral na plataforma, nós poderemos coletar dados de localização de dados de geolocalização quando você acessa a plataforma, bem como preferências, ou seja, informações sobre suas preferências e interesses em relação aos produtos/serviços (quando você nos diz o que eles são ou quando os deduzimos do que sabemos sobre você).
 
-Dados de navegação na Loja, como informações sobre suas visitas e atividades na Loja, incluindo o conteúdo (e quaisquer anúncios) com os quais você visualiza e interage, informações sobre o navegador e o dispositivo que você está usando, seu endereço IP, sua localização, o endereço do site a partir do qual você chegou. Algumas dessas informações são coletadas usando nossas Ferramentas de Coleta Automática de Dados, que incluem cookies, web beacons e links da web incorporados. Para saber mais, leia como nós usamos Ferramentas de Coleta Automática de Dados no item 7 abaixo.
+Dados de navegação na plataforma, como informações sobre suas visitas e atividades na plataforma, incluindo o conteúdo (e quaisquer anúncios) com os quais você visualiza e interage, informações sobre o navegador e o dispositivo que você está usando, seu endereço IP, sua localização, o endereço do site a partir do qual você chegou. Algumas dessas informações são coletadas usando nossas Ferramentas de Coleta Automática de Dados, que incluem cookies, web beacons e links da web incorporados. Para saber mais, leia como nós usamos Ferramentas de Coleta Automática de Dados no item 7 abaixo.
 
-Dados de respostas anônimas para pesquisas ou informações anônimas e agregadas sobre como a Loja é usufruída. Durante nossas operações, em certos casos, aplicamos um processo de desidentificação ou pseudonimização aos seus dados para que seja razoavelmente improvável que você identifique você através do uso desses dados com a tecnologia disponível; e
-Outras informações que podemos coletar. Outras informações que não revelem especificamente a sua identidade ou que não são diretamente relacionadas a um indivíduo, tais como informações sobre navegador e dispositivo; dados de uso da Loja; e informações coletadas por meio de cookies, pixel tags e outras tecnologias.
+Dados de respostas anônimas para pesquisas ou informações anônimas e agregadas sobre como a plataforma é usufruída. Durante nossas operações, em certos casos, aplicamos um processo de desidentificação ou pseudonimização aos seus dados para que seja razoavelmente improvável que você identifique você através do uso desses dados com a tecnologia disponível; e
+Outras informações que podemos coletar. Outras informações que não revelem especificamente a sua identidade ou que não são diretamente relacionadas a um indivíduo, tais como informações sobre navegador e dispositivo; dados de uso da plataforma; e informações coletadas por meio de cookies, pixel tags e outras tecnologias.
 
 Ao menos que você informe em algum formulário livre preenchido por você, nós não coletamos Dados Pessoais Sensíveis.
 
 
 #### 3.1.6.5 Para quais finalidades os dados serão utilizadas
 
-Coletamos e usamos Dados Pessoais para gerenciar seu relacionamento conosco e melhor atendê-lo quando você estiver adquirindo produtos e/ou serviços na Loja, personalizando e melhorando sua experiência. Exemplos de como usamos os dados incluem:
-- Viabilizar que você adquira produtos e/ou serviços na Loja;
+Coletamos e usamos Dados Pessoais para gerenciar seu relacionamento conosco e melhor atendê-lo quando você estiver adquirindo produtos e/ou serviços na plataforma, personalizando e melhorando sua experiência. Exemplos de como usamos os dados incluem:
+- Viabilizar que você adquira produtos e/ou serviços na plataforma;
 - Para confirmar ou corrigir as informações que temos sobre você;
 - Para enviar informações que acreditamos ser do seu interesse;
-- Para personalizar sua experiência de uso da Loja;
-- Para personalizar o envio de publicidades para você, baseada em seu interesse em nossa Loja;
+- Para personalizar sua experiência de uso da plataforma;
+- Para personalizar o envio de publicidades para você, baseada em seu interesse em nossa plataforma;
 - Para entrarmos em contato por um número de telefone e/ou endereço de e-mail fornecido. Podemos entrar em contato com você pessoalmente, por mensagem de voz, através de equipamentos de discagem automática, por mensagens de texto (SMS), por e-mail, ou por qualquer outro meio de comunicação que seu dispositivo seja capaz de receber, nos termos da lei e para fins comerciais razoáveis.
 
 Além disso, os Dados Pessoais fornecidos também podem ser utilizados na forma que julgarmos necessária ou adequada: (a) nos termos das Leis de Proteção de Dados; (b) para atender exigências de processo judicial; (c) para cumprir decisão judicial, decisão regulatória ou decisão de autoridades competentes, incluindo autoridades fora do país de residência; (d) para proteger nossas operações; (e) para proteger direitos, privacidade, segurança nossos, seus ou de terceiros; (f) para detectar e prevenir fraude; (g) permitir-nos usar as ações disponíveis ou limitar danos que venhamos a sofrer; (h) de outros modos permitidos por lei.
 
-A NOSSA LOJA NÃO SE DESTINA A PESSOAS COM MENOS DE 18 (DEZOITO) ANOS E PEDIMOS QUE TAIS PESSOAS NÃO NOS FORNEÇAM QUALQUER DADO PESSOAL
+A NOSSA PLATAFORMA NÃO SE DESTINA A PESSOAS COM MENOS DE 18 (DEZOITO) ANOS E PEDIMOS QUE TAIS PESSOAS NÃO NOS FORNEÇAM QUALQUER DADO PESSOAL
 
 
 #### 3.1.6.6 Onde os dados ficam armazenados 
@@ -491,7 +494,7 @@ O período de armazenamento segue as disposições legais aplicáveis e as final
 
 #### 3.1.6.8 Uso de cookies e/ou tecnologias semelhantes
 
-Quando você visita a Loja, ela pode armazenar ou recuperar informações em seu navegador, seja na forma de cookies e de outras tecnologias semelhantes. Essas informações são usadas para que a Loja funcione corretamente e para personalizar a experiência do usuário.
+Quando você visita a plataforma, ela pode armazenar ou recuperar informações em seu navegador, seja na forma de cookies e de outras tecnologias semelhantes. Essas informações são usadas para que a plataforma funcione corretamente e para personalizar a experiência do usuário.
 
 São utilizados cookies, pixel tags, web beacons e tecnologias de rastreamento de terceiros (como Google, Facebook e Bing).
 
@@ -502,7 +505,7 @@ São utilizados cookies, pixel tags, web beacons e tecnologias de rastreamento d
 Nós poderemos compartilhar seus Dados Pessoais:
 
 Com a(s) empresa(s) parceira(s) que você selecionar ou optar em enviar os seus dados, dúvidas, perguntas etc., bem como com provedores de serviços ou parceiros para gerenciar ou suportar certos aspectos de nossas operações comerciais em nosso nome. Esses provedores de serviços ou parceiros podem estar localizados nos Estados Unidos, na Argentina, no Brasil ou em outros locais globais, incluindo servidores para homologação e produção, e prestadores de serviços de hospedagem e armazenamento de dados, gerenciamento de fraudes, suporte ao cliente, vendas em nosso nome, atendimento de pedidos, personalização de conteúdo, atividades de publicidade e marketing (incluindo publicidade digital e personalizada) e serviços de TI, por exemplo;
-Com terceiros, com o objetivo de nos ajudar a gerenciar a Loja; e
+Com terceiros, com o objetivo de nos ajudar a gerenciar a plataforma; e
 Com terceiros, caso ocorra qualquer reorganização, fusão, venda, joint venture, cessão, transmissão ou transferência de toda ou parte da nossa empresa, ativo ou capital (incluindo os relativos à falência ou processos semelhantes).
 
 Dados Pessoais e informações de outras naturezas coletadas por nós podem ser transferidos ou acessados por entidades pertencentes ao grupo corporativo das empresas parceiras em todo o mundo de acordo com esta Política de Privacidade.
@@ -512,9 +515,9 @@ Dados Pessoais e informações de outras naturezas coletadas por nós podem ser 
 
 Buscamos adotar as medidas técnicas e organizacionais previstas pelas Leis de Proteção de Dados adequadas para proteção dos Dados Pessoais na nossa organização. Infelizmente, nenhuma transmissão ou sistema de armazenamento de dados tem a garantia de serem 100% seguros. Caso tenha motivos para acreditar que sua interação conosco tenha deixado de ser segura (por exemplo, caso acredite que a segurança de qualquer uma de suas contas foi comprometida), favor nos notificar imediatamente.
 
-A Loja poderá, de tempos a tempos, conter links de hipertexto que redirecionará você para sites das redes dos nossos parceiros, anunciantes, fornecedores etc. Se você clicar em um desses links para qualquer um desses sites, lembramos que cada site possui as suas próprias práticas de privacidade e que não somos responsáveis por essas políticas. Consulte as referidas políticas antes de enviar quaisquer Dados Pessoais para esses sites.
+A plataforma poderá, de tempos a tempos, conter links de hipertexto que redirecionará você para sites das redes dos nossos parceiros, anunciantes, fornecedores etc. Se você clicar em um desses links para qualquer um desses sites, lembramos que cada site possui as suas próprias práticas de privacidade e que não somos responsáveis por essas políticas. Consulte as referidas políticas antes de enviar quaisquer Dados Pessoais para esses sites.
 
-Não nos responsabilizamos pelas políticas e práticas de coleta, uso e divulgação (incluindo práticas de proteção de dados) de outras organizações, tais como Facebook, Apple, Google, Microsoft, ou de qualquer outro desenvolvedor de software ou provedor de aplicativo, Loja de mídia social, sistema operacional, prestador de serviços de internet sem fio ou fabricante de dispositivos, incluindo todos os Dados Pessoais que divulgar para outras organizações por meio dos aplicativos, relacionadas a tais aplicativos, ou publicadas em nossas páginas em mídias sociais. Nós recomendamos que você se informe sobre a política de privacidade de cada site visitado ou de cada prestador de serviço utilizado.
+Não nos responsabilizamos pelas políticas e práticas de coleta, uso e divulgação (incluindo práticas de proteção de dados) de outras organizações, tais como Facebook, Apple, Google, Microsoft, ou de qualquer outro desenvolvedor de software ou provedor de aplicativo, plataforma de mídia social, sistema operacional, prestador de serviços de internet sem fio ou fabricante de dispositivos, incluindo todos os Dados Pessoais que divulgar para outras organizações por meio dos aplicativos, relacionadas a tais aplicativos, ou publicadas em nossas páginas em mídias sociais. Nós recomendamos que você se informe sobre a política de privacidade de cada site visitado ou de cada prestador de serviço utilizado.
 
 
 #### 3.1.6.11 Orientações sobre como a empresa/organização atende aos direitos dos usuários
@@ -566,7 +569,13 @@ Esta política de privacidade é válida a partir de outubro 2025.
 
 ### 3.2.1. Personas
 
-&emsp; As personas são representações fictícias e detalhadas de usuários, baseadas em dados reais, usadas para entender suas necessidades, comportamentos e desafios. Elas ajudam a equipe a focar em um público-alvo específico, guiando decisões de design e desenvolvimento. No projeto, personas como as representadas abaixo demonstram profissionais responsáveis pela gestão e manutenção de sistemas prediais — neste caso, síndicos e zeladores —, o que orienta a criação de uma aplicação que atenda melhor às suas necessidades no dia a dia, especialmente no monitoramento de caldeiras a gás.
+&emsp; Antes de apresentar as personas criadas, é importante contextualizar o conceito e sua relevância.  
+**Personas** são representações semifictícias de usuários ideais, baseadas em dados reais, pesquisas e observações de comportamento.  
+Elas ajudam a **humanizar o público-alvo**, facilitando o design de soluções centradas nas necessidades e expectativas dos usuários (Nielsen Norman Group, 2014).  
+De acordo com Alan Cooper (1999), criador do conceito, personas permitem que equipes projetem produtos “para alguém específico”, evitando generalizações e aumentando a empatia no processo de design. Com base nesses conceitos, foram desenvolvidas as personas apresentadas a seguir, que representam os principais perfis envolvidos no projeto. 
+
+**As personas completas podem ser acessadas neste link:** [Link para o documento ou protótipo de personas](https://www.canva.com/design/DAG2iTNgHFc/lF--HefvWf7WDTctiKr1Zw/edit?utm_content=DAG2iTNgHFc&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
+
 
 ---
 
@@ -587,10 +596,10 @@ Esta política de privacidade é válida a partir de outubro 2025.
 - **Localização:** São Paulo – SP  
 - **Perfil socioeconômico:** Classe média alta  
 - **Formação:** Bacharel em Administração de Empresas  
-- **Estado civil:** Casado, dois filhos adolescentes  
+- **Letramento digital:** Avançado  
 
 ### Background:
-George atua há mais de 10 anos como síndico profissional e administra três condomínios residenciais. É organizado, comunicativo e preocupado com a transparência da gestão. Gosta de acompanhar relatórios e indicadores que o ajudem a justificar gastos e otimizar o uso dos recursos do condomínio. Nos fins de semana, pratica tênis e aprecia leitura sobre gestão e finanças pessoais.  
+George é um síndico experiente, responsável pela gestão de diversos condomínios residenciais. Seu foco é garantir o bom funcionamento das estruturas prediais, reduzir custos e manter a transparência com os condôminos. Ele valoriza soluções tecnológicas que simplificam a rotina de gestão, fornecendo dados confiáveis e de fácil interpretação. Preza por eficiência, agilidade e comunicação clara com todos os envolvidos.
 
  ### Dores, necessidades e desejos:
 
@@ -618,9 +627,8 @@ George utilizara o sistema no escritório do condomínio ou em casa, via noteboo
  Médio – familiarizado com planilhas e aplicativos de gestão, mas prefere interfaces simples e objetivas.  
 
 ###  Citação direta:
-> “Preciso de informações confiáveis e fáceis de entender para tomar decisões rápidas e mostrar transparência aos moradores.”  
+“Preciso de informações confiáveis e fáceis de entender para tomar decisões rápidas e mostrar transparência aos moradores.”  
 
----
 
 ---
 
@@ -636,14 +644,13 @@ George utilizara o sistema no escritório do condomínio ou em casa, via noteboo
 
 -  **Idade:** 46 anos  
 - **Profissão:** Zelador de condomínio  
-- **Localização:** São paulo – SP  
+- **Localização:** São Paulo – SP  
 - **Perfil socioeconômico:** Classe média baixa  
 - **Formação:** Ensino médio completo  
-- **Estado civil:** Casado
+- **Letramento digital:** Intermediario
 
 ###  Background:
-Juveal trabalha há mais de 8 anos no mesmo condomínio, cuidando da manutenção geral e acompanhando prestadores de serviço. Aprendeu na prática a lidar com equipamentos e sistemas prediais. É comprometido e atento, mas sente falta de ferramentas que facilitem seu dia a dia e evitem deslocamentos desnecessários até a casa de máquinas. Gosta de futebol e de mexer em eletrônicos simples nas horas vagas.  
-
+Juvenal é responsável pela manutenção e pelo bom funcionamento diário do prédio. Ele realiza inspeções nas caldeiras, acompanha prestadores de serviço e garante que todos os sistemas operem corretamente. Apesar de não ter formação técnica, domina a rotina prática do edifício e busca ferramentas simples e visuais que facilitem seu trabalho. É reconhecido pelos moradores como alguém confiável, dedicado e sempre disposto a resolver problemas rapidamente.
 ### Dores, necessidades e desejos:
 
 **Dores:**  
@@ -656,13 +663,12 @@ Juveal trabalha há mais de 8 anos no mesmo condomínio, cuidando da manutençã
 - Acesso rápido ao status das caldeiras e consumo.  
 - Histórico de falhas que o ajude a identificar padrões de problemas.  
 
-**Desejos:**  
+**Objetivos:**  
 - Ter mais autonomia para agir antes que ocorram reclamações.  
 - Evitar emergências e retrabalhos.  
 - Ser reconhecido pelo bom desempenho e cuidado preventivo.  
 
 ### Cenários de interação:
----
 Juveal acessa o sistema principalmente pelo celular enquanto faz suas rondas diárias. Recebe notificações instantâneas sobre falhas e consulta o histórico de consumo para reportar ao síndico.  
 
 
@@ -670,33 +676,160 @@ Juveal acessa o sistema principalmente pelo celular enquanto faz suas rondas di�
 Baixo a médio – sabe usar smartphone e aplicativos simples, mas tem dificuldade com sistemas complexos.  
 
 ### Citação direta:
-> “Quero saber quando algo dá problema antes que o morador venha reclamar que ficou sem água quente.”  
+ “Quero saber quando algo dá problema antes que o morador venha reclamar que ficou sem água quente.”  
+
+
+---
+<div align="center" style="margin-bottom: 1em;">
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - Persona 3 - Comgás</p>
+<img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/Carlospersona"><br />
+<p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
+    Font: Grupo 4, Faculdade Inteli 2025.
+</p>
+</div>
+
+### **Persona 3 – Carlos Andrade (Engenheiro de Operações da Comgás)**
+
+- **Idade:** 42 anos  
+- **Profissão:** Engenheiro de Operações da Comgás  
+- **Localização:** São Paulo – SP  
+- **Perfil socioeconômico:** Classe média alta  
+- **Formação:** Engenharia Mecânica  
+- **Letramento digital:** Avançado  
+
+### Background:
+Carlos atua na Comgás há mais de 10 anos e é responsável por supervisionar a operação e manutenção dos sistemas de gás em condomínios residenciais e comerciais. Ele garante a segurança, eficiência e confiabilidade das instalações, além de atuar como o principal ponto de contato técnico entre a empresa e os condomínios.  
+É metódico, comunicativo e valoriza soluções digitais que otimizem o monitoramento remoto, permitindo agir de forma preventiva. Para ele, a colaboração com síndicos e zeladores é essencial para evitar riscos e melhorar a transparência do serviço. Carlos é reconhecido internamente por sua postura colaborativa e foco em resultados.  
+
+### Dores, necessidades e desejos:
+
+**Dores:**  
+- Dificuldade em obter informações atualizadas sobre o consumo e o status dos sistemas.  
+- Falhas na comunicação entre técnicos, síndicos e zeladores.  
+- Falta de padronização nos relatórios enviados pelos condomínios.  
+- Resistência de alguns clientes à adoção de novas tecnologias.  
+
+**Necessidades:**  
+- Sistema centralizado com dados de consumo e manutenção.  
+- Alertas automáticos e históricos digitais de falhas.  
+- Acesso remoto e interface intuitiva, inclusive para não técnicos.  
+- Integração entre as informações da Comgás e dos condomínios.  
+
+**Objetivos:**  
+- Aumentar a eficiência das operações com menos deslocamentos.  
+- Melhorar a relação e o suporte técnico oferecido aos condomínios.  
+- Garantir confiabilidade e transparência nos serviços da Comgás.  
+- Ser reconhecido como referência em inovação e segurança operacional.  
+
+### Cenários de interação:
+---
+Carlos utiliza o sistema da Comgás tanto no notebook quanto no celular durante inspeções. Ele acompanha alertas de consumo anormal, consulta o histórico de falhas e entra em contato com o síndico (George) ou o zelador (Juvenal) quando identifica irregularidades. Também usa relatórios automáticos para orientar equipes de manutenção e apresentar resultados à gerência.  
+
+### Nível de letramento digital:
+Alto – domina softwares de monitoramento e análise de dados, utiliza dashboards e aplicativos corporativos com facilidade.  
+
+### Citação direta:
+> “Segurança e eficiência andam juntas — o desafio é garantir que o cliente entenda isso com clareza e confie nas soluções que oferecemos.”  
+---
+---
+
+### **Síntese final das personas**
+
+As três personas representam diferentes perspectivas dentro do ecossistema de monitoramento de caldeiras e consumo de gás em condomínios, mas compartilham o mesmo objetivo: **garantir o funcionamento seguro, eficiente e transparente do sistema**.
+
+O **síndico George** busca **autonomia e confiabilidade nas informações**, para tomar decisões assertivas e prestar contas aos moradores com clareza.  
+O **zelador Juvenal**, por sua vez, precisa de **ferramentas práticas e visuais** que facilitem seu trabalho diário, permitindo agir de forma preventiva sem depender de relatórios complexos.  
+Já o **engenheiro Carlos**, representante da **Comgás**, é o elo técnico e institucional que conecta o condomínio à empresa, garantindo **segurança, padronização e suporte especializado**.
+
+Enquanto George e Juvenal compartilham a necessidade de **simplicidade e acessibilidade nas interfaces**, Carlos exige **dados mais técnicos e estruturados** para tomada de decisão e integração com os sistemas corporativos da Comgás.  
+Essas diferenças reforçam a importância de um **sistema flexível e colaborativo**, que atenda tanto às demandas operacionais do condomínio quanto às exigências técnicas da empresa.
+
+Em conjunto, as personas revelam um ecossistema interdependente, onde **comunicação eficiente e acesso à informação** são fatores essenciais para o sucesso da solução. Essa compreensão orienta o design do produto e as próximas etapas do projeto, como o mapeamento da jornada do usuário e a definição de requisitos funcionais.
 
 
 
 ---
 
-&emsp; Observa-se, nas figuras x e x, a representação de personas com diferentes papéis e responsabilidades dentro do condomínio. Enquanto o **síndico** tem uma visão mais estratégica e busca dados para tomada de decisão e transparência com os condôminos, o **zelador** atua de forma mais operacional, precisando de ferramentas práticas que o auxiliem na manutenção preventiva.  
-&emsp; Dessa forma, a criação dessas personas permite que a equipe visualize de maneira mais próxima e empática as dores, necessidades e expectativas dos principais usuários, favorecendo o desenvolvimento de uma solução mais assertiva e alinhada à realidade do parceiro **Comgás** e dos condomínios atendidos.
+
+
+
+### 3.2.2. Jornada do Usuário	
+
+A **Jornada do Usuário** é uma ferramenta essencial para mapear o caminho completo que um usuário percorre ao interagir com um produto, desde o primeiro contato até a sua utilização contínua. Ela nos permite visualizar não apenas as ações, mas também os pensamentos, sentimentos e pontos de contato do usuário em cada etapa. Ao compreender essas experiências, podemos identificar oportunidades de melhoria, atender às suas necessidades de forma mais eficaz e delimitar as responsabilidades da equipe em cada fase do processo.
+
+A seguir, são apresentadas as jornadas das personas desenvolvidas para o projeto ThermoFlow.
+
+#### Jornada — George Menezes (Síndico)
+
+<div align="center" style="margin-bottom: 1em;">
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - JornadaUsuário-Persona 1 - Comgás</p>
+<img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/User-Journey-Persona-1"><br />
+<p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
+   Fonte: Grupo 4, Faculdade Inteli 2025.
+</p>
+</div>
+
+George, síndico de diversos condomínios, busca no ThermoFlow uma forma de dar transparência aos gastos com gás e reduzir reclamações. Ao conhecer a solução por meio de materiais e uma demonstração, percebe o potencial de consolidar consumo e estado das caldeiras em um único painel, diminuindo incertezas na gestão e facilitando a comunicação com os moradores.
+
+Após a aprovação e instalação, ele passa a acompanhar regularmente o painel, recebendo alertas em tempo hábil e relatórios que sustentam decisões do dia a dia. As reuniões de condomínio tornam‑se mais objetivas: gráficos e indicadores organizam a narrativa dos eventos, justificam intervenções e trazem previsibilidade ao orçamento.
+
+Com o uso contínuo, cresce a confiança no processo. As interações com o zelador ficam mais diretas, apoiadas por evidências, e o histórico de consumo embasa negociações e planejamento de manutenção. Satisfeito com os resultados, George recomenda a solução a outros síndicos e encaminha sugestões, como integrações de rateio e materiais de onboarding mais simples.
+
+Do ponto de vista de evolução, destacam‑se oportunidades de tornar relatórios ainda mais visuais e simplificar o treinamento inicial para perfis com menor familiaridade digital. Nessa frente, a equipe de Desenvolvimento pode evoluir a UX do painel, o Suporte atuar de modo proativo no acompanhamento e a área de Produto manter um ciclo contínuo de coleta de feedback e priorização.
+
+
+#### Jornada — Juvenal Silva (Zelador)
+
+<div align="center" style="margin-bottom: 1em;">
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - JornadaUsuário-Persona 2 - Comgás</p>
+<img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/User-Journey-Persona-2"><br />
+<p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
+   Fonte: Grupo 4, Faculdade Inteli 2025.
+</p>
+</div>
+
+Juvenal precisa de sinais rápidos e compreensíveis para agir preventivamente. Com o ThermoFlow, encontra no aplicativo uma visão direta do estado das caldeiras e passa a receber notificações claras no celular, reduzindo deslocamentos desnecessários e respostas tardias a incidentes.
+
+Em síntese, as jornadas de George e Juvenal evidenciam como o ThermoFlow transforma dados operacionais em decisões práticas: para o síndico, transparência e previsibilidade; para o zelador, agilidade e autonomia. Essa compreensão orienta prioridades de UX — visualização clara, notificações oportunas e recursos de acessibilidade — e fundamenta metas de adoção e satisfação.
+
+O monitoramento diário integra‑se naturalmente à rotina: alertas visuais e sonoros orientam intervenções simples, enquanto o registro de ocorrências gera evidências para dialogar com o síndico e acompanhar resultados ao longo do tempo. A autonomia conquistada aumenta sua confiança e a percepção de eficiência por parte dos moradores.
+
+A experiência revela melhorias relevantes para acessibilidade e inclusão: um modo simplificado com ícones mais expressivos, tutoriais curtos e suporte a alertas por áudio favorecem o uso em contextos de pressão e baixa conectividade. A equipe de Design e UX deve liderar esses ajustes, o Suporte disponibilizar materiais práticos e a área de Produto acompanhar métricas de adoção e entendimento para orientar próximos incrementos.
+
+### 3.2.3. Storyboard
+
+O **storyboard** é uma ferramenta visual que utiliza uma sequência de imagens para contar uma história, ilustrando como os usuários interagem com um sistema em cenários específicos. No contexto de UX, ele é fundamental para comunicar ideias de forma clara e acessível, facilitando o alinhamento da equipe em torno das necessidades e dores dos usuários.
+
+Para o projeto ThermoFlow, os storyboards a seguir representam visualmente as interações das personas (zelador e síndico) com o dispositivo IoT, demonstrando o valor da solução em situações do dia a dia.
+
+**Storyboard — Síndico**
+
+<div align="center" style="margin-bottom: 1em;">
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - StoryBoard Persona 1 - Comgás</p>
+<img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/StoryBoardPersona1"><br />
+<p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
+   Fonte: Grupo 4, Faculdade Inteli 2025.
+</p>
+</div>
+
+No recorte do síndico, relatórios e alertas estruturam a tomada de decisão. George consulta um painel com gráficos e indicadores, identifica tendências e possíveis anomalias e, a partir dessa leitura, coordena ações com a equipe do condomínio. Em assembleias, os mesmos dados sustentam explicações objetivas sobre gastos e manutenções, reforçando a transparência e sua credibilidade perante os moradores.
+
+
+**Storyboard — Zelador**
+
+<div align="center" style="margin-bottom: 1em;">
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - StoryBoard Persona 2 - Comgás</p>
+<img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/StoryBoard2"><br />
+<p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
+   Fonte: Grupo 4, Faculdade Inteli 2025.
+</p>
+</div>
+
+Do ponto de vista do zelador, a experiência se concentra na resposta ágil a incidentes. Ao receber uma notificação de falha, Juvenal acessa a plataforma pelo celular, consulta as instruções e segue até o equipamento para verificação. A indicação clara do problema e dos próximos passos possibilita correções simples e rápidas; ao final, ele registra a resolução no sistema, fechando o ciclo com evidências e aprendizado para ocorrências futuras.
 
 ---
 
-
-
-
-### 3.2.2. Jornada do Usuário e Storyboard (sprint 2)	
-
-_Coloque aqui seu Mapa de Jornada do Usuário:_
-- _Ferramenta visual da sequência de interações do usuário._
-- _Retrata sentimentos, obstáculos e satisfação ao longo de um processo._
-- _Identifica oportunidades de melhoria na experiência._
-- _Fazer pelo menos um mapa de jornada do usuário_
-
-_Coloque aqui seu Storyboard:_
-- _Ilustração sequencial da interação do usuário com a solução._
-- _Enfatiza fluxo, interações e narrativa visual._
-- _Destaca pontos de atrito ou oportunidades na experiência._
-- _Criar ao menos um storyboard._
+A criação dos storyboards para as personas Juvenal (zelador) e George (síndico) alinhou o conceito apresentado por Nielsen Norman Group à prática do projeto. As imagens desenvolvidas ilustram, de forma objetiva, como a solução **Thermo Flow** facilita a rotina dos usuários, antecipando problemas técnicos. Esse recurso visual não apenas orienta o desenvolvimento e priorização de funcionalidades, mas também fortalece o entendimento coletivo sobre as demandas reais dos stakeholders, valorizando transparência, eficiência e experiência do usuário.
 
 ## 3.3. Solução Técnica	
 
@@ -717,7 +850,7 @@ Segue abaixo a tabela comos requisitos funcionais e as regras de negócio:
 | RF05 | O sistema deve garantir a identificação única e autenticação segura de cada dispositivo IoT. | A identificação e autenticação seguras asseguram a todas as personas que os dados exibidos são confiáveis, pertencem ao equipamento correto e não foram adulterados, garantindo a integridade da informação para tomada de decisão. |
 | RF06 | A plataforma nuvem deve armazenar os dados de telemetria recebidos, garantindo histórico e rastreabilidade. | O armazenamento histórico permite ao Engenheiro da Comgás analisar tendências de longo prazo e ao Síndico auditar consumos passados, justificar variações de custo e cumprir eventuais exigências de registro. |
 | RF07 | O sistema deve disponibilizar uma interface visual exibindo dados, gráficos e histórico de consumo. | A interface visual traduz dados técnicos em informações acessíveis, permitindo que o Síndico/Gestor monitore a performance, o Zelador verifique a operação diária e o Morador consulte seu consumo, promovendo a gestão eficiente e a transparência. |
-| RF08 | O sistema deve indicar visualmente o estado operacional do dispositivo através do LED RGB. | O LED de status fornece um diagnóstico visual imediato para o Zelador ou Técnico no local, permitindo identificar rapidamente se o sistema opera normalmente (Verde), requer atenção (Amarelo) ou está em falha (Vermelho), agilizando a resposta a problemas. |
+| RF08 | O sistema deve indicar visualmente o estado operacional do dispositivo através do LED RGB. | O LED de status fornece um diagnóstico visual imediato para o Zelador ou Técnico no local, permitindo identificar rapidamente se o sistema opera normalmente (Verde), requer atenção (Verde em modo intermitente) ou está em falha (Vermelho), agilizando a resposta a problemas. |
 | RF09 | O sistema deve fornecer alertas sonoros para indicar condições de Atenção ou Erro Crítico no dispositivo. | O alerta sonoro garante que o Zelador seja notificado imediatamente sobre condições que exigem atenção (Atenção/Erro), mesmo sem visualização direta do equipamento, possibilitando uma reação rápida a eventos críticos. |
 | RF10 | O sistema deve permitir que um usuário local silencie os alertas sonoros ativos através do Botão de Ação. | A função de silenciar o alarme permite que o Zelador/Técnico confirme o recebimento do alerta e investigue a causa sem o incômodo contínuo do som, melhorando a usabilidade e o foco durante a verificação ou manutenção. |
 | RF11 | O sistema deve implementar diferentes níveis de acesso à interface visual baseados em perfis de usuário. | Os níveis de acesso garantem que cada persona (Síndico, Zelador, Técnico) visualize apenas informações pertinentes à sua função e condomínio, protegendo dados sensíveis e a privacidade, ao mesmo tempo que oferece a transparência necessária a cada perfil. |
@@ -725,14 +858,32 @@ Segue abaixo a tabela comos requisitos funcionais e as regras de negócio:
 | RF13 | A plataforma deve identificar e sinalizar condições anômalas com base em regras estatísticas básicas. | A sinalização automática de anomalias fornece insights proativos ao Síndico/Gestor e Engenheiro da Comgás, direcionando a atenção para possíveis problemas (baixa eficiência, consumo atípico) e habilitando ações preventivas antes que resultem em custos elevados. |
 
 
+Os requisitos funcionais aqui descritos definem de forma clara e detalhada as funcionalidades essenciais que o sistema IoT deve oferecer para atender às necessidades operacionais da Comgás e de seus usuários finais. A correta implementação dessas funções garantirá que os dados coletados sejam confiáveis, seguros e apresentados de forma acessível, promovendo eficiência no monitoramento e na gestão do consumo de energia térmica. Além disso, as regras de negócio associadas asseguram que o sistema opere dentro dos parâmetros esperados, dando suporte à tomada de decisão e à manutenção preventiva, fortalecendo a transparência e a satisfação dos envolvidos.
+
+
+
 ### 3.3.2. Requisitos Não Funcionais (sprint 2)	
 
-_Descreva quais são os requisitos não funcionais e sua relação com aspectos de qualidade seguindo a norma ISO25010 (visão de aspectos de qualidade). Evolua estes requisitos conforme o desenvolvimento do projeto._
+Esta seção detalha os Requisitos Não-Funcionais (RNFs) do sistema de monitoramento IoT para a Comgás. Diferentemente dos Requisitos Funcionais (que descrevem o que o sistema faz), os RNFs descrevem como o sistema deve operar, definindo suas qualidades, restrições e atributos essenciais para garantir seu sucesso e adequação ao contexto de uso.
 
-| **RNF#** | **Descrição** | **Aspecto de qualidade** | 
-|----------|----------|----------|
-|RNF01|Ex. O painel dashboard deve estar disponível 99% do tempo|Ex. Disponibilidade|
-|RNF02|Preencha aqui seus requisitos|Preencha aqui o aspecto de qualidade|
+
+| **Código** | **Categoria** | **Nome** | **Descrição** | **Requisitos Funcionais Relacionados** |
+|-------------|---------------|-----------|----------------|-----------------------------------------|
+| **RNF01** | Segurança | Criptografia de Transporte | Toda a comunicação de telemetria entre o dispositivo IoT (ESP32) e a plataforma na nuvem (via MQTT) deve utilizar **criptografia de transporte** (ex: TLS 1.2 ou superior) para garantir a **confidencialidade** e **integridade** dos dados transmitidos contra interceptação ou adulteração. | **RF03** - Transmissão via MQTT<br>**RF05** - Autenticação de dispositivos |
+| **RNF02** | Segurança | Autenticação e Autorização de Usuários | O acesso à plataforma web deve ser protegido por **HTTPS** e senhas armazenadas com **hash**. Deve haver **controle de acesso baseado em papéis (RBAC)**, garantindo que cada perfil (Síndico, Zelador, Engenheiro) acesse apenas as funcionalidades e dados correspondentes ao seu condomínio. | **RF04** - Estimativa de consumo<br>**RF05** - Autenticação de dispositivos<br>**RF06** - Armazenamento histórico<br>**RF07** - Dashboard<br>**RF11** - Níveis de acesso<br>**RF12** - Exportação de dados |
+| **RNF03** | Confiabilidade | Conectividade e Buffer | O dispositivo IoT deve **operar autonomamente** e tentar **reconectar-se automaticamente** à rede (Wi-Fi/LoRa) e ao broker MQTT em caso de falha. Deve ter um **buffer local** capaz de armazenar dados por pelo menos **60 minutos** e reenviá-los automaticamente após a reconexão. | **RF01** - Leitura de sensores<br>**RF03** - Transmissão via MQTT<br>**RF09** - Alertas sonoros |
+| **RNF04** | Performance | Latência de Dados na Interface | Os dados exibidos no dashboard devem refletir o estado do sistema com **latência aceitável** (ex: atualização a cada 60 segundos), garantindo uma **visão atualizada e confiável** da operação. | **RF01** - Leitura de sensores<br>**RF02** - Cálculo de energia<br>**RF03** - Transmissão via MQTT<br>**RF07** - Dashboard<br>**RF13** - Detecção de anomalias |
+| **RNF05** | Performance | Consultas Históricas | As consultas de dados históricos (ex: gráficos mensais) devem ter **tempo de resposta < 5 segundos** em condições normais, garantindo **boa experiência de uso** e exigindo **otimização da API e do banco de dados**. | **RF04** - Estimativa de consumo<br>**RF06** - Armazenamento histórico<br>**RF12** - Exportação de dados<br>**RF13** - Detecção de anomalias |
+| **RNF06** | Manutenibilidade | Atualização Remota (OTA) | O firmware do dispositivo IoT deve suportar **atualizações remotas seguras (Over-the-Air)** para permitir **correções, melhorias e novas funcionalidades** sem necessidade de acesso físico. | **RF02** - Cálculo de energia<br>**RF13** - Detecção de anomalias |
+| **RNF07** | Usabilidade | HMI Local | A interface local (LED RGB, Buzzer, Botão) deve fornecer **indicações de status e alertas** de forma **clara e intuitiva**, permitindo **diagnóstico rápido** por Zeladores e Técnicos. | **RF08** - LED de status<br>**RF09** - Alertas sonoros<br>**RF10** - Silenciar alertas |
+| **RNF08** | Usabilidade | Interface Web | A interface web deve ser **responsiva** (desktop e mobile) e ter **navegação clara e intuitiva**, facilitando o acesso às informações e funcionalidades para todos os perfis de usuário. | **RF07** - Dashboard<br>**RF11** - Níveis de acesso |
+
+
+
+Os requisitos não funcionais detalhados nesta seção são imprescindíveis para garantir que o sistema não apenas funcione conforme esperado, mas também apresente atributos de segurança, confiabilidade, desempenho e usabilidade alinhados às melhores práticas tecnológicas. Estes aspectos contribuem para a robustez, atualização contínua e facilidade de uso do sistema, tornando-o adequado ao ambiente operacional e às demandas dos usuários. A atenção a esses requisitos assegura uma experiência consistente e segura, fomentando a durabilidade e a eficiência da solução IoT no contexto da Comgás.
+
+
+
 
 ### 3.3.3. Arquitetura da Solução (sprint 3)
 
@@ -794,7 +945,7 @@ O coração do sistema reside no firmware desenvolvido para o ESP32, que executa
 
 Para a visualização das informações processadas, o protótipo incorpora um display TFT ILI9341, conectado ao ESP32 através da interface SPI utilizando os pinos D15, D2, D4, D23 e D18. Este display apresenta continuamente todos os parâmetros relevantes: a vazão atual do sistema, as temperaturas de ida e retorno, e a potência térmica calculada. A interface foi projetada para oferecer uma leitura clara e imediata dos dados operacionais da caldeira.
 
-A interface homem-máquina foi desenvolvida com especial atenção à usabilidade e à comunicação eficaz do estado operacional do sistema. Um LED RGB de cátodo comum, controlado através dos pinos D12, D13 e D14, serve como indicador visual primário do status operacional. Quando o sistema opera em condições normais, caracterizadas por uma diferença de temperatura igual ou superior a 5°C, o LED permanece aceso em verde sólido, transmitindo confiança de que tudo funciona adequadamente. Caso a eficiência comece a degradar, evidenciada por um DeltaT entre 0°C e 5°C, o LED passa a piscar em amarelo, sinalizando que a situação requer atenção, embora não seja crítica. Em situações de erro crítico, onde o DeltaT é menor ou igual a zero, indicando possível falha nos sensores ou operação anômala, o LED acende em vermelho sólido.
+A interface homem-máquina foi desenvolvida com especial atenção à usabilidade e à comunicação eficaz do estado operacional do sistema. Um LED RGB de cátodo comum, controlado através dos pinos D12, D13 e D14, serve como indicador visual primário do status operacional. Quando o sistema opera em condições normais, caracterizadas por uma diferença de temperatura igual ou superior a 5°C, o LED permanece aceso em verde sólido, transmitindo confiança de que tudo funciona adequadamente. Caso a eficiência comece a degradar, evidenciada por um DeltaT entre 0°C e 5°C, o LED passa a piscar verde em modo intermitente, sinalizando que a situação requer atenção, embora não seja crítica. Em situações de erro crítico, onde o DeltaT é menor ou igual a zero, indicando possível falha nos sensores ou operação anômala, o LED acende em vermelho sólido.
 
 Toda a lógica de transição entre estados e controle da interface homem-máquina foi elegantemente encapsulada em uma classe denominada StatusMonitor. Esta classe gerencia as transições entre os três estados operacionais (NORMAL, WARNING e ERROR), controla o comportamento do LED RGB e do buzzer conforme o estado atual, e mantém o registro do estado de silenciamento do alarme. Esta abordagem orientada a objetos não apenas torna o código mais organizado e manutenível, mas também facilita futuras expansões e modificações do sistema.
 
@@ -822,22 +973,85 @@ A tabela a seguir detalha os testes realizados para validar a lógica do protót
 | ----- | ---------------------------- | --------------------------------------------------------- | ------------------------------------------------------ | ----------------------------------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | 01    | Inicialização                | (Nenhum, apenas energização)                              | Sistema é energizado                                   | 1. Display TFT<br>2. LED RGB              | 1. Exibe "Inicializando..."<br>2. Verde Sólido (após init)                           | Teste de Sucesso (Boot): Confirma que o ESP32 iniciou, o display foi detectado e a HMI entrou no estado Normal padrão.                   |
 | 02    | Operação Normal              | Potenciômetros (D34, D35, D32)                            | Ajustados para Vazao > 0 e T_Ida > T_Retorno + 5°C     | 1. Display TFT<br>2. LED RGB<br>3. Buzzer | 1. Exibe valores e Potencia > 0<br>2. Verde Sólido<br>3. Silencioso                  | Teste de Sucesso (Normal): Simula operação padrão. O sistema calcula a potência e indica status normal.                                  |
-| 03    | Atenção (Baixo dT)           | Potenciômetros (D34, D35, D32)                            | Ajustados para Vazao > 0 e 0 < T_Ida - T_Retorno < 5°C | 1. Display TFT<br>2. LED RGB<br>3. Buzzer | 1. Exibe valores e Potencia baixa<br>2. Amarelo Piscante (0.5s)<br>3. Beep a cada 2s | Teste de Sucesso (Warning): Simula baixa eficiência. O sistema calcula a potência e ativa os alertas visual e sonoro de Atenção.         |
-| 04    | Silenciar Atenção            | 1. Pots em Atenção (Teste 03)<br>2. Botão Silenciar (D25) | 2. Pressionado (LOW)                                   | 1. Buzzer<br>2. LED RGB                   | 1. Silencia<br>2. Continua Amarelo Piscante                                          | Teste de Sucesso (Interação): Usuário pressiona o botão durante o estado de Atenção. O alarme sonoro para, mas o alerta visual persiste. |
+| 03    | Atenção (Baixo dT)           | Potenciômetros (D34, D35, D32)                            | Ajustados para Vazao > 0 e 0 < T_Ida - T_Retorno < 5°C | 1. Display TFT<br>2. LED RGB<br>3. Buzzer | 1. Exibe valores e Potencia baixa<br>2. verde em modo intermitente (0.5s)<br>3. Beep a cada 2s | Teste de Sucesso (Warning): Simula baixa eficiência. O sistema calcula a potência e ativa os alertas visual e sonoro de Atenção.         |
+| 04    | Silenciar Atenção            | 1. Pots em Atenção (Teste 03)<br>2. Botão Silenciar (D25) | 2. Pressionado (LOW)                                   | 1. Buzzer<br>2. LED RGB                   | 1. Silencia<br>2. Continua verde em modo intermitente                                        | Teste de Sucesso (Interação): Usuário pressiona o botão durante o estado de Atenção. O alarme sonoro para, mas o alerta visual persiste. |
 | 05    | Erro (dT <= 0)               | Potenciômetros (D34, D35, D32)                            | Ajustados para T_Retorno >= T_Ida                      | 1. Display TFT<br>2. LED RGB<br>3. Buzzer | 1. Exibe valores e Potencia = 0.0<br>2. Vermelho Sólido<br>3. Tom Contínuo           | Teste de Falha (Sucesso na Detecção): Simula leitura inválida. O sistema zera a potência e ativa os alertas visual e sonoro de Erro.     |
 |06|Erro (Vazão <= 0)|Potenciômetro Vazão (D34)|Ajustado para Zero (Vazao = 0)|1. Display TFT 2. LED RGB 3. Buzzer|1. Exibe Vazao: 0.0 e Potencia = 0.0 2. Vermelho Sólido 3. Tom Contínuo|Teste de Falha (Sucesso na Detecção - Vazão): Simula ausência de fluxo. Sistema entra em Erro e ativa alertas visual e sonoro.|
 | 07    | Silenciar Erro               | 1. Pots em Erro (Teste 05)<br>2. Botão Silenciar (D25)    | 2. Pressionado (LOW)                                   | 1. Buzzer<br>2. LED RGB                   | 1. Silencia<br>2. Continua Vermelho Sólido                                           | Teste de Sucesso (Interação): Usuário pressiona o botão durante o estado de Erro. O alarme sonoro para, mas o alerta visual persiste.    |
 | 08    | Recuperação (Erro -> Normal) | 1. Pots em Erro<br>2. Pots ajustados para Normal          | 2. T_Ida > T_Retorno + 5°C                             | 1. LED RGB<br>2. Buzzer                   | 1. Muda para Verde Sólido<br>2. Silencia (e reseta flag buzzerMuted)                 | Teste de Sucesso (Recuperação): A condição de erro é corrigida. O sistema retorna ao estado Normal e reseta a lógica de silêncio.        |
 
 
-### 3.4.2. Protótipo Físico do Projeto (offline) (sprint 2)	
+### 3.4.2. Protótipo Físico do Projeto (offline)
 
-_Aqui você deve registrar diversas situações de teste, indicando exemplos de leitura (entrada) e escrita (saída) apresentadas pelo seu sistema físico. Estes registros serão utilizados para testar seus componentes, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de possíveis falhas nas leituras de entradas e saídas. <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e descrições dos testes realizados para ilustrar o funcionamento do protótipo. A tabela a seguir serve como exemplo._
+Para validar o conceito do sistema IoT proposto, foi desenvolvido um protótipo físico funcional utilizando componentes eletrônicos de fácil integração com o microcontrolador ESP32. O protótipo físico desenvolvido tem como objetivo representar, de forma prática, a prova de conceito de um sistema IoT para monitorar o funcionamento de caldeiras a gás, projeto proposto em parceria com a Comgás. Esse sistema visa medir e acompanhar, em tempo real, as temperaturas da água de ida e de retorno e a vazão do fluido, permitindo calcular a energia térmica gerada e, com isso, estimar o consumo de gás e a eficiência do equipamento.
 
-**#** | **Descrição** | **Pré-condição** | **Procedimento de teste** | **Pós-condição/Resultado esperado** | **Observações** (opcional)
-|----------|----------|----------|----------|----------|----------|
-|01|ex. Verificação de conexão de rede bem-sucedida. | ex. O dispositivo está desligado.| ex. Ligue o dispositivo, aguarde alguns segundos e verifique se ele estabelece uma conexão bem-sucedida com a rede Wi-Fi. | ex. O LED verde indicador de conexão acende de forma contínua, sinalizando uma conexão bem-sucedida à rede. |
+O circuito foi montado com base protótipo inicial no simulador Wokwi utilizando uma placa ESP32, responsável por processar os dados coletados e se comunicar com os demais componentes do sistema.  No lugar dos três potenciômetros utilizados na simulação, foram implementados 3 sensores: dois sensores de temperatura (ida e retorno da água), e o terceiro sendo o sensor de vazão, responsável por medir a quantidade de água que circula na caldeira. Esses foram conectados às entradas analógicas do ESP32 (pinos GPIO xx,xx,xx). Cada um gera um valor entre 0 e 5V, que é lido pela função analogRead(). Esses valores representam, respectivamente:
+- Temperatura de ida (T₁) - GPIO 16;
+- Temperatura de retorno (T₂) - GPIO 18;
+- Vazão (Q) - GPIO 19 .
+
+O ESP32 converte as leituras analógicas em valores de temperatura (em °C) e vazão (em L/min) por meio de funções de mapeamento. Essas leituras são processadas pelo ESP32, que realiza o cálculo da energia térmica instantânea com base nas variações de temperatura e na vazão simulada. 
+
+O resultado é exibido em um display LCD, onde o usuário pode visualizar informações como as temperaturas, a taxa de vazão e a potência térmica estimada (em kW).  O display LCD foi conectado nos seguintes pinos: GND; CVV ; SDA (GPIO 21); SCL (GPIO 22). A escolha desse modelo se deve à sua compatibilidade com o ESP32, baixo consumo e boa resolução, ideais para demonstração do MVP.
+
+Para sinalização visual do estado operacional do sistema, foi implementado um LED RGB conectado ao ESP32. Este componente permite indicar três estados distintos através de cores diferentes: 
+- Verde para operação normal, 
+- Verde em modo intermitente para situação de atenção,
+- Vermelho para condições de erro ou urgência.
+
+O LED RGB foi conectado em três pinos digitais do ESP32, onde cada pino controla uma das cores primárias (vermelho, verde e azul):
+
+LED Vermelho - GPIO 13;
+
+LED Verde - GPIO 12;
+
+LED Azul - GPIO 14.
+
+
+Além disso, dois botões push-button foram integrados ao sistema para permitir interação do usuário com a interface. Esses botões possibilitam o controle manual de funções específicas sem necessidade de reprogramação ou acesso ao código-fonte.
+
+Os botões foram conectados aos seguintes pinos digitais do ESP32, configurados com resistores pull-up internos:
+
+- Botão MUTE (silenciamento) - GPIO 26;
+- Botão DISPLAY (troca de telas) - GPIO 27.
+
+O botão MUTE permite ao usuário silenciar o alarme sonoro em situações de atenção ou erro, sendo necessário mantê-lo pressionado por 3 segundos para ativar a função. 
+
+Já o botão DISPLAY possibilita a navegação entre as três telas disponíveis no LCD (vazão/potência, temperaturas e energia acumulada). Ambos os botões utilizam debounce por software (300ms) para evitar leituras múltiplas acidentais causadas por ruídos elétricos ou trepidações mecânicas.
+
+Por último, para alertas sonoros em situações que requerem atenção do operador, foi incorporado um buzzer passivo ao sistema. Este componente é capaz de emitir diferentes padrões de som através de sinal PWM, permitindo diferenciar o tipo de alerta apenas pela característica sonora, conectado no GPIO 25.
+
+#### Na imagem abaixo temos um registro de todo o hardware:
+
+<div style="text-align: center;">
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Protótipo Físico</p>
+  <img src="../assets/fotoprototipo.jpg" alt="Descrição da imagem" />
+  <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
+</div>
+
+
+Caso queira aprofundar na estrutura do código, acesse **`outros/doc-code.md`** ou [clique aqui](../document/outros/doc-code.md).
+
+| #  | Bloco                  | Componente de entrada                | Leitura da entrada                       | Componente de saída           | Leitura da saída                                | Descrição                                                                                   |
+|----|----------------------------------------|--------------------------------------|------------------------------------------|-------------------------------|-------------------------------------------------|---------------------------------------------------------------------------------------------|
+| 01 | Medição de temperatura                 | 2 sensores analógicos de temperatura | Ambos ativos, simular leitura            | LCD                           | Exibe medição de temperatura                     | Quando ambos sensores estão funcionando, exibe a medição de temperatura no LCD.              |
+| 02 | Medição de vazão de água               | Sensor de vazão de água              | Sistema ligado, medir nível entre entradas| LCD                           | Exibe valor de vazão                             | O sistema mede a vazão entre entradas e exibe o valor de vazão de água.                      |
+| 03 | Visualização no LCD                    | Botão do LCD                         | Pressionado                              | LCD                           | Mudança de visualização esperada ou falha        | Pressionar o botão alterna entre 3 telas no LCD. Se falhar, pode ser mau contato do jumper.  |
+| 04 | Alerta RGB         | Sensor de vazão/temperatura          | Vazão = 0 ou delta T = 0                 | RGB                           | Verde para vermelho (alerta)                     | Se vazão ou delta T forem zero, RGB muda de verde (normal) para vermelho (alerta).           |
+| 05 | Atenção RGB              | Sensor de vazão/temperatura          | delta T ≤ 5                              | RGB                           | Oscilação verde em modo intermitente                               | Se delta T ≤ 5, o RGB oscila em verde (atenção).                                          |
+| 06 | Alerta Buzzer                          | Sensor de vazão/temperatura          | Vazão = 0 ou delta T = 0                 | Buzzer                        | Som constante                                    | Se vazão ou delta T forem zero, o buzzer emite som constante (alerta).                       |
+| 07 | Atenção Buzzer                         | Sensor de vazão/temperatura          | delta T ≤ 5                              | Buzzer                        | Som oscila a cada 2 segundos                     | Se delta T ≤ 5, o buzzer oscila som a cada 2 segundos (atenção).                             |
+| 08 | Mute do Buzzer                         | Botão mute                           | Pressionado por até 3s                   | Buzzer                        | Som interrompido                                 | Ao pressionar botão mute por até 3s, buzzer para o som (atenção ou alerta).                  |
+| 09 | Exibição no display               | ESP alimentação                      | Conectar ESP à fonte de energia          | LCD                           | "olá, aperte o botão para mais informações"      | Ao conectar ESP, display liga e exibe mensagem de boas-vindas.                               |
+
+ Os **casos de teste.** foram registrados em vídeo estão disponíveis neste [link](https://drive.google.com/drive/u/0/folders/1ERzODHHnysajaZ-oC62v-DSnM8Oq37WY).
+
+
+Durante o desenvolvimento, foram aplicados os princípios de prototipagem rápida e testes incrementais, iniciando pela montagem dos sensores simulados, seguida da integração dos atuadores visuais e sonoros, e finalizando com a configuração do display para apresentação compreensível dos dados.
+
+Essa abordagem possibilitou validar o fluxo de dados e o funcionamento lógico do sistema antes da integração com a nuvem, etapa planejada para as próximas fases do projeto.
+
+O protótipo físico demonstra, de forma acessível, como um sistema IoT pode coletar, processar e exibir dados automaticamente e em tempo real, contribuindo para uma gestão mais eficiente e sustentável dos recursos energéticos.
 
 ### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)	
 
@@ -879,23 +1093,53 @@ Disponível em: LINK DO SITE. Acesso em: Dia Mês Ano_
 [2] COMPANHIA DE GÁS DE SÃO PAULO – COMGÁS. Nosso negócio. Disponível em: https://ri.comgas.com.br/a-companhia/nosso-negocio/
 . Acesso em: 24 out. 2025.
 
+ABIOGÁS – Associação Brasileira dos Biogás e Biometano. O Biometano em São Paulo: Potencial e Medidas para alavancar a produção, 2025.
+Disponível em: https://abiogas.org.br/wp-content/uploads/2025/06/O-Biometano-em-Sao-Paulo_Potencial-e-Medidas-para-alavancar-a-producao_2025.pdf. Acesso em: 3 nov. 2025.
+
 AGÊNCIA NACIONAL DO PETRÓLEO, GÁS NATURAL E BIOCOMBUSTÍVEIS (ANP). Agenda Regulatória 2025: Novo Mercado de Gás. Brasília: ANP, 2025.
 Disponível em: https://www.gov.br/anp/pt-br/acesso-a-informacao/acoes-e-programas/agenda-regulatoria. Acesso em: 22 out. 2025.
 
 AGÊNCIA REGULADORA DE SÃO PAULO (ARSESP). Comgás - 2024/2025. São Paulo: ARSESP, 2025.
 Disponível em: https://www.arsesp.sp.gov.br/Documentosgerais/IMCG-2025-Comgas.pdf. Acesso em: 22 out. 2025.
 
+ARSESP – Agência Reguladora de Serviços Públicos do Estado de São Paulo. Perfil do setor de gás canalizado, 2025.
+Disponível em: https://www.arsesp.sp.gov.br/Paginas/gas/gas-canalizado.aspx. Acesso em: 3 nov. 2025.
+
+BRASIL ENERGIA. Revisão Tarifária e o Mundo do Gás: Verdades, Mitos e Escolhas, 2025.
+Disponível em: https://brasilenergia.com.br/energia/revisao-tarifaria-e-o-mundo-do-gas-verdades-mitos-e-escolhas. Acesso em: 3 nov. 2025.
+
+COMGÁS. Nosso Negócio - Perfil Corporativo. São Paulo, 2025.
+Disponível em: https://ri.comgas.com.br/a-companhia/perfil-corporativo/Fonte. Acesso em: 3 nov. 2025.
+
+COMGÁS. Proposta Mercado Livre, 2023.
+Disponível em: https://www.comgas.com.br/media/nqaelepx/proposta-mercado-livre.pdf. Acesso em: 3 nov. 2025.
+
 COMGÁS. Relatório de Sustentabilidade 2024. São Paulo: Comgás, 2024.
 Disponível em: https://www.comgas.com.br/media/ic2igszk/relatorio-de-sustentabilidade-2024.pdf. Acesso em: 22 out. 2025.
+
+COMGÁS. Relatório de Sustentabilidade 2023. São Paulo: Comgás, 2023.
+Disponível em: https://www.comgas.com.br/media/zjudaomz/relat%C3%B3rio-de-sustentabilidade-2023.pdf. Acesso em: 3 nov. 2025.
 
 COMGÁS. Resultados Financeiros e Dados Operacionais 2024/2025. São Paulo: Comgás, 2025.
 Disponível em: https://api.mziq.com/mzfilemanager/v2/d/14abe1c8-5911-4e94-a991-82f500120a89/fd821d24-bbfc-8d9b-7521-2f20004cd294?origin=1. Acesso em: 22 out. 2025.
 
+COMGÁS. Tarifas de Gás Natural Comgás, 2025.
+Disponível em: https://www.comgas.com.br/sobre-sua-conta/tarifas/. Acesso em: 3 nov. 2025.
+
 EMPRESA DE PESQUISA ENERGÉTICA (EPE). Plano Nacional Integrado das Infraestruturas de Gás Natural e Biometano – PNIIGB. Brasília: EPE, 2025.
 Disponível em: https://www.epe.gov.br/pt/publicacoes-dados-abertos/publicacoes/plano-nacional-integrado-das-infraestruturas-de-gas-natural-e-biometano-pniigb. Acesso em: 22 out. 2025.
 
+ENERGIAHOJE. Comgás recebe 37 propostas para aquisição de gás natural e biometano. EnergiaHoje, 2023.
+Disponível em: https://www.abegas.org.br/arquivos/90876. Acesso em: 3 nov. 2025.
+
+EPE – Empresa de Pesquisa Energética. Plano Nacional Integrado das Infraestruturas de Gás Natural e Biometano, 2025.
+Disponível em: https://www.epe.gov.br. Acesso em: 3 nov. 2025.
+
 FUNDACÃO GETÚLIO VARGAS ENERGIA (FGV Energia). Informe de Óleo & Gás – Fevereiro/2025 e Maio/2025. Rio de Janeiro: FGV Energia, 2025.
 Disponível em: https://fgvenergia.fgv.br/publicacao/informe-de-oleo-gas-fevereiro2025. Acesso em: 22 out. 2025.
+
+GESEL – Grupo de Estudos do Setor Elétrico, Universidade Federal do Rio de Janeiro. A Economia do Hidrogênio, 2025.
+Disponível em: https://gesel.ie.ufrj.br/wp-content/uploads/2023/04/livro_economia_do_h2.pdf. Acesso em: 3 nov. 2025.
 
 G1. Gás Natural: custo no Brasil é R$ 43 por MM BTU mais alto que nos EUA e gera pressão por fontes alternativas. 2025.
 Disponível em: https://g1.globo.com/economia/noticia/2025/08/26/brasil-tem-mais-empresas-de-gas-natural-mas-infraestrutura-e-regulacao-inibem-queda-de-preco.ghtml. Acesso em: 22 out. 2025.
@@ -906,9 +1150,13 @@ Disponível em: https://megawhat.energy/economia-e-politica/distribuicao-de-ener
 MINISTÉRIO DE MINAS E ENERGIA (MME). Programa Gás para Todos e estratégias para expansão do gás natural. Brasília: MME, 2025.
 Disponível em: https://www.gov.br/mme/pt-br/assuntos/noticias/gas-para-todos-vai-estimular-crescimento-da-demanda-por-glp-em-2025-projeta-estudo-da-epe. Acesso em: 22 out. 2025.
 
+MME – Ministério de Minas e Energia. Programa Gás para Todos, 2025.
+Disponível em: https://www.gov.br/mme. Acesso em: 3 nov. 2025.
+
+NIELSEN, Jakob; NORMAN, Don. Storyboards help visualize UX ideas. Disponível em: https://www.nngroup.com/articles/storyboards-visualize-ideas/. Acesso em: 29 out. 2025.
+
 PORTAL DA EPE. Balanço Energético Nacional 2025. Brasília: EPE, 2025.
 Disponível em: https://www.epe.gov.br/pt/publicacoes-dados-abertos/publicacoes/balanco-energetico-nacional-2025. Acesso em: 22 out. 2025.
 
 SOMOS TERA. Canvas de proposta de valor: o que é e como usar no seu produto. Disponível em: https://blog.somostera.com/product-management/canvas-de-proposta-de-valor
 . Acesso em: 20 out. 2025.
-
