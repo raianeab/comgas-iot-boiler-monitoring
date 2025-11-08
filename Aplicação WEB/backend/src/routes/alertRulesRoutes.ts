@@ -7,6 +7,13 @@ import {
   deleteAlertRule,
   toggleAlertRule
 } from '../controllers/alertRulesController';
+import {
+  validateRequest,
+  createAlertRuleSchema,
+  updateAlertRuleSchema,
+  toggleAlertRuleSchema
+} from '../utils/validationSchemas';
+import { createResourceLimiter } from '../middleware/rateLimitMiddleware';
 
 const router = Router();
 
@@ -16,16 +23,16 @@ router.use(authenticateToken);
 // GET /api/alert-rules - Listar todas as regras
 router.get('/', getAlertRules);
 
-// POST /api/alert-rules - Criar nova regra
-router.post('/', createAlertRule);
+// POST /api/alert-rules - Criar nova regra (com rate limiting)
+router.post('/', createResourceLimiter, validateRequest(createAlertRuleSchema), createAlertRule);
 
 // PUT /api/alert-rules/:id - Atualizar regra
-router.put('/:id', updateAlertRule);
+router.put('/:id', validateRequest(updateAlertRuleSchema), updateAlertRule);
 
 // DELETE /api/alert-rules/:id - Deletar regra
 router.delete('/:id', deleteAlertRule);
 
 // PATCH /api/alert-rules/:id/toggle - Ativar/Desativar regra
-router.patch('/:id/toggle', toggleAlertRule);
+router.patch('/:id/toggle', validateRequest(toggleAlertRuleSchema), toggleAlertRule);
 
 export default router;

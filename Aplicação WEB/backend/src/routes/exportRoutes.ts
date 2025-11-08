@@ -1,11 +1,14 @@
 import { Router } from 'express';
 import { exportData } from '../controllers/exportController';
 import { authenticateToken } from '../middleware/authMiddleware';
+import { validateRequest, exportDataSchema } from '../utils/validationSchemas';
+import { exportLimiter } from '../middleware/rateLimitMiddleware';
 
 const router = Router();
 
 // Rota protegida - apenas admin e engenheiro
-router.post('/data', authenticateToken, (req, res, next) => {
+// Rate limiting: 10 exportações por hora
+router.post('/data', authenticateToken, exportLimiter, (req, res, next) => {
   const userRole = (req as any).user?.role;
   
   if (userRole !== 'admin' && userRole !== 'engenheiro') {
@@ -13,6 +16,6 @@ router.post('/data', authenticateToken, (req, res, next) => {
   }
   
   next();
-}, exportData);
+}, validateRequest(exportDataSchema), exportData);
 
 export default router;

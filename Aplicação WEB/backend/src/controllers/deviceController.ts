@@ -1,8 +1,11 @@
 import { Response } from 'express';
 import { AuthRequest } from '../middleware/authMiddleware';
 import pool from '../config/supabaseClient';
+import { asyncHandler } from '../utils/asyncHandler';
+import { AuthenticationError, AuthorizationError, NotFoundError } from '../utils/errors';
+import { canUserAccessDevice } from '../utils/dbHelpers';
 
-export const getData = async (req: AuthRequest, res: Response): Promise<void> => {
+export const getData = asyncHandler(async (req: AuthRequest, res: Response): Promise<void> => {
   const client = await pool.connect();
   
   try {
@@ -10,14 +13,12 @@ export const getData = async (req: AuthRequest, res: Response): Promise<void> =>
     const user = req.user;
 
     if (!user) {
-      res.status(401).json({ error: 'Usuário não autenticado' });
-      return;
+      throw new AuthenticationError('Usuário não autenticado');
     }
 
     // Verificar permissões
     if (user.role !== 'admin' && user.deviceId && deviceId && user.deviceId !== Number(deviceId)) {
-      res.status(403).json({ error: 'Acesso negado a este dispositivo' });
-      return;
+      throw new AuthorizationError('Acesso negado a este dispositivo');
     }
 
     // Construir query
@@ -59,26 +60,13 @@ export const getData = async (req: AuthRequest, res: Response): Promise<void> =>
 
     const result = await client.query(query, params);
 
-    // Debug: Log primeira linha
-    if (result.rows.length > 0) {
-      console.log('📊 Primeira leitura:', {
-        time: result.rows[0].time,
-        type: typeof result.rows[0].time,
-        temperature_ida: result.rows[0].temperature_ida,
-        filters: { startDate, endDate, limit: resultLimit }
-      });
-    }
-
     res.status(200).json({ data: result.rows });
-  } catch (error) {
-    console.error('Erro ao buscar dados:', error);
-    res.status(500).json({ error: 'Erro interno do servidor' });
   } finally {
     client.release();
   }
-};
+});
 
-export const getConfig = async (req: AuthRequest, res: Response): Promise<void> => {
+export const getConfig = asyncHandler(async (req: AuthRequest, res: Response): Promise<void> => {
   const client = await pool.connect();
   
   try {
@@ -86,14 +74,12 @@ export const getConfig = async (req: AuthRequest, res: Response): Promise<void> 
     const user = req.user;
 
     if (!user) {
-      res.status(401).json({ error: 'Usuário não autenticado' });
-      return;
+      throw new AuthenticationError('Usuário não autenticado');
     }
 
     // Verificar permissões
     if (user.role !== 'admin' && user.deviceId && user.deviceId !== Number(deviceId)) {
-      res.status(403).json({ error: 'Acesso negado a este dispositivo' });
-      return;
+      throw new AuthorizationError('Acesso negado a este dispositivo');
     }
 
     const result = await client.query(
@@ -102,45 +88,34 @@ export const getConfig = async (req: AuthRequest, res: Response): Promise<void> 
     );
 
     if (result.rows.length === 0) {
-      res.status(404).json({ error: 'Configuração não encontrada' });
-      return;
+      throw new NotFoundError('Configuração do dispositivo');
     }
 
     res.status(200).json({ config: result.rows[0] });
-  } catch (error) {
-    console.error('Erro ao buscar configuração:', error);
-    res.status(500).json({ error: 'Erro interno do servidor' });
   } finally {
     client.release();
   }
-};
+});
 
-export const updateConfig = async (req: AuthRequest, res: Response): Promise<void> => {
+export const updateConfig = asyncHandler(async (req: AuthRequest, res: Response): Promise<void> => {
   const client = await pool.connect();
   
   try {
     const { deviceId } = req.params;
     const user = req.user;
 
-    console.log('🔧 Update Config - User:', user?.userId, 'Role:', user?.role, 'DeviceId:', deviceId);
-
     if (!user) {
-      res.status(401).json({ error: 'Usuário não autenticado' });
-      return;
+      throw new AuthenticationError('Usuário não autenticado');
     }
 
     // Apenas viewer não pode atualizar
     if (user.role === 'viewer') {
-      console.log('❌ Permissão negada: usuário é viewer');
-      res.status(403).json({ error: 'Permissão negada' });
-      return;
+      throw new AuthorizationError('Visualizadores não podem atualizar configurações');
     }
 
     // Verificar permissões de dispositivo
     if (user.role !== 'admin' && user.role !== 'engenheiro' && user.deviceId && user.deviceId !== Number(deviceId)) {
-      console.log('❌ Acesso negado: dispositivo não autorizado');
-      res.status(403).json({ error: 'Acesso negado a este dispositivo' });
-      return;
+      throw new AuthorizationError('Acesso negado a este dispositivo');
     }
 
     const { efficiency, calorific_value, reading_interval_sec, sending_interval_sec } = req.body;
@@ -156,8 +131,7 @@ export const updateConfig = async (req: AuthRequest, res: Response): Promise<voi
     );
 
     if (result.rows.length === 0) {
-      res.status(404).json({ error: 'Configuração não encontrada' });
-      return;
+      throw new NotFoundError('Configuração do dispositivo');
     }
 
     // 2. Buscar device_uuid para publicar no MQTT
@@ -182,108 +156,74 @@ export const updateConfig = async (req: AuthRequest, res: Response): Promise<voi
           sending_interval_sec
         };
         
-        mqttClient.publish(configTopic, JSON.stringify(configPayload), (err: Error | undefined) => {
-          if (err) {
-            console.error('❌ Erro ao publicar configuração no MQTT:', err);
-          } else {
-            console.log('✅ Configuração publicada no MQTT:', configTopic);
-            console.log('📤 Payload:', configPayload);
-          }
-        });
-      } else {
-        console.warn('⚠️  Cliente MQTT não conectado. Configuração salva apenas no banco.');
+        mqttClient.publish(configTopic, JSON.stringify(configPayload));
       }
     }
 
     res.status(200).json({ message: 'Configuração atualizada com sucesso', config: result.rows[0] });
-  } catch (error) {
-    console.error('Erro ao atualizar configuração:', error);
-    res.status(500).json({ error: 'Erro interno do servidor' });
   } finally {
     client.release();
   }
-};
+});
 
-export const triggerOTA = async (req: AuthRequest, res: Response): Promise<void> => {
-  try {
-    const { deviceId } = req.params;
-    const user = req.user;
+export const triggerOTA = asyncHandler(async (req: AuthRequest, res: Response): Promise<void> => {
+  const { deviceId } = req.params;
+  const user = req.user;
 
-    console.log('📦 Trigger OTA - User:', user?.userId, 'Role:', user?.role, 'DeviceId:', deviceId);
-
-    if (!user) {
-      res.status(401).json({ error: 'Usuário não autenticado' });
-      return;
-    }
-
-    // Apenas admin e engenheiro podem realizar OTA
-    if (user.role !== 'admin' && user.role !== 'engenheiro') {
-      console.log('❌ Permissão negada para OTA: role =', user.role);
-      res.status(403).json({ error: 'Permissão negada. Apenas administradores e engenheiros podem realizar OTA.' });
-      return;
-    }
-
-    // Buscar device_uuid
-    const deviceResult = await pool.query(
-      'SELECT device_uuid FROM devices WHERE id = $1',
-      [deviceId]
-    );
-
-    if (deviceResult.rows.length === 0) {
-      res.status(404).json({ error: 'Dispositivo não encontrado' });
-      return;
-    }
-
-    const device_uuid = deviceResult.rows[0].device_uuid;
-
-    // Publicar comando OTA no MQTT
-    const { getMqttClient } = require('../services/mqttService');
-    const mqttClient = getMqttClient();
-    
-    if (mqttClient && mqttClient.connected) {
-      const otaTopic = `comgas/prototype/${device_uuid}/ota`;
-      const otaPayload = {
-        action: 'start',
-        version: '2.0.0',
-        timestamp: new Date().toISOString()
-      };
-      
-      mqttClient.publish(otaTopic, JSON.stringify(otaPayload), (err: Error | undefined) => {
-        if (err) {
-          console.error('❌ Erro ao publicar OTA no MQTT:', err);
-        } else {
-          console.log('✅ Comando OTA publicado no MQTT:', otaTopic);
-          console.log('📤 Payload:', otaPayload);
-        }
-      });
-      
-      console.log('✅ OTA autorizado para role:', user.role);
-      
-      res.status(200).json({ 
-        message: 'OTA iniciado com sucesso',
-        deviceId,
-        device_uuid,
-        status: 'pending'
-      });
-    } else {
-      console.error('❌ Cliente MQTT não conectado');
-      res.status(503).json({ error: 'Serviço MQTT não disponível' });
-    }
-  } catch (error) {
-    console.error('Erro ao iniciar OTA:', error);
-    res.status(500).json({ error: 'Erro interno do servidor' });
+  if (!user) {
+    throw new AuthenticationError('Usuário não autenticado');
   }
-};
 
-export const getDevices = async (req: AuthRequest, res: Response): Promise<void> => {
+  // Apenas admin e engenheiro podem realizar OTA
+  if (user.role !== 'admin' && user.role !== 'engenheiro') {
+    throw new AuthorizationError('Apenas administradores e engenheiros podem realizar OTA');
+  }
+
+  // Buscar device_uuid
+  const deviceResult = await pool.query(
+    'SELECT device_uuid FROM devices WHERE id = $1',
+    [deviceId]
+  );
+
+  if (deviceResult.rows.length === 0) {
+    throw new NotFoundError('Dispositivo');
+  }
+
+  const device_uuid = deviceResult.rows[0].device_uuid;
+
+  // Publicar comando OTA no MQTT
+  const { getMqttClient } = require('../services/mqttService');
+  const mqttClient = getMqttClient();
+  
+  if (!mqttClient || !mqttClient.connected) {
+    throw new Error('Serviço MQTT não disponível');
+  }
+
+  const otaTopic = `comgas/prototype/${device_uuid}/ota`;
+  const otaPayload = {
+    action: 'start',
+    version: '2.0.0',
+    timestamp: new Date().toISOString()
+  };
+  
+  mqttClient.publish(otaTopic, JSON.stringify(otaPayload));
+  
+  res.status(200).json({ 
+    message: 'OTA iniciado com sucesso',
+    deviceId,
+    device_uuid,
+    status: 'pending'
+  });
+});
+
+export const getDevices = asyncHandler(async (req: AuthRequest, res: Response): Promise<void> => {
   const client = await pool.connect();
   
   try {
     const user = req.user;
 
     if (!user) {
-      res.status(401).json({ error: 'Usuário não autenticado' });
-      return;
+      throw new AuthenticationError('Usuário não autenticado');
     }
 
     let query = 'SELECT * FROM devices';
@@ -298,10 +238,7 @@ export const getDevices = async (req: AuthRequest, res: Response): Promise<void>
     const result = await client.query(query, params);
 
     res.status(200).json({ devices: result.rows });
-  } catch (error) {
-    console.error('Erro ao buscar dispositivos:', error);
-    res.status(500).json({ error: 'Erro interno do servidor' });
   } finally {
     client.release();
   }
-};
+});

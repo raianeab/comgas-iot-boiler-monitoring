@@ -16,6 +16,11 @@ import otaRoutes from './routes/ota';
 import { startMqttClient } from './services/mqttService';
 import { startAlarmMonitoring } from './services/alarmMonitor';
 import { testEmailConfiguration } from './services/emailService';
+import { errorHandler } from './utils/errors';
+import { requestLogger } from './middleware/loggingMiddleware';
+import { sanitizeInputs } from './middleware/sanitizationMiddleware';
+import { generalLimiter } from './middleware/rateLimitMiddleware';
+import { logInfo, logError } from './utils/logger';
 
 // Carregar variáveis de ambiente
 dotenv.config();
@@ -23,10 +28,19 @@ dotenv.config();
 const app: Application = express();
 const PORT = process.env.PORT || 3000;
 
-// Middlewares globais
+// Middlewares globais (ordem importa!)
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// 1. Logging de requisições (primeiro para capturar tudo)
+app.use(requestLogger);
+
+// 2. Sanitização de inputs (antes de qualquer processamento)
+app.use(sanitizeInputs);
+
+// 3. Rate limiting geral (protege contra abuso)
+app.use('/api', generalLimiter);
 
 // Health check
 app.get('/', (req, res) => {
@@ -43,21 +57,21 @@ app.get('/direct-test', (req, res) => {
 });
 
 // Rotas
-console.log('📍 Registrando rotas...');
+logInfo('📍 Registrando rotas...');
 app.use('/test', testRoutes);
-console.log('✅ /test registrado');
+logInfo('✅ /test registrado');
 app.use('/auth', authRoutes);
 // Rota Gemini TTS SEM autenticação
 app.use('/api/gemini-tts', geminiTtsRoutes);
-console.log('✅ /api/gemini-tts/generate-speech registrado (SEM autenticação)');
+logInfo('✅ /api/gemini-tts/generate-speech registrado (SEM autenticação)');
 // Rota OTA SEM autenticação
 app.use('/api/ota', otaRoutes);
-console.log('✅ /api/ota registrado (upload, deploy, firmware)');
+logInfo('✅ /api/ota registrado (upload, deploy, firmware)');
 // Rotas específicas ANTES de /api genérico
 app.use('/api/chatbot', chatbotRoutes);
-console.log('✅ /api/chatbot registrado');
+logInfo('✅ /api/chatbot registrado');
 app.use('/api', deviceLocationRoutes);
-console.log('✅ /api/devices/:id/location e /weather registrados');
+logInfo('✅ /api/devices/:id/location e /weather registrados');
 app.use('/api/alerts', alertsRoutes);
 app.use('/api/device-status', deviceStatusRoutes);
 app.use('/api/daily-stats', dailyStatsRoutes);
@@ -70,6 +84,9 @@ app.use('/export', exportRoutes);
 app.use((req, res) => {
   res.status(404).json({ error: 'Rota não encontrada' });
 });
+
+// Middleware de tratamento de erros global (deve ser o último)
+app.use(errorHandler);
 
 // Iniciar cliente MQTT
 startMqttClient();
@@ -95,8 +112,11 @@ testEmailConfiguration().then((isValid) => {
 
 // Iniciar servidor
 app.listen(PORT, () => {
-  console.log(`Servidor rodando na porta ${PORT}`);
-  console.log(`Ambiente: ${process.env.NODE_ENV || 'development'}`);
+  logInfo(`🚀 Servidor rodando na porta ${PORT}`);
+  logInfo(`🌍 Ambiente: ${process.env.NODE_ENV || 'development'}`);
+  logInfo(`📝 Logs sendo salvos em: logs/`);
+  logInfo(`🛡️ Rate limiting ativo`);
+  logInfo(`🧹 Sanitização de inputs ativa`);
 });
 
 export default app;

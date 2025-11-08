@@ -1,11 +1,13 @@
-import { Request, Response } from 'express';
+import { Response } from 'express';
+import { AuthRequest } from '../middleware/authMiddleware';
 import pool from '../config/supabaseClient';
 import { formatSeconds } from '../utils/timeFormatter';
+import { asyncHandler } from '../utils/asyncHandler';
 
 const DEFAULT_TIMEOUT = 15; // segundos (fallback se não houver configuração)
 const TIMEOUT_MULTIPLIER = 2.5; // Margem de segurança: timeout = sending_interval * 2.5
 
-export const getDeviceStatus = async (req: Request, res: Response) => {
+export const getDeviceStatus = asyncHandler(async (req: AuthRequest, res: Response) => {
   const client = await pool.connect();
   
   try {
@@ -61,16 +63,12 @@ export const getDeviceStatus = async (req: Request, res: Response) => {
       sending_interval: sendingInterval,
       message
     });
-
-  } catch (error) {
-    console.error('Erro ao buscar status do dispositivo:', error);
-    res.status(500).json({ error: 'Erro ao buscar status do dispositivo' });
   } finally {
     client.release();
   }
-};
+});
 
-export const getAllDevicesStatus = async (req: Request, res: Response) => {
+export const getAllDevicesStatus = asyncHandler(async (req: AuthRequest, res: Response) => {
   const client = await pool.connect();
   
   try {
@@ -120,11 +118,7 @@ export const getAllDevicesStatus = async (req: Request, res: Response) => {
     });
 
     res.status(200).json({ devices });
-
-  } catch (error) {
-    console.error('Erro ao buscar status dos dispositivos:', error);
-    res.status(500).json({ error: 'Erro ao buscar status dos dispositivos' });
   } finally {
     client.release();
   }
-};
+});

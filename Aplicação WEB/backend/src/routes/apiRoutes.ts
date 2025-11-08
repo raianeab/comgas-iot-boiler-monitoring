@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { authenticateToken } from '../middleware/authMiddleware';
 import { getData, getConfig, updateConfig, triggerOTA, getDevices } from '../controllers/deviceController';
+import { validateRequest, validateQuery, updateDeviceConfigSchema, getDataQuerySchema } from '../utils/validationSchemas';
 
 const router = Router();
 
@@ -11,13 +12,13 @@ router.use(authenticateToken);
 router.get('/devices', getDevices);
 
 // GET /api/devices/data - Obter dados de telemetria
-router.get('/devices/data', getData);
+router.get('/devices/data', validateQuery(getDataQuerySchema), getData);
 
 // GET /api/devices/:deviceId/config - Obter configuração do dispositivo
 router.get('/devices/:deviceId/config', getConfig);
 
 // PUT /api/devices/:deviceId/config - Atualizar configuração do dispositivo
-router.put('/devices/:deviceId/config', updateConfig);
+router.put('/devices/:deviceId/config', validateRequest(updateDeviceConfigSchema), updateConfig);
 
 // POST /api/devices/:deviceId/ota - Iniciar atualização OTA
 router.post('/devices/:deviceId/ota', triggerOTA);

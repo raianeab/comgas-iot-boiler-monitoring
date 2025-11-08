@@ -18,7 +18,7 @@
 - <a href="https://www.linkedin.com/in/sara-sbardelotto/">Sara Sbardelotto </a>
 
 - <a href="https://www.linkedin.com/in/vitor-ribeiro-ms/">Vitor Ribeiro de Mattos Silva</a> 
-- <a href="www.linkedin.com/in/joãocardosodias">João Cardoso Dias</a>
+- <a href="https://www.linkedin.com/in/joãocardosodias/">João Cardoso Dias</a>
 
 ## 👩‍🏫 Professores:
 ### Orientador(a) 
