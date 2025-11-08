@@ -1288,13 +1288,14 @@ Já o botão DISPLAY possibilita a navegação entre as três telas disponíveis
 
 Por último, para alertas sonoros em situações que requerem atenção do operador, foi incorporado um buzzer passivo ao sistema. Este componente é capaz de emitir diferentes padrões de som através de sinal PWM, permitindo diferenciar o tipo de alerta apenas pela característica sonora, conectado no GPIO 25.
 
-Na imagem abaixo temos um registro de todo o hardware:
+#### Na imagem abaixo temos um registro de todo o hardware:
 
 <div style="text-align: center;">
   <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Protótipo Físico</p>
-  <img src="../assets/prototipo_fisico.png" alt="Descrição da imagem" />
+  <img src="../assets/fotoprototipo.jpg" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
+
 
 Caso queira aprofundar na estrutura do código, acesse **`outros/doc-code.md`** ou [clique aqui](../document/outros/doc-code.md).
 
@@ -1310,10 +1311,14 @@ Caso queira aprofundar na estrutura do código, acesse **`outros/doc-code.md`** 
 | 08 | Mute do Buzzer                         | Botão mute                           | Pressionado por até 3s                   | Buzzer                        | Som interrompido                                 | Ao pressionar botão mute por até 3s, buzzer para o som (atenção ou alerta).                  |
 | 09 | Exibição no display               | ESP alimentação                      | Conectar ESP à fonte de energia          | LCD                           | "olá, aperte o botão para mais informações"      | Ao conectar ESP, display liga e exibe mensagem de boas-vindas.                               |
 
+ Os **casos de teste.** foram registrados em vídeo estão disponíveis neste [link](https://drive.google.com/drive/u/0/folders/1ERzODHHnysajaZ-oC62v-DSnM8Oq37WY).
 
 
-Durante o desenvolvimento, foram aplicados os princípios de prototipagem rápida e testes incrementais, começando pela montagem dos sensores simulados, seguida da integração dos atuadores visuais e sonoros e, por fim, da configuração do display para exibir os dados de forma compreensível. Essa abordagem permitiu validar o fluxo de dados e o funcionamento lógico do sistema antes da integração com a nuvem, etapa prevista para as próximas fases do projeto. O protótipo físico, portanto, demonstra de forma acessível como um sistema IoT pode coletar, processar e exibir dados de forma automática e em tempo real, auxiliando na gestão eficiente e sustentável de recursos energéticos.
+Durante o desenvolvimento, foram aplicados os princípios de prototipagem rápida e testes incrementais, iniciando pela montagem dos sensores simulados, seguida da integração dos atuadores visuais e sonoros, e finalizando com a configuração do display para apresentação compreensível dos dados.
 
+Essa abordagem possibilitou validar o fluxo de dados e o funcionamento lógico do sistema antes da integração com a nuvem, etapa planejada para as próximas fases do projeto.
+
+O protótipo físico demonstra, de forma acessível, como um sistema IoT pode coletar, processar e exibir dados automaticamente e em tempo real, contribuindo para uma gestão mais eficiente e sustentável dos recursos energéticos.
 
 ### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)	
 
@@ -1422,4 +1427,3 @@ Disponível em: https://www.epe.gov.br/pt/publicacoes-dados-abertos/publicacoes/
 
 SOMOS TERA. Canvas de proposta de valor: o que é e como usar no seu produto. Disponível em: https://blog.somostera.com/product-management/canvas-de-proposta-de-valor
 . Acesso em: 20 out. 2025.
-
