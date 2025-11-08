@@ -122,24 +122,28 @@ export async function getUserConsumptionData(
     const latestResult = await pool.query(latestQuery);
     const latest = latestResult.rows[0];
 
-    // 2. Buscar dados do período atual
+    // 2. Buscar dados do período atual - OTIMIZADO: usar agregações em vez de trazer todas as linhas
     const currentQuery = `
       SELECT 
-        sr.time,
-        sr.calculated_kwh as kwh,
-        COALESCE(sr.gas_m3, 0) as m3,
-        sr.temperature_ida as temp_ida,
-        sr.temperature_retorno as temp_retorno,
-        sr.flow_rate_lpm as vazao
+        COUNT(*) as total_readings,
+        SUM(sr.calculated_kwh) as total_kwh,
+        SUM(COALESCE(sr.gas_m3, 0)) as total_m3,
+        AVG(sr.temperature_ida) as avg_temp_ida,
+        AVG(sr.temperature_retorno) as avg_temp_retorno,
+        AVG(sr.flow_rate_lpm) as avg_vazao,
+        MAX(sr.calculated_kwh) as max_kwh,
+        MIN(sr.calculated_kwh) as min_kwh,
+        MAX(sr.time) as last_reading_time
       FROM sensor_readings sr
       WHERE sr.time >= $1
-      ORDER BY sr.time DESC
     `;
     const currentResult = await pool.query(currentQuery, [startDate.toISOString()]);
     
-    if (currentResult.rows.length === 0) {
+    if (!currentResult.rows[0] || currentResult.rows[0].total_readings === '0') {
       return 'Nenhum dado de consumo encontrado para este período.';
     }
+    
+    const stats = currentResult.rows[0];
 
     // 3. Buscar dados do período anterior (para comparação)
     const prevStartDate = new Date();
@@ -156,14 +160,15 @@ export async function getUserConsumptionData(
     const prevResult = await pool.query(prevQuery, [prevStartDate.toISOString(), prevEndDate.toISOString()]);
     const prevTotal = parseFloat(prevResult.rows[0]?.total_kwh || 0);
 
-    // Calcular estatísticas do período atual
-    const totalKwh = currentResult.rows.reduce((sum, r) => sum + (r.kwh || 0), 0);
-    const totalM3 = currentResult.rows.reduce((sum, r) => sum + (r.m3 || 0), 0);
-    const avgTempIda = currentResult.rows.reduce((sum, r) => sum + (r.temp_ida || 0), 0) / currentResult.rows.length;
-    const avgTempRetorno = currentResult.rows.reduce((sum, r) => sum + (r.temp_retorno || 0), 0) / currentResult.rows.length;
-    const avgVazao = currentResult.rows.reduce((sum, r) => sum + (r.vazao || 0), 0) / currentResult.rows.length;
-    const maxKwh = Math.max(...currentResult.rows.map(r => r.kwh || 0));
-    const minKwh = Math.min(...currentResult.rows.map(r => r.kwh || 0));
+    // Usar dados agregados (muito mais rápido que calcular no JS)
+    const totalKwh = parseFloat(stats.total_kwh || 0);
+    const totalM3 = parseFloat(stats.total_m3 || 0);
+    const avgTempIda = parseFloat(stats.avg_temp_ida || 0);
+    const avgTempRetorno = parseFloat(stats.avg_temp_retorno || 0);
+    const avgVazao = parseFloat(stats.avg_vazao || 0);
+    const maxKwh = parseFloat(stats.max_kwh || 0);
+    const minKwh = parseFloat(stats.min_kwh || 0);
+    const totalReadings = parseInt(stats.total_readings || 0);
 
     // Calcular variação
     const variation = prevTotal > 0 ? ((totalKwh - prevTotal) / prevTotal * 100).toFixed(1) : 'N/A';
@@ -178,7 +183,7 @@ export async function getUserConsumptionData(
 - Energia ATUAL: ${latest.kwh.toFixed(2)} kWh
 
 DADOS DO PERÍODO (Últimos ${days} dias):
-- Total de leituras: ${currentResult.rows.length} leituras
+- Total de leituras: ${totalReadings} leituras
 - Energia térmica total: ${totalKwh.toFixed(2)} kWh
 - **GÁS TOTAL CONSUMIDO: ${totalM3.toFixed(4)} m³** ⚠️ USE ESTE VALOR!
 - Temperatura média de ida: ${avgTempIda.toFixed(2)} °C

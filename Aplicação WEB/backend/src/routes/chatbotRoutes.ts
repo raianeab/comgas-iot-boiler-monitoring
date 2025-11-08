@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { authenticateToken } from '../middleware/authMiddleware';
-import { sendMessage, getSuggestions, healthCheck } from '../controllers/chatbotController';
+import { sendMessage, sendMessageStreaming, getSuggestions, healthCheck } from '../controllers/chatbotController';
 
 const router = Router();
 
@@ -9,6 +9,12 @@ const router = Router();
  * Envia uma mensagem para o chatbot
  */
 router.post('/message', authenticateToken, sendMessage);
+
+/**
+ * POST /api/chatbot/message-stream
+ * Envia uma mensagem para o chatbot com streaming (reduz latência)
+ */
+router.post('/message-stream', authenticateToken, sendMessageStreaming);
 
 /**
  * GET /api/chatbot/suggestions

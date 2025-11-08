@@ -1,6 +1,7 @@
 import { Response } from 'express';
 import { AuthRequest } from '../middleware/authMiddleware';
 import { processUserQuestion, generateQuestionSuggestions } from '../services/chatbotService';
+import { processUserQuestionStreaming } from '../services/chatbotStreamingService';
 
 /**
  * Processa uma mensagem do usuário
@@ -73,6 +74,72 @@ export async function getSuggestions(req: AuthRequest, res: Response): Promise<v
     console.error('Erro ao buscar sugestões:', error);
     res.status(500).json({
       error: 'Erro ao buscar sugestões',
+    });
+  }
+}
+
+/**
+ * Processa uma mensagem do usuário com streaming (para reduzir latência)
+ */
+export async function sendMessageStreaming(req: AuthRequest, res: Response): Promise<void> {
+  try {
+    const { message, isVoiceMode } = req.body;
+    const userId = req.user?.userId;
+
+    if (!userId) {
+      res.status(401).json({ error: 'Usuário não autenticado' });
+      return;
+    }
+
+    if (!message || typeof message !== 'string' || message.trim() === '') {
+      res.status(400).json({ error: 'Mensagem inválida' });
+      return;
+    }
+
+    console.log(`💬 Chatbot Streaming - Usuário ${userId}: ${message}${isVoiceMode ? ' (Modo Voz)' : ''}`);
+
+    // Configurar headers para SSE (Server-Sent Events)
+    res.setHeader('Content-Type', 'text/event-stream');
+    res.setHeader('Cache-Control', 'no-cache');
+    res.setHeader('Connection', 'keep-alive');
+    res.setHeader('X-Accel-Buffering', 'no'); // Desabilitar buffering no nginx
+
+    // Enviar evento de início
+    res.write(`data: ${JSON.stringify({ type: 'start', timestamp: new Date().toISOString() })}\n\n`);
+
+    let fullResponse = '';
+
+    try {
+      // Processar com streaming
+      for await (const chunk of processUserQuestionStreaming(userId, message.trim(), isVoiceMode)) {
+        // Verificar se é um objeto (gráfico)
+        try {
+          const parsed = JSON.parse(chunk);
+          if (parsed.type === 'chart') {
+            res.write(`data: ${JSON.stringify({ type: 'chart', data: parsed.data, timestamp: new Date().toISOString() })}\n\n`);
+            return;
+          }
+        } catch (e) {
+          // Não é JSON, continuar como texto
+        }
+
+        fullResponse += chunk;
+        // Enviar chunk para o cliente
+        res.write(`data: ${JSON.stringify({ type: 'chunk', text: chunk, timestamp: new Date().toISOString() })}\n\n`);
+      }
+
+      // Enviar evento de fim
+      res.write(`data: ${JSON.stringify({ type: 'end', fullText: fullResponse, timestamp: new Date().toISOString() })}\n\n`);
+      res.end();
+    } catch (error: any) {
+      console.error('Erro no streaming:', error);
+      res.write(`data: ${JSON.stringify({ type: 'error', error: error.message, timestamp: new Date().toISOString() })}\n\n`);
+      res.end();
+    }
+  } catch (error) {
+    console.error('Erro ao processar mensagem com streaming:', error);
+    res.status(500).json({
+      error: 'Erro ao processar sua mensagem. Tente novamente.',
     });
   }
 }
