@@ -55,7 +55,8 @@ export const authLimiter = rateLimit({
 
 /**
  * Rate limiter para chatbot
- * 30 mensagens por 1 minuto por usuário
+ * 30 mensagens por 1 minuto por IP (padrão do express-rate-limit)
+ * Nota: Usa IP padrão que já suporta IPv6 corretamente
  */
 export const chatbotLimiter = rateLimit({
   windowMs: 1 * 60 * 1000, // 1 minuto
@@ -63,11 +64,7 @@ export const chatbotLimiter = rateLimit({
   message: {
     error: 'Muitas mensagens enviadas, aguarde um momento',
   },
-  keyGenerator: (req) => {
-    // Usar userId ao invés de IP para usuários autenticados
-    const user = (req as any).user;
-    return user?.userId?.toString() || req.ip || 'unknown';
-  },
+  // Removido keyGenerator customizado para usar o padrão (suporta IPv6)
   handler: (req, res) => {
     const user = (req as any).user;
     logWarn('Rate limit do chatbot excedido', {
@@ -82,7 +79,8 @@ export const chatbotLimiter = rateLimit({
 
 /**
  * Rate limiter para exportação de dados
- * 10 exportações por hora por usuário
+ * 10 exportações por hora por IP (padrão do express-rate-limit)
+ * Nota: Usa IP padrão que já suporta IPv6 corretamente
  */
 export const exportLimiter = rateLimit({
   windowMs: 60 * 60 * 1000, // 1 hora
@@ -90,10 +88,7 @@ export const exportLimiter = rateLimit({
   message: {
     error: 'Limite de exportações atingido, tente novamente em 1 hora',
   },
-  keyGenerator: (req) => {
-    const user = (req as any).user;
-    return user?.userId?.toString() || req.ip || 'unknown';
-  },
+  // Removido keyGenerator customizado para usar o padrão (suporta IPv6)
   handler: (req, res) => {
     const user = (req as any).user;
     logWarn('Rate limit de exportação excedido', {
@@ -108,7 +103,8 @@ export const exportLimiter = rateLimit({
 
 /**
  * Rate limiter para criação de recursos
- * 20 criações por 5 minutos por usuário
+ * 20 criações por 5 minutos por IP (padrão do express-rate-limit)
+ * Nota: Usa IP padrão que já suporta IPv6 corretamente
  */
 export const createResourceLimiter = rateLimit({
   windowMs: 5 * 60 * 1000, // 5 minutos
@@ -116,10 +112,7 @@ export const createResourceLimiter = rateLimit({
   message: {
     error: 'Muitas criações em pouco tempo, aguarde alguns minutos',
   },
-  keyGenerator: (req) => {
-    const user = (req as any).user;
-    return user?.userId?.toString() || req.ip || 'unknown';
-  },
+  // Removido keyGenerator customizado para usar o padrão (suporta IPv6)
   handler: (req, res) => {
     const user = (req as any).user;
     logWarn('Rate limit de criação excedido', {

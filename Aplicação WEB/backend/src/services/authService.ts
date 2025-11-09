@@ -7,12 +7,20 @@
 import pool from '../config/supabaseClient';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
-import { AuthenticationError, ConflictError, NotFoundError } from '../utils/errors';
+import { AuthenticationError, ConflictError, NotFoundError, ValidationError } from '../utils/errors';
+import { validatePasswordStrength, maskSensitiveData } from '../utils/encryption';
+import { logInfo, logWarn } from '../utils/logger';
 
 const JWT_SECRET = process.env.JWT_SECRET as string;
+const BCRYPT_ROUNDS = parseInt(process.env.BCRYPT_ROUNDS || '12'); // Aumentado de 10 para 12
 
 if (!JWT_SECRET) {
   throw new Error('JWT_SECRET não está definida no arquivo .env');
+}
+
+// Validar tamanho mínimo do JWT_SECRET
+if (JWT_SECRET.length < 32) {
+  throw new Error('JWT_SECRET deve ter no mínimo 32 caracteres para segurança adequada');
 }
 
 interface UserCredentials {
@@ -77,7 +85,16 @@ async function checkEmailExists(email: string): Promise<boolean> {
 async function createUser(userData: UserRegistrationData): Promise<AuthenticatedUser> {
   const client = await pool.connect();
   try {
-    const passwordHash = await bcrypt.hash(userData.password, 10);
+    // Validar força da senha
+    const passwordValidation = validatePasswordStrength(userData.password);
+    if (!passwordValidation.isValid) {
+      throw new ValidationError(
+        `Senha fraca: ${passwordValidation.errors.join(', ')}`
+      );
+    }
+
+    // Hash da senha com bcrypt (rounds aumentado para 12)
+    const passwordHash = await bcrypt.hash(userData.password, BCRYPT_ROUNDS);
     
     const result = await client.query(
       `INSERT INTO user_profiles (id, email, password_hash, full_name, role)
@@ -87,10 +104,18 @@ async function createUser(userData: UserRegistrationData): Promise<Authenticated
     );
 
     const newUser = result.rows[0];
+    
+    logInfo('Novo usuário criado', {
+      userId: newUser.id,
+      email: maskSensitiveData(newUser.email, 3),
+      role: newUser.role,
+      passwordStrength: passwordValidation.strength,
+    });
+
     return {
       id: newUser.id,
       email: newUser.email,
-      fullName: newUser.full_name, // Mapear snake_case do DB para camelCase
+      fullName: newUser.full_name,
       role: newUser.role,
     };
   } finally {
@@ -121,18 +146,33 @@ export async function authenticateUser(credentials: UserCredentials): Promise<Lo
   const user = await findUserByEmail(email);
   
   if (!user) {
+    // Log de tentativa de login com email inexistente
+    logWarn('Tentativa de login com email inexistente', {
+      email: maskSensitiveData(email, 3),
+    });
     throw new AuthenticationError('Credenciais inválidas');
   }
 
-  // Verificar senha
+  // Verificar senha usando bcrypt (timing-safe)
   const isPasswordValid = await bcrypt.compare(password, user.password_hash);
   
   if (!isPasswordValid) {
+    // Log de tentativa de login com senha incorreta
+    logWarn('Tentativa de login com senha incorreta', {
+      userId: user.id,
+      email: maskSensitiveData(email, 3),
+    });
     throw new AuthenticationError('Credenciais inválidas');
   }
 
-  // Gerar token
+  // Gerar token JWT
   const token = generateJwtToken(user.id, user.role, user.can_access_device_id);
+
+  logInfo('Login bem-sucedido', {
+    userId: user.id,
+    email: maskSensitiveData(email, 3),
+    role: user.role,
+  });
 
   return {
     token,

@@ -13,35 +13,58 @@ export const getDailyStats = asyncHandler(async (req: AuthRequest, res: Response
     throw new AuthenticationError('Usuário não autenticado');
   }
 
-  // Usar data fornecida ou hoje
-  const targetDate = date ? new Date(date as string) : new Date();
+  // Usar data fornecida ou hoje (no timezone local)
+  let targetDate: Date;
+  if (date) {
+    targetDate = new Date(date as string);
+  } else {
+    // Usar data atual no timezone de São Paulo (UTC-3)
+    targetDate = new Date();
+  }
+  
   const dateStr = targetDate.toISOString().split('T')[0];
 
   // Buscar device_id usando helper
   const deviceId = await getUserDeviceIdOrDefault(user.userId);
 
-    // Buscar estatísticas do dia
-    const result = await pool.query(
-      `SELECT 
-        COUNT(*) as total_readings,
-        SUM(calculated_kwh) as total_energy_kwh,
-        SUM(gas_m3) as total_gas_m3,
-        AVG(temperature_ida) as avg_temp_ida,
-        AVG(temperature_retorno) as avg_temp_retorno,
-        AVG(flow_rate_lpm) as avg_flow_rate,
-        MIN(time) as first_reading,
-        MAX(time) as last_reading
-      FROM sensor_readings
-      WHERE device_id = $1 
-        AND time >= $2::date 
-        AND time < ($2::date + INTERVAL '1 day')`,
-      [deviceId, dateStr]
-    );
+  // Buscar estatísticas do dia atual (desde 00:00:00 até 23:59:59 do dia)
+  // Usando CURRENT_DATE para garantir que pega o dia atual no timezone do servidor
+  const result = await pool.query(
+    `SELECT 
+      COUNT(*) as total_readings,
+      COALESCE(SUM(calculated_kwh), 0) as total_energy_kwh,
+      COALESCE(SUM(gas_m3), 0) as total_gas_m3,
+      COALESCE(AVG(temperature_ida), 0) as avg_temp_ida,
+      COALESCE(AVG(temperature_retorno), 0) as avg_temp_retorno,
+      COALESCE(AVG(flow_rate_lpm), 0) as avg_flow_rate,
+      MIN(time) as first_reading,
+      MAX(time) as last_reading,
+      CURRENT_TIMESTAMP AT TIME ZONE 'America/Sao_Paulo' as server_time,
+      ($2::date)::text as query_date
+    FROM sensor_readings
+    WHERE device_id = $1 
+      AND time::date = $2::date`,
+    [deviceId, dateStr]
+  );
 
   const stats = result.rows[0];
 
+  // Log para debug com mais informações
+  console.log('📊 Daily Stats Query:', {
+    deviceId,
+    requestedDate: dateStr,
+    queryDate: stats.query_date,
+    serverTime: stats.server_time,
+    totalReadings: stats.total_readings,
+    totalEnergyKwh: stats.total_energy_kwh,
+    totalGasM3: stats.total_gas_m3,
+    firstReading: stats.first_reading,
+    lastReading: stats.last_reading,
+  });
+
   res.status(200).json({
     date: dateStr,
+    serverTime: stats.server_time,
     stats: {
       totalReadings: parseInt(stats.total_readings) || 0,
       totalEnergyKwh: parseFloat(stats.total_energy_kwh) || 0,

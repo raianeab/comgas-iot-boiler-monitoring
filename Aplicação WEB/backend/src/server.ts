@@ -13,6 +13,7 @@ import deviceLocationRoutes from './routes/deviceLocationRoutes';
 import testRoutes from './routes/testRoutes';
 import geminiTtsRoutes from './routes/geminiTts';
 import otaRoutes from './routes/ota';
+import debugRoutes from './routes/debugRoutes';
 import { startMqttClient } from './services/mqttService';
 import { startAlarmMonitoring } from './services/alarmMonitor';
 import { testEmailConfiguration } from './services/emailService';
@@ -21,6 +22,8 @@ import { requestLogger } from './middleware/loggingMiddleware';
 import { sanitizeInputs } from './middleware/sanitizationMiddleware';
 import { generalLimiter } from './middleware/rateLimitMiddleware';
 import { logInfo, logError } from './utils/logger';
+import { corsOptions } from './config/corsConfig';
+import helmet from 'helmet';
 
 // Carregar variáveis de ambiente
 dotenv.config();
@@ -29,17 +32,41 @@ const app: Application = express();
 const PORT = process.env.PORT || 3000;
 
 // Middlewares globais (ordem importa!)
-app.use(cors());
+// 1. Helmet - Headers de segurança (primeiro de tudo)
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      styleSrc: ["'self'", "'unsafe-inline'"],
+      scriptSrc: ["'self'"],
+      imgSrc: ["'self'", "data:", "https:"],
+    },
+  },
+  hsts: {
+    maxAge: 31536000, // 1 ano
+    includeSubDomains: true,
+    preload: true,
+  },
+  frameguard: {
+    action: 'deny', // Previne clickjacking
+  },
+  noSniff: true, // Previne MIME sniffing
+  xssFilter: true, // XSS protection
+}));
+
+// 2. CORS seguro
+app.use(cors(corsOptions));
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// 1. Logging de requisições (primeiro para capturar tudo)
+// 2. Logging de requisições (capturar tudo)
 app.use(requestLogger);
 
-// 2. Sanitização de inputs (antes de qualquer processamento)
+// 3. Sanitização de inputs (antes de qualquer processamento)
 app.use(sanitizeInputs);
 
-// 3. Rate limiting geral (protege contra abuso)
+// 4. Rate limiting geral (protege contra abuso)
 app.use('/api', generalLimiter);
 
 // Health check
@@ -76,6 +103,9 @@ app.use('/api/alerts', alertsRoutes);
 app.use('/api/device-status', deviceStatusRoutes);
 app.use('/api/daily-stats', dailyStatsRoutes);
 app.use('/api/alert-rules', alertRulesRoutes);
+// Rota de debug (apenas admin)
+app.use('/debug', debugRoutes);
+logInfo('✅ /debug registrado (apenas admin)');
 // Rota genérica /api por último
 app.use('/api', apiRoutes);
 app.use('/export', exportRoutes);
