@@ -11,11 +11,12 @@ import { AuthenticationError, ConflictError, NotFoundError, ValidationError } fr
 import { validatePasswordStrength, maskSensitiveData } from '../utils/encryption';
 import { logInfo, logWarn } from '../utils/logger';
 
-const JWT_SECRET = process.env.JWT_SECRET as string;
+// 🔒 SEGURANÇA: Validação rigorosa sem type casting inseguro
+const JWT_SECRET = process.env.JWT_SECRET;
 const BCRYPT_ROUNDS = parseInt(process.env.BCRYPT_ROUNDS || '12'); // Aumentado de 10 para 12
 
-if (!JWT_SECRET) {
-  throw new Error('JWT_SECRET não está definida no arquivo .env');
+if (!JWT_SECRET || typeof JWT_SECRET !== 'string') {
+  throw new Error('JWT_SECRET não está definida no arquivo .env ou não é uma string válida');
 }
 
 // Validar tamanho mínimo do JWT_SECRET
@@ -125,19 +126,31 @@ async function createUser(userData: UserRegistrationData): Promise<Authenticated
 
 /**
  * Gera um token JWT para o usuário
+ * 🔒 SEGURANÇA: Algoritmo explícito para prevenir algorithm confusion
  */
 function generateJwtToken(userId: string, role: string, deviceId?: number): string {
+  // JWT_SECRET já foi validado no início do arquivo
+  if (!JWT_SECRET) {
+    throw new Error('JWT_SECRET não está configurado');
+  }
+
   const payload = {
     userId,
     role,
     deviceId,
   };
 
-  return jwt.sign(payload, JWT_SECRET, { expiresIn: '24h' });
+  return jwt.sign(payload, JWT_SECRET, {
+    algorithm: 'HS256', // Algoritmo explícito
+    expiresIn: '24h',
+    issuer: 'thermoflow-api', // Identificador da aplicação
+    audience: 'thermoflow-client', // Destinatário esperado
+  });
 }
 
 /**
  * Autentica um usuário e retorna token JWT
+ * 🔒 SEGURANÇA: Previne timing attacks executando bcrypt mesmo para usuários inexistentes
  */
 export async function authenticateUser(credentials: UserCredentials): Promise<LoginResult> {
   const { email, password } = credentials;
@@ -145,23 +158,25 @@ export async function authenticateUser(credentials: UserCredentials): Promise<Lo
   // Buscar usuário
   const user = await findUserByEmail(email);
   
-  if (!user) {
-    // Log de tentativa de login com email inexistente
-    logWarn('Tentativa de login com email inexistente', {
-      email: maskSensitiveData(email, 3),
-    });
-    throw new AuthenticationError('Credenciais inválidas');
-  }
-
-  // Verificar senha usando bcrypt (timing-safe)
-  const isPasswordValid = await bcrypt.compare(password, user.password_hash);
+  // Hash dummy para timing attack prevention
+  const dummyHash = '$2b$12$dummyhashtopreventtimingattacksandmakealltimingsconsistent';
   
-  if (!isPasswordValid) {
-    // Log de tentativa de login com senha incorreta
-    logWarn('Tentativa de login com senha incorreta', {
-      userId: user.id,
-      email: maskSensitiveData(email, 3),
-    });
+  // Sempre executar bcrypt.compare para manter timing consistente
+  const hashToCompare = user ? user.password_hash : dummyHash;
+  const isPasswordValid = await bcrypt.compare(password, hashToCompare);
+  
+  // Verificar se usuário existe E senha está correta
+  if (!user || !isPasswordValid) {
+    if (!user) {
+      logWarn('Tentativa de login com email inexistente', {
+        email: maskSensitiveData(email, 3),
+      });
+    } else {
+      logWarn('Tentativa de login com senha incorreta', {
+        userId: user.id,
+        email: maskSensitiveData(email, 3),
+      });
+    }
     throw new AuthenticationError('Credenciais inválidas');
   }
 
