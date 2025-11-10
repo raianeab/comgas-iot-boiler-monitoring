@@ -1,0 +1,71 @@
+# Dependências
+node_modules/
+**/node_modules/**
+
+# Build e dist
+dist/
+build/
+**/dist/**
+**/build/**
+
+# Logs
+logs/
+**/logs/**
+*.log
+**/*.log
+
+# Arquivos de cobertura
+coverage/
+**/coverage/**
+
+# Uploads e arquivos temporários
+uploads/
+**/uploads/**
+
+# Arquivos compilados
+*.js.map
+*.d.ts
+
+# Arquivos de configuração específicos
+.env
+.env.local
+.env.*.local
+
+# Arquivos C++ (firmware ESP32)
+*.cpp
+*.h
+*.ino
+
+# Arquivos SQL (migrations e scripts)
+*.sql
+
+# Arquivos de documentação
+*.md
+!README.md
+
+# Arquivos de assets
+assets/
+**/assets/**
+
+# Arquivos de teste
+*.spec.ts
+*.test.ts
+*.spec.tsx
+*.test.tsx
+
+# Configurações do IDE
+.vscode/
+.idea/
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+
+# Arquivos do Git
+.git/
+.gitignore
+
+# Arquivos do SonarQube
+.sonar/
+.scannerwork/
+
