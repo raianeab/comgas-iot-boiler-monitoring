@@ -9,8 +9,7 @@
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
-    "sonar": "sonar-scanner",
-    "sonar:local": "sonar-scanner -Dsonar.host.url=http://localhost:9000",
+    "sonar": "sonar-scanner -Dsonar.host.url=https://sonarcloud.io",
     "sonar:cloud": "sonar-scanner -Dsonar.host.url=https://sonarcloud.io"
   },
   "dependencies": {
