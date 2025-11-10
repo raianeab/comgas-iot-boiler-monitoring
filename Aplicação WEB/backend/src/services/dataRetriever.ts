@@ -31,6 +31,24 @@ export async function getDeviceInfo(userId: string): Promise<string> {
 
     const device = result.rows[0];
     
+    // Verificar se há configurações (pode ser null devido ao LEFT JOIN)
+    const hasConfig = device.efficiency !== null && device.efficiency !== undefined;
+    
+    let configSection = '';
+    if (hasConfig) {
+      configSection = `
+CONFIGURAÇÕES DO DISPOSITIVO:
+- Eficiência: ${(device.efficiency * 100).toFixed(1)}%
+- Valor Calorífico: ${device.calorific_value || 'N/A'} kWh/m³
+- Intervalo de Leitura: ${device.reading_interval_sec || 'N/A'} segundos
+- Intervalo de Envio: ${device.sending_interval_sec || 'N/A'} segundos
+- Última Atualização: ${device.config_updated_at ? new Date(device.config_updated_at).toLocaleString('pt-BR') : 'N/A'}`;
+    } else {
+      configSection = `
+CONFIGURAÇÕES DO DISPOSITIVO:
+⚠️ Configurações não encontradas. O dispositivo pode não ter sido configurado ainda.`;
+    }
+    
     return `
 INFORMAÇÕES DO DISPOSITIVO:
 - ID: ${device.id}
@@ -38,13 +56,7 @@ INFORMAÇÕES DO DISPOSITIVO:
 - Nome: ${device.name || 'Não definido'}
 - Localização: ${device.location || 'Não definida'}
 - Registrado em: ${new Date(device.created_at).toLocaleString('pt-BR')}
-
-CONFIGURAÇÕES DO DISPOSITIVO:
-- Eficiência: ${(device.efficiency * 100).toFixed(1)}%
-- Valor Calorífico: ${device.calorific_value} kWh/m³
-- Intervalo de Leitura: ${device.reading_interval_sec} segundos
-- Intervalo de Envio: ${device.sending_interval_sec} segundos
-- Última Atualização: ${device.config_updated_at ? new Date(device.config_updated_at).toLocaleString('pt-BR') : 'N/A'}
+${configSection}
 `;
   } catch (error) {
     console.error('Erro ao buscar informações do dispositivo:', error);

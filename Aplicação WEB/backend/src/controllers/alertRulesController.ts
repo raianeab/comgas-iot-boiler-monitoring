@@ -42,6 +42,9 @@ export const createAlertRule = asyncHandler(async (req: AuthRequest, res: Respon
     throw new AuthorizationError('Apenas administradores e engenheiros podem criar regras');
   }
 
+  // 🔍 DEBUG: Logar dados recebidos
+  console.log('📝 Criando regra de alarme:', JSON.stringify(req.body, null, 2));
+
   const { name, metric, condition, threshold_value, threshold_min, threshold_max, severity, notification_email } = req.body;
 
   // Buscar device_id usando helper

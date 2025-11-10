@@ -90,8 +90,8 @@ export async function canUserAccessDevice(
   deviceId: number,
   userRole: string
 ): Promise<boolean> {
-  // Admin tem acesso a tudo
-  if (userRole === 'admin') {
+  // Admin e Engenheiro têm acesso a todos os dispositivos
+  if (userRole === 'admin' || userRole === 'engenheiro') {
     return true;
   }
 

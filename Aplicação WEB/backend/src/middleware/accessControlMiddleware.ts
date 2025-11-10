@@ -46,6 +46,7 @@ const rolePermissions: Record<UserRole, string[]> = {
     'devices:ota',
     'alerts:read',
     'alerts:write',
+    'alerts:delete', // ✅ Engenheiro pode deletar alertas
     'data:read',
     'data:export',
     'chatbot:use',
@@ -213,7 +214,7 @@ export const requireDeviceAccess = async (
 
   // Verificar se o usuário tem acesso ao dispositivo
   const { canUserAccessDevice } = require('../utils/dbHelpers');
-  const hasAccess = await canUserAccessDevice(user.userId, Number(deviceId));
+  const hasAccess = await canUserAccessDevice(user.userId, Number(deviceId), user.role);
 
   if (!hasAccess) {
     logWarn('Tentativa de acesso a dispositivo não autorizado', {

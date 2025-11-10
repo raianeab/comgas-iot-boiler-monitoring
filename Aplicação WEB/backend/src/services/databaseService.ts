@@ -25,20 +25,36 @@ export const saveTelemetryData = async (device_uuid: string, parsedData: Telemet
 
     const deviceId = deviceResult.rows[0].id;
 
-    // Adicionar coluna gas_m3 se não existir
-    try {
-      await client.query(`
-        ALTER TABLE sensor_readings 
-        ADD COLUMN IF NOT EXISTS gas_m3 REAL
-      `);
-    } catch (error) {
-      // Coluna já existe, continuar
+    // 📊 Calcular acumulados diários
+    // Buscar última leitura do dia atual
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    
+    const lastReadingResult = await client.query(
+      `SELECT energy_daily, gas_daily 
+       FROM sensor_readings 
+       WHERE device_id = $1 
+         AND time >= $2 
+       ORDER BY time DESC 
+       LIMIT 1`,
+      [deviceId, today]
+    );
+
+    // Calcular valores acumulados do dia
+    let energyDaily = parsedData.calculated_kwh || 0;
+    let gasDaily = parsedData.gas_m3 || 0;
+
+    if (lastReadingResult.rows.length > 0) {
+      // Adicionar aos valores já acumulados no dia
+      energyDaily += lastReadingResult.rows[0].energy_daily || 0;
+      gasDaily += lastReadingResult.rows[0].gas_daily || 0;
     }
 
-    // Inserir leitura do sensor
+    // Inserir leitura do sensor com valores diários acumulados
     await client.query(
-      `INSERT INTO sensor_readings (time, device_id, temperature_ida, temperature_retorno, flow_rate_lpm, calculated_kwh, gas_m3)
-       VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+      `INSERT INTO sensor_readings 
+       (time, device_id, temperature_ida, temperature_retorno, flow_rate_lpm, calculated_kwh, gas_m3, energy_daily, gas_daily)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
       [
         new Date(),
         deviceId,
@@ -46,11 +62,13 @@ export const saveTelemetryData = async (device_uuid: string, parsedData: Telemet
         parsedData.temperature_retorno,
         parsedData.flow_rate_lpm,
         parsedData.calculated_kwh,
-        parsedData.gas_m3
+        parsedData.gas_m3,
+        energyDaily,
+        gasDaily
       ]
     );
 
-    console.log(`Telemetria salva com sucesso para dispositivo ${device_uuid}`);
+    console.log(`✅ Telemetria salva: ${device_uuid} | Energia diária: ${energyDaily.toFixed(2)} kWh | Gás diário: ${gasDaily.toFixed(2)} m³`);
     return true;
   } catch (error) {
     console.error('Erro ao salvar telemetria:', error);
@@ -86,21 +104,8 @@ export const saveAlert = async (device_uuid: string, alertData: AlertData): Prom
 
     const deviceId = deviceResult.rows[0].id;
 
-    // Verificar se a tabela de alertas existe, se não, criar
-    await client.query(`
-      CREATE TABLE IF NOT EXISTS alerts (
-        id SERIAL PRIMARY KEY,
-        device_id INTEGER NOT NULL REFERENCES devices(id) ON DELETE CASCADE,
-        type VARCHAR(100) NOT NULL,
-        severity VARCHAR(20) NOT NULL,
-        message TEXT NOT NULL,
-        value REAL,
-        threshold REAL,
-        timestamp TIMESTAMPTZ NOT NULL,
-        acknowledged BOOLEAN DEFAULT FALSE,
-        created_at TIMESTAMPTZ DEFAULT NOW()
-      )
-    `);
+    // 🔒 SEGURANÇA: DDL removido - deve estar em migrations
+    // A tabela alerts deve ser criada via migration, não em runtime
 
     // Inserir alarme
     await client.query(
@@ -131,15 +136,8 @@ export const updateDeviceHeartbeat = async (device_uuid: string): Promise<boolea
   const client = await pool.connect();
   
   try {
-    // Criar tabela de heartbeat se não existir
-    await client.query(`
-      CREATE TABLE IF NOT EXISTS device_heartbeat (
-        device_uuid UUID PRIMARY KEY,
-        last_seen TIMESTAMPTZ NOT NULL,
-        status VARCHAR(20) DEFAULT 'online',
-        updated_at TIMESTAMPTZ DEFAULT NOW()
-      )
-    `);
+    // 🔒 SEGURANÇA: DDL removido - deve estar em migrations
+    // A tabela device_heartbeat deve ser criada via migration, não em runtime
 
     // Atualizar ou inserir heartbeat
     await client.query(`

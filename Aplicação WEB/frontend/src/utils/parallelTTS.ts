@@ -109,13 +109,13 @@ export class ParallelTTSPlayer {
     const startTime = Date.now();
     
     try {
-      const response = await fetch(`${this.apiUrl}/api/gemini-tts/generate-speech`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: chunk.text }),
-      });
+    const response = await fetch(`${this.apiUrl}/api/gemini-tts/generate-speech`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: chunk.text }),
+    });
 
-      if (!response.ok) {
+    if (!response.ok) {
         // Retry em caso de erro 429 (rate limit) ou 5xx
         if ((response.status === 429 || response.status >= 500) && retryCount < 2) {
           const delay = (retryCount + 1) * 1000; // Backoff exponencial
@@ -123,10 +123,10 @@ export class ParallelTTSPlayer {
           await new Promise(resolve => setTimeout(resolve, delay));
           return this.generateChunkAudio(chunk, retryCount + 1);
         }
-        throw new Error(`API error: ${response.status}`);
-      }
+      throw new Error(`API error: ${response.status}`);
+    }
 
-      const audioBlob = await response.blob();
+    const audioBlob = await response.blob();
       
       if (this.isDestroyed) {
         // Se foi destruído, não criar o URL
@@ -134,8 +134,8 @@ export class ParallelTTSPlayer {
         return;
       }
 
-      const audioUrl = URL.createObjectURL(audioBlob);
-      const audio = new Audio(audioUrl);
+    const audioUrl = URL.createObjectURL(audioBlob);
+    const audio = new Audio(audioUrl);
 
       // Limpar URL se o áudio falhar durante carregamento
       audio.onerror = () => {
@@ -146,11 +146,11 @@ export class ParallelTTSPlayer {
         }
       };
 
-      chunk.audio = audio;
-      chunk.status = 'ready';
-      
-      const duration = Date.now() - startTime;
-      console.log(`✅ [CHUNK ${chunk.index + 1}] Pronto em ${duration}ms`);
+    chunk.audio = audio;
+    chunk.status = 'ready';
+    
+    const duration = Date.now() - startTime;
+    console.log(`✅ [CHUNK ${chunk.index + 1}] Pronto em ${duration}ms`);
     } catch (error) {
       console.error(`❌ [CHUNK ${chunk.index + 1}] Erro ao gerar áudio:`, error);
       
@@ -289,7 +289,7 @@ export class ParallelTTSPlayer {
     console.log('⏳ [PARALLEL TTS] Aguardando primeiro chunk...');
     
     try {
-      await this.waitForChunk(this.chunks[0]);
+    await this.waitForChunk(this.chunks[0]);
     } catch (error) {
       console.error('❌ [PARALLEL TTS] Erro ao aguardar primeiro chunk:', error);
       // Se o primeiro chunk falhar, tentar com o próximo que estiver pronto
@@ -334,7 +334,7 @@ export class ParallelTTSPlayer {
 
       // Reproduzir chunk atual (próximo já está pronto)
       try {
-        await this.playChunk(chunk);
+      await this.playChunk(chunk);
         
         // Adicionar pausa natural entre chunks (prosódia)
         if (nextChunk && this.isPlaying) {
@@ -406,8 +406,8 @@ export class ParallelTTSPlayer {
         try {
           chunk.audio.pause();
           chunk.audio.currentTime = 0;
-          URL.revokeObjectURL(chunk.audio.src);
-          chunk.audio = null;
+        URL.revokeObjectURL(chunk.audio.src);
+        chunk.audio = null;
         } catch (e) {
           // Ignorar erros ao limpar
         }

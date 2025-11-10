@@ -127,20 +127,16 @@ async function createUser(userData: UserRegistrationData): Promise<Authenticated
 /**
  * Gera um token JWT para o usuário
  * 🔒 SEGURANÇA: Algoritmo explícito para prevenir algorithm confusion
+ * Nota: JWT_SECRET já foi validado no início do arquivo
  */
 function generateJwtToken(userId: string, role: string, deviceId?: number): string {
-  // JWT_SECRET já foi validado no início do arquivo
-  if (!JWT_SECRET) {
-    throw new Error('JWT_SECRET não está configurado');
-  }
-
   const payload = {
     userId,
     role,
     deviceId,
   };
 
-  return jwt.sign(payload, JWT_SECRET, {
+  return jwt.sign(payload, JWT_SECRET!, {
     algorithm: 'HS256', // Algoritmo explícito
     expiresIn: '24h',
     issuer: 'thermoflow-api', // Identificador da aplicação
@@ -158,12 +154,18 @@ export async function authenticateUser(credentials: UserCredentials): Promise<Lo
   // Buscar usuário
   const user = await findUserByEmail(email);
   
-  // Hash dummy para timing attack prevention
-  const dummyHash = '$2b$12$dummyhashtopreventtimingattacksandmakealltimingsconsistent';
+  // Hash dummy VÁLIDO para timing attack prevention
+  // Este é um hash bcrypt válido de "dummy_password_for_timing_attack_prevention"
+  const dummyHash = '$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5GyYqJQH5qK6e';
   
   // Sempre executar bcrypt.compare para manter timing consistente
   const hashToCompare = user ? user.password_hash : dummyHash;
-  const isPasswordValid = await bcrypt.compare(password, hashToCompare);
+  let isPasswordValid = await bcrypt.compare(password, hashToCompare);
+  
+  // Se usuário não existe, forçar isPasswordValid = false (descarta resultado do dummy hash)
+  if (!user) {
+    isPasswordValid = false;
+  }
   
   // Verificar se usuário existe E senha está correta
   if (!user || !isPasswordValid) {

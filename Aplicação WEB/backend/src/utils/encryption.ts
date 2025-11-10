@@ -87,8 +87,8 @@ export function decrypt(encryptedData: string): string {
   
   const [ivHex, authTagHex, encrypted] = parts;
   
-  // Validar formato hex
-  if (!/^[0-9a-f]+$/i.test(ivHex) || !/^[0-9a-f]+$/i.test(authTagHex) || !/^[0-9a-f]*$/i.test(encrypted)) {
+  // Validar formato hex (todos devem ter pelo menos 1 caractere)
+  if (!/^[0-9a-f]+$/i.test(ivHex) || !/^[0-9a-f]+$/i.test(authTagHex) || !/^[0-9a-f]+$/i.test(encrypted)) {
     throw new Error('Dados criptografados contêm caracteres inválidos (não-hex)');
   }
   
@@ -242,7 +242,7 @@ export function decryptFromStorage(encryptedData: string): any {
       throw new Error('Estrutura de dados inválida');
     }
     
-    if (!payload.hasOwnProperty('data')) {
+    if (!('data' in payload)) {
       throw new Error('Campo "data" não encontrado na estrutura');
     }
     

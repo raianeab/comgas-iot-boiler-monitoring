@@ -143,6 +143,24 @@ export async function* processUserQuestionStreaming(
       }
     }
 
+    // Se a pergunta for sobre dispositivo/configuração, garantir que temos os dados
+    if (questionLower.includes('dispositivo') || 
+        questionLower.includes('config') || 
+        questionLower.includes('configuração') || 
+        questionLower.includes('configurações') ||
+        questionLower.includes('sensor') || 
+        questionLower.includes('uuid') || 
+        questionLower.includes('intervalo') ||
+        questionLower.includes('eficiência') ||
+        questionLower.includes('calorífico') ||
+        questionLower.includes('sistema atual')) {
+      // Já incluído no início, mas reforçar
+      if (!context.includes('INFORMAÇÕES DO DISPOSITIVO')) {
+        const deviceInfo = await getCachedDeviceInfo(userId, () => getDeviceInfo(userId));
+        context = deviceInfo + '\n' + context;
+      }
+    }
+
     // Criar prompt para o Gemini
     const systemPrompt = isVoiceMode ? 
     `Você é um assistente IA especializado em análise de consumo de gás e energia térmica, conversando por VOZ com o usuário em tempo real.

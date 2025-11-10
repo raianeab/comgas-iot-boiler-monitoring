@@ -261,11 +261,11 @@ export function VoiceInterface({ onClose, onTranscript }: VoiceInterfaceProps) {
           // ✅ VERIFICAR NOVAMENTE antes de processar (evita race conditions)
           if (transcript && !hasTranscriptToSend.current && !isProcessingRef.current) {
             hasTranscriptToSend.current = true;
-            const silenceDetectedTime = Date.now();
+          const silenceDetectedTime = Date.now();
             console.log(`⏱️ [TIMER] Silêncio detectado após ${delay}ms (fallback)`);
-            console.log(`⏱️ [TIMER] Tempo total desde início da fala: ${silenceDetectedTime - timerStartSpeech.current}ms`);
+          console.log(`⏱️ [TIMER] Tempo total desde início da fala: ${silenceDetectedTime - timerStartSpeech.current}ms`);
             console.log('📤 ENVIANDO TRANSCRIÇÃO:', transcript);
-            setIsSpeaking(false);
+          setIsSpeaking(false);
             processAndSpeak(transcript);
           } else {
             console.log('⚠️ [TIMER] Timeout ignorado - já está processando ou flag ativa');
@@ -380,7 +380,7 @@ export function VoiceInterface({ onClose, onTranscript }: VoiceInterfaceProps) {
       // ✅ PARAR RECONHECIMENTO E VAD IMEDIATAMENTE
       if (recognitionRef.current) {
         try {
-          recognitionRef.current.stop();
+        recognitionRef.current.stop();
         } catch (e) {
           console.log('⚠️ Reconhecimento já estava parado');
         }
@@ -920,18 +920,18 @@ export function VoiceInterface({ onClose, onTranscript }: VoiceInterfaceProps) {
                 const barHeight = Math.max(4, Math.min(32, (audioLevel * 120) * (1 - i * 0.12)));
                 const shouldAnimate = audioLevel > (i * 0.15);
                 return (
-                  <div
-                    key={i}
+                <div
+                  key={i}
                     className="w-1.5 bg-gradient-to-t from-blue-600 to-blue-400 rounded-full transition-all duration-75 ease-out"
-                    style={{
+                  style={{
                       height: `${barHeight}px`,
                       opacity: shouldAnimate ? 0.8 + (audioLevel * 0.2) : 0.2,
                       transform: shouldAnimate ? 'scaleY(1)' : 'scaleY(0.5)',
                       boxShadow: shouldAnimate 
                         ? `0 0 ${4 + audioLevel * 8}px rgba(59, 130, 246, ${0.5 + audioLevel * 0.3})`
                         : 'none',
-                    }}
-                  ></div>
+                  }}
+                ></div>
                 );
               })}
             </div>

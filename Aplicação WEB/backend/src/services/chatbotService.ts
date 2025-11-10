@@ -144,7 +144,16 @@ export async function processUserQuestion(
     }
 
     // Se a pergunta for sobre dispositivo/configuração, garantir que temos os dados
-    if (questionLower.includes('dispositivo') || questionLower.includes('config') || questionLower.includes('sensor') || questionLower.includes('uuid') || questionLower.includes('intervalo')) {
+    if (questionLower.includes('dispositivo') || 
+        questionLower.includes('config') || 
+        questionLower.includes('configuração') || 
+        questionLower.includes('configurações') ||
+        questionLower.includes('sensor') || 
+        questionLower.includes('uuid') || 
+        questionLower.includes('intervalo') ||
+        questionLower.includes('eficiência') ||
+        questionLower.includes('calorífico') ||
+        questionLower.includes('sistema atual')) {
       // Já incluído no início, mas reforçar
       if (!context.includes('INFORMAÇÕES DO DISPOSITIVO')) {
         context = await getDeviceInfo(userId) + '\n' + context;
@@ -208,12 +217,23 @@ export async function processUserQuestion(
 🎯 ACESSO COMPLETO AOS DADOS:
 - Informações detalhadas do dispositivo (UUID, nome, localização, configurações)
 - Todas as leituras de sensores (temperatura, vazão, energia)
+- **NOVAS MÉTRICAS DIÁRIAS**: energy_daily (kWh acumulado no dia) e gas_daily (m³ acumulado no dia)
 - Estatísticas históricas completas
 - Alertas e eventos do sistema
 - Dados de usuários e perfis
 - Consumo por hora, dia, semana e mês
 - Picos de consumo e tendências
 - Dados climáticos e correlações
+
+📊 ESTRUTURA DO BANCO DE DADOS:
+Tabela sensor_readings contém:
+- temperature_ida, temperature_retorno (°C)
+- flow_rate_lpm (L/min)
+- calculated_kwh (kWh por leitura)
+- gas_m3 (m³ por leitura)
+- **energy_daily** (kWh acumulado desde 00:00 do dia atual)
+- **gas_daily** (m³ acumulado desde 00:00 do dia atual)
+- time (timestamp da leitura)
 
 📋 INSTRUÇÕES GERAIS:
 - Responda em português brasileiro claro e natural

@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import fetch from 'node-fetch';
+// Node.js 18+ tem fetch nativo, não precisa de node-fetch
 
 const router = Router();
 
