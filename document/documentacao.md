@@ -889,6 +889,19 @@ Os requisitos não funcionais detalhados nesta seção são imprescindíveis par
 
 _Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link do vídeo)_
 
+
+A arquitetura técnica é o alicerce de qualquer projeto IoT (Internet of Things), pois organiza os componentes e processos necessários para o funcionamento do sistema. Uma arquitetura bem estruturada define como os dispositivos conectados, os sistemas de comunicação, o processamento de dados e as aplicações interagem, garantindo eficiência, escalabilidade, segurança e interoperabilidade (Atzori, Iera & Morabito, 2010).
+
+Uma das principais funções da arquitetura técnica em IoT é definir os fluxos de dados. Ela organiza como os dados são coletados pelos sensores, transmitidos por protocolos de comunicação (como MQTT, HTTP ou CoAP), processados em servidores ou sistemas embarcados, armazenados em bancos de dados e apresentados em dashboards ou aplicações web (Sicari et al., 2015). Além disso, é responsável por garantir a interoperabilidade, permitindo que dispositivos de diferentes fabricantes e tecnologias funcionem em conjunto, reduzindo o risco de incompatibilidades (Ray, 2016). Em suma, a arquitetura técnica não é apenas uma estrutura funcional de um projeto IoT; ela é a base que determina sua viabilidade e sucesso. Projetos bem-sucedidos dependem de uma arquitetura robusta que aborde suas necessidades específicas e seja flexível o suficiente para suportar inovações futuras (Gubbi et al., 2013).
+
+A arquitetura técnica específica para esta solução é baseada em um modelo distribuído, modular e resiliente, composto por múltiplos microcontroladores (ESP32) que formam uma rede local de sensores e um gateway central. Essa arquitetura foi escolhida para aumentar a confiabilidade, manutenibilidade e escalabilidade do sistema (Lee & Seshia, 2017). A arquitetura se divide em duas redes principais, cada uma com funções e protocolos específicos.
+
+A primeira rede é a rede de sensores local, que utiliza o protocolo ESP-NOW com buffer local. O sistema usa três pods de sensores independentes, cada um composto por um microcontrolador ESP32 dedicado a uma única tarefa: um para o sensor de Temperatura de Ida (T_ida), um para o de Temperatura de Retorno (T_retorno) e um para o Sensor de Vazão. Cada pod de sensor é equipado com um módulo de cartão Micro SD para armazenamento interno, proporcionando capacidade de buffer. Em caso de perda de conexão com o Gateway Central (via ESP-NOW), o pod continuará suas leituras e as armazenará localmente no cartão SD. Quando a conexão for restabelecida, o pod iniciará um processo de sincronização para enviar os dados históricos armazenados ao Gateway (Espressif Systems, 2024). A comunicação entre os pods e o gateway é feita usando o protocolo ESP-NOW, um protocolo rápido e sem conexão, ideal para enviar pequenos pacotes de dados localmente com baixa latência, sem a sobrecarga de Wi-Fi.
+
+A segunda rede é a rede de comunicação com a nuvem, que utiliza Wi-Fi e MQTT. O quarto microcontrolador, denominado ESP-Central (Gateway), atua como o cérebro do sistema e é o único dispositivo que se conecta à rede Wi-Fi local. O ESP-Central recebe os dados dos três pods de sensores via ESP-NOW, tanto em tempo real quanto os dados sincronizados do Micro SD. Ele agrega essas três informações (Vazão, T_ida, T_retorno) e realiza o cálculo da energia térmica (kWh) localmente. O ESP-Central também é equipado com um módulo de cartão Micro SD próprio, que funciona como buffer de segurança para armazenar os dados processados caso ocorra perda de conexão Wi-Fi ou falha na comunicação com o Broker MQTT. Quando a conexão for restabelecida, o ESP-Central sincroniza automaticamente os dados armazenados localmente com a nuvem (Thangavel et al., 2014).
+
+O ESP-Central é responsável por publicar os dados processados para o Broker MQTT na nuvem e gerenciar toda a lógica de resiliência e recuperação de dados. Além disso, o ESP-Central também gerencia a Interface Homem-Máquina (HMI) local. Esta HMI consiste em um display LCD 16x2, três LEDs de status individuais (Verde, Azul, Vermelho), um Buzzer para alertas e dois botões de interação (um para silenciar o alarme e outro para alternar as informações do LCD). Por fim, o Backend, desenvolvido em Node.js, assina os tópicos no Broker MQTT, recebe os dados do ESP-Central e os armazena no Banco de Dados (Supabase/PostgreSQL) para serem consumidos pela Aplicação Web (Dashboard) (Hunkeler, Truong & Stanford-Clark, 2008).
+
 _Descreva a arquitetura técnica da solução de forma detalhada (visão de arquitetura).
 
 Justifique como a arquitetura suporta os requisitos funcionais e não funcionais.
@@ -900,6 +913,29 @@ O diagrama de arquitetura deve:_
 - _Mostrar atuadores, caso existam na solução, incluindo descrições do que irão acionar (por exemplo, "Ligar motor de irrigação durante x minutos")_
 - _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
 - _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros_
+
+
+
+#### Ligação da Arquitetura com os Requisitos
+
+A tabela a seguir demonstra como cada componente da arquitetura técnica distribuída (Pods + Gateway) atende diretamente aos requisitos funcionais (RFs) e não funcionais (RNFs) definidos:
+
+| Componente da Arquitetura | Requisitos Atendidos e Justificativa |
+|---------------------------|--------------------------------------|
+| **3x Pods de Sensores (ESP32)** | **RF01 (Leitura Periódica):** Atendido ao dedicar um microcontrolador para cada sensor, garantindo leituras precisas e frequentes. |
+| **3x Módulos Micro SD (Nos Pods)** | **RNF03 (Confiabilidade - Buffer Local):** Atendido ao fornecer armazenamento nos pods para os dados brutos (RF01) em caso de falha de comunicação com o Gateway, garantindo que nenhuma medição seja perdida. |
+| **ESP-Central (Gateway)** | **RF02 (Cálculo de Energia):** Atendido ao centralizar as três leituras dos pods (via ESP-NOW) e realizar o cálculo local da energia térmica (kWh).<br>**RF03 (Envio MQTT):** Atendido por ser o único ponto de conexão Wi-Fi, responsável por toda a comunicação com o broker MQTT.<br>**RF05 (Identificação Segura):** Atendido ao ser o único dispositivo que necessita de autenticação na nuvem. |
+| **1x Módulo Micro SD (No Gateway)** | **RNF03 (Confiabilidade - Buffer de Gateway):** Atende à exigência de buffer de 60 minutos, armazenando dados processados (kWh) caso a conexão Wi-Fi/MQTT falhe, garantindo a integridade dos dados enviados (RF03). |
+| **HMI Local (LCD, 3 LEDs, Buzzer, 2 Botões)** | **RF07 (Interface Visual - Local):** Atendido pelo display LCD 16x2, que exibe os dados processados pelo Gateway.<br>**RF08 (Status Visual):** Atendido pelos 3 LEDs (Verde, Azul, Vermelho).<br>**RF09 (Alerta Sonoro):** Atendido pelo Buzzer.<br>**RF10 (Silenciar Alarme):** Atendido pelo "Botão 1".<br>**RNF07 (Usabilidade Local):** Atendido pelo conjunto da HMI (incluindo o "Botão 2" para alternar o LCD), permitindo diagnóstico rápido pelo Zelador/Técnico. |
+| **Comunicação (ESP-NOW + Wi-Fi/MQTT)** | **RNF01 (Criptografia):** Atendido ao usar MQTTS (TLS) na conexão Wi-Fi do Gateway. A rede interna (ESP-NOW) fica isolada da internet, simplificando a segurança.<br>**RNF04 (Performance - Latência):** Atendido pela arquitetura que envia dados agregados do Gateway (RF03) para a nuvem, permitindo atualizações no dashboard em intervalos regulares (ex: 60s). |
+| **Backend (Node.js/Supabase)** | **RF04 (Estimativa de Gás):** Atendido ao receber os dados de kWh (RF02) e aplicar a fórmula de estimativa usando os parâmetros de eficiência configurados.<br>**RF06 (Armazenamento Histórico):** Atendido pelo banco de dados (Supabase/PostgreSQL) que armazena toda a telemetria recebida.<br>**RF13 (Detecção de Anomalias):** Atendido pelo "Módulo de Análise" no backend, que processa os dados armazenados (RF06) para gerar alertas.<br>**RNF05 (Performance - Consultas):** Atendido pela escolha de um banco de dados otimizado (ex: TimescaleDB ou particionamento nativo), garantindo consultas rápidas (< 5s) para o frontend. |
+| **Frontend (Aplicação Web)** | **RF07 (Interface Visual - Dashboard):** Atende ao exibir os dados do backend em gráficos e dashboards.<br>**RF11 (Níveis de Acesso):** Atendido pela lógica de login e controle de acesso baseado em perfis (Síndico, Zelador, Engenheiro).<br>**RF12 (Exportação de Dados):** Atendido pela funcionalidade de exportação de dados (CSV/Excel).<br>**RNF02 (Autenticação de Usuários):** Atendido pela implementação de HTTPS e login seguro.<br>**RNF08 (Usabilidade Web):** Atendido pela escolha de um framework moderno que permite design responsivo (desktop/mobile). |
+| **Arquitetura Geral (Modular)** | **RNF06 (Manutenibilidade - OTA):** Atendido ao centralizar a lógica complexa (cálculo, comunicação, HMI) no ESP-Central (Gateway). Isso torna o Gateway o principal (ou único) alvo para atualizações OTA, simplificando o gerenciamento do firmware em campo. |
+
+
+Em síntese, a arquitetura técnica modular apresentada — composta por pods de sensores independentes e um gateway central — constitui a base que possibilita ao sistema atender plenamente aos requisitos funcionais e não funcionais definidos. O uso de um modelo distribuído garante alta confiabilidade na coleta de dados, graças ao mecanismo de armazenamento redundante (Micro SD tanto nos pods quanto no gateway), atendendo diretamente ao RNF03 (Confiabilidade).
+
+Além disso, o projeto fortalece a segurança ao manter os sensores isolados da internet e concentrar toda a comunicação criptografada (TLS/MQTT) em um único ponto — o gateway —, em conformidade com o RNF01 (Criptografia) e o RF05 (Autenticação). Dessa forma, a arquitetura não apenas satisfaz as demandas imediatas de monitoramento, processamento e interface homem-máquina (RF01–RF13), como também estabelece uma estrutura escalável e de fácil manutenção, preparada para atualizações remotas (OTA) e alinhada com a visão de longo prazo do parceiro, garantindo flexibilidade para futuras inovações.
 
 
 ### 3.3.4. Arquitetura do Protótipo(sprint 4)	
@@ -1160,3 +1196,19 @@ Disponível em: https://www.epe.gov.br/pt/publicacoes-dados-abertos/publicacoes/
 
 SOMOS TERA. Canvas de proposta de valor: o que é e como usar no seu produto. Disponível em: https://blog.somostera.com/product-management/canvas-de-proposta-de-valor
 . Acesso em: 20 out. 2025.
+
+Atzori, L., Iera, A., & Morabito, G. (2010). The Internet of Things: A survey. Computer Networks, 54(15), 2787–2805.
+
+Espressif Systems. (2024). ESP-NOW Technical Overview and Developer Guide. Shenzhen: Espressif Systems.
+
+Gubbi, J., Buyya, R., Marusic, S., & Palaniswami, M. (2013). Internet of Things (IoT): A vision, architectural elements, and future directions. Future Generation Computer Systems, 29(7), 1645–1660.
+
+Hunkeler, U., Truong, H. L., & Stanford-Clark, A. (2008). MQTT-S - A publish/subscribe protocol for Wireless Sensor Networks. 2008 3rd International Conference on Communication Systems Software and Middleware, IEEE.
+
+Lee, E. A., & Seshia, S. A. (2017). Introduction to Embedded Systems: A Cyber-Physical Systems Approach. MIT Press.
+
+Ray, P. P. (2016). A survey on Internet of Things architectures. Journal of King Saud University - Computer and Information Sciences, 30(3), 291–319.
+
+Sicari, S., Rizzardi, A., Grieco, L. A., & Coen-Porisini, A. (2015). Security, privacy and trust in Internet of Things: The road ahead. Computer Networks, 76, 146–164.
+
+Thangavel, D., Ma, X., Valera, A., Tan, H. X., & Tan, C. K. Y. (2014). Performance evaluation of MQTT and CoAP via a common middleware. 2014 IEEE Ninth International Conference on Intelligent Sensors, Sensor Networks and Information Processing (ISSNIP).
