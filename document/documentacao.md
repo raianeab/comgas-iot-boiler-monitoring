@@ -889,9 +889,6 @@ Os requisitos não funcionais detalhados nesta seção são imprescindíveis par
 
 _Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link do vídeo)_
 
-
-Aqui está o documento sem as referências:
-
 A arquitetura técnica é o alicerce de qualquer projeto IoT (Internet of Things), pois organiza os componentes e processos necessários para o funcionamento do sistema. Uma arquitetura bem estruturada define como os dispositivos conectados, os sistemas de comunicação, o processamento de dados e as aplicações interagem, garantindo eficiência, escalabilidade, segurança e interoperabilidade.
 
 Uma das principais funções da arquitetura técnica em IoT é definir os fluxos de dados. Ela organiza como os dados são coletados pelos sensores, transmitidos por protocolos de comunicação (como MQTT, HTTP ou CoAP), processados em servidores ou sistemas embarcados, armazenados em bancos de dados e apresentados em dashboards ou aplicações web. Além disso, é responsável por garantir a interoperabilidade, permitindo que dispositivos de diferentes fabricantes e tecnologias funcionem em conjunto, reduzindo o risco de incompatibilidades. Em suma, a arquitetura técnica não é apenas uma estrutura funcional de um projeto IoT; ela é a base que determina sua viabilidade e sucesso. Projetos bem-sucedidos dependem de uma arquitetura robusta que aborde suas necessidades específicas e seja flexível o suficiente para suportar inovações futuras.
