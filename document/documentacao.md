@@ -1224,6 +1224,8 @@ XANTHUS CONSULTING. RM-ODP Viewpoints. 2024. Disponível em: https://www.xanthus
 
 ## <a name="c6"></a>6. Anexos
 
+## Circuito RC
+
 ### Fundamentação Teórica
 
 
