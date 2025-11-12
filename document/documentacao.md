@@ -1252,6 +1252,14 @@ $$
 
 O resultado obtido é negativo, o que indica que, com o capacitor de 2200 µF, não é possível reduzir a constante de tempo para 60s apenas ajustando resistores,  já que resistores negativos não existem fisicamente.  
 
+Mesmo utilizando o menor valor comercial disponível (R₂ = 33 kΩ), o cálculo da constante de tempo efetiva é:
+
+$$
+\tau_{efetivo} = (100\,000 + 33\,000) \times 2{,}2 \times 10^{-3} = 292{,}6\ \text{s}
+$$
+
+Portanto, o circuito apresentaria uma constante de tempo de aproximadamente 293s, muito acima da meta de 60 s.
+
 
 
 ### Montagem do Protótipo
