@@ -1231,6 +1231,28 @@ XANTHUS CONSULTING. RM-ODP Viewpoints. 2024. Disponível em: https://www.xanthus
 
 ### Projeto e Cálculo
 
+Nesta etapa, o objetivo é determinar o valor da resistência R₂ necessário para que o circuito RC apresente uma constante de tempo τ ≈ 60 s, considerando um capacitor de C = 2200 µF e o resistor R₁ = 100 kΩ atribuído ao Grupo 4. A constante de tempo de um circuito RC é um parâmetro fundamental que descreve a velocidade de carga e descarga do capacitor, sendo dada pela relação:
+
+$$
+\tau = (R_1 + R_2) \cdot C
+$$
+
+onde τ é medida em segundos (s), R₁ e R₂ em ohms (Ω) e C em farads (F).
+
+Partindo da expressão da constante de tempo, podemos isolar R₂ para determinar seu valor teórico:
+
+$$
+R_2 = \frac{\tau}{C} - R_1
+$$
+
+Substituindo os valores fornecidos:
+$$
+R_2 = \frac{60}{2{,}2 \times 10^{-3}} - 100\,000 = 27\,272{,}72 - 100\,000 = -72\,727{,}28\ \Omega
+$$
+
+O resultado obtido é negativo, o que indica que, com o capacitor de 2200 µF, não é possível reduzir a constante de tempo para 60s apenas ajustando resistores,  já que resistores negativos não existem fisicamente.  
+
+
 
 ### Montagem do Protótipo
 
