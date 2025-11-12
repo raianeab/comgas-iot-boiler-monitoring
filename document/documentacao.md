@@ -26,6 +26,8 @@
 
 [5. Referências](#c5)
 
+[6. Anexos](#c6)
+
 <br>
 
 # <a name="c1"></a>1. Introdução
@@ -1218,3 +1220,29 @@ LININGTON, P. F. et al. Building Enterprise Systems with ODP: An Introduction to
 SITE.UOTTAWA.CA. The ISO Reference Model for Open Distributed Processing. 2024. Disponível em: https://site.uottawa.ca. Acesso em: 10 nov. 2025.
 
 XANTHUS CONSULTING. RM-ODP Viewpoints. 2024. Disponível em: https://www.xanthus-consulting.com. Acesso em: 10 nov. 2025.
+
+
+## <a name="c6"></a>6. Anexos
+
+## Circuito RC
+
+### Fundamentação Teórica
+
+
+### Projeto e Cálculo
+
+
+### Montagem do Protótipo
+
+
+### Coleta de Dados Experimentais
+
+
+### Gráfico Experimental
+
+
+### Análise Comparativa
+
+
+### Interpretação e Conclusão
+
