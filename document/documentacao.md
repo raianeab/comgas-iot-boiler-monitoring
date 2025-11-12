@@ -1273,19 +1273,12 @@ Assim, um capacitor de aproximadamente 600 µF permitiria atingir a constante de
 
 Essa análise demonstra que o uso do capacitor de 2200 µF torna impossível obter uma constante de tempo de 60 s, independentemente do valor de R₂ escolhido. Isso ocorre porque a resistência mínima do circuito (R₁ = 100 kΩ) já gera uma constante de tempo muito superior ao desejado.   Como alternativa, a redução da capacitância para valores próximos de 600 µF seria a solução mais viável, mantendo o resistor atribuído ao grupo e atingindo o valor teórico de τ com maior precisão. Essa análise reforça a importância da relação proporcional entre resistência e capacitância na determinação da resposta temporal de circuitos RC.
 
-
-
 ### Montagem do Protótipo
-
 
 ### Coleta de Dados Experimentais
 
-
 ### Gráfico Experimental
-
 
 ### Análise Comparativa
 
-
 ### Interpretação e Conclusão
-
