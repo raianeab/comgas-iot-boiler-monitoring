@@ -920,7 +920,7 @@ Esta seção detalha os Requisitos Não-Funcionais (RNFs) do sistema de monitora
 
 Os requisitos não funcionais detalhados nesta seção são imprescindíveis para garantir que o sistema não apenas funcione conforme esperado, mas também apresente atributos de segurança, confiabilidade, desempenho e usabilidade alinhados às melhores práticas tecnológicas. Estes aspectos contribuem para a robustez, atualização contínua e facilidade de uso do sistema, tornando-o adequado ao ambiente operacional e às demandas dos usuários. A atenção a esses requisitos assegura uma experiência consistente e segura, fomentando a durabilidade e a eficiência da solução IoT no contexto da Comgás.
 
-### 3.3.3. Arquitetura da Solução (sprint 3)
+### 3.3.3. Arquitetura da Solução
 
 _Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link do vídeo)_
 
@@ -937,7 +937,11 @@ O diagrama de arquitetura deve:\_
 - _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
 - _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros_
 
-![DiagramaArquitetura](../assets/diagrama-arquitetura.png)
+<div style="text-align: center;">
+   <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Diagrama da Arquitetura</p>
+   <img src="https://res.cloudinary.com/dx1sljffq/image/upload/v1762973504/diagrama-arquitetura_ykzprk.png" alt="Diagrama da Arquitetura" />
+   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
+</div>
 
 ### 3.3.4. Arquitetura do Protótipo(sprint 4)
 
