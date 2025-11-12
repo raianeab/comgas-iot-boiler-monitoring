@@ -29,12 +29,12 @@ Com o escopo inicial definido, nos dividimos para otimizar tempo e trabalhar de 
 #### Equipe 1: Prototipação Visual e Conceitual
 * **Membros:** Sara, Leunam, Vitor.
 * **Responsabilidade:** Criar um protótipo visual rápido (rascunho) de como seriam os encaixes e o formato esperado do case. Este modelo não se preocupou com medidas exatas, mas sim com a disposição e a experiência visual.
-![prototipoDigital](/assets/prototipo-digital.png)
+![prototipoDigital](https://res.cloudinary.com/dx1sljffq/image/upload/v1762973742/prototipo-digital_vwtucp.png)
 
 #### Equipe 2: Levantamento Técnico e Medidas
 * **Membros:** Pietro, Raiane, Nathalia.
 * **Responsabilidade:** Tiraram as medidas precisas de todos os componentes de hardware (ESP32, LCD, botões, etc.). Definiram as proporções finais do case (largura, comprimento, altura) e mediram a espessura do material de prototipação (papelão) para garantir encaixes corretos.
-![medição](/assets/medicao.jpeg)
+![medição](https://res.cloudinary.com/dx1sljffq/image/upload/v1762973694/medicao_mko0rc.jpg)
 
 #### Equipe 3: Priorização e Suporte à Ideação
 * **Membros:** João Cardoso.
@@ -71,10 +71,10 @@ Os seguintes componentes de hardware foram considerados para as medidas e furos 
 
 Abaixo estão as fotos do protótipo físico finalizado.
 
-![Vista frontal do protótipo do case](/assets/case1.jpeg)
+![Vista frontal do protótipo do case](https://res.cloudinary.com/dx1sljffq/image/upload/v1762973791/case1_v8uny6.jpg)
 
-![Vista lateral com compartimento de bateria](/assets/case2.jpeg)
+![Vista lateral com compartimento de bateria](https://res.cloudinary.com/dx1sljffq/image/upload/v1762973791/case2_b92bmm.jpg)
 
-![Vista interna com todos componentes 1](/assets/case3.jpeg)
+![Vista interna com todos componentes 1](https://res.cloudinary.com/dx1sljffq/image/upload/v1762973791/case3_shwqm5.jpg)
 
-![Vista interna com todos componente 2](/assets/case4.jpeg)
+![Vista interna com todos componente 2](https://res.cloudinary.com/dx1sljffq/image/upload/v1762973791/case4_t17hbz.jpg)
