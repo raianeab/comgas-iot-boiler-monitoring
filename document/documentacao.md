@@ -1095,9 +1095,18 @@ O protótipo físico demonstra, de forma acessível, como um sistema IoT pode co
 _Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
 Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo. A tabela a seguir serve como exemplo._
 
-| **#** | **Configuração do ambiente**                                                                                                                   | **Ação do usuário**                                                                     | **Resposta esperada do sistema**                                                                                                                 |
-| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 01    | ex. precisa de um computador conectado na interface, dois ou mais dispositivos que simulem o posicionamento de um item X no espaço físico etc. | ex. usuário logado busca a localização do item X, que está ativo e operando normalmente | ex. interface do sistema acessa os dados da última localização registrada do item X e apresenta, constando local e horário de última atualização |
+## Casos de Teste — Falhas (Thermo Flow)
+
+| ID   | Cenário                            | Pré-condição                  | Ação                           | Resultado Esperado                                  |
+|:-----|:-----------------------------------|:------------------------------|:-------------------------------|:----------------------------------------------------|
+| CT01 | Falha na entrega de alerta         | Rede instável                 | Gerar alerta                   | Sistema tenta reenvio automático                               |
+| CT02 | Sensor desconectado                | Sensor desligado              | Ler sensor                     | Exibe alerta de falha 'sensor offline'              |
+| CT03 | Leitura fora da faixa              | Sensor ativo                  | Fornecer valor inválido        | Valor descartado e erro registrado                  |
+| CT04 | Erro de cálculo térmico            | Dado nulo                     | Executar cálculo               | Operação abortada e log gerado                      |
+| CT05 | Falha no módulo Wi-Fi              | Wi-Fi desativado              | Transmitir                     | Exibe alerta e log de falha                         |
+| CT06 | API indisponível                   | Servidor offline              | Abrir painel                   | Aviso 'dados temporariamente indisponíveis' exibido |
+| CT07 | Acesso negado                      | Usuário sem permissão         | Tentar acessar dados restritos | Acesso bloqueado e log gerado                       |
+| CT08 | Dados corrompidos                  | Arquivo de dados inválido     | Visualizar painel              | Aviso de inconsistência exibido                     |
 
 ### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
 
