@@ -1260,6 +1260,19 @@ $$
 
 Portanto, o circuito apresentaria uma constante de tempo de aproximadamente 293s, muito acima da meta de 60 s.
 
+Para atingir o valor desejado de τ, seria necessário reduzir a capacitância. Mantendo R₁ = 100 kΩ e τ = 60 s, podemos calcular a capacitância ideal:
+
+
+$$
+C = \frac{\tau}{R} = \frac{60}{100\,000} = 0{,}0006\ \text{F} = 600\ \mu\text{F}
+$$
+
+
+Assim, um capacitor de aproximadamente 600 µF permitiria atingir a constante de tempo especificada. Um valor comercial próximo, como 470 µF, resultaria em τ ≈ 47 s, dentro da margem de erro de ±10 s.
+
+
+Essa análise demonstra que o uso do capacitor de 2200 µF torna impossível obter uma constante de tempo de 60 s, independentemente do valor de R₂ escolhido. Isso ocorre porque a resistência mínima do circuito (R₁ = 100 kΩ) já gera uma constante de tempo muito superior ao desejado.   Como alternativa, a redução da capacitância para valores próximos de 600 µF seria a solução mais viável, mantendo o resistor atribuído ao grupo e atingindo o valor teórico de τ com maior precisão. Essa análise reforça a importância da relação proporcional entre resistência e capacitância na determinação da resposta temporal de circuitos RC.
+
 
 
 ### Montagem do Protótipo
