@@ -1246,6 +1246,7 @@ R_2 = \frac{\tau}{C} - R_1
 $$
 
 Substituindo os valores fornecidos:
+
 $$
 R_2 = \frac{60}{2{,}2 \times 10^{-3}} - 100\,000 = 27\,272{,}72 - 100\,000 = -72\,727{,}28\ \Omega
 $$
