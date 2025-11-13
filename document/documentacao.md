@@ -1225,6 +1225,8 @@ WIKIPÉDIA. Constante de tempo – Wikipédia, a enciclopédia livre. Disponíve
 
 XANTHUS CONSULTING. RM-ODP Viewpoints. 2024. Disponível em: https://www.xanthus-consulting.com. Acesso em: 10 nov. 2025.
 
+BOYLESTAD, Robert L.; NASHELSKY, Louis. Dispositivos Eletrônicos e Teoria de Circuitos. 11. ed. São Paulo: Pearson Prentice Hall, 2013.
+
 
 ## <a name="c6"></a>6. Anexos
 
