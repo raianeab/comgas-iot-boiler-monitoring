@@ -1231,48 +1231,66 @@ XANTHUS CONSULTING. RM-ODP Viewpoints. 2024. Disponível em: https://www.xanthus
 
 ### Projeto e Cálculo
 
-Nesta etapa, o objetivo é determinar o valor da resistência R₂ necessário para que o circuito RC apresente uma constante de tempo τ ≈ 60 s, considerando um capacitor de C = 2200 µF e o resistor R₁ = 100 kΩ atribuído ao Grupo 4. A constante de tempo de um circuito RC é um parâmetro fundamental que descreve a velocidade de carga e descarga do capacitor, sendo dada pela relação:
+Nesta etapa, o objetivo é determinar o valor da resistência R₂ necessário para que o circuito RC apresente uma constante de tempo τ ≈ 60 s, considerando um capacitor de C = 2200 µF e o resistor R₁ = 100 kΩ atribuído ao Grupo 4.
+
+A resistência equivalente, a partir dos resistores em paralelo, vista pelo capacitor (resistência de Thévenin) é dada por:
 
 $$
-\tau = (R_1 + R_2) \cdot C
-$$
+R_{Th} = \frac{R_1 \cdot R_2}{R_1 + R_2}
+$$ 
 
-onde τ é medida em segundos (s), R₁ e R₂ em ohms (Ω) e C em farads (F).
-
-Partindo da expressão da constante de tempo, podemos isolar R₂ para determinar seu valor teórico:
+Desejamos obter uma constante de tempo τ ≈ 60 s utilizando o capacitor:
 
 $$
-R_2 = \frac{\tau}{C} - R_1
+C = 2200 \, \mu F = 2{,}2 \times 10^{-3} \, F
 $$
 
-Substituindo os valores fornecidos:
+A constante de tempo do circuito é:
 
 $$
-R_2 = \frac{60}{2{,}2 \times 10^{-3}} - 100\,000 = 27\,272{,}72 - 100\,000 = -72\,727{,}28\ \Omega
+\tau = R_{Th} \cdot C = \frac{R_1 \cdot R_2}{R_1 + R_2} \cdot C
 $$
 
-O resultado obtido é negativo, o que indica que, com o capacitor de 2200 µF, não é possível reduzir a constante de tempo para 60s apenas ajustando resistores,  já que resistores negativos não existem fisicamente.  
-
-Mesmo utilizando o menor valor comercial disponível (R₂ = 33 kΩ), o cálculo da constante de tempo efetiva é:
-
+Aplicando esses valores na fórmula:
 $$
-\tau_{efetivo} = (100\,000 + 33\,000) \times 2{,}2 \times 10^{-3} = 292{,}6\ \text{s}
+60 = \frac{100.000 \cdot R_2}{100.000 + R_2} \cdot 0,0022
 $$
 
-Portanto, o circuito apresentaria uma constante de tempo de aproximadamente 293s, muito acima da meta de 60 s.
-
-Para atingir o valor desejado de τ, seria necessário reduzir a capacitância. Mantendo R₁ = 100 kΩ e τ = 60 s, podemos calcular a capacitância ideal:
-
-
 $$
-C = \frac{\tau}{R} = \frac{60}{100\,000} = 0{,}0006\ \text{F} = 600\ \mu\text{F}
+(60)(100.000 + R_2)  = (100.000 \cdot R_2)\cdot 0,0022
 $$
 
+$$
+6.000.000 + 60R_2  = 220 \cdot R_2
+$$
 
-Assim, um capacitor de aproximadamente 600 µF permitiria atingir a constante de tempo especificada. Um valor comercial próximo, como 470 µF, resultaria em τ ≈ 47 s, dentro da margem de erro de ±10 s.
+$$
+6.000.000 = 160 \cdot R_2
+$$
 
+$$
+R_2 = \frac{6.000.000}{160}
+$$
 
-Essa análise demonstra que o uso do capacitor de 2200 µF torna impossível obter uma constante de tempo de 60 s, independentemente do valor de R₂ escolhido. Isso ocorre porque a resistência mínima do circuito (R₁ = 100 kΩ) já gera uma constante de tempo muito superior ao desejado.   Como alternativa, a redução da capacitância para valores próximos de 600 µF seria a solução mais viável, mantendo o resistor atribuído ao grupo e atingindo o valor teórico de τ com maior precisão. Essa análise reforça a importância da relação proporcional entre resistência e capacitância na determinação da resposta temporal de circuitos RC.
+$$
+R_2 = 37.5   ohms
+$$
+
+Dessa forma, o 37.5 ohms é o R2 requirido. Como os resistores só existem valores padronizados, o valor mais próximo de 37.5 ohms é 39 omhs, sendo necessário recalcular a constante de tempo.
+
+$$
+\tau = \frac{100.000 \cdot 39.000}{100.000 + 39.000} \cdot 0,0022
+$$
+
+$$
+\tau = 61,7 s
+$$
+
+Ao substituir esse valor na equação da constante de tempo, obteve-se 𝜏=61,7𝑠, o que representa uma diferença de apenas cerca de 2,8 % em relação ao valor desejado.
+
+Esse pequeno desvio demonstra que o circuito projetado mantém um comportamento muito próximo do ideal, apresentando uma taxa de carga e descarga do capacitor dentro da margem esperada. Em termos práticos, isso significa que a resposta temporal do circuito, ou seja, o tempo necessário para o capacitor atingir aproximadamente 63 % da tensão final, permanece coerente com o objetivo de 60 s estabelecido no projeto.
+
+Dessa forma, os resultados confirmam a consistência entre o modelo teórico e a implementação prática, validando o método de cálculo baseado na resistência de Thévenin e reforçando a importância da aproximação por valores comerciais no dimensionamento de circuitos reais.
 
 ### Montagem do Protótipo
 
