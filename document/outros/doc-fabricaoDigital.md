@@ -27,12 +27,12 @@ Antes de qualquer corte, todos se juntaram para um brainstorming no quadro para 
 Com o escopo inicial definido, nos dividimos para otimizar tempo e trabalhar de forma mais efetiva:
 
 #### Equipe 1: Prototipação Visual e Conceitual
-* **Membros:** Sara, Leunam, Vitor.
+* **Membros:** Leunam, Sara e Vitor.
 * **Responsabilidade:** Criar um protótipo visual rápido (rascunho) de como seriam os encaixes e o formato esperado do case. Este modelo não se preocupou com medidas exatas, mas sim com a disposição e a experiência visual.
 ![prototipoDigital](https://res.cloudinary.com/dx1sljffq/image/upload/v1762973742/prototipo-digital_vwtucp.png)
 
 #### Equipe 2: Levantamento Técnico e Medidas
-* **Membros:** Pietro, Raiane, Nathalia.
+* **Membros:** Pietro, Nathalia e Raiane.
 * **Responsabilidade:** Tiraram as medidas precisas de todos os componentes de hardware (ESP32, LCD, botões, etc.). Definiram as proporções finais do case (largura, comprimento, altura) e mediram a espessura do material de prototipação (papelão) para garantir encaixes corretos.
 ![medição](https://res.cloudinary.com/dx1sljffq/image/upload/v1762973694/medicao_mko0rc.jpg)
 
