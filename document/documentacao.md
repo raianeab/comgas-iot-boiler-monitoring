@@ -1174,6 +1174,8 @@ Disponível em: https://api.mziq.com/mzfilemanager/v2/d/14abe1c8-5911-4e94-a991-
 COMGÁS. Tarifas de Gás Natural Comgás, 2025.
 Disponível em: https://www.comgas.com.br/sobre-sua-conta/tarifas/. Acesso em: 3 nov. 2025.
 
+EMBARCADOS. Circuito RC: Carga e descarga de capacitores. Disponível em: <https://embarcados.com.br/circuito-rc-carga-e-descarga-de-capacitores/>. Acesso em: 13 nov. 2025.
+
 EMPRESA DE PESQUISA ENERGÉTICA (EPE). Plano Nacional Integrado das Infraestruturas de Gás Natural e Biometano – PNIIGB. Brasília: EPE, 2025.
 Disponível em: https://www.epe.gov.br/pt/publicacoes-dados-abertos/publicacoes/plano-nacional-integrado-das-infraestruturas-de-gas-natural-e-biometano-pniigb. Acesso em: 22 out. 2025.
 
@@ -1219,6 +1221,8 @@ LININGTON, P. F. et al. Building Enterprise Systems with ODP: An Introduction to
 
 SITE.UOTTAWA.CA. The ISO Reference Model for Open Distributed Processing. 2024. Disponível em: https://site.uottawa.ca. Acesso em: 10 nov. 2025.
 
+WIKIPÉDIA. Constante de tempo – Wikipédia, a enciclopédia livre. Disponível em: <https://pt.wikipedia.org/wiki/Constante_de_tempo>. Acesso em: 13 nov. 2025.
+
 XANTHUS CONSULTING. RM-ODP Viewpoints. 2024. Disponível em: https://www.xanthus-consulting.com. Acesso em: 10 nov. 2025.
 
 
@@ -1227,6 +1231,32 @@ XANTHUS CONSULTING. RM-ODP Viewpoints. 2024. Disponível em: https://www.xanthus
 ## Circuito RC
 
 ### Fundamentação Teórica
+
+#### Função da Tensão no Capacitor Durante a Carga
+Durante a fase de carga em um circuito RC série, a tensão no capacitor $V_C(t)$ aumenta progressivamente a partir de zero até atingir o valor máximo da fonte $\epsilon$, seguindo uma curva exponencial. A equação teórica que descreve esse comportamento é:
+
+$$
+V_C(t) = \epsilon \left(1 - e^{-t/RC}\right)
+$$
+
+No instante inicial τ = 0, o capacitor está descarregado e sua tensão é nula. Com o passar do tempo, o capacitor acumula carga, aproximando-se assintoticamente do valor da fonte. Após aproximadamente cinco vezes a constante de tempo, considera-se o capacitor totalmente carregado, com corrente desprezível no circuito (EMBARCADOS, 2024).
+
+#### Constante de tempo τ e significado físico
+
+A constante de tempo τ , simbolizada pela letra grega tau, é definida pelo produto RC:
+
+$$
+\tau = R \cdot C
+$$
+
+Fisicamente, a constante de tempo indica a rapidez com que o capacitor se carrega ou descarrega. Mais especificamente, após um intervalo de tempo igual a τ:
+
+- A tensão no capacitor atinge cerca de 63% do valor máximo $ V_C(τ) ≈ 0,63ε $
+
+- Esse valor é definido matematicamente pela propriedade da curva exponencial, onde $1 - e^{-1} \approx 0,63$
+
+
+Portanto, a constante de tempo é um parâmetro importante porque determina a resposta temporal do circuito RC. Uma constante de tempo grande indica um processo de carga/descarrega lento, útil em filtros, temporizadores e circuitos de atraso. Uma constante de tempo pequena resulta em uma resposta rápida (WIKIPÉDIA, 2024).
 
 
 ### Projeto e Cálculo
