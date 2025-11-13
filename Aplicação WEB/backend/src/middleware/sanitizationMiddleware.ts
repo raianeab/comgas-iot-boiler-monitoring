@@ -1,15 +1,27 @@
 /**
  * Middleware de Sanitização Automática
- * Sanitiza todos os inputs antes de chegarem aos controllers
  * 
- * 🔒 SEGURANÇA: Sanitiza XSS em todos os inputs
+ * Sanitiza todos os inputs (body, query, params) antes de chegarem aos controllers.
+ * Remove caracteres perigosos e normaliza dados para prevenir:
+ * - XSS (Cross-Site Scripting)
+ * - Injection attacks
+ * - Data corruption
+ * 
+ * 🔒 SEGURANÇA: Primeira linha de defesa contra input malicioso
+ * 
+ * Algumas rotas são excluídas da sanitização automática quando precisam
+ * processar dados complexos que seriam corrompidos pela sanitização genérica.
  */
 
 import { Request, Response, NextFunction } from 'express';
 import { sanitizeObject } from '../utils/sanitization';
 
 /**
- * Rotas que devem pular a sanitização (para evitar quebrar validações complexas)
+ * Rotas que devem pular a sanitização automática
+ * 
+ * Essas rotas têm validação e sanitização customizada mais específica:
+ * - /api/alert-rules: Validação complexa de regras
+ * - /api/chatbot: Processamento de linguagem natural
  */
 const SKIP_SANITIZATION_PATHS = [
   '/api/alert-rules',
@@ -17,10 +29,14 @@ const SKIP_SANITIZATION_PATHS = [
 ];
 
 /**
- * Middleware que sanitiza automaticamente body, query e params
+ * Middleware que sanitiza automaticamente todos os inputs
  * 
- * Nota: req.query e req.params são read-only no Express 5+
- * Precisamos usar Object.defineProperty para modificá-los
+ * Sanitiza body, query params e route params.
+ * 
+ * IMPORTANTE: No Express 5+, req.query e req.params são read-only.
+ * Usamos Object.defineProperty para substituí-los com versões sanitizadas.
+ * 
+ * @note Se sanitização falhar, loga erro mas continua (fail-safe)
  */
 export const sanitizeInputs = (req: Request, res: Response, next: NextFunction) => {
   try {

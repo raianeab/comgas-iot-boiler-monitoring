@@ -14,7 +14,7 @@ import {
   toggleAlertRuleSchema
 } from '../utils/validationSchemas';
 import { createResourceLimiter } from '../middleware/rateLimitMiddleware';
-import { requireAdminOrEngineer, requirePermission } from '../middleware/accessControlMiddleware';
+import { requireRole, UserRole, requirePermission } from '../middleware/accessControlMiddleware';
 
 const router = Router();
 
@@ -27,7 +27,7 @@ router.get('/', requirePermission('alerts:read'), getAlertRules);
 // POST /api/alert-rules - Criar nova regra (apenas admin e engenheiro)
 router.post(
   '/',
-  requireAdminOrEngineer,
+  requireRole(UserRole.ADMIN, UserRole.ENGENHEIRO, UserRole.OPERADOR),
   requirePermission('alerts:write'),
   createResourceLimiter,
   validateRequest(createAlertRuleSchema),
@@ -37,7 +37,7 @@ router.post(
 // PUT /api/alert-rules/:id - Atualizar regra (apenas admin e engenheiro)
 router.put(
   '/:id',
-  requireAdminOrEngineer,
+  requireRole(UserRole.ADMIN, UserRole.ENGENHEIRO, UserRole.OPERADOR),
   requirePermission('alerts:write'),
   validateRequest(updateAlertRuleSchema),
   updateAlertRule
@@ -46,7 +46,7 @@ router.put(
 // DELETE /api/alert-rules/:id - Deletar regra (apenas admin e engenheiro)
 router.delete(
   '/:id',
-  requireAdminOrEngineer,
+  requireRole(UserRole.ADMIN, UserRole.ENGENHEIRO, UserRole.OPERADOR),
   requirePermission('alerts:delete'),
   deleteAlertRule
 );
@@ -54,7 +54,7 @@ router.delete(
 // PATCH /api/alert-rules/:id/toggle - Ativar/Desativar regra (apenas admin e engenheiro)
 router.patch(
   '/:id/toggle',
-  requireAdminOrEngineer,
+  requireRole(UserRole.ADMIN, UserRole.ENGENHEIRO, UserRole.OPERADOR),
   requirePermission('alerts:write'),
   validateRequest(toggleAlertRuleSchema),
   toggleAlertRule

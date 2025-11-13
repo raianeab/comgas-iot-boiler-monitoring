@@ -1,3 +1,17 @@
+/**
+ * Componente principal da aplicação ThermoFlow
+ * 
+ * Este arquivo configura a estrutura de roteamento e providers globais.
+ * A hierarquia de providers é importante:
+ * 1. QueryClientProvider - gerencia cache e estado de requisições HTTP
+ * 2. TooltipProvider - contexto para tooltips (Radix UI)
+ * 3. BrowserRouter - roteamento baseado em URL
+ * 4. AuthProvider - gerencia autenticação e estado do usuário
+ * 
+ * As rotas protegidas usam ProtectedRoute para verificar autenticação antes
+ * de renderizar o conteúdo.
+ */
+
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -15,19 +29,31 @@ import Configuracao from "./pages/Configuracao";
 import Exportar from "./pages/Exportar";
 import GerenciarAlarmes from "./pages/GerenciarAlarmes";
 import OTAManager from "./pages/OTAManager";
+import CostAnalysis from "./pages/CostAnalysis";
 import NotFound from "./pages/NotFound";
 
+// QueryClient gerencia cache, refetch e estado de todas as requisições
+// Configuração padrão é suficiente para a maioria dos casos
 const queryClient = new QueryClient();
 
+/**
+ * Componente de rotas da aplicação
+ * 
+ * Separa a lógica de roteamento do componente principal para melhor organização.
+ * Usa o hook useAuth para verificar se o usuário está autenticado e redirecionar
+ * adequadamente.
+ */
 function AppRoutes() {
   const { user } = useAuth();
 
   return (
     <Routes>
+      {/* Rota de login - redireciona para dashboard se já autenticado */}
       <Route
         path="/login"
         element={user ? <Navigate to="/" replace /> : <Login />}
       />
+      {/* Dashboard principal - rota protegida */}
       <Route
         path="/"
         element={
@@ -108,14 +134,32 @@ function AppRoutes() {
           </ProtectedRoute>
         }
       />
+      <Route
+        path="/analise-custos"
+        element={
+          <ProtectedRoute>
+            <MainLayout>
+              <CostAnalysis />
+            </MainLayout>
+          </ProtectedRoute>
+        }
+      />
+      {/* Rota catch-all para páginas não encontradas */}
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
 }
 
+/**
+ * Componente raiz da aplicação
+ * 
+ * Configura todos os providers necessários na ordem correta.
+ * A ordem importa porque providers internos podem depender dos externos.
+ */
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
+      {/* Dois sistemas de toast: shadcn/ui e Sonner para diferentes casos de uso */}
       <Toaster />
       <Sonner />
       <BrowserRouter>

@@ -13,19 +13,19 @@ export function StatusCard({ status, lastUpdate, message }: StatusCardProps) {
     online: {
       label: "Online",
       variant: "default" as const,
-      className: "bg-green-500 text-white",
+      className: "bg-success text-success-foreground",
       description: "Sistema operando normalmente",
     },
     normal: {
       label: "Normal",
       variant: "default" as const,
-      className: "bg-green-500 text-white",
+      className: "bg-success text-success-foreground",
       description: "Sistema operando normalmente",
     },
     warning: {
       label: "Atenção",
       variant: "secondary" as const,
-      className: "bg-yellow-500 text-white",
+      className: "bg-warning text-warning-foreground",
       description: "Comunicação lenta",
     },
     error: {
@@ -37,13 +37,13 @@ export function StatusCard({ status, lastUpdate, message }: StatusCardProps) {
     offline: {
       label: "Offline",
       variant: "destructive" as const,
-      className: "bg-red-600 text-white",
+      className: "bg-destructive text-destructive-foreground",
       description: "Dispositivo sem comunicação",
     },
     unknown: {
       label: "Desconhecido",
       variant: "secondary" as const,
-      className: "bg-gray-500 text-white",
+      className: "bg-muted text-foreground",
       description: "Aguardando dados",
     },
   };

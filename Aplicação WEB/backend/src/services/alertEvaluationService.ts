@@ -1,3 +1,18 @@
+/**
+ * Serviço de Avaliação de Regras de Alarme
+ * 
+ * Avalia se dados de telemetria violam regras de alarme configuradas
+ * e cria alertas quando necessário. Este serviço é chamado automaticamente
+ * sempre que novos dados de telemetria são recebidos via MQTT.
+ * 
+ * Fluxo:
+ * 1. Busca regras ativas do dispositivo
+ * 2. Extrai valores das métricas dos dados recebidos
+ * 3. Avalia cada regra contra os valores
+ * 4. Cria alerta se regra for violada
+ * 5. Envia email se configurado
+ */
+
 import pool from '../config/supabaseClient';
 import { sendAlarmEmail, AlarmData } from './emailService';
 
@@ -23,7 +38,10 @@ interface TelemetryData {
 }
 
 /**
- * Busca regras ativas para um dispositivo
+ * Busca todas as regras ativas para um dispositivo
+ * 
+ * Retorna apenas regras com is_active = true, permitindo que
+ * regras sejam temporariamente desativadas sem serem deletadas.
  */
 export async function getActiveRules(deviceId: number): Promise<AlertRule[]> {
   try {
@@ -39,7 +57,14 @@ export async function getActiveRules(deviceId: number): Promise<AlertRule[]> {
 }
 
 /**
- * Extrai o valor da métrica dos dados de telemetria
+ * Extrai o valor de uma métrica específica dos dados de telemetria
+ * 
+ * Suporta métricas diretas (temp_ida, temp_retorno, flow_rate) e
+ * métricas calculadas (delta_t = diferença de temperatura).
+ * 
+ * @param data - Dados de telemetria recebidos
+ * @param metric - Nome da métrica a extrair
+ * @returns Valor da métrica ou null se não disponível
  */
 function extractMetricValue(data: TelemetryData, metric: string): number | null {
   switch (metric) {
@@ -60,7 +85,16 @@ function extractMetricValue(data: TelemetryData, metric: string): number | null 
 }
 
 /**
- * Avalia se uma condição foi atendida
+ * Avalia se uma condição de regra foi violada
+ * 
+ * Suporta três tipos de condições:
+ * - greater_than: Valor acima do threshold
+ * - less_than: Valor abaixo do threshold
+ * - outside_range: Valor fora do intervalo [min, max]
+ * 
+ * @param value - Valor atual da métrica
+ * @param rule - Regra a ser avaliada
+ * @returns true se a condição foi violada (alarme deve disparar)
  */
 function evaluateCondition(value: number | null, rule: AlertRule): boolean {
   if (value === null) return false;

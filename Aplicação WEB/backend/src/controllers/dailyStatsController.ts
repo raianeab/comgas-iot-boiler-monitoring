@@ -1,3 +1,13 @@
+/**
+ * Controller de Estatísticas Diárias
+ * 
+ * Calcula e retorna estatísticas agregadas de um dia específico,
+ * incluindo totais de energia, gás, médias de temperatura e vazão.
+ * 
+ * As estatísticas são calculadas no banco de dados usando funções
+ * de agregação SQL para eficiência.
+ */
+
 import { Response } from 'express';
 import { AuthRequest } from '../middleware/authMiddleware';
 import pool from '../config/supabaseClient';
@@ -5,6 +15,14 @@ import { asyncHandler } from '../utils/asyncHandler';
 import { AuthenticationError } from '../utils/errors';
 import { getUserDeviceIdOrDefault } from '../utils/dbHelpers';
 
+/**
+ * Obtém estatísticas diárias de um dispositivo
+ * 
+ * Calcula totais e médias para o dia especificado (ou hoje se não fornecido).
+ * Usa timezone de São Paulo (America/Sao_Paulo) para garantir consistência.
+ * 
+ * @param date - Data no formato ISO (YYYY-MM-DD). Se não fornecido, usa hoje.
+ */
 export const getDailyStats = asyncHandler(async (req: AuthRequest, res: Response) => {
   const { date } = req.query;
   const user = req.user;

@@ -1,6 +1,16 @@
 /**
  * Utilitários de Sanitização de Inputs
- * Previne XSS, SQL Injection e outros ataques
+ * 
+ * Conjunto de funções para sanitizar diferentes tipos de dados de entrada,
+ * prevenindo vulnerabilidades comuns:
+ * 
+ * - XSS (Cross-Site Scripting): Remove tags HTML e scripts
+ * - SQL Injection: Escapa caracteres especiais (use prepared statements também!)
+ * - Path Traversal: Sanitiza nomes de arquivo
+ * - Data Corruption: Normaliza e valida formatos
+ * 
+ * IMPORTANTE: Sanitização é camada adicional de segurança.
+ * Sempre use prepared statements para SQL e validação de tipos.
  */
 
 import xss from 'xss';
@@ -8,6 +18,12 @@ import validator from 'validator';
 
 /**
  * Sanitiza string removendo tags HTML e scripts maliciosos
+ * 
+ * Usa biblioteca xss com configuração restritiva que remove
+ * todas as tags HTML, prevenindo XSS completamente.
+ * 
+ * @param input - String a ser sanitizada
+ * @returns String sanitizada sem tags HTML
  */
 export const sanitizeString = (input: string): string => {
   if (typeof input !== 'string') return input;
@@ -21,7 +37,13 @@ export const sanitizeString = (input: string): string => {
 };
 
 /**
- * Sanitiza email
+ * Sanitiza e normaliza email
+ * 
+ * Normaliza formato do email (lowercase, remove espaços) e valida
+ * se é um email válido antes de retornar.
+ * 
+ * @param email - Email a ser sanitizado
+ * @returns Email normalizado ou original se inválido
  */
 export const sanitizeEmail = (email: string): string => {
   if (typeof email !== 'string') return email;
@@ -32,7 +54,13 @@ export const sanitizeEmail = (email: string): string => {
 };
 
 /**
- * Sanitiza URL
+ * Sanitiza e valida URL
+ * 
+ * Valida se a URL é válida e usa apenas protocolos seguros (http/https).
+ * Retorna string vazia se URL for inválida.
+ * 
+ * @param url - URL a ser sanitizada
+ * @returns URL válida ou string vazia se inválida
  */
 export const sanitizeUrl = (url: string): string => {
   if (typeof url !== 'string') return url;
@@ -67,6 +95,12 @@ export const sanitizeCEP = (cep: string): string => {
 
 /**
  * Sanitiza objeto recursivamente
+ * 
+ * Percorre objeto/array aninhado e sanitiza todas as strings encontradas.
+ * Preserva estrutura do objeto (arrays, objetos aninhados).
+ * 
+ * @param obj - Objeto, array ou valor primitivo a ser sanitizado
+ * @returns Objeto sanitizado com mesma estrutura
  */
 export const sanitizeObject = (obj: any): any => {
   if (obj === null || obj === undefined) return obj;
@@ -127,7 +161,15 @@ export const isAlphanumericSafe = (input: string): boolean => {
 };
 
 /**
- * Escapa caracteres especiais para SQL (prevenção adicional, use prepared statements!)
+ * Escapa caracteres especiais para SQL
+ * 
+ * ATENÇÃO: Esta função é apenas camada adicional de segurança.
+ * SEMPRE use prepared statements ($1, $2, etc) ao invés de concatenação
+ * de strings. Prepared statements são a única forma segura de prevenir
+ * SQL injection.
+ * 
+ * @param input - String a ser escapada
+ * @returns String com caracteres especiais escapados
  */
 export const escapeSqlString = (input: string): string => {
   if (typeof input !== 'string') return input;

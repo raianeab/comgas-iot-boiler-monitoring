@@ -1,3 +1,19 @@
+/**
+ * Servidor principal da aplicação ThermoFlow
+ * 
+ * Este arquivo configura e inicializa o servidor Express com todos os middlewares,
+ * rotas e serviços necessários para o funcionamento da plataforma IoT.
+ * 
+ * A ordem dos middlewares é crítica para a segurança e funcionamento correto:
+ * 1. Segurança (Helmet, CORS) - deve ser aplicado antes de qualquer processamento
+ * 2. Parsing de dados (JSON, URL encoded)
+ * 3. Logging - captura todas as requisições
+ * 4. Sanitização - limpa inputs antes do processamento
+ * 5. Rate limiting - protege contra abuso
+ * 6. Rotas da aplicação
+ * 7. Tratamento de erros - sempre por último
+ */
+
 import express, { Application } from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
@@ -10,6 +26,9 @@ import dailyStatsRoutes from './routes/dailyStatsRoutes';
 import alertRulesRoutes from './routes/alertRulesRoutes';
 import chatbotRoutes from './routes/chatbotRoutes';
 import deviceLocationRoutes from './routes/deviceLocationRoutes';
+import priceConfigRoutes from './routes/priceConfigRoutes';
+import monthlyEstimateRoutes from './routes/monthlyEstimateRoutes';
+import costAnalysisRoutes from './routes/costAnalysisRoutes';
 import testRoutes from './routes/testRoutes';
 import geminiTtsRoutes from './routes/geminiTts';
 import otaRoutes from './routes/ota';
@@ -21,18 +40,24 @@ import { errorHandler } from './utils/errors';
 import { requestLogger } from './middleware/loggingMiddleware';
 import { sanitizeInputs } from './middleware/sanitizationMiddleware';
 import { generalLimiter } from './middleware/rateLimitMiddleware';
+import { authenticateIfPresent } from './middleware/authMiddleware';
 import { logInfo, logError } from './utils/logger';
 import { corsOptions } from './config/corsConfig';
 import helmet from 'helmet';
 
-// Carregar variáveis de ambiente
 dotenv.config();
 
 const app: Application = express();
 const PORT = process.env.PORT || 3000;
 
-// Middlewares globais (ordem importa!)
-// 1. Helmet - Headers de segurança (primeiro de tudo)
+/**
+ * Configuração de middlewares globais
+ * 
+ * IMPORTANTE: A ordem dos middlewares é crítica. Eles são executados sequencialmente,
+ * então a segurança deve vir primeiro para proteger todas as requisições.
+ */
+// Helmet configura headers HTTP de segurança automaticamente
+// Aplicado primeiro para garantir que todas as respostas tenham proteção básica
 app.use(helmet({
   contentSecurityPolicy: {
     directives: {
@@ -43,33 +68,40 @@ app.use(helmet({
     },
   },
   hsts: {
-    maxAge: 31536000, // 1 ano
+    maxAge: 31536000, // HSTS por 1 ano - força HTTPS
     includeSubDomains: true,
     preload: true,
   },
   frameguard: {
-    action: 'deny', // Previne clickjacking
+    action: 'deny', // Previne clickjacking - bloqueia iframes maliciosos
   },
-  noSniff: true, // Previne MIME sniffing
-  xssFilter: true, // XSS protection
+  noSniff: true, // Previne MIME type sniffing - força tipos corretos
+  xssFilter: true, // Filtro XSS básico do navegador
 }));
 
-// 2. CORS seguro
+// CORS configurado com whitelist de origens permitidas
+// Evita requisições de domínios não autorizados
 app.use(cors(corsOptions));
 
+// Parsing de JSON e URL-encoded
+// extended: true permite objetos aninhados no body
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// 2. Logging de requisições (capturar tudo)
+// Logging de todas as requisições para auditoria e debugging
+// Deve vir após o parsing para ter acesso ao body completo
 app.use(requestLogger);
 
-// 3. Sanitização de inputs (antes de qualquer processamento)
+// Sanitização remove caracteres perigosos e normaliza inputs
+// Aplicado antes das rotas para proteger todos os endpoints
 app.use(sanitizeInputs);
 
-// 4. Rate limiting geral (protege contra abuso)
+// Rate limiting protege contra ataques de força bruta e DDoS
+// Limita número de requisições por IP em um período de tempo
+app.use('/api', authenticateIfPresent);
 app.use('/api', generalLimiter);
 
-// Health check
+// Health check endpoint - usado por load balancers e monitoramento
 app.get('/', (req, res) => {
   res.status(200).json({ 
     status: 'ok',
@@ -78,23 +110,36 @@ app.get('/', (req, res) => {
   });
 });
 
-// Teste direto no server
+// Endpoint de teste direto (pode ser removido em produção)
 app.get('/direct-test', (req, res) => {
   res.json({ message: 'Rota direta funcionando!' });
 });
 
-// Rotas
+/**
+ * Registro de rotas
+ * 
+ * IMPORTANTE: A ordem importa! Rotas mais específicas devem vir antes das genéricas.
+ * Express usa a primeira rota que corresponde ao padrão.
+ * 
+ * Exemplo: /api/chatbot deve vir antes de /api para não ser capturada pela rota genérica.
+ */
 logInfo('📍 Registrando rotas...');
+
+// Rotas de teste e debug (devem ser protegidas em produção)
 app.use('/test', testRoutes);
 logInfo('✅ /test registrado');
+
+// Autenticação - não requer autenticação prévia (é o ponto de entrada)
 app.use('/auth', authRoutes);
-// Rota Gemini TTS SEM autenticação
+
+// Rotas públicas para dispositivos IoT (não requerem autenticação JWT)
+// Essas rotas são acessadas por ESP32 e outros dispositivos sem token
 app.use('/api/gemini-tts', geminiTtsRoutes);
 logInfo('✅ /api/gemini-tts/generate-speech registrado (SEM autenticação)');
-// Rota OTA SEM autenticação
 app.use('/api/ota', otaRoutes);
 logInfo('✅ /api/ota registrado (upload, deploy, firmware)');
-// Rotas específicas ANTES de /api genérico
+
+// Rotas autenticadas - ordem específica antes da genérica
 app.use('/api/chatbot', chatbotRoutes);
 logInfo('✅ /api/chatbot registrado');
 app.use('/api', deviceLocationRoutes);
@@ -103,25 +148,42 @@ app.use('/api/alerts', alertsRoutes);
 app.use('/api/device-status', deviceStatusRoutes);
 app.use('/api/daily-stats', dailyStatsRoutes);
 app.use('/api/alert-rules', alertRulesRoutes);
-// Rota de debug (apenas admin)
+app.use('/api/price-config', priceConfigRoutes);
+app.use('/api/monthly-estimate', monthlyEstimateRoutes);
+app.use('/api/cost-analysis', costAnalysisRoutes);
+
+// Rota de debug - apenas para administradores
 app.use('/debug', debugRoutes);
 logInfo('✅ /debug registrado (apenas admin)');
-// Rota genérica /api por último
+
+// Rotas genéricas por último (catch-all para /api)
 app.use('/api', apiRoutes);
 app.use('/export', exportRoutes);
 
-// Tratamento de rotas não encontradas
+// Middleware para rotas não encontradas (404)
+// Deve vir antes do errorHandler mas após todas as rotas
 app.use((req, res) => {
   res.status(404).json({ error: 'Rota não encontrada' });
 });
 
-// Middleware de tratamento de erros global (deve ser o último)
+// Middleware de tratamento de erros global
+// DEVE ser o último middleware - captura todos os erros não tratados
+// Converte erros em respostas JSON padronizadas
 app.use(errorHandler);
 
-// Iniciar cliente MQTT
+/**
+ * Inicialização de serviços em background
+ * 
+ * Esses serviços rodam independentemente do servidor HTTP e são essenciais
+ * para o funcionamento da plataforma IoT.
+ */
+
+// Cliente MQTT para receber dados dos dispositivos ESP32
+// Conecta-se ao broker MQTT e subscreve aos tópicos dos sensores
 startMqttClient();
 
-// Iniciar monitoramento de alarmes com envio de email
+// Sistema de monitoramento de alarmes com notificações por email
+// Verifica condições de alarme periodicamente e envia alertas
 console.log('\n' + '='.repeat(80));
 console.log('📧 Iniciando sistema de notificação por email...');
 console.log('='.repeat(80));
@@ -131,7 +193,9 @@ testEmailConfiguration().then((isValid) => {
     console.log('✅ Configuração de email válida');
     console.log(`📬 Emails serão enviados para: ${process.env.TEST_EMAIL}`);
     console.log('🔍 Iniciando monitoramento de alarmes...');
-    startAlarmMonitoring(30); // Verificar a cada 30 segundos
+    // Verifica condições de alarme a cada 30 segundos
+    // Este intervalo é um balanceamento entre responsividade e carga no servidor
+    startAlarmMonitoring(30);
     console.log('✅ Sistema de notificação ativo!');
   } else {
     console.log('⚠️ Email não configurado - alarmes NÃO serão enviados por email');

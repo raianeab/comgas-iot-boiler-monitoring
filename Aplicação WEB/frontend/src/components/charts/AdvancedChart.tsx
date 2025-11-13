@@ -898,7 +898,7 @@ export function AdvancedChart({
               <div className="flex items-center gap-2">
                 <span>👆 Arraste para navegar</span>
                 {zoomLevel !== 1 && (
-                  <span className="text-primary font-medium">📊 Zoom {zoomLevel.toFixed(1)}x</span>
+                  <span className="text-primary font-medium">Zoom {zoomLevel.toFixed(1)}x</span>
                 )}
               </div>
             ) : (
@@ -1012,7 +1012,7 @@ export function AdvancedChart({
                   dot={false}
                   name={metric.label}
                   isAnimationActive={!isInteracting}
-                  animationDuration={isInteracting ? 0 : 500}
+                  animationDuration={isInteracting ? 0 : 1500}
                   animationEasing="ease-in-out"
                 />
               ))}
@@ -1052,7 +1052,7 @@ export function AdvancedChart({
                   dot={false}
                   name="Delta T (ΔT)"
                   isAnimationActive={!isInteracting}
-                  animationDuration={isInteracting ? 0 : 500}
+                  animationDuration={isInteracting ? 0 : 1500}
                   animationEasing="ease-in-out"
                 />
               )}
@@ -1071,7 +1071,7 @@ export function AdvancedChart({
                     name={`${metric.label} (MA${movingAverageWindow})`}
                     opacity={0.8}
                     isAnimationActive={!isInteracting}
-                    animationDuration={isInteracting ? 0 : 500}
+                    animationDuration={isInteracting ? 0 : 1500}
                     animationEasing="ease-in-out"
                   />
                 ))}
@@ -1088,7 +1088,7 @@ export function AdvancedChart({
                   name={`Delta T (MA${movingAverageWindow})`}
                   opacity={0.8}
                   isAnimationActive={!isInteracting}
-                  animationDuration={isInteracting ? 0 : 500}
+                  animationDuration={isInteracting ? 0 : 1500}
                   animationEasing="ease-in-out"
                 />
               )}
@@ -1107,7 +1107,7 @@ export function AdvancedChart({
                     name={`${metric.label} (anterior)`}
                     opacity={0.5}
                     isAnimationActive={!isInteracting}
-                    animationDuration={isInteracting ? 0 : 500}
+                    animationDuration={isInteracting ? 0 : 1500}
                     animationEasing="ease-in-out"
                   />
                 ))}

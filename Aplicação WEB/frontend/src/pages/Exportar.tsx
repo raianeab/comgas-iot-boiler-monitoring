@@ -559,9 +559,9 @@ export default function Exportar() {
             ) : previewData.length > 0 ? (
               <>
                 <div className="mb-3 text-sm text-muted-foreground">
-                  {granularity === 'raw' && '📊 Dados Brutos - Leituras individuais'}
-                  {granularity === 'hourly' && '📊 Dados Horários - Soma (energia/gás) e Média (temp/vazão) por hora'}
-                  {granularity === 'daily' && '📊 Dados Diários - Soma (energia/gás) e Média (temp/vazão) por dia'}
+                  {granularity === 'raw' && 'Dados Brutos - Leituras individuais'}
+                  {granularity === 'hourly' && 'Dados Horários - Soma (energia/gás) e Média (temp/vazão) por hora'}
+                  {granularity === 'daily' && 'Dados Diários - Soma (energia/gás) e Média (temp/vazão) por dia'}
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse border border-border">

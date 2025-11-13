@@ -1,4 +1,17 @@
-import { useState, useMemo } from "react";
+/**
+ * Página do Dashboard Principal
+ * 
+ * Exibe visão geral do sistema com:
+ * - Status dos dispositivos (online/offline)
+ * - Métricas do dia (energia, gás)
+ * - Gráficos de consumo em tempo real
+ * - Alertas recentes (apenas para admin/engenheiro)
+ * 
+ * Dados são atualizados automaticamente usando React Query com
+ * refetch interval configurável para cada tipo de dado.
+ */
+
+import { useState, useMemo, useEffect } from "react";
 import { StatusCard } from "@/components/dashboard/StatusCard";
 import { MetricCard } from "@/components/dashboard/MetricCard";
 import { ConsumptionChart } from "@/components/charts/ConsumptionChart";
@@ -12,10 +25,23 @@ import { useDeviceData } from "@/hooks/useDevices";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useQuery } from "@tanstack/react-query";
+
+import FinancialDashboard from "./FinancialDashboard";
+
 export default function Dashboard() {
   const { user } = useAuth();
-  
+  // Síndico (admin) usa dashboard financeiro; demais (engenheiro e zelador) usam o dashboard técnico
+  if (user?.role === "admin") {
+    return <FinancialDashboard />;
+  }
+
   const { data: apiData, isLoading, error } = useDeviceData();
+  /**
+   * Query para status do dispositivo
+   * 
+   * Atualiza a cada 5 segundos para mostrar status online/offline
+   * em tempo real. Usa React Query para cache e refetch automático.
+   */
   const { data: deviceStatus } = useQuery({
     queryKey: ['deviceStatus'],
     queryFn: async () => {
@@ -32,12 +58,17 @@ export default function Dashboard() {
       if (!response.ok) throw new Error('Erro ao buscar status');
       return response.json();
     },
-    refetchInterval: 5000, // Atualizar a cada 5 segundos
+    refetchInterval: 5000, // Atualizar a cada 5 segundos para status em tempo real
   });
 
   const showAlerts = user?.role === "admin" || user?.role === "engenheiro";
 
-  // Buscar estatísticas do dia
+  /**
+   * Query para estatísticas diárias
+   * 
+   * Busca totais de energia e gás do dia atual.
+   * Atualiza a cada 30 segundos (estatísticas mudam menos frequentemente).
+   */
   const { data: dailyStatsData } = useQuery({
     queryKey: ['dailyStats'],
     queryFn: async () => {
@@ -56,7 +87,13 @@ export default function Dashboard() {
     refetchInterval: 30000, // Atualizar a cada 30 segundos
   });
 
-  // Buscar alertas recentes
+  /**
+   * Query para alertas recentes
+   * 
+   * Busca últimos 5 alertas. Apenas executada se usuário tiver permissão
+   * (admin ou engenheiro). Atualiza a cada 10 segundos para mostrar
+   * novos alertas rapidamente.
+   */
   const { data: alertsData } = useQuery({
     queryKey: ['recentAlerts'],
     queryFn: async () => {
@@ -72,7 +109,7 @@ export default function Dashboard() {
       if (!response.ok) throw new Error('Erro ao buscar alertas');
       return response.json();
     },
-    enabled: showAlerts,
+    enabled: showAlerts, // Só executa se usuário tiver permissão
     refetchInterval: 10000, // Atualizar a cada 10 segundos
   });
 
@@ -85,7 +122,14 @@ export default function Dashboard() {
   const todayKwh = dailyStatsData?.stats?.totalEnergyKwh || 0;
   const todayM3 = dailyStatsData?.stats?.totalGasM3 || 0;
 
-  // Preparar dados para o gráfico (últimas 100 leituras)
+  /**
+   * Preparar dados para gráficos
+   * 
+   * Processa leituras de telemetria para formato esperado pelos gráficos.
+   * Limita a últimas 100 leituras para performance e legibilidade.
+   * 
+   * useMemo previne recálculo desnecessário quando dados não mudam.
+   */
   const chartData = useMemo(() => {
     if (readings.length === 0) return [];
 
@@ -117,6 +161,7 @@ export default function Dashboard() {
   const lastUpdate = deviceStatus?.last_seen || readings[0]?.time || new Date().toISOString();
   const statusMessage = deviceStatus?.message;
 
+
   if (error) {
     return (
       <div className="space-y-6">
@@ -146,6 +191,17 @@ export default function Dashboard() {
           Visão geral do monitoramento de energia
         </p>
       </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Alertas Identificados</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="rounded-lg border border-dashed border-border p-6 text-center">
+            <p className="text-sm text-muted-foreground">Espaço reservado para exibir alertas identificados no sistema</p>
+          </div>
+        </CardContent>
+      </Card>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {isLoading ? (

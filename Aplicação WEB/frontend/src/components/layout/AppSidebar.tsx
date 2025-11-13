@@ -8,6 +8,7 @@ import {
   Bell,
   LogOut,
   MessageSquare,
+  TrendingUp,
 } from "lucide-react";
 import {
   Sidebar,
@@ -35,10 +36,16 @@ export function AppSidebar() {
       roles: ["admin", "zelador", "engenheiro"],
     },
     {
+      title: "Análise de Custos",
+      url: "/analise-custos",
+      icon: TrendingUp,
+      roles: ["admin", "engenheiro"],
+    },
+    {
       title: "Histórico",
       url: "/historico",
       icon: History,
-      roles: ["admin", "engenheiro"],
+      roles: ["admin", "engenheiro", "zelador"],
     },
     {
       title: "Chatbot",
@@ -56,7 +63,7 @@ export function AppSidebar() {
       title: "Gerenciar Alarmes",
       url: "/gerenciar-alarmes",
       icon: Bell,
-      roles: ["admin", "engenheiro"],
+      roles: ["admin", "engenheiro", "zelador"],
     },
     {
       title: "Exportar Dados",

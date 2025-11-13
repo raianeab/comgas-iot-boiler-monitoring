@@ -1,5 +1,22 @@
+/**
+ * Hook para Gerenciamento do Chatbot
+ * 
+ * Gerencia estado e persistência de mensagens do chatbot.
+ * Implementa:
+ * - Persistência de mensagens em localStorage
+ * - Cache de sugestões (30 minutos)
+ * - Suporte a gráficos nas respostas
+ * - Gerenciamento de loading/error states
+ */
+
 import { useState, useCallback, useEffect } from 'react';
 
+/**
+ * Interface para mensagens do chat
+ * 
+ * Mensagens podem conter dados de gráfico se o chatbot
+ * detectar que o usuário quer visualizar dados.
+ */
 export interface ChatMessage {
   id: string;
   role: 'user' | 'assistant';
@@ -12,7 +29,12 @@ const STORAGE_KEY = 'chatbot_messages';
 const SUGGESTIONS_CACHE_KEY = 'chatbot_suggestions';
 const CACHE_DURATION = 1000 * 60 * 30; // 30 minutos
 
-// Carregar mensagens do localStorage
+/**
+ * Carrega mensagens salvas do localStorage
+ * 
+ * Restaura histórico de conversa ao recarregar página.
+ * Converte timestamps de string para Date objects.
+ */
 function loadMessages(): ChatMessage[] {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
@@ -29,7 +51,12 @@ function loadMessages(): ChatMessage[] {
   return [];
 }
 
-// Salvar mensagens no localStorage
+/**
+ * Salva mensagens no localStorage
+ * 
+ * Persiste histórico de conversa para manter contexto
+ * entre sessões do usuário.
+ */
 function saveMessages(messages: ChatMessage[]) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
@@ -38,16 +65,42 @@ function saveMessages(messages: ChatMessage[]) {
   }
 }
 
+/**
+ * Hook principal do chatbot
+ * 
+ * Gerencia estado de mensagens, loading e erros.
+ * Persiste mensagens automaticamente quando mudam.
+ * 
+ * @returns Objeto com mensagens, estados e funções do chatbot
+ */
 export function useChatbot() {
   const [messages, setMessages] = useState<ChatMessage[]>(loadMessages);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Persistir mensagens quando mudarem
+  /**
+   * Persistir mensagens automaticamente
+   * 
+   * Salva mensagens no localStorage sempre que o array mudar,
+   * mantendo histórico sincronizado.
+   */
   useEffect(() => {
     saveMessages(messages);
   }, [messages]);
 
+  /**
+   * Envia mensagem ao chatbot
+   * 
+   * Processo:
+   * 1. Adiciona mensagem do usuário ao estado
+   * 2. Envia requisição ao backend
+   * 3. Processa resposta (texto ou gráfico)
+   * 4. Adiciona resposta do assistente
+   * 
+   * @param content - Texto da mensagem
+   * @param isVoiceMode - Se mensagem veio de entrada de voz
+   * @returns Resposta do chatbot
+   */
   const sendMessage = useCallback(async (content: string, isVoiceMode: boolean = false): Promise<string> => {
     if (!content.trim()) return '';
 
@@ -109,11 +162,25 @@ export function useChatbot() {
     }
   }, []);
 
+  /**
+   * Limpa todas as mensagens do chat
+   * 
+   * Remove histórico de conversa e reseta estado de erro.
+   * Útil para iniciar nova conversa.
+   */
   const clearMessages = useCallback(() => {
     setMessages([]);
     setError(null);
   }, []);
 
+  /**
+   * Obtém sugestões de perguntas
+   * 
+   * Busca sugestões do backend com cache de 30 minutos.
+   * Se cache estiver válido, retorna sugestões sem fazer requisição.
+   * 
+   * @returns Array de sugestões de perguntas
+   */
   const getSuggestions = useCallback(async (): Promise<string[]> => {
     try {
       // Verificar cache

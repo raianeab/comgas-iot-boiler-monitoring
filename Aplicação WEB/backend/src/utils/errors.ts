@@ -1,10 +1,23 @@
 /**
- * Classes de Erro Customizadas
- * Melhora o tratamento de erros assíncronos com tipos específicos
+ * Sistema de Tratamento de Erros
+ * 
+ * Implementa classes de erro customizadas para melhor tratamento e rastreamento
+ * de erros na aplicação. Cada tipo de erro tem um status HTTP apropriado e pode
+ * ser tratado de forma específica pelo middleware de erros.
+ * 
+ * Benefícios:
+ * - Type safety: TypeScript conhece os tipos de erro
+ * - Status codes apropriados: cada erro retorna HTTP status correto
+ * - Stack traces: mantém rastreamento de onde o erro ocorreu
+ * - Separação de erros operacionais vs programáticos
  */
 
 /**
- * Erro base para erros da aplicação
+ * Classe base para todos os erros da aplicação
+ * 
+ * Erros operacionais são erros esperados que o sistema pode tratar
+ * (ex: usuário não encontrado, validação falhou).
+ * Erros programáticos são bugs que não deveriam acontecer.
  */
 export class AppError extends Error {
   public readonly statusCode: number;
@@ -16,6 +29,7 @@ export class AppError extends Error {
     this.isOperational = isOperational;
     this.name = this.constructor.name;
 
+    // Captura stack trace para debugging
     Error.captureStackTrace(this, this.constructor);
   }
 }

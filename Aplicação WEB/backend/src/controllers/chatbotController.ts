@@ -1,3 +1,19 @@
+/**
+ * Controllers do Chatbot
+ * 
+ * Gerencia interações com o chatbot inteligente que permite aos usuários
+ * fazer perguntas sobre dados do sistema em linguagem natural.
+ * 
+ * O chatbot usa Google Gemini AI para processar perguntas e pode:
+ * - Responder perguntas sobre dados históricos
+ * - Gerar gráficos dinamicamente
+ * - Fornecer insights sobre consumo e eficiência
+ * 
+ * Suporta dois modos:
+ * - Modo normal: resposta completa de uma vez
+ * - Modo streaming: resposta em tempo real (SSE) para melhor UX
+ */
+
 import { Response } from 'express';
 import { AuthRequest } from '../middleware/authMiddleware';
 import { processUserQuestion, generateQuestionSuggestions } from '../services/chatbotService';
@@ -6,8 +22,13 @@ import { AuthenticationError } from '../utils/errors';
 import { asyncHandler } from '../utils/asyncHandler';
 
 /**
- * Processa uma mensagem do usuário
- * ✅ Validação aplicada via middleware validateRequest(chatbotMessageSchema)
+ * Processa uma mensagem do usuário e retorna resposta do chatbot
+ * 
+ * A resposta pode ser texto simples ou um objeto de gráfico se o usuário
+ * solicitar visualização de dados.
+ * 
+ * @note Validação de entrada é feita pelo middleware validateRequest
+ * @note Modo voz pode alterar o formato da resposta para melhor TTS
  */
 export const sendMessage = asyncHandler(async (req: AuthRequest, res: Response): Promise<void> => {
   // ✅ req.body já foi validado pelo middleware Zod
@@ -44,7 +65,10 @@ export const sendMessage = asyncHandler(async (req: AuthRequest, res: Response):
 });
 
 /**
- * Retorna sugestões de perguntas
+ * Retorna sugestões de perguntas para ajudar o usuário
+ * 
+ * Fornece exemplos de perguntas que o chatbot pode responder,
+ * facilitando a descoberta de funcionalidades.
  */
 export const getSuggestions = asyncHandler(async (req: AuthRequest, res: Response): Promise<void> => {
   const userId = req.user?.userId;
@@ -62,8 +86,13 @@ export const getSuggestions = asyncHandler(async (req: AuthRequest, res: Respons
 });
 
 /**
- * Processa uma mensagem do usuário com streaming (para reduzir latência)
- * ✅ Validação aplicada via middleware validateRequest(chatbotMessageSchema)
+ * Processa mensagem com streaming usando Server-Sent Events (SSE)
+ * 
+ * Envia resposta em chunks conforme é gerada, reduzindo latência percebida.
+ * Útil para respostas longas onde o usuário não precisa esperar a resposta completa.
+ * 
+ * @note Usa SSE (text/event-stream) para streaming unidirecional
+ * @note Suporta gráficos - se detectado, envia objeto completo
  */
 export const sendMessageStreaming = asyncHandler(async (req: AuthRequest, res: Response): Promise<void> => {
   // ✅ req.body já foi validado pelo middleware Zod
@@ -76,11 +105,16 @@ export const sendMessageStreaming = asyncHandler(async (req: AuthRequest, res: R
 
     console.log(`💬 Chatbot Streaming - Usuário ${userId}: ${message}${isVoiceMode ? ' (Modo Voz)' : ''}`);
 
-    // Configurar headers para SSE (Server-Sent Events)
+    /**
+     * Configurar headers para Server-Sent Events (SSE)
+     * 
+     * SSE permite enviar dados do servidor para o cliente em tempo real
+     * sem necessidade de polling ou WebSockets.
+     */
     res.setHeader('Content-Type', 'text/event-stream');
-    res.setHeader('Cache-Control', 'no-cache');
-    res.setHeader('Connection', 'keep-alive');
-    res.setHeader('X-Accel-Buffering', 'no'); // Desabilitar buffering no nginx
+    res.setHeader('Cache-Control', 'no-cache'); // Previne cache de proxies
+    res.setHeader('Connection', 'keep-alive'); // Mantém conexão aberta
+    res.setHeader('X-Accel-Buffering', 'no'); // Desabilita buffering no nginx
 
     // Enviar evento de início
     res.write(`data: ${JSON.stringify({ type: 'start', timestamp: new Date().toISOString() })}\n\n`);
@@ -117,7 +151,10 @@ export const sendMessageStreaming = asyncHandler(async (req: AuthRequest, res: R
 });
 
 /**
- * Health check do serviço
+ * Health check do serviço de chatbot
+ * 
+ * Verifica se o serviço está operacional e se a API do Gemini está configurada.
+ * Útil para monitoramento e debugging.
  */
 export const healthCheck = asyncHandler(async (req: AuthRequest, res: Response): Promise<void> => {
   const hasApiKey = !!process.env.GOOGLE_API_KEY;

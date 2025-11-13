@@ -8,6 +8,7 @@ import { Response, NextFunction } from 'express';
 import { AuthRequest } from './authMiddleware';
 import { AuthorizationError } from '../utils/errors';
 import { logWarn } from '../utils/logger';
+import { normalizeRole } from '../utils/roleNormalizer';
 
 /**
  * Tipos de papéis (roles) do sistema
@@ -55,6 +56,8 @@ const rolePermissions: Record<UserRole, string[]> = {
     'devices:read',
     'devices:write',
     'alerts:read',
+    'alerts:write',
+    'alerts:delete',
     'data:read',
     'chatbot:use',
   ],
@@ -70,8 +73,9 @@ const rolePermissions: Record<UserRole, string[]> = {
  * Verifica se um papel tem uma permissão específica
  */
 export const hasPermission = (role: string, permission: string): boolean => {
-  const userRole = role as UserRole;
-  const permissions = rolePermissions[userRole] || [];
+  // Normalizar role para garantir compatibilidade
+  const normalizedRole = normalizeRole(role) as UserRole;
+  const permissions = rolePermissions[normalizedRole] || [];
   return permissions.includes(permission);
 };
 
@@ -92,12 +96,15 @@ export const requireRole = (...allowedRoles: UserRole[]) => {
       throw new AuthorizationError('Autenticação necessária');
     }
 
-    const userRole = user.role as UserRole;
+    // Normalizar role para garantir compatibilidade
+    const normalizedRole = normalizeRole(user.role) as UserRole;
+    const userRole = normalizedRole;
 
     if (!allowedRoles.includes(userRole)) {
       logWarn('Tentativa de acesso negado por papel', {
         userId: user.userId,
         userRole: user.role,
+        normalizedRole: normalizedRole,
         requiredRoles: allowedRoles,
         path: req.path,
         method: req.method,
@@ -129,10 +136,14 @@ export const requirePermission = (permission: string) => {
       throw new AuthorizationError('Autenticação necessária');
     }
 
-    if (!hasPermission(user.role, permission)) {
+    // Normalizar role antes de verificar permissão
+    const normalizedRole = normalizeRole(user.role);
+
+    if (!hasPermission(normalizedRole, permission)) {
       logWarn('Tentativa de acesso negado por permissão', {
         userId: user.userId,
         userRole: user.role,
+        normalizedRole: normalizedRole,
         requiredPermission: permission,
         path: req.path,
         method: req.method,

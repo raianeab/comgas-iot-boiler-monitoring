@@ -1,3 +1,15 @@
+/**
+ * Página de Login
+ * 
+ * Componente de autenticação que permite usuários fazerem login no sistema.
+ * Após login bem-sucedido, redireciona para o dashboard principal.
+ * 
+ * Implementa:
+ * - Validação de formulário (HTML5 + required)
+ * - Feedback visual de erros via toast
+ * - Redirecionamento automático após login
+ */
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
@@ -14,6 +26,12 @@ export default function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
 
+  /**
+   * Handler de submissão do formulário
+   * 
+   * Valida credenciais e redireciona para dashboard se bem-sucedido.
+   * Exibe mensagens de erro apropriadas se falhar.
+   */
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     

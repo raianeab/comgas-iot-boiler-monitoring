@@ -1,12 +1,50 @@
+/**
+ * Controllers de Status de Dispositivos
+ * 
+ * Gerencia consulta de status de dispositivos IoT, incluindo:
+ * - Status online/offline baseado em heartbeat
+ * - Última vez que o dispositivo enviou dados
+ * - Cálculo dinâmico de timeout baseado na configuração do dispositivo
+ * 
+ * O status é calculado dinamicamente baseado no intervalo de envio
+ * configurado para cada dispositivo, permitindo diferentes frequências
+ * sem falsos positivos.
+ */
+
 import { Response } from 'express';
 import { AuthRequest } from '../middleware/authMiddleware';
 import pool from '../config/supabaseClient';
 import { formatSeconds } from '../utils/timeFormatter';
 import { asyncHandler } from '../utils/asyncHandler';
 
-const DEFAULT_TIMEOUT = 15; // segundos (fallback se não houver configuração)
-const TIMEOUT_MULTIPLIER = 2.5; // Margem de segurança: timeout = sending_interval * 2.5
+/**
+ * Timeout padrão usado quando dispositivo não tem configuração
+ * Valor: 15 segundos (fallback conservador)
+ */
+const DEFAULT_TIMEOUT = 15;
 
+/**
+ * Multiplicador para calcular timeout dinâmico
+ * 
+ * Timeout = sending_interval * TIMEOUT_MULTIPLIER
+ * 
+ * Valor 2.5 fornece margem de segurança para atrasos de rede
+ * sem gerar falsos positivos de dispositivos offline.
+ */
+const TIMEOUT_MULTIPLIER = 2.5;
+
+/**
+ * Obtém status de um dispositivo específico
+ * 
+ * Calcula status baseado no tempo desde o último heartbeat e no
+ * intervalo de envio configurado do dispositivo.
+ * 
+ * Status possíveis:
+ * - online: Dispositivo enviando dados normalmente
+ * - warning: Comunicação lenta (70% do timeout)
+ * - offline: Sem comunicação há mais que o timeout
+ * - unknown: Dispositivo nunca enviou dados
+ */
 export const getDeviceStatus = asyncHandler(async (req: AuthRequest, res: Response) => {
   const client = await pool.connect();
   
@@ -68,6 +106,12 @@ export const getDeviceStatus = asyncHandler(async (req: AuthRequest, res: Respon
   }
 });
 
+/**
+ * Obtém status de todos os dispositivos do sistema
+ * 
+ * Retorna lista completa de dispositivos com seus respectivos status.
+ * Útil para dashboards e visão geral do sistema.
+ */
 export const getAllDevicesStatus = asyncHandler(async (req: AuthRequest, res: Response) => {
   const client = await pool.connect();
   

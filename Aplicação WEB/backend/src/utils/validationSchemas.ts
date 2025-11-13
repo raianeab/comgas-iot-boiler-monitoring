@@ -1,6 +1,16 @@
 /**
  * Schemas de Validação usando Zod
- * Centraliza todas as validações de entrada da API
+ * 
+ * Centraliza todas as validações de entrada da API usando Zod,
+ * uma biblioteca de validação TypeScript-first que fornece:
+ * 
+ * - Type safety: Tipos inferidos automaticamente
+ * - Validação em runtime: Verifica dados em tempo de execução
+ * - Mensagens de erro claras: Facilita debugging
+ * - Composição: Schemas podem ser combinados e reutilizados
+ * 
+ * Todos os schemas são aplicados via middleware validateRequest
+ * antes dos dados chegarem aos controllers.
  */
 
 import { z } from 'zod';
@@ -8,6 +18,10 @@ import { Request, Response, NextFunction } from 'express';
 
 /**
  * Schema de validação para login
+ * 
+ * Valida email e senha antes de processar autenticação.
+ * Senha mínima de 6 caracteres é um mínimo básico (validação
+ * de força é feita no authService).
  */
 export const loginSchema = z.object({
   email: z.string().email('Email inválido').min(1, 'Email não pode estar vazio'),
@@ -15,7 +29,10 @@ export const loginSchema = z.object({
 });
 
 /**
- * Schema de validação para registro
+ * Schema de validação para registro de usuário
+ * 
+ * Valida todos os campos necessários para criar novo usuário.
+ * Role é restrito a valores específicos para prevenir roles inválidos.
  */
 export const registerSchema = z.object({
   email: z.string().email('Email inválido').min(1, 'Email não pode estar vazio'),
@@ -26,6 +43,10 @@ export const registerSchema = z.object({
 
 /**
  * Schema de validação para mensagem do chatbot
+ * 
+ * Valida mensagem do usuário antes de processar.
+ * Limite de 2000 caracteres previne mensagens excessivamente longas
+ * que poderiam sobrecarregar o processamento.
  */
 export const chatbotMessageSchema = z.object({
   message: z.string().min(1, 'Mensagem não pode estar vazia').max(2000, 'Mensagem muito longa'),
@@ -34,8 +55,15 @@ export const chatbotMessageSchema = z.object({
 
 /**
  * Schema de validação para criar regra de alarme
- * Schema permissivo para aceitar dados do frontend
- * Métricas disponíveis incluem energy_daily e gas_daily
+ * 
+ * Schema permissivo (passthrough) para aceitar dados do frontend
+ * que podem ter campos adicionais. Validação mais específica é
+ * feita no controller.
+ * 
+ * Métricas suportadas:
+ * - temperature_ida, temperature_retorno, flow_rate_lpm
+ * - calculated_kwh, gas_m3, delta_t
+ * - energy_daily, gas_daily (acumulados diários)
  */
 export const createAlertRuleSchema = z.object({
   name: z.string().min(1, 'Nome é obrigatório'),
@@ -71,7 +99,18 @@ export const toggleAlertRuleSchema = z.object({
 });
 
 /**
- * Middleware de validação genérico para body
+ * Middleware de validação genérico para body da requisição
+ * 
+ * Cria middleware que valida req.body usando schema Zod.
+ * Se validação falhar, retorna erro 400 com detalhes.
+ * Se passar, substitui req.body pelos dados validados (com tipos corretos).
+ * 
+ * @template T - Tipo TypeScript inferido do schema
+ * @param schema - Schema Zod para validação
+ * @returns Middleware do Express que valida e tipa req.body
+ * 
+ * @example
+ * router.post('/login', validateRequest(loginSchema), loginController);
  */
 export function validateRequest<T>(schema: z.ZodSchema<T>) {
   return (req: Request, res: Response, next: NextFunction) => {

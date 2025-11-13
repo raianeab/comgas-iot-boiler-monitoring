@@ -1,3 +1,13 @@
+/**
+ * Controllers de Alertas
+ * 
+ * Gerencia operações relacionadas a alertas do sistema, incluindo:
+ * - Consulta de alertas recentes
+ * - Reconhecimento (acknowledgment) de alertas
+ * 
+ * Alertas são gerados automaticamente quando regras de alarme são violadas.
+ */
+
 import { Response } from 'express';
 import { AuthRequest } from '../middleware/authMiddleware';
 import pool from '../config/supabaseClient';
@@ -5,6 +15,14 @@ import { asyncHandler } from '../utils/asyncHandler';
 import { AuthenticationError } from '../utils/errors';
 import { getUserDeviceIdOrDefault } from '../utils/dbHelpers';
 
+/**
+ * Obtém alertas recentes de um dispositivo
+ * 
+ * Retorna alertas ordenados por data (mais recentes primeiro).
+ * Usuários só veem alertas de seus próprios dispositivos.
+ * 
+ * @param limit - Número máximo de alertas a retornar (padrão: 10)
+ */
 export const getAlerts = asyncHandler(async (req: AuthRequest, res: Response) => {
   const client = await pool.connect();
   
@@ -38,6 +56,14 @@ export const getAlerts = asyncHandler(async (req: AuthRequest, res: Response) =>
   }
 });
 
+/**
+ * Reconhece um alerta
+ * 
+ * Marca um alerta como reconhecido (acknowledged). Isso permite que
+ * operadores indiquem que estão cientes do problema e estão tomando ação.
+ * 
+ * @param id - ID do alerta a ser reconhecido
+ */
 export const acknowledgeAlert = asyncHandler(async (req: AuthRequest, res: Response) => {
   const client = await pool.connect();
   

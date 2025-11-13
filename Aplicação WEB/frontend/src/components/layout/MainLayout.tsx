@@ -1,3 +1,16 @@
+/**
+ * Layout Principal da Aplicação
+ * 
+ * Componente que define a estrutura base da aplicação após autenticação.
+ * Inclui:
+ * - Sidebar de navegação (desktop)
+ * - Header com informações do usuário
+ * - Bottom navigation (mobile)
+ * - Área de conteúdo principal
+ * 
+ * Layout responsivo que adapta-se automaticamente entre desktop e mobile.
+ */
+
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { AppSidebar } from "./AppSidebar";
 import { AppHeader } from "./AppHeader";

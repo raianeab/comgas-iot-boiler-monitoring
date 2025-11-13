@@ -1,3 +1,14 @@
+/**
+ * Serviço de Banco de Dados
+ * 
+ * Gerencia operações de persistência de dados de telemetria e alertas.
+ * Implementa lógica de acumulação diária para métricas que precisam
+ * ser somadas ao longo do dia (energia e gás).
+ * 
+ * Todas as operações usam connection pooling e prepared statements
+ * para segurança e performance.
+ */
+
 import pool from '../config/supabaseClient';
 
 interface TelemetryData {
@@ -8,6 +19,22 @@ interface TelemetryData {
   gas_m3?: number;
 }
 
+/**
+ * Salva dados de telemetria no banco de dados
+ * 
+ * Processo:
+ * 1. Busca device_id pelo device_uuid
+ * 2. Calcula valores acumulados diários (energia e gás)
+ * 3. Insere nova leitura com valores acumulados
+ * 
+ * Os valores acumulados são calculados somando o valor atual
+ * aos valores já acumulados no dia, permitindo rastreamento
+ * de consumo total diário.
+ * 
+ * @param device_uuid - UUID único do dispositivo
+ * @param parsedData - Dados de telemetria recebidos do dispositivo
+ * @returns true se salvou com sucesso, false caso contrário
+ */
 export const saveTelemetryData = async (device_uuid: string, parsedData: TelemetryData): Promise<boolean> => {
   const client = await pool.connect();
   
@@ -25,11 +52,17 @@ export const saveTelemetryData = async (device_uuid: string, parsedData: Telemet
 
     const deviceId = deviceResult.rows[0].id;
 
-    // 📊 Calcular acumulados diários
-    // Buscar última leitura do dia atual
+    /**
+     * Cálculo de valores acumulados diários
+     * 
+     * Energia e gás são métricas que precisam ser somadas ao longo do dia.
+     * Buscamos a última leitura do dia atual e somamos os valores acumulados
+     * ao valor atual para manter o total diário correto.
+     */
     const today = new Date();
-    today.setHours(0, 0, 0, 0);
+    today.setHours(0, 0, 0, 0); // Início do dia (00:00:00)
     
+    // Buscar última leitura do dia para obter valores já acumulados
     const lastReadingResult = await client.query(
       `SELECT energy_daily, gas_daily 
        FROM sensor_readings 
@@ -40,12 +73,12 @@ export const saveTelemetryData = async (device_uuid: string, parsedData: Telemet
       [deviceId, today]
     );
 
-    // Calcular valores acumulados do dia
+    // Inicializar com valores atuais
     let energyDaily = parsedData.calculated_kwh || 0;
     let gasDaily = parsedData.gas_m3 || 0;
 
+    // Se já existem leituras no dia, somar aos valores acumulados
     if (lastReadingResult.rows.length > 0) {
-      // Adicionar aos valores já acumulados no dia
       energyDaily += lastReadingResult.rows[0].energy_daily || 0;
       gasDaily += lastReadingResult.rows[0].gas_daily || 0;
     }

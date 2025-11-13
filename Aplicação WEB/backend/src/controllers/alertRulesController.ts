@@ -1,3 +1,17 @@
+/**
+ * Controllers de Regras de Alarme
+ * 
+ * Gerencia CRUD completo de regras de alarme personalizadas. Regras definem
+ * condições que, quando violadas, geram alertas automaticamente.
+ * 
+ * Exemplos de regras:
+ * - Temperatura acima de X graus
+ * - Consumo abaixo de Y m³/h
+ * - Pressão fora do intervalo [min, max]
+ * 
+ * Apenas admin e engenheiro podem criar/editar/deletar regras.
+ */
+
 import { Response } from 'express';
 import { AuthRequest } from '../middleware/authMiddleware';
 import pool from '../config/supabaseClient';
@@ -5,7 +19,12 @@ import { asyncHandler } from '../utils/asyncHandler';
 import { AuthenticationError, AuthorizationError, NotFoundError } from '../utils/errors';
 import { getUserDeviceIdOrDefault } from '../utils/dbHelpers';
 
-// Listar todas as regras de alarme
+/**
+ * Lista todas as regras de alarme de um dispositivo
+ * 
+ * Retorna regras ordenadas por data de criação (mais recentes primeiro).
+ * Inclui informações do criador da regra.
+ */
 export const getAlertRules = asyncHandler(async (req: AuthRequest, res: Response) => {
   const user = req.user;
   if (!user) {
@@ -30,7 +49,15 @@ export const getAlertRules = asyncHandler(async (req: AuthRequest, res: Response
   res.status(200).json({ rules: result.rows });
 });
 
-// Criar nova regra de alarme
+/**
+ * Cria uma nova regra de alarme
+ * 
+ * Define uma condição que será monitorada continuamente. Quando a condição
+ * for violada, um alerta será gerado automaticamente.
+ * 
+ * @note Apenas admin e engenheiro podem criar regras
+ * @note A regra é associada ao dispositivo do usuário automaticamente
+ */
 export const createAlertRule = asyncHandler(async (req: AuthRequest, res: Response) => {
   const user = req.user;
   if (!user) {
@@ -62,7 +89,13 @@ export const createAlertRule = asyncHandler(async (req: AuthRequest, res: Respon
   res.status(201).json({ rule: result.rows[0] });
 });
 
-// Atualizar regra de alarme
+/**
+ * Atualiza uma regra de alarme existente
+ * 
+ * Permite modificar todos os parâmetros de uma regra, incluindo ativação/desativação.
+ * 
+ * @note Apenas admin e engenheiro podem atualizar regras
+ */
 export const updateAlertRule = asyncHandler(async (req: AuthRequest, res: Response) => {
   const user = req.user;
   if (!user) {
@@ -92,7 +125,13 @@ export const updateAlertRule = asyncHandler(async (req: AuthRequest, res: Respon
   res.status(200).json({ rule: result.rows[0] });
 });
 
-// Deletar regra de alarme
+/**
+ * Deleta uma regra de alarme
+ * 
+ * Remove permanentemente a regra do sistema. Ação irreversível.
+ * 
+ * @note Apenas admin e engenheiro podem deletar regras
+ */
 export const deleteAlertRule = asyncHandler(async (req: AuthRequest, res: Response) => {
   const user = req.user;
   if (!user) {
@@ -117,7 +156,14 @@ export const deleteAlertRule = asyncHandler(async (req: AuthRequest, res: Respon
   res.status(200).json({ message: 'Regra deletada com sucesso' });
 });
 
-// Ativar/Desativar regra
+/**
+ * Ativa ou desativa uma regra de alarme
+ * 
+ * Permite pausar temporariamente uma regra sem deletá-la.
+ * Regras desativadas não geram alertas, mas mantêm sua configuração.
+ * 
+ * @note Apenas admin e engenheiro podem alterar status de regras
+ */
 export const toggleAlertRule = asyncHandler(async (req: AuthRequest, res: Response) => {
   const user = req.user;
   if (!user) {

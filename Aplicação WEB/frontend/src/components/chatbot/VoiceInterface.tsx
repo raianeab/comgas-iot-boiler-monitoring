@@ -399,12 +399,12 @@ export function VoiceInterface({ onClose, onTranscript }: VoiceInterfaceProps) {
       console.log('🟠 [STATUS] Mudando para PROCESSING (laranja)');
       setStatus('processing');
       const processingMessages = [
-        '💭 Pensando...',
-        '🔍 Analisando dados...',
-        '📊 Consultando histórico...',
-        '🤔 Processando informações...',
-        '💡 Preparando resposta...',
-        '⚙️ Buscando informações...'
+        'Pensando...',
+        'Analisando dados...',
+        'Consultando histórico...',
+        'Processando informações...',
+        'Preparando resposta...',
+        'Buscando informações...'
       ];
       let messageIndex = 0;
       setProcessingMessage(processingMessages[0]);
@@ -425,7 +425,7 @@ export function VoiceInterface({ onClose, onTranscript }: VoiceInterfaceProps) {
       // Isso simula "pensamento em tempo real"
       if (aiResponse.length > 0 && aiResponse.length < 100) {
         // Se a resposta for curta, mostrar preview
-        setProcessingMessage(`💭 ${aiResponse.substring(0, 50)}...`);
+        setProcessingMessage(`${aiResponse.substring(0, 50)}...`);
       }
       
       // Limpar intervalo de mensagens

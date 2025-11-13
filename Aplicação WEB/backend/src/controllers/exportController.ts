@@ -1,3 +1,23 @@
+/**
+ * Controller de Exportação de Dados
+ * 
+ * Permite exportar dados de telemetria em diferentes formatos e granularidades:
+ * - CSV: Formato simples, compatível com Excel e outras ferramentas
+ * - XLSX: Formato Excel com formatação e estilos
+ * 
+ * Granularidades suportadas:
+ * - raw: Dados brutos (limitado a 10.000 registros)
+ * - hourly: Agregação horária (somas e médias)
+ * - daily: Agregação diária (somas e médias)
+ * 
+ * Métricas disponíveis:
+ * - energy: Energia em kWh
+ * - gas: Gás em m³
+ * - temp_in: Temperatura de ida
+ * - temp_out: Temperatura de retorno
+ * - flow: Vazão em L/min
+ */
+
 import { Request, Response } from 'express';
 import { AuthRequest } from '../middleware/authMiddleware';
 import pool from '../config/supabaseClient';
@@ -14,6 +34,15 @@ interface ExportRequest {
   format: 'csv' | 'xlsx';
 }
 
+/**
+ * Exporta dados de telemetria no formato e granularidade especificados
+ * 
+ * Gera arquivo CSV ou XLSX com os dados solicitados. O arquivo é enviado
+ * como download direto para o cliente.
+ * 
+ * @note Limite de 10.000 registros para dados brutos (previne timeouts)
+ * @note Usa prepared statements para segurança
+ */
 export const exportData = asyncHandler(async (req: AuthRequest, res: Response) => {
   const { startDate, endDate, granularity, metrics, format }: ExportRequest = req.body;
   const user = req.user;
@@ -112,6 +141,12 @@ export const exportData = asyncHandler(async (req: AuthRequest, res: Response) =
   }
 });
 
+/**
+ * Gera arquivo CSV a partir dos dados
+ * 
+ * Formato simples com cabeçalhos e valores separados por vírgula.
+ * Inclui BOM UTF-8 para garantir encoding correto no Excel.
+ */
 function generateCSV(data: any[], metrics: string[], granularity: string): string {
   if (data.length === 0) return '';
 
@@ -146,6 +181,15 @@ function generateCSV(data: any[], metrics: string[], granularity: string): strin
   return csv;
 }
 
+/**
+ * Gera arquivo Excel (XLSX) a partir dos dados
+ * 
+ * Cria arquivo Excel formatado com:
+ * - Cabeçalhos estilizados
+ * - Formatação zebrada (linhas alternadas)
+ * - Bordas e alinhamento
+ * - Larguras de coluna otimizadas
+ */
 async function generateExcel(data: any[], metrics: string[], granularity: string): Promise<Buffer> {
   const workbook = new ExcelJS.Workbook();
   const worksheet = workbook.addWorksheet('Dados ThermoFlow');

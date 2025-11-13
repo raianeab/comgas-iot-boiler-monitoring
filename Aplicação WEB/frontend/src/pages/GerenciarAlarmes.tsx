@@ -278,7 +278,7 @@ export default function GerenciarAlarmes() {
   };
 
   const getSeverityColor = (severity: string) => {
-    return severityOptions.find((s) => s.value === severity)?.color || "bg-gray-500";
+    return severityOptions.find((s) => s.value === severity)?.color || "bg-muted";
   };
 
   const getSeverityLabel = (severity: string) => {

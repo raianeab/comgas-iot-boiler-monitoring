@@ -1,10 +1,32 @@
+/**
+ * Controllers de Dispositivos
+ * 
+ * Gerencia operações relacionadas a dispositivos IoT, incluindo:
+ * - Consulta de dados de telemetria
+ * - Gerenciamento de configurações
+ * - Operações OTA (Over-The-Air updates)
+ * 
+ * Todas as operações implementam controle de acesso baseado em roles
+ * e validação rigorosa de inputs para prevenir vulnerabilidades.
+ */
+
 import { Response } from 'express';
 import { AuthRequest } from '../middleware/authMiddleware';
 import pool from '../config/supabaseClient';
 import { asyncHandler } from '../utils/asyncHandler';
 import { AuthenticationError, AuthorizationError, NotFoundError, ValidationError } from '../utils/errors';
 import { canUserAccessDevice, getUserDeviceIdOrDefault } from '../utils/dbHelpers';
+import { normalizeRole } from '../utils/roleNormalizer';
 
+/**
+ * Obtém dados de telemetria de um dispositivo
+ * 
+ * Permite filtrar por intervalo de datas e limitar quantidade de resultados.
+ * Implementa controle de acesso: usuários não-admin só podem ver seus próprios dispositivos.
+ * 
+ * @note Usa prepared statements para prevenir SQL injection
+ * @note Valida e sanitiza todos os parâmetros de entrada
+ */
 export const getData = asyncHandler(async (req: AuthRequest, res: Response): Promise<void> => {
   const client = await pool.connect();
   
@@ -16,7 +38,15 @@ export const getData = asyncHandler(async (req: AuthRequest, res: Response): Pro
       throw new AuthenticationError('Usuário não autenticado');
     }
 
-    // 🔒 SEGURANÇA: Validar e sanitizar entradas
+    /**
+     * Validação e sanitização de parâmetros de entrada
+     * 
+     * Todos os parâmetros são validados antes de uso para prevenir:
+     * - SQL injection (via prepared statements + validação)
+     * - Type confusion attacks
+     * - DoS por queries excessivamente grandes
+     */
+    
     // Validar deviceId (deve ser número inteiro positivo)
     let validatedDeviceId: number | undefined;
     if (deviceId) {
@@ -28,6 +58,7 @@ export const getData = asyncHandler(async (req: AuthRequest, res: Response): Pro
     }
 
     // Validar startDate (deve ser ISO 8601)
+    // Conversão para ISO garante formato consistente e previne timezone issues
     let validatedStartDate: string | undefined;
     if (startDate) {
       const date = new Date(startDate as string);
@@ -47,8 +78,9 @@ export const getData = asyncHandler(async (req: AuthRequest, res: Response): Pro
       validatedEndDate = date.toISOString();
     }
 
-    // Validar limit (deve ser número entre 1 e 10000 para permitir exportações)
-    let validatedLimit = 100; // Default
+    // Validar limit (deve ser número entre 1 e 10000)
+    // Limite máximo alto permite exportações, mas previne queries muito pesadas
+    let validatedLimit = 100; // Default razoável para performance
     if (limit) {
       const parsed = parseInt(limit as string, 10);
       if (isNaN(parsed) || parsed < 1 || parsed > 10000) {
@@ -57,30 +89,39 @@ export const getData = asyncHandler(async (req: AuthRequest, res: Response): Pro
       validatedLimit = parsed;
     }
 
-    // Verificar permissões
-    if (user.role !== 'admin' && user.deviceId && validatedDeviceId && user.deviceId !== validatedDeviceId) {
+    // Verificar permissões (normalizar role para compatibilidade)
+    const userRole = normalizeRole(user.role);
+    if (userRole !== 'admin' && user.deviceId && validatedDeviceId && user.deviceId !== validatedDeviceId) {
       throw new AuthorizationError('Acesso negado a este dispositivo');
     }
 
-    // 🔒 SEGURANÇA: Construir query com prepared statements corretos
-    // Obter deviceId do usuário ou usar o fornecido
+    /**
+     * Construção segura da query usando prepared statements
+     * 
+     * Todos os valores são passados como parâmetros ($1, $2, etc) ao invés
+     * de concatenação de strings, prevenindo SQL injection completamente.
+     */
+    
+    // Determinar qual dispositivo consultar
+    // Prioridade: deviceId fornecido > deviceId do usuário > dispositivo padrão
     let targetDeviceId: number;
     if (validatedDeviceId) {
       targetDeviceId = validatedDeviceId;
     } else if (user.deviceId) {
       targetDeviceId = user.deviceId;
     } else {
-      // Se o usuário não tem deviceId, buscar um padrão (para usuários sem dispositivo específico)
+      // Usuários sem dispositivo específico recebem um padrão
       targetDeviceId = await getUserDeviceIdOrDefault(user.userId);
     }
 
+    // Construir query dinamicamente com prepared statements
     let query = 'SELECT * FROM sensor_readings';
     const params: any[] = [];
     let paramCount = 0;
 
-    // Filtro de dispositivo (sempre necessário)
+    // Filtro de dispositivo (sempre necessário para segurança)
     paramCount++;
-    query += ` WHERE device_id = $${paramCount}`; // ✅ Prepared statement correto
+    query += ` WHERE device_id = $${paramCount}`;
     params.push(targetDeviceId);
 
     // Filtro de data inicial
@@ -112,6 +153,13 @@ export const getData = asyncHandler(async (req: AuthRequest, res: Response): Pro
   }
 });
 
+/**
+ * Obtém configuração de um dispositivo
+ * 
+ * Retorna parâmetros de configuração como eficiência, valor calorífico,
+ * intervalos de leitura e envio. Apenas admin e engenheiro podem ver
+ * configurações de dispositivos que não são seus.
+ */
 export const getConfig = asyncHandler(async (req: AuthRequest, res: Response): Promise<void> => {
   const client = await pool.connect();
   
@@ -129,8 +177,9 @@ export const getConfig = asyncHandler(async (req: AuthRequest, res: Response): P
       throw new Error('deviceId inválido - deve ser um número inteiro positivo');
     }
 
-    // Verificar permissões
-    if (user.role !== 'admin' && user.role !== 'engenheiro' && user.deviceId && user.deviceId !== validatedDeviceId) {
+    // Verificar permissões (normalizar role)
+    const userRole = normalizeRole(user.role);
+    if (userRole !== 'admin' && userRole !== 'engenheiro' && user.deviceId && user.deviceId !== validatedDeviceId) {
       throw new AuthorizationError('Acesso negado a este dispositivo');
     }
 
@@ -149,6 +198,15 @@ export const getConfig = asyncHandler(async (req: AuthRequest, res: Response): P
   }
 });
 
+/**
+ * Atualiza configuração de um dispositivo
+ * 
+ * Atualiza parâmetros operacionais do dispositivo e publica a nova configuração
+ * via MQTT para que o dispositivo ESP32 receba as mudanças em tempo real.
+ * 
+ * @note Apenas admin e engenheiro podem atualizar configurações
+ * @note A configuração é enviada via MQTT após salvar no banco
+ */
 export const updateConfig = asyncHandler(async (req: AuthRequest, res: Response): Promise<void> => {
   const client = await pool.connect();
   
@@ -166,13 +224,14 @@ export const updateConfig = asyncHandler(async (req: AuthRequest, res: Response)
       throw new ValidationError('deviceId inválido - deve ser um número inteiro positivo');
     }
 
-    // Apenas viewer não pode atualizar
-    if (user.role === 'viewer') {
+    // Apenas visualizador não pode atualizar (normalizar role para compatibilidade)
+    const userRole = normalizeRole(user.role);
+    if (userRole === 'visualizador') {
       throw new AuthorizationError('Visualizadores não podem atualizar configurações');
     }
 
     // Verificar permissões de dispositivo
-    if (user.role !== 'admin' && user.role !== 'engenheiro' && user.deviceId && user.deviceId !== validatedDeviceId) {
+    if (userRole !== 'admin' && userRole !== 'engenheiro' && user.deviceId && user.deviceId !== validatedDeviceId) {
       throw new AuthorizationError('Acesso negado a este dispositivo');
     }
 
@@ -206,7 +265,13 @@ export const updateConfig = asyncHandler(async (req: AuthRequest, res: Response)
       throw new NotFoundError('Configuração do dispositivo');
     }
 
-    // 2. Buscar device_uuid para publicar no MQTT
+    /**
+     * Publicar configuração via MQTT
+     * 
+     * Após salvar no banco, a configuração é publicada no tópico MQTT
+     * do dispositivo para que ele receba as mudanças imediatamente.
+     * Isso permite atualização remota sem necessidade de reiniciar o dispositivo.
+     */
     const deviceResult = await client.query(
       'SELECT device_uuid FROM devices WHERE id = $1',
       [validatedDeviceId]
@@ -215,7 +280,7 @@ export const updateConfig = asyncHandler(async (req: AuthRequest, res: Response)
     if (deviceResult.rows.length > 0) {
       const device_uuid = deviceResult.rows[0].device_uuid;
       
-      // 3. Publicar configuração no MQTT
+      // Publicar no tópico de configuração do dispositivo
       const { getMqttClient } = require('../services/mqttService');
       const mqttClient = getMqttClient();
       
@@ -238,6 +303,14 @@ export const updateConfig = asyncHandler(async (req: AuthRequest, res: Response)
   }
 });
 
+/**
+ * Inicia processo OTA (Over-The-Air update) em um dispositivo
+ * 
+ * Publica comando no MQTT para que o dispositivo ESP32 inicie o processo
+ * de atualização de firmware. Apenas admin e engenheiro podem executar OTA.
+ * 
+ * @note O dispositivo deve estar configurado para escutar o tópico OTA
+ */
 export const triggerOTA = asyncHandler(async (req: AuthRequest, res: Response): Promise<void> => {
   const { deviceId } = req.params;
   const user = req.user;
@@ -252,8 +325,9 @@ export const triggerOTA = asyncHandler(async (req: AuthRequest, res: Response): 
     throw new ValidationError('deviceId inválido - deve ser um número inteiro positivo');
   }
 
-  // Apenas admin e engenheiro podem realizar OTA
-  if (user.role !== 'admin' && user.role !== 'engenheiro') {
+  // Apenas admin e engenheiro podem realizar OTA (normalizar role)
+  const userRole = normalizeRole(user.role);
+  if (userRole !== 'admin' && userRole !== 'engenheiro') {
     throw new AuthorizationError('Apenas administradores e engenheiros podem realizar OTA');
   }
 
@@ -294,6 +368,12 @@ export const triggerOTA = asyncHandler(async (req: AuthRequest, res: Response): 
   });
 });
 
+/**
+ * Lista todos os dispositivos disponíveis
+ * 
+ * Retorna lista de dispositivos. Usuários não-admin só veem seus próprios
+ * dispositivos. Admin vê todos os dispositivos do sistema.
+ */
 export const getDevices = asyncHandler(async (req: AuthRequest, res: Response): Promise<void> => {
   const client = await pool.connect();
   
@@ -307,8 +387,9 @@ export const getDevices = asyncHandler(async (req: AuthRequest, res: Response): 
     let query = 'SELECT * FROM devices';
     const params: any[] = [];
 
-    // Filtrar por dispositivo se não for admin
-    if (user.role !== 'admin' && user.deviceId) {
+    // Filtrar por dispositivo se não for admin (normalizar role)
+    const userRole = normalizeRole(user.role);
+    if (userRole !== 'admin' && user.deviceId) {
       query += ' WHERE id = $1';
       params.push(user.deviceId);
     }

@@ -35,6 +35,7 @@ export function useChartInteraction(dataLength: number) {
   // Para touch gestures
   const touchStartRef = useRef<{ x: number; time: number } | null>(null);
   const lastTouchRef = useRef<{ x: number; time: number } | null>(null);
+  const pinchStartRef = useRef<{ distance: number } | null>(null);
 
   // Usar requestAnimationFrame para garantir apenas 1 update por frame
   const scheduleUpdate = useCallback(() => {
@@ -43,14 +44,18 @@ export function useChartInteraction(dataLength: number) {
     }
 
     rafRef.current = requestAnimationFrame(() => {
-      if (pendingUpdateRef.current) {
+      const updater = pendingUpdateRef.current;
+      if (typeof updater === 'function') {
         // Usar função para acessar o estado atual (evita closure stale)
         setState((currentState) => {
-          const newState = pendingUpdateRef.current!(currentState);
+          const newState = updater(currentState);
           isInteractingRef.current = newState.isInteracting;
           pendingUpdateRef.current = null;
           return newState;
         });
+      } else {
+        // Limpar valor inválido
+        pendingUpdateRef.current = null;
       }
       rafRef.current = undefined;
     });
@@ -77,7 +82,7 @@ export function useChartInteraction(dataLength: number) {
 
     // Armazenar o update pendente (combinar com update anterior se existir)
     const currentPending = pendingUpdateRef.current;
-    if (currentPending) {
+    if (typeof currentPending === 'function') {
       // Combinar updates pendentes para evitar perda de dados
       pendingUpdateRef.current = (prev) => updater(currentPending(prev));
     } else {
@@ -153,10 +158,37 @@ export function useChartInteraction(dataLength: number) {
         const touch = e.touches[0];
         touchStartRef.current = { x: touch.clientX, time: Date.now() };
         lastTouchRef.current = { x: touch.clientX, time: Date.now() };
+        pinchStartRef.current = null;
+      } else if (e.touches.length === 2) {
+        const [t1, t2] = e.touches;
+        const dx = t1.clientX - t2.clientX;
+        const dy = t1.clientY - t2.clientY;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        pinchStartRef.current = { distance: dist };
       }
     };
 
     const handleTouchMove = (e: TouchEvent) => {
+      if (e.touches.length === 2 && pinchStartRef.current) {
+        e.preventDefault();
+        const [t1, t2] = e.touches;
+        const dx = t1.clientX - t2.clientX;
+        const dy = t1.clientY - t2.clientY;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        const startDist = pinchStartRef.current.distance;
+        const scaleDelta = (dist - startDist) / Math.max(1, startDist);
+        throttledSetState((prev) => {
+          const zoomSpeed = 2;
+          const newZoom = Math.max(0.5, Math.min(10, prev.zoomLevel * (1 + scaleDelta * zoomSpeed)));
+          const visibleCount = Math.floor(dataLength / newZoom);
+          const center = (prev.visibleRange.start + prev.visibleRange.end) / 2;
+          const newStart = Math.max(0, Math.floor(center - visibleCount / 2));
+          const newEnd = Math.min(dataLength, newStart + visibleCount);
+          return { ...prev, zoomLevel: newZoom, visibleRange: { start: newStart, end: newEnd }, isInteracting: true };
+        });
+        pinchStartRef.current = { distance: dist };
+        return;
+      }
       if (e.touches.length === 1 && touchStartRef.current && lastTouchRef.current) {
         e.preventDefault(); // Prevenir scroll da página
         
@@ -188,6 +220,7 @@ export function useChartInteraction(dataLength: number) {
     const handleTouchEnd = () => {
       touchStartRef.current = null;
       lastTouchRef.current = null;
+      pinchStartRef.current = null;
     };
 
     // Usar capture phase para interceptar eventos antes de propagar
