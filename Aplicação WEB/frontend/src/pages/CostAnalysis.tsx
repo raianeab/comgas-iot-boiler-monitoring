@@ -700,7 +700,7 @@ export default function CostAnalysis() {
   const periodChartData = breakdownChartBuilder(breakdownPrimary?.periodOfDay, "period");
   const dayChartData = breakdownChartBuilder(breakdownPrimary?.dayOfWeek, "day");
   const hourChartData = breakdownChartBuilder(breakdownPrimary?.hourOfDay, "hour");
-  const deviceChartData = breakdownChartBuilder(breakdownPrimary?.devices, "devices");
+  
 
   const chartMetricFormatter =
     activeMetric === "cost"
@@ -1115,9 +1115,9 @@ export default function CostAnalysis() {
                 Período atual: {currentPeriodLabel}
               </Badge>
             )}
-            {comparisonReferenceLabel && (
+            {(comparisonRangeDisplay || comparisonReferenceLabel) && (
               <Badge variant="outline" className="capitalize">
-                Comparativo: {comparisonReferenceLabel}
+                Comparativo: {comparisonRangeDisplay || comparisonReferenceLabel}
               </Badge>
             )}
           </div>
@@ -1144,9 +1144,9 @@ export default function CostAnalysis() {
                     Período atual: <span className="capitalize">{currentPeriodLabel}</span>
                   </span>
                 )}
-                {comparisonReferenceLabel && (
+                {(comparisonRangeDisplay || comparisonReferenceLabel) && (
                   <span>
-                    Comparativo: <span className="capitalize">{comparisonReferenceLabel}</span>
+                    Comparativo: <span className="capitalize">{comparisonRangeDisplay || comparisonReferenceLabel}</span>
                   </span>
                 )}
               </div>
@@ -1301,8 +1301,8 @@ export default function CostAnalysis() {
                     <div className="rounded-lg border bg-muted/20 p-3 space-y-1">
                       <p className="text-xs text-muted-foreground uppercase tracking-wide">
                         Comparativo
-                        {comparisonReferenceLabel ? (
-                          <span className="capitalize"> ({comparisonReferenceLabel})</span>
+                        {(comparisonRangeDisplay || comparisonReferenceLabel) ? (
+                          <span className="capitalize"> ({comparisonRangeDisplay || comparisonReferenceLabel})</span>
                         ) : null}
                       </p>
                       <div className="flex items-center justify-between text-sm">
@@ -1341,9 +1341,9 @@ export default function CostAnalysis() {
                       {metric.title}
                       <Badge variant="outline">{METRIC_LABELS[metric.key]}</Badge>
                     </CardTitle>
-                    {comparisonReferenceLabel && (
+                    {(comparisonRangeDisplay || comparisonReferenceLabel) && (
                       <p className="text-xs text-muted-foreground capitalize">
-                        Comparativo: {comparisonReferenceLabel}
+                        Comparativo: {comparisonRangeDisplay || comparisonReferenceLabel}
                       </p>
                     )}
                   </CardHeader>
@@ -1412,13 +1412,15 @@ export default function CostAnalysis() {
                     </div>
                   ) : (
                     <ResponsiveContainer width="100%" height={260}>
-                      <RechartsBarChart data={periodChartData}>
+                      <RechartsBarChart data={periodChartData} margin={{ top: 8, right: 16, bottom: 8, left: 48 }}>
                         <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
                         <XAxis dataKey="label" className="text-xs" tick={{ fill: "currentColor" }} />
                         <YAxis
                           className="text-xs"
                           tick={{ fill: "currentColor" }}
                           tickFormatter={(value) => breakdownFormatter(value as number)}
+                          width={64}
+                          tickMargin={8}
                         />
                         <Tooltip
                           formatter={(value: number, name: string) =>
@@ -1454,13 +1456,15 @@ export default function CostAnalysis() {
                     </div>
                   ) : (
                     <ResponsiveContainer width="100%" height={260}>
-                      <RechartsBarChart data={dayChartData}>
+                      <RechartsBarChart data={dayChartData} margin={{ top: 8, right: 16, bottom: 8, left: 48 }}>
                         <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
                         <XAxis dataKey="label" className="text-xs" tick={{ fill: "currentColor" }} />
                         <YAxis
                           className="text-xs"
                           tick={{ fill: "currentColor" }}
                           tickFormatter={(value) => breakdownFormatter(value as number)}
+                          width={64}
+                          tickMargin={8}
                         />
                         <Tooltip
                           formatter={(value: number, name: string) =>
@@ -1498,13 +1502,15 @@ export default function CostAnalysis() {
                     </div>
                   ) : (
                     <ResponsiveContainer width="100%" height={260}>
-                      <RechartsLineChart data={hourChartData}>
+                      <RechartsLineChart data={hourChartData} margin={{ top: 8, right: 16, bottom: 8, left: 48 }}>
                         <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
                         <XAxis dataKey="label" className="text-xs" tick={{ fill: "currentColor" }} />
                         <YAxis
                           className="text-xs"
                           tick={{ fill: "currentColor" }}
                           tickFormatter={(value) => breakdownFormatter(value as number)}
+                          width={64}
+                          tickMargin={8}
                         />
                         <Tooltip
                           formatter={(value: number, name: string) =>
@@ -1538,53 +1544,7 @@ export default function CostAnalysis() {
                   )}
                 </div>
 
-                <div className="space-y-4">
-                  <h4 className="text-sm font-medium text-muted-foreground uppercase tracking-wide">
-                    Por dispositivo
-                  </h4>
-                  {breakdownLoading ? (
-                    <Skeleton className="h-64" />
-                  ) : deviceChartData.length === 0 ? (
-                    <div className="h-64 flex items-center justify-center text-muted-foreground">
-                      Nenhum dado disponível
-                    </div>
-                  ) : (
-                    <ResponsiveContainer width="100%" height={260}>
-                      <RechartsBarChart data={deviceChartData}>
-                        <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-                        <XAxis
-                          dataKey="label"
-                          className="text-xs"
-                          tick={{ fill: "currentColor" }}
-                          angle={-20}
-                          textAnchor="end"
-                        />
-                        <YAxis
-                          className="text-xs"
-                          tick={{ fill: "currentColor" }}
-                          tickFormatter={(value) => breakdownFormatter(value as number)}
-                        />
-                        <Tooltip
-                          formatter={(value: number, name: string) =>
-                            name === "comparison"
-                              ? [breakdownFormatter(value), "Comparativo"]
-                              : [breakdownFormatter(value), "Atual"]
-                          }
-                        />
-                        <Legend />
-                        <Bar dataKey="primary" name="Atual" fill={CHART_COLORS[0]} radius={[4, 4, 0, 0]} />
-                        {deviceChartData.some((item) => item.comparison !== undefined) && (
-                          <Bar
-                            dataKey="comparison"
-                            name="Comparativo"
-                            fill={CHART_COLORS[1]}
-                            radius={[4, 4, 0, 0]}
-                          />
-                        )}
-                      </RechartsBarChart>
-                    </ResponsiveContainer>
-                  )}
-                </div>
+                
               </div>
             </CardContent>
           </Card>

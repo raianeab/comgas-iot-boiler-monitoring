@@ -61,7 +61,7 @@ export default function Dashboard() {
     refetchInterval: 5000, // Atualizar a cada 5 segundos para status em tempo real
   });
 
-  const showAlerts = user?.role === "admin" || user?.role === "engenheiro";
+  const showAlerts = user?.role === "admin";
 
   /**
    * Query para estatísticas diárias
@@ -85,6 +85,36 @@ export default function Dashboard() {
       return response.json();
     },
     refetchInterval: 30000, // Atualizar a cada 30 segundos
+  });
+
+  const { data: alertsAllData } = useQuery({
+    queryKey: ['alertsAll'],
+    queryFn: async () => {
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+      const token = localStorage.getItem('token');
+      const response = await fetch(`${API_URL}/api/alerts?limit=100`, {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+        },
+      });
+      if (!response.ok) throw new Error('Erro ao buscar alertas');
+      return response.json();
+    },
+    refetchInterval: 10000,
+  });
+
+  const { data: statusErrorsHistoryData } = useQuery({
+    queryKey: ['statusErrorsHistoryDashboard'],
+    queryFn: async () => {
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+      const token = localStorage.getItem('token');
+      const response = await fetch(`${API_URL}/api/alerts/status-errors/history`, {
+        headers: { 'Authorization': `Bearer ${token}` },
+      });
+      if (!response.ok) return { errors: [] };
+      return response.json();
+    },
+    refetchInterval: 5000,
   });
 
   /**
@@ -114,6 +144,22 @@ export default function Dashboard() {
   });
 
   const recentAlerts = alertsData?.alerts || [];
+  const alertsAll = alertsAllData?.alerts || [];
+  const statusErrors = statusErrorsHistoryData?.errors || [];
+  const statusErrorsNormalized = statusErrors.map((e: any) => ({
+    id: `status-${e.id}`,
+    severity: e.severity === 'high' ? 'critical' : e.severity === 'medium' ? 'medium' : 'low',
+    message:
+      e.code === 'timeout_sensor' ? 'Timeout de sensor'
+      : e.code === 'temp_return_gt_supply' ? 'Temperatura de volta maior que a de ida'
+      : e.code === 'sensor_temp_ida_failed' ? 'Falha no sensor de temperatura de ida'
+      : e.code === 'sensor_temp_volta_failed' ? 'Falha no sensor de temperatura de volta'
+      : e.code === 'sensor_vazao_failed' ? 'Falha no sensor de vazão'
+      : `Erro: ${e.code}`,
+    timestamp: e.timestamp,
+    acknowledged: false,
+  }));
+  const alertsCombinedIdentified = [...statusErrorsNormalized, ...alertsAll];
 
   // Processar dados da API
   const readings = apiData?.data || [];
@@ -197,9 +243,49 @@ export default function Dashboard() {
           <CardTitle>Alertas Identificados</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="rounded-lg border border-dashed border-border p-6 text-center">
-            <p className="text-sm text-muted-foreground">Espaço reservado para exibir alertas identificados no sistema</p>
-          </div>
+          {alertsCombinedIdentified.length === 0 ? (
+            <div className="text-center py-8">
+              <AlertCircle className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
+              <p className="text-muted-foreground">Nenhum alerta no momento. Sistema funcionando normalmente.</p>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {alertsCombinedIdentified.map((alert: any) => (
+                <div
+                  key={alert.id}
+                  className="flex items-start gap-4 p-4 rounded-lg border border-border hover:bg-muted/50 transition-colors"
+                >
+                  <div className="flex-shrink-0 pt-1">
+                    <Badge 
+                      variant={
+                        alert.severity === 'critical' || alert.severity === 'high' 
+                          ? 'destructive' 
+                          : 'secondary'
+                      }
+                      className={
+                        alert.severity === 'medium' 
+                          ? 'bg-yellow-500 text-white hover:bg-yellow-600' 
+                          : ''
+                      }
+                    >
+                      {alert.severity === 'critical' ? 'Crítico' :
+                       alert.severity === 'high' ? 'Crítico' :
+                       alert.severity === 'medium' ? 'Atenção' : 'Info'}
+                    </Badge>
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm text-foreground font-medium">{alert.message}</p>
+                    <p className="text-xs text-muted-foreground mt-1">
+                      {new Date(alert.timestamp).toLocaleString('pt-BR', { dateStyle: 'medium', timeStyle: 'short' })}
+                    </p>
+                  </div>
+                  {!alert.acknowledged && (
+                    <Badge variant="outline" className="flex-shrink-0">Novo</Badge>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
         </CardContent>
       </Card>
 

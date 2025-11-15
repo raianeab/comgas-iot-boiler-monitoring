@@ -42,6 +42,7 @@ export function EfficiencyIndicators({
     );
   }
 
+  const savingsColor = potentialSavings.amount > 0 ? "text-success" : "text-destructive";
   const indicators = [
     {
       title: "Eficiência Energética",
@@ -60,7 +61,7 @@ export function EfficiencyIndicators({
       unit: "R$",
       isCurrency: true,
       icon: Target,
-      color: "text-success",
+      color: savingsColor,
       bgColor: "bg-card",
       borderColor: "border-border",
       description: "Economia se mantiver o ritmo atual vs média histórica",
@@ -72,7 +73,7 @@ export function EfficiencyIndicators({
       color: trend === "up" ? "text-destructive" : trend === "down" ? "text-success" : "text-muted-foreground",
       bgColor: "bg-card",
       borderColor: "border-border",
-      description: "Custo diário médio vs mês anterior",
+      description: "Custo diário médio vs mesmo período do ano anterior",
       trendIcon: trend === "up" ? TrendingUp : trend === "down" ? TrendingDown : Minus,
     },
   ];
