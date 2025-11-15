@@ -296,7 +296,7 @@ export default function GerenciarAlarmes() {
     }
   };
 
-  const canManage = user?.role === "admin" || user?.role === "engenheiro";
+  const canManage = user?.role === "admin" || user?.role === "engenheiro" || user?.role === "zelador";
 
   const needsRange = formData.condition === "outside_range" || formData.condition === "inside_range";
 

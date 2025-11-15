@@ -14,6 +14,7 @@
 import { Response } from 'express';
 import { AuthRequest } from '../middleware/authMiddleware';
 import pool from '../config/supabaseClient';
+import { getLastStatusForDevice, getActiveErrorForDevice } from '../services/mqttService';
 import { formatSeconds } from '../utils/timeFormatter';
 import { asyncHandler } from '../utils/asyncHandler';
 
@@ -81,9 +82,50 @@ export const getDeviceStatus = asyncHandler(async (req: AuthRequest, res: Respon
     const sendingInterval = heartbeat.sending_interval_sec || (DEFAULT_TIMEOUT / TIMEOUT_MULTIPLIER);
     const deviceTimeout = sendingInterval * TIMEOUT_MULTIPLIER;
 
-    // Determinar status baseado no timeout dinâmico
-    let status = 'online';
+    // Determinar status baseado no timeout dinâmico e último status específico
+    let status: 'online' | 'warning' | 'offline' | 'error' = 'online';
     let message = 'Dispositivo funcionando normalmente';
+    let error_detail: any = null;
+
+    // Verificar último status publicado pelo central
+    const activeError = getActiveErrorForDevice(device_uuid);
+    const lastStatus = getLastStatusForDevice(device_uuid);
+    const nowMs = Date.now();
+    const lastStatusRecent = lastStatus && (nowMs - lastStatus.receivedAt) <= deviceTimeout * 1000;
+    if (activeError) {
+      status = 'error';
+      const err = activeError.code as string;
+      const sensorId = activeError.sensor_id as string | undefined;
+      const human = err === 'timeout_sensor'
+        ? 'Timeout de sensor'
+        : err === 'temp_return_gt_supply'
+        ? 'Temperatura de volta maior que a de ida'
+        : err === 'sensor_temp_ida_failed'
+        ? 'Falha no sensor de temperatura de ida'
+        : err === 'sensor_temp_volta_failed'
+        ? 'Falha no sensor de temperatura de volta'
+        : err === 'sensor_vazao_failed'
+        ? 'Falha no sensor de vazão'
+        : 'Erro de sensor';
+      const friendlySensor = sensorId?.endsWith('-sensorTempIda')
+        ? 'Sensor de Temperatura de Ida'
+        : sensorId?.endsWith('-sensorTempVolta')
+        ? 'Sensor de Temperatura de Volta'
+        : sensorId?.endsWith('-sensorVazao')
+        ? 'Sensor de Vazão'
+        : sensorId;
+      message = friendlySensor ? `${human} • ${friendlySensor}` : human;
+      error_detail = { code: err, sensor_id: sensorId };
+    } else {
+      // Offline/Warning/Online pelo heartbeat
+      if (secondsSinceLastSeen > deviceTimeout) {
+        status = 'offline';
+        message = `Sem comunicação há ${formatSeconds(secondsSinceLastSeen)} (timeout: ${formatSeconds(deviceTimeout)})`;
+      } else if (secondsSinceLastSeen > deviceTimeout * 0.7) {
+        status = 'warning';
+        message = `Comunicação lenta (${formatSeconds(secondsSinceLastSeen)} desde última mensagem)`;
+      }
+    }
 
     if (secondsSinceLastSeen > deviceTimeout) {
       status = 'offline';
@@ -99,7 +141,8 @@ export const getDeviceStatus = asyncHandler(async (req: AuthRequest, res: Respon
       seconds_since_last_seen: secondsSinceLastSeen,
       timeout_threshold: deviceTimeout,
       sending_interval: sendingInterval,
-      message
+      message,
+      error_detail
     });
   } finally {
     client.release();

@@ -25,9 +25,28 @@ import pool from '../config/supabaseClient';
 dotenv.config();
 
 const MQTT_BROKER_URL = process.env.MQTT_BROKER_URL || 'mqtt://localhost:1883';
-// Tópico com wildcard (+) para receber dados de todos os dispositivos
-// Formato: comgas/prototype/{device_uuid}/telemetry
+// Tópicos com wildcard (+) para receber dados de todos os dispositivos
+// Formatos: comgas/prototype/{device_uuid}/telemetry e /status
 const TELEMETRY_TOPIC = 'comgas/prototype/+/telemetry';
+const STATUS_TOPIC = 'comgas/prototype/+/status';
+
+// Último status recebido por dispositivo central (em memória)
+const lastStatusByUuid: Record<string, { payload: any; receivedAt: number }> = {};
+// Erro ativo latched: persiste até receber status 'ok'
+const activeErrorByUuid: Record<string, { code: string; sensor_id?: string; since: number }> = {};
+// Histórico recente de erros para exibição na seção de alertas
+type RecentError = {
+  id: string;
+  device_uuid: string;
+  sensor_id?: string;
+  code: string;
+  severity: 'low' | 'medium' | 'high';
+  timestamp: number;
+  timestamp_formatted: string;
+  raw?: any;
+};
+const recentErrors: RecentError[] = [];
+const MAX_RECENT_ERRORS = 100;
 
 let client: MqttClient;
 
@@ -63,6 +82,15 @@ export const startMqttClient = (): void => {
       } else {
         console.log(`✅ Assinado no tópico: ${TELEMETRY_TOPIC}`);
         console.log('📊 IoT envia dados brutos → Backend processa alarmes');
+      }
+    });
+
+    // Subscrever ao tópico de status dos dispositivos centrais
+    client.subscribe(STATUS_TOPIC, (err) => {
+      if (err) {
+        console.error('Erro ao assinar tópico de status:', err);
+      } else {
+        console.log(`✅ Assinado no tópico: ${STATUS_TOPIC}`);
       }
     });
   });
@@ -105,11 +133,19 @@ export const startMqttClient = (): void => {
       }
 
       const device_uuid = topicParts[2];
-      const messageType = topicParts[3]; // 'telemetry'
+      const messageType = topicParts[3]; // 'telemetry' | 'status'
       const payload = message.toString();
 
       // Parsear payload JSON (dispositivos enviam dados em JSON)
-      const parsedData = JSON.parse(payload);
+      const raw = JSON.parse(payload);
+      // Normalizar chaves de telemetria para o schema esperado pelo banco
+      const parsedData: any = {
+        temperature_ida: raw.temperature_ida ?? raw.temperatura_ida,
+        temperature_retorno: raw.temperature_retorno ?? raw.temperatura_volta,
+        flow_rate_lpm: raw.flow_rate_lpm ?? raw.vazao_lpm,
+        calculated_kwh: raw.calculated_kwh ?? raw.energy_kwh,
+        gas_m3: raw.gas_m3,
+      };
 
       if (messageType === 'telemetry') {
         console.log(`📊 Telemetria recebida do dispositivo ${device_uuid}`);
@@ -153,6 +189,44 @@ export const startMqttClient = (): void => {
         } else {
           console.error(`❌ Falha ao processar telemetria para ${device_uuid}`);
         }
+      } else if (messageType === 'status') {
+        // Guardar último status para consulta pela API de status
+        lastStatusByUuid[device_uuid] = { payload: raw, receivedAt: Date.now() };
+        // Latchear erro até receber 'ok'
+        if (raw.status === 'error') {
+          const prev = activeErrorByUuid[device_uuid];
+          const changed = !prev || prev.code !== raw.error || prev.sensor_id !== raw.sensor_id;
+          activeErrorByUuid[device_uuid] = {
+            code: raw.error,
+            sensor_id: raw.sensor_id,
+            since: prev ? prev.since : Date.now(),
+          };
+          // Registrar no histórico somente quando muda o erro (evita spam)
+          if (changed) {
+            const ts = Date.now();
+            const fmt = new Date(ts).toLocaleString('pt-BR', { hour12: false });
+            const sev: RecentError['severity'] = raw.error === 'timeout_sensor' ? 'high'
+              : raw.error === 'temp_return_gt_supply' ? 'medium'
+              : 'high';
+            const id = `${device_uuid}:${raw.sensor_id || ''}:${raw.error}:${ts}`;
+            recentErrors.unshift({
+              id,
+              device_uuid,
+              sensor_id: raw.sensor_id,
+              code: raw.error,
+              severity: sev,
+              timestamp: ts,
+              timestamp_formatted: fmt,
+              raw,
+            });
+            if (recentErrors.length > MAX_RECENT_ERRORS) recentErrors.pop();
+          }
+        } else if (raw.status === 'ok') {
+          delete activeErrorByUuid[device_uuid];
+        }
+        // Atualizar heartbeat também ao receber status (considera conectado)
+        await updateDeviceHeartbeat(device_uuid);
+        console.log(`🟡 Status recebido de ${device_uuid}: ${raw.status}`);
       }
     } catch (error) {
       // Erros no processamento de mensagens não devem quebrar o serviço
@@ -164,4 +238,46 @@ export const startMqttClient = (): void => {
 
 export const getMqttClient = (): MqttClient => {
   return client;
+};
+
+export const getLastStatusForDevice = (deviceUuid: string): { payload: any; receivedAt: number } | null => {
+  return lastStatusByUuid[deviceUuid] || null;
+};
+
+export const getActiveErrorForDevice = (deviceUuid: string): { code: string; sensor_id?: string; since: number } | null => {
+  return activeErrorByUuid[deviceUuid] || null;
+};
+
+export const getActiveStatusErrors = (): RecentError[] => {
+  const list: RecentError[] = [];
+  for (const uuid of Object.keys(activeErrorByUuid)) {
+    const err = activeErrorByUuid[uuid];
+    const fmt = new Date(err.since).toLocaleString('pt-BR', { hour12: false });
+    const sev: RecentError['severity'] = err.code === 'timeout_sensor' ? 'high'
+      : err.code === 'temp_return_gt_supply' ? 'medium'
+      : 'high';
+    list.push({
+      id: `${uuid}:${err.sensor_id || ''}:${err.code}:${err.since}`,
+      device_uuid: uuid,
+      sensor_id: err.sensor_id,
+      code: err.code,
+      severity: sev,
+      timestamp: err.since,
+      timestamp_formatted: fmt,
+    });
+  }
+  return list;
+};
+
+export const getRecentStatusErrors = (): RecentError[] => {
+  return recentErrors.slice(0, 50);
+};
+
+export const deleteRecentStatusError = (id: string): boolean => {
+  const idx = recentErrors.findIndex((e) => e.id === id);
+  if (idx >= 0) {
+    recentErrors.splice(idx, 1);
+    return true;
+  }
+  return false;
 };

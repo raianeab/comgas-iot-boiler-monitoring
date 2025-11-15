@@ -216,6 +216,7 @@ export default function Dashboard() {
               status={status}
               lastUpdate={lastUpdate}
               message={statusMessage}
+              error_detail={deviceStatus?.error_detail}
             />
             <MetricCard
               title="Energia Térmica Hoje"

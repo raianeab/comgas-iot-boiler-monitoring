@@ -6,9 +6,10 @@ interface StatusCardProps {
   status: "online" | "normal" | "warning" | "error" | "offline" | "unknown";
   lastUpdate: string;
   message?: string;
+  error_detail?: { code?: string; sensor_id?: string } | null;
 }
 
-export function StatusCard({ status, lastUpdate, message }: StatusCardProps) {
+export function StatusCard({ status, lastUpdate, message, error_detail }: StatusCardProps) {
   const statusConfig = {
     online: {
       label: "Online",
@@ -68,6 +69,15 @@ export function StatusCard({ status, lastUpdate, message }: StatusCardProps) {
             <p className="text-sm text-muted-foreground">
               {message || config.description}
             </p>
+            {status === 'error' && error_detail?.sensor_id && (
+              <p className="text-xs text-muted-foreground mt-1">
+                {error_detail.code === 'timeout_sensor' && 'Timeout de sensor'}
+                {error_detail.code === 'temp_return_gt_supply' && 'Temperatura de volta maior que a de ida'}
+                {error_detail.code === 'sensor_temp_ida_failed' && 'Falha no sensor de temperatura de ida'}
+                {error_detail.code === 'sensor_temp_volta_failed' && 'Falha no sensor de temperatura de volta'}
+                {error_detail.code === 'sensor_vazao_failed' && 'Falha no sensor de vazão'}
+              </p>
+            )}
             <p className="text-xs text-muted-foreground mt-1">
               Última atualização: {updateTime}
             </p>

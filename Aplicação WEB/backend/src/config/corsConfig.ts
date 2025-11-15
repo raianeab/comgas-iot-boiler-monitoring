@@ -24,6 +24,7 @@ const allowedOrigins = [
   'http://localhost:5173',
   'http://localhost:8080',
   'http://localhost:4173',
+  'http://localhost:8081',
   // Adicione aqui os domínios de produção
   // 'https://seu-dominio.com',
   // 'https://app.seu-dominio.com',
