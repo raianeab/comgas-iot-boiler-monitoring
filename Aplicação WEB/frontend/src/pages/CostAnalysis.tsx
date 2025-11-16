@@ -481,6 +481,21 @@ export default function CostAnalysis() {
     enabled: ensureSelectedDevices.length > 0,
   });
 
+  const { data: monthlyEstimateData } = useQuery({
+    queryKey: ["monthlyEstimateForAnalysis"],
+    queryFn: async () => {
+      const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+      const token = localStorage.getItem("token");
+      const response = await fetch(`${API_URL}/api/monthly-estimate`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (!response.ok) throw new Error("Erro ao buscar estimativa mensal");
+      return response.json();
+    },
+    enabled: granularity === "month",
+    staleTime: 300000,
+  });
+
   const { data: efficiencyData, isLoading: efficiencyLoading } = useQuery({
     queryKey: ["efficiencyMetrics", efficiencyFilters],
     queryFn: async () => {
@@ -587,7 +602,7 @@ export default function CostAnalysis() {
 
   const chartData = useMemo(() => {
     if (aggregatedPrimary.length === 0) return [];
-    return aggregatedPrimary.map((entry, index) => {
+    const data = aggregatedPrimary.map((entry, index) => {
       const base: Record<string, number | string> = {
         label: entry.label,
         value:
@@ -621,7 +636,17 @@ export default function CostAnalysis() {
       });
       return base;
     });
-  }, [aggregatedPrimary, aggregatedComparisonsByOffset, activeMetric, viewMode, hasMultipleDevices]);
+
+    if (activeMetric === "cost" && monthlyEstimateData && granularity === "month" && data.length > 0) {
+      const nowLabel = new Date().toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+      const lastIndex = data.length - 1;
+      if (String(data[lastIndex].label).toLowerCase() === nowLabel.toLowerCase()) {
+        data[lastIndex].value = monthlyEstimateData.accumulated?.cost ?? data[lastIndex].value;
+      }
+    }
+
+    return data;
+  }, [aggregatedPrimary, aggregatedComparisonsByOffset, activeMetric, viewMode, hasMultipleDevices, monthlyEstimateData, granularity]);
 
   const breakdownPrimary = useMemo(() => {
     if (!breakdownData?.primary) return null;
@@ -1589,7 +1614,7 @@ export default function CostAnalysis() {
                       <span className="text-xs uppercase tracking-wide text-muted-foreground">Custo projetado (ritmo atual)</span>
                       <DollarSign className="h-4 w-4 text-primary" />
                     </div>
-                    <p className="mt-2 text-2xl font-bold text-foreground">
+                    <p className="mt-2 text-2xl font-bold text-destructive">
                       {formatCurrency(efficiencyData.primary.projectedCostBasedOnCurrent ?? 0)}
                     </p>
                     <p className="mt-2 text-xs text-muted-foreground">
@@ -1634,13 +1659,7 @@ export default function CostAnalysis() {
                           {formatNumber(efficiencyData.comparison.efficiency ?? 0, 2)} kWh/m³
                         </p>
                         <div className="mt-2">
-                          <span className={`inline-flex items-center rounded-md px-2 py-1 text-xs font-medium ${
-                            (efficiencyData.efficiency.change ?? 0) < 0
-                              ? "bg-success text-success-foreground"
-                              : (efficiencyData.efficiency.change ?? 0) > 0
-                              ? "bg-destructive text-destructive-foreground"
-                              : "bg-muted text-foreground"
-                          }`}>
+                          <span className={`inline-flex items-center rounded-md px-2 py-1 text-xs font-medium bg-destructive text-destructive-foreground`}>
                             Diferença de {formatNumber(efficiencyData.efficiency.change ?? 0, 1)}%
                           </span>
                         </div>

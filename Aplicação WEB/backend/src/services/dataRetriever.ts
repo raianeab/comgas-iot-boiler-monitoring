@@ -3,9 +3,9 @@ import pool from '../config/supabaseClient';
 /**
  * Busca informações completas do dispositivo
  */
-export async function getDeviceInfo(userId: string): Promise<string> {
+export async function getDeviceInfo(userId: string, deviceId?: number): Promise<string> {
   try {
-    const query = `
+    let query = `
       SELECT 
         d.id,
         d.device_uuid,
@@ -18,12 +18,15 @@ export async function getDeviceInfo(userId: string): Promise<string> {
         dc.sending_interval_sec,
         dc.updated_at as config_updated_at
       FROM devices d
-      LEFT JOIN device_configs dc ON d.id = dc.device_id
-      ORDER BY d.created_at DESC
-      LIMIT 1
-    `;
+      LEFT JOIN device_configs dc ON d.id = dc.device_id`;
+    const params: any[] = [];
+    if (deviceId) {
+      query += ` WHERE d.id = $1`;
+      params.push(deviceId);
+    }
+    query += ` ORDER BY d.created_at DESC LIMIT 1`;
 
-    const result = await pool.query(query);
+    const result = await pool.query(query, params);
     
     if (result.rows.length === 0) {
       return 'Nenhum dispositivo encontrado.';
@@ -67,9 +70,9 @@ ${configSection}
 /**
  * Busca estatísticas gerais do sistema
  */
-export async function getSystemStats(userId: string): Promise<string> {
+export async function getSystemStats(userId: string, deviceId?: number): Promise<string> {
   try {
-    const query = `
+    let query = `
       SELECT 
         COUNT(*) as total_readings,
         MIN(time) as first_reading,
@@ -80,10 +83,14 @@ export async function getSystemStats(userId: string): Promise<string> {
         SUM(calculated_kwh) as total_kwh,
         MAX(temperature_ida) as max_temp_ida,
         MIN(temperature_ida) as min_temp_ida
-      FROM sensor_readings
-    `;
+      FROM sensor_readings`;
+    const params: any[] = [];
+    if (deviceId) {
+      query += ` WHERE device_id = $1`;
+      params.push(deviceId);
+    }
 
-    const result = await pool.query(query);
+    const result = await pool.query(query, params);
     const stats = result.rows[0];
 
     if (!stats || stats.total_readings === '0') {
@@ -113,29 +120,33 @@ ESTATÍSTICAS GERAIS DO SISTEMA:
  */
 export async function getUserConsumptionData(
   userId: string,
-  days: number = 7
+  days: number = 7,
+  deviceId?: number
 ): Promise<string> {
   try {
     const startDate = new Date();
     startDate.setDate(startDate.getDate() - days);
 
     // 1. Buscar última leitura (para status atual)
-    const latestQuery = `
+    let latestQuery = `
       SELECT 
         time,
         calculated_kwh as kwh,
         temperature_ida as temp_ida,
         temperature_retorno as temp_retorno,
         flow_rate_lpm as vazao
-      FROM sensor_readings
-      ORDER BY time DESC
-      LIMIT 1
-    `;
-    const latestResult = await pool.query(latestQuery);
+      FROM sensor_readings`;
+    const latestParams: any[] = [];
+    if (deviceId) {
+      latestQuery += ` WHERE device_id = $1`;
+      latestParams.push(deviceId);
+    }
+    latestQuery += ` ORDER BY time DESC LIMIT 1`;
+    const latestResult = await pool.query(latestQuery, latestParams);
     const latest = latestResult.rows[0];
 
     // 2. Buscar dados do período atual - OTIMIZADO: usar agregações em vez de trazer todas as linhas
-    const currentQuery = `
+    let currentQuery = `
       SELECT 
         COUNT(*) as total_readings,
         SUM(sr.calculated_kwh) as total_kwh,
@@ -147,9 +158,13 @@ export async function getUserConsumptionData(
         MIN(sr.calculated_kwh) as min_kwh,
         MAX(sr.time) as last_reading_time
       FROM sensor_readings sr
-      WHERE sr.time >= $1
-    `;
-    const currentResult = await pool.query(currentQuery, [startDate.toISOString()]);
+      WHERE sr.time >= $1`;
+    const currentParams: any[] = [startDate.toISOString()];
+    if (deviceId) {
+      currentQuery += ` AND sr.device_id = $2`;
+      currentParams.push(deviceId);
+    }
+    const currentResult = await pool.query(currentQuery, currentParams);
     
     if (!currentResult.rows[0] || currentResult.rows[0].total_readings === '0') {
       return 'Nenhum dado de consumo encontrado para este período.';
@@ -163,13 +178,17 @@ export async function getUserConsumptionData(
     const prevEndDate = new Date();
     prevEndDate.setDate(prevEndDate.getDate() - days);
 
-    const prevQuery = `
+    let prevQuery = `
       SELECT 
         SUM(calculated_kwh) as total_kwh
       FROM sensor_readings
-      WHERE time >= $1 AND time < $2
-    `;
-    const prevResult = await pool.query(prevQuery, [prevStartDate.toISOString(), prevEndDate.toISOString()]);
+      WHERE time >= $1 AND time < $2`;
+    const prevParams: any[] = [prevStartDate.toISOString(), prevEndDate.toISOString()];
+    if (deviceId) {
+      prevQuery += ` AND device_id = $3`;
+      prevParams.push(deviceId);
+    }
+    const prevResult = await pool.query(prevQuery, prevParams);
     const prevTotal = parseFloat(prevResult.rows[0]?.total_kwh || 0);
 
     // Usar dados agregados (muito mais rápido que calcular no JS)
@@ -225,13 +244,14 @@ Período: ${startDate.toLocaleDateString('pt-BR')} até ${new Date().toLocaleDat
  */
 export async function getUserAlerts(
   userId: string,
-  days: number = 7
+  days: number = 7,
+  deviceId?: number
 ): Promise<string> {
   try {
     const startDate = new Date();
     startDate.setDate(startDate.getDate() - days);
 
-    const query = `
+    let query = `
       SELECT 
         a.timestamp,
         a.message,
@@ -239,12 +259,15 @@ export async function getUserAlerts(
         ar.metric
       FROM alerts a
       INNER JOIN alert_rules ar ON a.rule_id = ar.id
-      WHERE a.timestamp >= $1
-      ORDER BY a.timestamp DESC
-      LIMIT 20
-    `;
+      WHERE a.timestamp >= $1`;
+    const params: any[] = [startDate.toISOString()];
+    if (deviceId) {
+      query += ` AND ar.device_id = $2`;
+      params.push(deviceId);
+    }
+    query += ` ORDER BY a.timestamp DESC LIMIT 20`;
 
-    const result = await pool.query(query, [startDate.toISOString()]);
+    const result = await pool.query(query, params);
     
     if (result.rows.length === 0) {
       return 'Nenhum alerta registrado no período.';
@@ -266,12 +289,12 @@ export async function getUserAlerts(
 /**
  * Busca dados detalhados por hora do dia
  */
-export async function getHourlyData(userId: string, days: number = 1): Promise<string> {
+export async function getHourlyData(userId: string, days: number = 1, deviceId?: number): Promise<string> {
   try {
     const startDate = new Date();
     startDate.setDate(startDate.getDate() - days);
 
-    const query = `
+    let query = `
       SELECT 
         EXTRACT(HOUR FROM time) as hour,
         AVG(calculated_kwh) as avg_kwh,
@@ -279,12 +302,15 @@ export async function getHourlyData(userId: string, days: number = 1): Promise<s
         AVG(flow_rate_lpm) as avg_flow,
         COUNT(*) as readings_count
       FROM sensor_readings
-      WHERE time >= $1
-      GROUP BY EXTRACT(HOUR FROM time)
-      ORDER BY hour
-    `;
+      WHERE time >= $1`;
+    const params: any[] = [startDate.toISOString()];
+    if (deviceId) {
+      query += ` AND device_id = $2`;
+      params.push(deviceId);
+    }
+    query += ` GROUP BY EXTRACT(HOUR FROM time) ORDER BY hour`;
 
-    const result = await pool.query(query, [startDate.toISOString()]);
+    const result = await pool.query(query, params);
     
     if (result.rows.length === 0) {
       return 'Nenhum dado horário disponível.';
@@ -305,12 +331,12 @@ export async function getHourlyData(userId: string, days: number = 1): Promise<s
 /**
  * Busca picos de consumo
  */
-export async function getPeakConsumption(userId: string, days: number = 30): Promise<string> {
+export async function getPeakConsumption(userId: string, days: number = 30, deviceId?: number): Promise<string> {
   try {
     const startDate = new Date();
     startDate.setDate(startDate.getDate() - days);
 
-    const query = `
+    let query = `
       SELECT 
         time,
         calculated_kwh as kwh,
@@ -319,12 +345,15 @@ export async function getPeakConsumption(userId: string, days: number = 30): Pro
         temperature_retorno,
         flow_rate_lpm
       FROM sensor_readings
-      WHERE time >= $1
-      ORDER BY calculated_kwh DESC
-      LIMIT 5
-    `;
+      WHERE time >= $1`;
+    const params: any[] = [startDate.toISOString()];
+    if (deviceId) {
+      query += ` AND device_id = $2`;
+      params.push(deviceId);
+    }
+    query += ` ORDER BY calculated_kwh DESC LIMIT 5`;
 
-    const result = await pool.query(query, [startDate.toISOString()]);
+    const result = await pool.query(query, params);
     
     if (result.rows.length === 0) {
       return '';
@@ -345,12 +374,12 @@ export async function getPeakConsumption(userId: string, days: number = 30): Pro
 /**
  * Busca dados agregados por dia
  */
-export async function getDailyData(userId: string, days: number = 30): Promise<string> {
+export async function getDailyData(userId: string, days: number = 30, deviceId?: number): Promise<string> {
   try {
     const startDate = new Date();
     startDate.setDate(startDate.getDate() - days);
 
-    const query = `
+    let query = `
       SELECT 
         DATE(time) as date,
         SUM(calculated_kwh) as total_kwh,
@@ -360,13 +389,15 @@ export async function getDailyData(userId: string, days: number = 30): Promise<s
         AVG(flow_rate_lpm) as avg_flow,
         COUNT(*) as readings_count
       FROM sensor_readings
-      WHERE time >= $1
-      GROUP BY DATE(time)
-      ORDER BY date DESC
-      LIMIT 10
-    `;
+      WHERE time >= $1`;
+    const params: any[] = [startDate.toISOString()];
+    if (deviceId) {
+      query += ` AND device_id = $2`;
+      params.push(deviceId);
+    }
+    query += ` GROUP BY DATE(time) ORDER BY date DESC LIMIT 10`;
 
-    const result = await pool.query(query, [startDate.toISOString()]);
+    const result = await pool.query(query, params);
     
     if (result.rows.length === 0) {
       return '';

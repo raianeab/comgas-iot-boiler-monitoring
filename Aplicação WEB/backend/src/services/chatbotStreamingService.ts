@@ -78,10 +78,10 @@ export async function* processUserQuestionStreaming(
       
       // Buscar apenas dados essenciais em paralelo com cache
       const [deviceInfo, consumptionData, peakData] = await Promise.all([
-        getCachedDeviceInfo(userId, () => getDeviceInfo(userId)),
-        getCachedConsumptionData(userId, days, () => getUserConsumptionData(userId, days)),
+        getCachedDeviceInfo(userId, () => getDeviceInfo(userId, deviceId)),
+        getCachedConsumptionData(userId, days, () => getUserConsumptionData(userId, days, deviceId)),
         questionLower.includes('pico') || questionLower.includes('máximo') || questionLower.includes('maior') 
-          ? getPeakConsumption(userId, days) 
+          ? getPeakConsumption(userId, days, deviceId) 
           : Promise.resolve('')
       ]);
       
@@ -92,9 +92,9 @@ export async function* processUserQuestionStreaming(
     } else {
       // Modo texto: buscar todos os dados (mais completo) com cache
       const [deviceInfo, systemStats, consumptionData] = await Promise.all([
-        getCachedDeviceInfo(userId, () => getDeviceInfo(userId)),
-        getCachedSystemStats(userId, () => getSystemStats(userId)),
-        getCachedConsumptionData(userId, days, () => getUserConsumptionData(userId, days))
+        getCachedDeviceInfo(userId, () => getDeviceInfo(userId, deviceId)),
+        getCachedSystemStats(userId, () => getSystemStats(userId, deviceId)),
+        getCachedConsumptionData(userId, days, () => getUserConsumptionData(userId, days, deviceId))
       ]);
       
       context += deviceInfo;
@@ -103,19 +103,19 @@ export async function* processUserQuestionStreaming(
 
       // Dados adicionais baseados na pergunta
       if (questionLower.includes('alerta') || questionLower.includes('aviso') || questionLower.includes('problema')) {
-        context += '\n' + await getUserAlerts(userId, days);
+        context += '\n' + await getUserAlerts(userId, days, deviceId);
       }
 
       if (questionLower.includes('hora') || questionLower.includes('horário') || questionLower.includes('período do dia')) {
-        context += '\n' + await getHourlyData(userId, days);
+        context += '\n' + await getHourlyData(userId, days, deviceId);
       }
 
       if (questionLower.includes('pico') || questionLower.includes('máximo') || questionLower.includes('maior')) {
-        context += '\n' + await getPeakConsumption(userId, days);
+        context += '\n' + await getPeakConsumption(userId, days, deviceId);
       }
 
       if (questionLower.includes('dia') || questionLower.includes('diário') || questionLower.includes('diária')) {
-        context += '\n' + await getDailyData(userId, days);
+        context += '\n' + await getDailyData(userId, days, deviceId);
       }
 
       if (questionLower.includes('usuário') || questionLower.includes('user') || questionLower.includes('perfil')) {
@@ -156,7 +156,7 @@ export async function* processUserQuestionStreaming(
         questionLower.includes('sistema atual')) {
       // Já incluído no início, mas reforçar
       if (!context.includes('INFORMAÇÕES DO DISPOSITIVO')) {
-        const deviceInfo = await getCachedDeviceInfo(userId, () => getDeviceInfo(userId));
+        const deviceInfo = await getCachedDeviceInfo(userId, () => getDeviceInfo(userId, deviceId));
         context = deviceInfo + '\n' + context;
       }
     }

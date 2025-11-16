@@ -80,10 +80,10 @@ export async function processUserQuestion(
       
       // Buscar apenas dados essenciais em paralelo
       const [deviceInfo, consumptionData, peakData] = await Promise.all([
-        getDeviceInfo(userId),
-        getUserConsumptionData(userId, days),
+        getDeviceInfo(userId, deviceId),
+        getUserConsumptionData(userId, days, deviceId),
         questionLower.includes('pico') || questionLower.includes('máximo') || questionLower.includes('maior') 
-          ? getPeakConsumption(userId, days) 
+          ? getPeakConsumption(userId, days, deviceId) 
           : Promise.resolve('')
       ]);
       
@@ -94,27 +94,27 @@ export async function processUserQuestion(
     } else {
       // Modo texto: buscar todos os dados (mais completo)
       // SEMPRE incluir informações básicas do dispositivo e sistema
-      context += await getDeviceInfo(userId);
-      context += '\n' + await getSystemStats(userId);
+      context += await getDeviceInfo(userId, deviceId);
+      context += '\n' + await getSystemStats(userId, deviceId);
 
       // Sempre buscar dados de consumo do período
-      context += '\n' + await getUserConsumptionData(userId, days);
+      context += '\n' + await getUserConsumptionData(userId, days, deviceId);
 
       // Dados adicionais baseados na pergunta
       if (questionLower.includes('alerta') || questionLower.includes('aviso') || questionLower.includes('problema')) {
-        context += '\n' + await getUserAlerts(userId, days);
+        context += '\n' + await getUserAlerts(userId, days, deviceId);
       }
 
       if (questionLower.includes('hora') || questionLower.includes('horário') || questionLower.includes('período do dia')) {
-        context += '\n' + await getHourlyData(userId, days);
+        context += '\n' + await getHourlyData(userId, days, deviceId);
       }
 
       if (questionLower.includes('pico') || questionLower.includes('máximo') || questionLower.includes('maior')) {
-        context += '\n' + await getPeakConsumption(userId, days);
+        context += '\n' + await getPeakConsumption(userId, days, deviceId);
       }
 
       if (questionLower.includes('dia') || questionLower.includes('diário') || questionLower.includes('diária')) {
-        context += '\n' + await getDailyData(userId, days);
+        context += '\n' + await getDailyData(userId, days, deviceId);
       }
 
       if (questionLower.includes('usuário') || questionLower.includes('user') || questionLower.includes('perfil')) {
@@ -156,7 +156,7 @@ export async function processUserQuestion(
         questionLower.includes('sistema atual')) {
       // Já incluído no início, mas reforçar
       if (!context.includes('INFORMAÇÕES DO DISPOSITIVO')) {
-        context = await getDeviceInfo(userId) + '\n' + context;
+        context = await getDeviceInfo(userId, deviceId) + '\n' + context;
       }
     }
 
@@ -437,6 +437,7 @@ export function generateQuestionSuggestions(): string[] {
     'Houve algum alerta registrado recentemente?',
     'Mostre os alertas críticos',
     'Quantos alertas tivemos esta semana?',
+    'Quais alertas por severidade nos últimos 30 dias?',
 
     // Configurações
     'Qual é a eficiência configurada do sistema?',
@@ -447,6 +448,11 @@ export function generateQuestionSuggestions(): string[] {
     'Qual é a projeção de consumo para o mês?',
     'Quanto estamos gastando por dia?',
     'Calcule o custo estimado do mês',
+
+    // Clima e impacto
+    'Qual é a previsão do tempo e impacto no consumo?',
+    'Mostre o clima atual do dispositivo',
+    'Como o clima afeta o consumo de gás nesta semana?',
   ];
 
   // Retornar 10 sugestões aleatórias

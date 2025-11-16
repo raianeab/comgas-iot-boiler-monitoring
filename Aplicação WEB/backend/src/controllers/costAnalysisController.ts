@@ -312,10 +312,17 @@ async function fetchAggregatedData(
       SUM(sr.gas_m3) AS total_gas_m3,
       SUM(sr.calculated_kwh) AS total_energy_kwh,
       COUNT(*) AS total_readings,
-      COALESCE(MAX(pc.gas_price_per_m3), $4) AS gas_price_per_m3,
-      SUM(sr.gas_m3) * COALESCE(MAX(pc.gas_price_per_m3), $4) AS total_cost
+      COALESCE(pc.gas_price_per_m3, $4) AS gas_price_per_m3,
+      SUM(sr.gas_m3 * COALESCE(pc.gas_price_per_m3, $4)) AS total_cost
     FROM sensor_readings sr
-    LEFT JOIN price_config pc ON pc.device_id = sr.device_id
+    LEFT JOIN LATERAL (
+      SELECT gas_price_per_m3
+      FROM price_config
+      WHERE device_id = sr.device_id
+        AND updated_at <= sr.time
+      ORDER BY updated_at DESC NULLS LAST
+      LIMIT 1
+    ) pc ON TRUE
     WHERE sr.device_id = ANY($1::int[])
       AND sr.time >= $2::timestamptz
       AND sr.time < $3::timestamptz
@@ -529,9 +536,16 @@ async function fetchBreakdownData(
       SUM(sr.gas_m3) AS total_gas_m3,
       SUM(sr.calculated_kwh) AS total_energy_kwh,
       COUNT(*) AS total_readings,
-      SUM(sr.gas_m3) * COALESCE(MAX(pc.gas_price_per_m3), $4) AS total_cost
+      SUM(sr.gas_m3 * COALESCE(pc.gas_price_per_m3, $4)) AS total_cost
     FROM sensor_readings sr
-    LEFT JOIN price_config pc ON pc.device_id = sr.device_id
+    LEFT JOIN LATERAL (
+      SELECT gas_price_per_m3
+      FROM price_config
+      WHERE device_id = sr.device_id
+        AND updated_at <= sr.time
+      ORDER BY updated_at DESC NULLS LAST
+      LIMIT 1
+    ) pc ON TRUE
     WHERE sr.device_id = ANY($1::int[])
       AND sr.time >= $2::timestamptz
       AND sr.time < $3::timestamptz
@@ -555,9 +569,16 @@ async function fetchBreakdownData(
       SUM(sr.gas_m3) AS total_gas_m3,
       SUM(sr.calculated_kwh) AS total_energy_kwh,
       COUNT(*) AS total_readings,
-      SUM(sr.gas_m3) * COALESCE(MAX(pc.gas_price_per_m3), $4) AS total_cost
+      SUM(sr.gas_m3 * COALESCE(pc.gas_price_per_m3, $4)) AS total_cost
     FROM sensor_readings sr
-    LEFT JOIN price_config pc ON pc.device_id = sr.device_id
+    LEFT JOIN LATERAL (
+      SELECT gas_price_per_m3
+      FROM price_config
+      WHERE device_id = sr.device_id
+        AND updated_at <= sr.time
+      ORDER BY updated_at DESC NULLS LAST
+      LIMIT 1
+    ) pc ON TRUE
     WHERE sr.device_id = ANY($1::int[])
       AND sr.time >= $2::timestamptz
       AND sr.time < $3::timestamptz
@@ -573,9 +594,16 @@ async function fetchBreakdownData(
       SUM(sr.gas_m3) AS total_gas_m3,
       SUM(sr.calculated_kwh) AS total_energy_kwh,
       COUNT(*) AS total_readings,
-      SUM(sr.gas_m3) * COALESCE(MAX(pc.gas_price_per_m3), $4) AS total_cost
+      SUM(sr.gas_m3 * COALESCE(pc.gas_price_per_m3, $4)) AS total_cost
     FROM sensor_readings sr
-    LEFT JOIN price_config pc ON pc.device_id = sr.device_id
+    LEFT JOIN LATERAL (
+      SELECT gas_price_per_m3
+      FROM price_config
+      WHERE device_id = sr.device_id
+        AND updated_at <= sr.time
+      ORDER BY updated_at DESC NULLS LAST
+      LIMIT 1
+    ) pc ON TRUE
     WHERE sr.device_id = ANY($1::int[])
       AND sr.time >= $2::timestamptz
       AND sr.time < $3::timestamptz
@@ -591,9 +619,16 @@ async function fetchBreakdownData(
       SUM(sr.gas_m3) AS total_gas_m3,
       SUM(sr.calculated_kwh) AS total_energy_kwh,
       COUNT(*) AS total_readings,
-      SUM(sr.gas_m3) * COALESCE(MAX(pc.gas_price_per_m3), $4) AS total_cost
+      SUM(sr.gas_m3 * COALESCE(pc.gas_price_per_m3, $4)) AS total_cost
     FROM sensor_readings sr
-    LEFT JOIN price_config pc ON pc.device_id = sr.device_id
+    LEFT JOIN LATERAL (
+      SELECT gas_price_per_m3
+      FROM price_config
+      WHERE device_id = sr.device_id
+        AND updated_at <= sr.time
+      ORDER BY updated_at DESC NULLS LAST
+      LIMIT 1
+    ) pc ON TRUE
     LEFT JOIN devices d ON d.id = sr.device_id
     WHERE sr.device_id = ANY($1::int[])
       AND sr.time >= $2::timestamptz

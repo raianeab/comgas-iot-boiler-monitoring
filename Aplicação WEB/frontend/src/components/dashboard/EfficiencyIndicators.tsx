@@ -43,6 +43,8 @@ export function EfficiencyIndicators({
   }
 
   const savingsColor = potentialSavings.amount > 0 ? "text-success" : "text-destructive";
+  const efficiencyColor = efficiency.change >= 0 ? "text-success" : "text-destructive";
+  const efficiencyBadgeVariant = efficiency.change >= 0 ? "default" : "destructive";
   const indicators = [
     {
       title: "Eficiência Energética",
@@ -50,10 +52,21 @@ export function EfficiencyIndicators({
       unit: efficiency.unit,
       change: efficiency.change,
       icon: Zap,
-      color: "text-primary",
+      color: efficiencyColor,
       bgColor: "bg-card",
       borderColor: "border-border",
       description: "Energia gerada por m³ de gás",
+    },
+    {
+      title: "Eficiência comparativa",
+      value: efficiency.previous ? efficiency.previous.toFixed(2) : 0,
+      unit: efficiency.unit,
+      change: efficiency.change,
+      icon: TrendingDown,
+      color: efficiency.change >= 0 ? "text-success" : "text-destructive",
+      bgColor: "bg-card",
+      borderColor: "border-border",
+      description: "Diferença de " + (efficiency.change > 0 ? "+" : "") + efficiency.change.toFixed(1) + "%",
     },
     {
       title: "Economia Potencial",
@@ -79,7 +92,7 @@ export function EfficiencyIndicators({
   ];
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
       {indicators.map((indicator, index) => {
         const Icon = indicator.icon;
         const TrendIcon = indicator.trendIcon;
@@ -89,20 +102,20 @@ export function EfficiencyIndicators({
             key={index}
             className={`${indicator.bgColor} ${indicator.borderColor} border-2`}
           >
-            <CardContent className="pt-6">
+            <CardContent className="pt-4">
               <div className="flex items-start justify-between mb-2">
                 <div className="flex items-center gap-2">
-                  <Icon className={`h-5 w-5 ${indicator.color}`} />
-                  <h3 className="text-sm font-medium text-foreground">
+                  <Icon className={`h-4 w-4 ${indicator.color}`} />
+                  <h3 className="text-xs font-medium text-foreground">
                     {indicator.title}
                   </h3>
                 </div>
                 {TrendIcon && (
-                  <TrendIcon className={`h-4 w-4 ${indicator.color}`} />
+                  <TrendIcon className={`h-3 w-3 ${indicator.color}`} />
                 )}
               </div>
               <div className="mt-3">
-                <p className={`text-2xl font-bold ${indicator.color} mb-1`}>
+                <p className={`text-xl font-bold ${indicator.color} mb-1`}>
                   {indicator.isCurrency
                     ? indicator.value.toLocaleString("pt-BR", {
                         style: "currency",
@@ -110,21 +123,23 @@ export function EfficiencyIndicators({
                       })
                     : indicator.value}
                   {!indicator.isCurrency && indicator.unit && (
-                    <span className="text-sm font-normal text-muted-foreground ml-1">
+                    <span className="text-xs font-normal text-muted-foreground ml-1">
                       {indicator.unit}
                     </span>
                   )}
                 </p>
                 {indicator.change !== undefined && (
                   <Badge
-                    variant={indicator.change > 0 ? "default" : "secondary"}
-                    className={indicator.change > 0 ? "bg-success hover:bg-success/90" : ""}
+                    variant={indicator === indicators[0] ? efficiencyBadgeVariant : indicator.change > 0 ? "default" : "secondary"}
+                    className={indicator === indicators[0]
+                      ? efficiency.change >= 0 ? "bg-success hover:bg-success/90" : ""
+                      : indicator.change > 0 ? "bg-success hover:bg-success/90" : ""}
                   >
                     {indicator.change > 0 ? "+" : ""}
                     {indicator.change.toFixed(1)}%
                   </Badge>
                 )}
-                <p className="text-xs text-muted-foreground mt-2">
+                <p className="text-[11px] text-muted-foreground mt-2">
                   {indicator.description}
                 </p>
               </div>
