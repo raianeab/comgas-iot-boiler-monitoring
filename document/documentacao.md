@@ -1343,6 +1343,7 @@ Este gráfico comprova experimentalmente o aumento da tensão em função do tem
 
 ![Curva de carga do capacitor ao longo do tempo](/assets/carga_capacitor.png)
 
+Com base nos dados coletados e no gráfico gerado, foi possível observar que a tensão no capacitor aumentou gradualmente ao longo do tempo, confirmando o comportamento esperado de um circuito RC em processo de carga.Embora o intervalo de medição tenha capturado apenas a fase inicial do carregamento, os resultados demonstram coerência com o modelo teórico, validando experimentalmente a relação entre tempo e tensão em circuitos com constantes de tempo elevadas.
 
 ### Análise Comparativa
 
