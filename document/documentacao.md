@@ -1092,9 +1092,6 @@ O protótipo físico demonstra, de forma acessível, como um sistema IoT pode co
 
 ### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)
 
-_Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo. A tabela a seguir serve como exemplo._
-
 ## Casos de Teste — Falhas (Thermo Flow)
 
 | ID   | Cenário                            | Pré-condição                  | Ação                           | Resultado Esperado                                  |
