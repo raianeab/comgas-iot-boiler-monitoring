@@ -1329,6 +1329,20 @@ Dessa forma, os resultados confirmam a consistência entre o modelo teórico e a
 ### Coleta de Dados Experimentais
 
 ### Gráfico Experimental
+O gráfico apresentado mostra a evolução da tensão elétrica medida em um capacitor ao longo do tempo, durante um processo de carga. Trata-se de um gráfico de dispersão com linha conectando os pontos experimentais, onde o eixo X representa o tempo em segundos (s) e o eixo Y representa a tensão em volts (V).
+
+Observa-se que a tensão aumenta de forma contínua e progressiva conforme o tempo avança, partindo de aproximadamente 0,28 V próximo de 1 segundo até alcançar cerca de 0,93 V em 11 segundos. Essa tendência indica um comportamento típico de carga de capacitor em um circuito RC, no qual a diferença de potencial cresce gradualmente até se aproximar da tensão de alimentação.
+
+A curva apresenta um crescimento praticamente linear dentro do intervalo medido, o que sugere que o tempo de observação está cobrindo apenas uma parte da constante de tempo total. Em um intervalo maior, seria possível observar a aproximação assintótica da tensão ao valor máximo, característico da função exponencial de carga:
+
+$$
+V(t) = V_{\text{max}} \left(1 - e^{-\frac{t}{RC}}\right)
+$$
+
+Este gráfico comprova experimentalmente o aumento da tensão em função do tempo, validando o comportamento teórico previsto para circuitos RC em regime transitório.
+
+![Curva de carga do capacitor ao longo do tempo](/assets/carga_capacitor.png)
+
 
 ### Análise Comparativa
 
