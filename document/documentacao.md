@@ -4,16 +4,15 @@
 
 ## Thermo FLow
 
-
 #### Nomes dos integrantes do grupo
+
 - <a href="www.linkedin.com/in/joãocardosodias">João Cardoso Dias</a>
 - <a href="https://www.linkedin.com/in/leunam/">Leunam Sousa de Jesus</a>
 - <a href="https://www.linkedin.com/in/nathaliafigueredo/">Nathalia Pires de Figueredo</a>
 - <a href="https://www.linkedin.com/in/pietro-alkmin/">Pietro Augusto Mota Alkmin</a>
-- <a href="https://www.linkedin.com/in/raianearaujobrandao/">Raiane Araujo Brandão</a> 
+- <a href="https://www.linkedin.com/in/raianearaujobrandao/">Raiane Araujo Brandão</a>
 - <a href="https://www.linkedin.com/in/sara-sbardelotto/">Sara Sbardelotto </a>
-- <a href="https://www.linkedin.com/in/vitor-ribeiro-ms/">Vitor Ribeiro de Mattos Silva</a> 
-
+- <a href="https://www.linkedin.com/in/vitor-ribeiro-ms/">Vitor Ribeiro de Mattos Silva</a>
 
 ## Sumário
 
@@ -27,11 +26,11 @@
 
 [5. Referências](#c5)
 
+[6. Anexos](#c6)
+
 <br>
 
-
-# <a name="c1"></a>1. Introdução 
-
+# <a name="c1"></a>1. Introdução
 
 A Companhia de Gás de São Paulo (Comgás) é uma das principais empresas brasileiras de energia e a maior distribuidora de gás natural do país, segundo a Associação Brasileira das Empresas Distribuidoras de Gás Canalizado (Abegás). A empresa atende mais de 2,5 milhões de consumidores nos segmentos residencial, comercial, industrial, automotivo (gás natural veicular - GNV), de cogeração e termogeração, garantindo fornecimento seguro e contínuo de gás canalizado [1].
 
@@ -46,9 +45,11 @@ Atualmente, a Comgás enfrenta dificuldades no monitoramento de caldeiras de vap
 O projeto em parceria com a Comgás surge da necessidade de aprimorar essa gestão e o acompanhamento de sistemas que utilizam gás natural. A área de concessão da Comgás abrange atualmente cerca de 96 municípios, atendendo mais de 2,5 milhões de clientes distribuídos em regiões como a Região Metropolitana de São Paulo, Região Administrativa de Campinas, Baixada Santista e Vale do Paraíba (Comgás RI, 2025; EnergiaHoje, 2023).
 
 ### 1.1.1 Objetivo geral
+
 O objetivo geral do projeto é desenvolver uma solução inteligente baseada em IoT para o monitoramento e análise de desempenho de caldeiras a gás, com a finalidade de otimizar o consumo energético, reduzir custos operacionais e aumentar a eficiência dos sistemas de aquecimento em condomínios e instalações comerciais. Essa solução permitirá à Comgás acompanhar indicadores em tempo real, antecipar falhas operacionais e propor estratégias preventivas, fortalecendo seu compromisso com a sustentabilidade, a inovação e a transparência com seus clientes.
 
 ### 1.1.2 Objetivo Específico
+
 - Análise de Desempenho e Eficiência: Estabelecer métricas e parâmetros para avaliar o funcionamento das caldeiras, identificando padrões de consumo, desvios e oportunidades de melhoria operacional.
 - Apoio à Tomada de Decisão: Desenvolver relatórios e visualizações em dashboards que auxiliem gestores, síndicos e equipes técnicas na interpretação dos dados e na adoção de ações preventivas baseadas em evidências.
 - Melhoria da Experiência do Cliente: Proporcionar uma interface intuitiva e acessível que permita a clientes e gestores acompanhar de forma clara os dados de consumo e eficiência, fortalecendo a confiança na marca Comgás.
@@ -62,7 +63,6 @@ O objetivo geral do projeto é desenvolver uma solução inteligente baseada em 
 
 O projeto é uma plataforma digital centralizada para o monitoramento em tempo real das caldeiras de vapor a gás que compõem a estrutura de distribuição da Comgás atraves de sensores de temperatura(confirmar com o professor/equipe). Seu objetivo é medir continuamente a vazão de água quente e as temperaturas de ida e retorno, a fim de estimar a energia térmica fornecida (em kWh térmicos) e, a partir dessa estimativa, calcular o consumo de gás da caldeira — convertendo a energia térmica em volume de gás, com visualizações adaptadas a diferentes níveis de acesso, incluindo visões detalhadas e alertas avançados.
 
-
 ### Como a plataforma Resolve o Problema
 
 - **Medição:** Sensores de vazão e temperatura conectados a um microcontrolador (por exemplo, ESP32 ou similar) para calcular localmente a energia térmica instantânea (kWh térmicos).
@@ -71,55 +71,97 @@ O projeto é uma plataforma digital centralizada para o monitoramento em tempo r
 
 - **Visualização:** Painel web ou aplicativo simples apresentando os valores de energia térmica e uma estimativa do consumo de gás, com histórico de leituras em formato gráfico e alertas para níveis críticos.
 
-
 ## 1.3 Justificativa
 
 ### Defesa da Proposta
 
 O sistema IoT proposto para o monitoramento de caldeiras representa um avanço essencial para a digitalização e eficiência energética no setor de gás. O atual processo de operação carece de visibilidade em tempo real, o que leva a desperdícios, falhas não detectadas e custos elevados. A criação de uma plataforma centralizada, capaz de coletar, analisar e exibir dados de temperatura e vazão, permitirá que a Comgás e seus clientes passem de uma postura reativa para uma **gestão preditiva e inteligente das caldeiras**, otimizando o consumo e prolongando a vida útil dos equipamentos.
 
-
 ### Potenciais e Benefícios
 
-- **Eficiência energética e sustentabilidade**: Redução do consumo de gás natural ao ajustar as caldeiras conforme a demanda real, minimizando desperdícios e emissões de CO₂.  
-- **Previsibilidade de consumo**: Com medições contínuas, é possível estimar padrões de gasto e evitar picos inesperados nas faturas.  
-- **Gestão remota e em tempo real**: A centralização dos dados na nuvem permite que síndicos, zeladores e a própria Comgás acompanhem o desempenho das caldeiras em qualquer momento.  
-- **Redução de custos operacionais**: Menos manutenções emergenciais, maior eficiência térmica e melhor aproveitamento do gás.  
-- **Melhoria na experiência do cliente**: Alertas automáticos, histórico de consumo e insights personalizados fortalecem a transparência e a confiança dos condomínios.  
+- **Eficiência energética e sustentabilidade**: Redução do consumo de gás natural ao ajustar as caldeiras conforme a demanda real, minimizando desperdícios e emissões de CO₂.
+- **Previsibilidade de consumo**: Com medições contínuas, é possível estimar padrões de gasto e evitar picos inesperados nas faturas.
+- **Gestão remota e em tempo real**: A centralização dos dados na nuvem permite que síndicos, zeladores e a própria Comgás acompanhem o desempenho das caldeiras em qualquer momento.
+- **Redução de custos operacionais**: Menos manutenções emergenciais, maior eficiência térmica e melhor aproveitamento do gás.
+- **Melhoria na experiência do cliente**: Alertas automáticos, histórico de consumo e insights personalizados fortalecem a transparência e a confiança dos condomínios.
 - **Fidelização e modernização do portfólio Comgás**: Oferta de um serviço inovador que agrega valor ao fornecimento de gás, modernizando instalações antigas e reforçando o compromisso com o uso racional de energia.
 
 ### Diferenciais da Solução
 
-- **Monitoramento contínuo e automatizado**: Sensores de vazão e temperatura capturam dados em tempo real, integrados a um microcontrolador IoT (como o ESP32).  
-- **Análise térmica inteligente**: Conversão da energia térmica (kWh) em estimativas de consumo de gás, com base no poder calorífico e na eficiência dos equipamentos.  
-- **Interface acessível e personalizada**: Painel digital com níveis de acesso diferenciados — síndico, zelador e morador —, mostrando consumo, custo estimado e alertas operacionais.  
-- **Integração climática**: Possibilidade de correlacionar temperatura ambiente e padrões sazonais com o consumo de gás, antecipando variações.  
-- **Base técnica confiável**: Construído com referência em padrões da própria Comgás e utilizando métricas como PCI e PCS do gás natural.  
+- **Monitoramento contínuo e automatizado**: Sensores de vazão e temperatura capturam dados em tempo real, integrados a um microcontrolador IoT (como o ESP32).
+- **Análise térmica inteligente**: Conversão da energia térmica (kWh) em estimativas de consumo de gás, com base no poder calorífico e na eficiência dos equipamentos.
+- **Interface acessível e personalizada**: Painel digital com níveis de acesso diferenciados — síndico, zelador e morador —, mostrando consumo, custo estimado e alertas operacionais.
+- **Integração climática**: Possibilidade de correlacionar temperatura ambiente e padrões sazonais com o consumo de gás, antecipando variações.
+- **Base técnica confiável**: Construído com referência em padrões da própria Comgás e utilizando métricas como PCI e PCS do gás natural.
 
 ### Impacto Esperado
 
-A adoção do sistema IoT consolidará a *Comgás como referência em gestão energética inteligente* no setor residencial e comercial. Entre os principais impactos estão:
+A adoção do sistema IoT consolidará a _Comgás como referência em gestão energética inteligente_ no setor residencial e comercial. Entre os principais impactos estão:
 
-- *Economia direta para condomínios*: Redução de até 20% nos custos de aquecimento, a partir da operação mais eficiente das caldeiras.  
-- *Transparência e confiança*: Clientes mais conscientes do seu consumo e do impacto de suas decisões no custo mensal.  
-- *Ação climática e sustentabilidade*: Menor emissão de gases de efeito estufa ao otimizar o uso do gás natural.  
-- *Base para novos serviços*: Plataforma escalável que pode evoluir para incluir predição de falhas, integração com painéis solares e novos tipos de consumo energético.
+- _Economia direta para condomínios_: Redução de até 20% nos custos de aquecimento, a partir da operação mais eficiente das caldeiras.
+- _Transparência e confiança_: Clientes mais conscientes do seu consumo e do impacto de suas decisões no custo mensal.
+- _Ação climática e sustentabilidade_: Menor emissão de gases de efeito estufa ao otimizar o uso do gás natural.
+- _Base para novos serviços_: Plataforma escalável que pode evoluir para incluir predição de falhas, integração com painéis solares e novos tipos de consumo energético.
 
+# <a name="c2"></a>2. Metodologia
 
-# <a name="c2"></a>2. Metodologia (sprint 3)
+O _Reference Model of Open Distributed Processing (RM-ODP)_ é um framework arquitetural que suporta distribuição, interoperabilidade, independência de plataforma e tecnologia, além de portabilidade por meio de cinco arquiteturas complementares, chamadas viewpoints (pontos de vista).
 
-_Descreva as etapas da metodologia RM-ODP que foram utilizadas para o desenvolvimento, citando o referencial teórico. Você deve apenas enunciar os métodos, sem dizer ainda como ele foi aplicado e quais resultados obtidos._
+Segundo Putman (2001) em "Building Enterprise Systems with ODP", a metodologia oferece princípios de design que, quando aplicados, produzem designs mais simples e flexíveis, não se limitando a uma única ferramenta ou método de design, mas concentrando-se nas escolhas-chave que tornam um design arquitetural robusto, flexível e longevo (ISO/IEC, 2009; RM-ODP.LCC.UMA.ES, 2014; LININGTON et al., 2011).
 
-# <a name="c3"></a>3. Desenvolvimento e Resultados 
+Em suma, o RM-ODP foi desenvolvido para projetar sistemas complexos e de larga escala com foco na **evolução** e **manutenibilidade** (ISO/IEC, 2009; WIKIPEDIA, 2006).
+
+<br>
+
+**As Cinco Visões Arquiteturais do RM-ODP:**
+
+Como mencionado, o framework porpoe cinco arquiteturas (visões ou pontos de vista) complementares, permitindo uma abordagem de múltiplas visões que decompõem os sistemas em partes gerenciáveis, facilitando o raciocínio sobre o sistema como um todo.
+
+- **Enterprise Viewpoint** _(Visão Empresarial)_
+  - A visão empresarial é voltada para o propósito e as políticas do sistema no contexto organizacional. Nesse sentido, ela define o propósito e os objetivos do sistema, os papéis dos usuários humanos, as políticas de negócio e o ambiente com o qual a empresa interage. Esta visão é utilizada para comunicar as necessidades de negócio à arquitetura, cobrindo o papel dos sistemas no negócio (ICS.UCI.EDU, 2024; XANTHUS CONSULTING, 2024).
+  - No caso do Thermo Flow, esta visão descreve a necessidade de monitoramento eficiente de caldeiras a gás, garantindo eficiência energética, redução de custos operacionais e sustentabilidade.
+
+<br>
+
+- **Information Viewpoint** _(Visão de Informação)_
+  - A visão de informação foca na semântica da informação e no seu processamento, bem como na identificação dos elementos de informação do sistema, nas manipulações que podem ser realizadas sobre estes elementos e nos fluxos de informação no sistema. Esta visão fornece o modelo necessário para análise de informação independentemente de sua implementação computacional (ICS.UCI.EDU, 2024; SITE.UOTTAWA.CA, 2024; XANTHUS CONSULTING, 2024).
+  - No Thermo Flow, esta visão descreve a coleta das temperaturas de entrada e saída da água, o registro da vazão do fluido, o cálculo da energia térmica e consumo de gás e a transmissão desses dados à plataforma em nuvem para análise e visualização.
+
+<br>
+
+- **Computational Viewpoint** _(Visão Computacional)_
+  - A visão computacional trata da decomposição funcional do sistema, definindo um modelo para linguagens de programação distribuída. Esta visão representa a parte lógica do sistema em objetos que interagem através de interfaces bem definidas focando na funcionalidade que o sistema deve fornecer, abstraindo detalhes de distribuição física e escolhas de tecnologia. De certa forma essa visão é a base de execução para infraestrutura de sistemas distribuídos (ICS.UCI.EDU, 2024; ACADEMIA.EDU, 1994; SITE.UOTTAWA.CA, 2024).
+  - No contexto do projeto, isso inclui o módulo de aquisição de dados (sensores de temperatura e vazão), o módulo de processamento local (cálculos e lógica de estado), o módulo de comunicação (envio via Wi-Fi/MQTT) e o módulo de visualização (LCD e dashboard na nuvem).
+
+<br>
+
+- **Engineering Viewpoint** _(Visão de Engenharia)_
+  - A visão de engenharia foca na infraestrutura necessária para suportar a distribuição do sistema. Os conceitos desta visão estabelecem o suporte de tempo de execução para as linguagens de programação distribuída definidas na visão computacional, baseando nas funções de infraestrutura ODP (ICS.UCI.EDU, 2024; ACADEMIA.EDU, 1994).
+  - No projeto, essa visão contempla o uso de um microcontrolador ESP32 responsável pela coleta e processamento dos dados, a conectividade Wi-Fi para integração com a nuvem e o protocolo MQTT, que garante comunicação leve e confiável entre dispositivo e servidor.
+
+<br>
+
+- **Technology Viewpoint** _(Visão de Tecnologia)_
+  - Por último, a visão de tecnologia é utilizada para descrever sistemas implementados, focando nas escolhas de tecnologia para implementação. Esta visão mapeia os componentes definidos nas outras visões para tecnologias, produtos e plataformas específicas disponíveis. Representa a camada mais concreta do modelo, onde decisões sobre hardware, software de base, protocolos de comunicação e outras tecnologias são especificadas (ICS.UCI.EDU, 2024; ACADEMIA.EDU, 1994).
+  - Para o Thermo Flow, isso inclui a parte de hardware _(ESP32, sensores DS18B20, YF-S201 e display TFT ILI9341)_, software _(bibliotecas Adafruit, DallasTemperature, OneWire e MQTT Client)_, infraestrutura _(integração com plataforma em nuvem para visualização dos dados)_ e protocolos _(Wi-Fi e MQTT)_.
+
+<br>
+
+As cinco visões garantem uma abordagem holística que captura completamente a especificação arquitetural do sistema, visto que cada visão foi escolhida para ser simultaneamente simples e completa, cobrindo todos os domínios do design arquitetural.
+
+Nesse sentido, a aplicação desse framework contribui para o projeto ao garantir a separação das funcionalidades de negócio das complexidades de sistemas distribuídos. Dentro dos sistemas distribuídos, separa tecnologia e produtos, garantindo uma compreensão individual, porém conectada, desses pontos de vista.
+
+Logo, a metodologia contribui tanto para o desenvolvimento de um sistema bem desenvolvido estruturalmente e preparado para larga escala, quanto para o equilibrio de requisitos empresariais, semântica de informação, design computacional, infraestrutura de distribuição e escolhas tecnológicas de forma coerente e rastreável.
+
+# <a name="c3"></a>3. Desenvolvimento e Resultados
 
 ## 3.1. Domínio de Fundamentos de Negócio
-
 
 ### 3.1.1. Contexto da Indústria
 
 #### Concorrência:
 
-A Comgás é a maior distribuidora de gás natural canalizado do Brasil, operando sob concessão que abrange cerca de 180 municípios no estado de São Paulo, com uma rede de mais de 17 mil km de gasodutos e aproximadamente 2,6 milhões de clientes (ARSESP, 2025; Comgás, 2024). Inserida nesse território, a empresa detém cerca de 95% do *market share* nos segmentos residencial e comercial, funcionando como um monopólio natural regulado (ARSESP, 2025).
+A Comgás é a maior distribuidora de gás natural canalizado do Brasil, operando sob concessão que abrange cerca de 180 municípios no estado de São Paulo, com uma rede de mais de 17 mil km de gasodutos e aproximadamente 2,6 milhões de clientes (ARSESP, 2025; Comgás, 2024). Inserida nesse território, a empresa detém cerca de 95% do _market share_ nos segmentos residencial e comercial, funcionando como um monopólio natural regulado (ARSESP, 2025).
 
 Em âmbito nacional, outras distribuidoras regionais como Naturgy, Sulgás e Gasmig atuam em diferentes estados, enfrentando desafios regulatórios e tecnológicos similares, o que reforça a complexidade e dinamismo do setor brasileiro (FGV Energia, 2025; EPE, 2025).
 
@@ -131,9 +173,9 @@ Essa pressão é ampliada pelo custo do gás natural no Brasil, que é em média
 
 #### Modelo de Negócio:
 
-O modelo de negócio da Comgás assenta-se na operação de uma vasta rede de distribuição, com fornecimento médio diário em torno de 11,6 milhões m³ de gás natural (Relatório Comgás, 2024).  A remuneração principal da distribuidora provém da Tarifa de Uso do Sistema de Distribuição de Gás (TUSDg), que remunera o serviço de distribuição local, enquanto o preço da molécula (gás natural) e a tarifa de transporte constituem receitas separadas e geralmente são repassadas ao longo da cadeia (ARSESP, 2025; Comgás, 2025).  A diversificação do portfólio de fornecedores, agora composto por empresas independentes e importadores além da Petrobras, resulta da abertura e regulação do Novo Mercado de Gás (ANP, 2025).
+O modelo de negócio da Comgás assenta-se na operação de uma vasta rede de distribuição, com fornecimento médio diário em torno de 11,6 milhões m³ de gás natural (Relatório Comgás, 2024). A remuneração principal da distribuidora provém da Tarifa de Uso do Sistema de Distribuição de Gás (TUSDg), que remunera o serviço de distribuição local, enquanto o preço da molécula (gás natural) e a tarifa de transporte constituem receitas separadas e geralmente são repassadas ao longo da cadeia (ARSESP, 2025; Comgás, 2025). A diversificação do portfólio de fornecedores, agora composto por empresas independentes e importadores além da Petrobras, resulta da abertura e regulação do Novo Mercado de Gás (ANP, 2025).
 
-Financeiramente, a empresa demonstrou saúde robusta ao reportar, em 2024, lucro líquido de ``R$ 1,79 bilhão (alta de 27%)``, receita líquida de ``R$ 15,4 bilhões`` e Ebitda de ``R$ 3,7 bilhões`` (Estadão, 2025; MZIQ, 2025). A estrutura de capital da companhia, com alavancagem controlada em 2,2 vezes dívidas brutas sobre EBITDA, garante capacidade para investimentos estrategicamente planejados (MZIQ, 2025).
+Financeiramente, a empresa demonstrou saúde robusta ao reportar, em 2024, lucro líquido de `R$ 1,79 bilhão (alta de 27%)`, receita líquida de `R$ 15,4 bilhões` e Ebitda de `R$ 3,7 bilhões` (Estadão, 2025; MZIQ, 2025). A estrutura de capital da companhia, com alavancagem controlada em 2,2 vezes dívidas brutas sobre EBITDA, garante capacidade para investimentos estrategicamente planejados (MZIQ, 2025).
 
 Adicionalmente, a previsão regulatória indica que a totalidade da rede urbana será equipada com medidores inteligentes até 2026, o que deverá resultar em ganhos importantes de eficiência e qualidade no serviço prestado (ARSESP, 2025).
 
@@ -149,13 +191,11 @@ Com a abertura do mercado livre, houve uma alteração significativa nas dinâmi
 
 Considerando esse contexto de mercado dinâmico, é fundamental examinar as pressões competitivas na indústria por meio da análise estruturada das Cinco Forças de Porter, que esclarece os desafios e oportunidades para a Comgás no atual cenário brasileiro.
 
-
 <div style="text-align: center;">
    <p style="font-size: smaller; margin-bottom: 5px;">Figura x - 5 Forças de Porter</p>
    <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/5-forcas-porter_q6x297" alt="Descrição da imagem" />
    <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
-
 
 **Rivalidade entre concorrentes existentes (Baixa)**:
 
@@ -177,42 +217,46 @@ Consumidores residenciais, comerciais e industriais têm baixo poder de barganha
 
 O suprimento de gás é concentrado em poucos grandes players — principalmente Petrobras, Shell e importadores independentes — que detêm mais de 85% do fornecimento nacional (ANP, 2025). Essa concentração dá a eles alto poder de negociação, influenciando preços, contratos e os custos operacionais da Comgás.
 
-
 Portanto, a indústria de distribuição de gás natural no Brasil, liderada regionalmente pela Comgás em São Paulo, demonstra um equilíbrio entre uma estrutura de monopólio natural e as pressões competitivas trazidas pelo aumento da competição no mercado e pelas fontes energéticas substitutas.
 
 O domínio da Comgás, suportado por barreiras expressivas, segurança regulatória e forte base financeira, passa por desafios provocados pela expansão da eletricidade renovável e das demandas por descarbonização. Ainda assim, o setor oferece oportunidades de crescimento e inovação por meio das novas políticas públicas, digitalização e inserção de gases renováveis.
 
 Deste modo, a capacidade da Comgás de se adaptar às forças competitivas, gerar eficiência e investir em tecnologia será essencial para sua sustentabilidade e liderança futura, oferecendo segurança energética e contribuindo para a competitividade industrial do país.
 
-
-### 3.1.2. Análise SWOT 	
+### 3.1.2. Análise SWOT
 
 A análise SWOT é uma ferramenta simples para mapear o contexto de uma empresa em quatro frentes: **Forças** e **Fraquezas** (internas), **Oportunidades** e **Ameaças** (externas). Nesta leitura externa sobre a empresa parceira, a SWOT nos ajuda a entender onde ela é mais forte, onde enfrenta limitações, o que o mercado oferece e o que pode pressioná-la. Usamos a SWOT para orientar decisões do projeto, priorizar iniciativas que gerem mais valor ao parceiro e alinhar expectativas de forma objetiva. [^1][^2]
 
 ### Forças
+
 O setor conta com **malha de distribuição extensa e confiável**, capaz de atender com regularidade diferentes perfis de consumidores. A **liderança de mercado** e o **relacionamento sólido com órgãos reguladores** reforçam a credibilidade das empresas, favorecendo **estabilidade operacional** e **previsibilidade** no planejamento. Além disso, a **marca consolidada** e a experiência em **segurança do fornecimento** funcionam como diferenciais competitivos na atração e retenção de clientes.
 
 ### Fraquezas
+
 A **expansão e a modernização da rede** demandam **CAPEX elevado**, o que torna os ciclos de investimento mais longos e sensíveis ao cenário macroeconômico. Há **barreiras na conversão de clientes** que usam outras fontes (elétrica ou GLP), seja por **custos de adaptação** ou por **inércia regulatória/comercial**. Some-se a isso a **complexidade regulatória** (ex.: regras estaduais distintas) e a **dependência de infraestrutura e suprimento upstream**, fatores que podem impor **limitações de velocidade e flexibilidade** na tomada de decisão.
 
 ### Oportunidades
+
 O contexto de **transição energética** favorece o gás natural e seus substitutos de baixo carbono como **biometano**, enquanto **programas ESG/ODS** e políticas de **eficiência** abrem espaço para novos serviços e modelos tarifários. A **digitalização** (IoT, medição inteligente e analytics) permite **reduzir perdas**, **otimizar operação** e **melhorar a experiência do cliente**. Há, ainda, **crescimento potencial da demanda** em **residencial/comercial/industrial** e em **Data Centers** espalhados pelo Brasil, onde o gás pode apoiar **resiliência energética** e **cogeração** com ganhos de custo e disponibilidade.
 
 ### Ameaças
+
 A **eletrificação** e a expansão de **renováveis** (solar/eólica + armazenamento) podem **substituir parte da demanda** por gás no longo prazo. **Volatilidade de preços** do gás e do **câmbio**, somada a **riscos regulatórios/políticos**, pressiona **margens** e **previsibilidade**. Por fim, a aceleração de **novas tecnologias energéticas** (ex.: **baterias** de alta capacidade e **hidrogênio verde**) pode **redefinir o mix de soluções**, exigindo **adaptação rápida** para preservar a relevância do gás em determinados segmentos.
 
+<div align="center">
 
-<div align="center"> 
-
-*FIGURA X - Template Análise SWOT* 
+_FIGURA X - Template Análise SWOT_
 ![Análise SWOT](https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/swot_k7frmz)  
 <sub>Fonte: autoria própria, 2025</sub>
+
 </div>
 
-### 3.1.3. Descrição da Solução a ser Desenvolvida 
+### 3.1.3. Descrição da Solução a ser Desenvolvida
 
 #### 3.1.3.1 Qual é o problema a ser resolvido
+
 O problema principal é a falta de monitoramento eficiente das caldeiras de vapor a gás em edificações residenciais e comerciais, resultando em:
+
 - Ausência de visibilidade em tempo real do desempenho das caldeiras
 - Dificuldade na identificação precoce de falhas operacionais
 - Ineficiência no controle do consumo de gás
@@ -220,7 +264,9 @@ O problema principal é a falta de monitoramento eficiente das caldeiras de vapo
 - Perda de eficiência energética
 
 #### 3.1.3.2 Qual a solução proposta (visão de negócios)
+
 A solução "Thermo Flow" é uma plataforma IoT que oferece:
+
 - Monitoramento em tempo real de caldeiras a gás
 - Cálculo automático de energia térmica fornecida
 - Estimativa precisa do consumo de gás
@@ -228,6 +274,7 @@ A solução "Thermo Flow" é uma plataforma IoT que oferece:
 - Sistema de alertas para condições anormais
 
 #### 3.1.3.3 Como a solução proposta deverá ser utilizada
+
 1. **Coleta de Dados**: Sensores instalados nas caldeiras capturam dados de temperatura e vazão
 2. **Processamento**: Microcontrolador ESP32 processa os dados localmente
 3. **Transmissão**: Dados são enviados para a nuvem via Wi-Fi/LoRa
@@ -238,6 +285,7 @@ A solução "Thermo Flow" é uma plataforma IoT que oferece:
 5. **Alertas**: Notificações em tempo real para condições críticas
 
 #### 3.1.3.4 Quais os benefícios trazidos pela solução proposta
+
 - Redução de até 10% no consumo de gás
 - Diminuição de 30% nos custos com manutenção corretiva
 - Maior eficiência energética das caldeiras
@@ -247,24 +295,31 @@ A solução "Thermo Flow" é uma plataforma IoT que oferece:
 - Redução das emissões de CO₂
 
 #### 3.1.3.5 Qual será o critério de sucesso e qual medida será utilizada para o avaliar
+
 **Critérios de Sucesso**:
+
 1. **Precisão**:
+
    - Taxa de erro < 2% nas medições
    - Cálculo preciso da energia térmica
 
 2. **Desempenho**:
+
    - Atualização em tempo real (até 5s de atraso)
    - Notificação de alertas em até 1 minuto
 
 3. **Eficiência**:
+
    - Redução de 10% no consumo de gás
    - Diminuição de 30% nos custos de manutenção
 
 4. **Disponibilidade**:
+
    - Uptime de 99,9% da plataforma
    - Tempo de resposta a falhas < 1 hora
 
 5. **Satisfação do Usuário**:
+
    - Índice de satisfação > 90%
    - Redução de 50% nas chamadas de suporte
 
@@ -273,23 +328,26 @@ A solução "Thermo Flow" é uma plataforma IoT que oferece:
    - Aumento de 20% na eficiência energética
 
 **Métricas de Avaliação**:
+
 - Análise mensal de consumo
 - Relatórios de desempenho
 - Pesquisas de satisfação
 - MTBF (Tempo Médio Entre Falhas)
 - MTTR (Tempo Médio para Reparo)
 - Número de alertas e falsos positivos
-	
-### 3.1.4. Value Proposition Canvas	
+
+### 3.1.4. Value Proposition Canvas
+
 O Canvas Proposta de Valor é uma metodologia que organiza, de forma visual, as tarefas, dores e ganhos do cliente, diretamente relacionados aos produtos/serviços, analgésicos e criadores de ganhos da solução, ajudando a manter foco e alinhamento estratégico no desenvolvimento do produto (SOMOS TERRA, 2025).
 
 No contexto da Comgás, essa metodologia conecta necessidades operacionais de monitoramento de caldeiras a entregas concretas do projeto IoT, garantindo o alinhamento dos sensores do dispositivo, com o cálculo de energia térmica, o compartilhamento em nuvem e a visualização de alertas. Na imagem abaixo são apresentadas tais conexões entre a proposta de valor desenvolvida e o segmento do cliente.
 
 <div align="center">
 
-*FIGURA X - Canvas Proposta de Valor*  
+_FIGURA X - Canvas Proposta de Valor_  
 ![Canvas Proposta de Valor](https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/canvas-proposta-valor_ut638d)  
 <sub>Fonte: autoria própria (grupo: ComIoT), 2025</sub>
+
 </div>
 
 O canvas acima evidencia a relação solução–cliente em que a tarefa de monitorar é atendida por um dispositivo IoT que envia leituras à nuvem, as dores de telemetria e confiabilidade são mitigadas por salvamento local e alertas contínuos, e os ganhos de análise em tempo real, eficiência e economia são impulsionados por KPIs e insights comparativos. Esse modelo reforça que a proposta IoT para a Comgás transforma dados consistentes em ações preventivas, reduzindo custos e elevando a confiabilidade operacional das caldeiras em ambiente real.
@@ -304,35 +362,35 @@ De acordo com o Guia PMBOK (PMI, 2013), sua aplicação orienta a alocação efi
 
 Tudo isso contribui para a efetividade na entrega do projeto que está sendo realizado para a Comgás.
 
-*FIGURA X - Matriz de Risco*  
+_FIGURA X - Matriz de Risco_  
 ![Matriz de Risco](https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/matriz-de-risco_a2vlpb)
 <sub>Fonte: autoria própria (grupo: ComIoT), 2025</sub>
 
-Cada número **sem colchetes (`[]`)** representa um **risco**, enquanto os números **entre colchetes** indicam **oportunidades diretamente correlacionadas**.  
+Cada número **sem colchetes (`[]`)** representa um **risco**, enquanto os números **entre colchetes** indicam **oportunidades diretamente correlacionadas**.
 
 Essas relações permitem compreender como determinados riscos podem se transformar em pontos de melhoria e inovação.
 
-| Nº | Risco | Oportunidade |
-| --- | --- | --- |
-| `1` | Não conformidade com regulamentação de telecomunicações (ANATEL) | Fortalecimento da reputação da marca |
-| `2` | Instabilidade na transmissão de dados do microcontrolador para a nuvem | Realocação de serviços e rotas para maior resiliência |
-| `3` | Não conformidade com normas de segurança | Implementação de criptografia e boas práticas de cibersegurança |
-| `4` | Erro nos cálculos de energia térmica e processos de conversão | Redução no consumo e custo de gás |
-| `5` | Perda ou corrupção de dados durante o fluxo de hardware, software e visualização | Estrutura de dados mais robusta |
-| `6` | Falta de manutenção do sistema IoT | Otimização e atualização contínua do produto |
-| `7` | Concorrência com outras plataformas de monitoramento | Maior aceitação e diferenciação no mercado |
-| `8` | Não conformidade com regulamentações do INMETRO | Aumento da proposta de valor e credibilidade técnica |
-| `9` | Violação da Lei Geral de Proteção de Dados (LGPD) | Produto com governança e conformidade em dados |
-| `10` | Alto custo de implementação e manutenção | Maior qualidade, durabilidade e menor manutenção futura |
-| `11` | Leituras imprecisas em ambiente real devido a limitações dos sensores | Expansão da gama de testes e simulações de ambientes reais |
+| Nº   | Risco                                                                            | Oportunidade                                                    |
+| ---- | -------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| `1`  | Não conformidade com regulamentação de telecomunicações (ANATEL)                 | Fortalecimento da reputação da marca                            |
+| `2`  | Instabilidade na transmissão de dados do microcontrolador para a nuvem           | Realocação de serviços e rotas para maior resiliência           |
+| `3`  | Não conformidade com normas de segurança                                         | Implementação de criptografia e boas práticas de cibersegurança |
+| `4`  | Erro nos cálculos de energia térmica e processos de conversão                    | Redução no consumo e custo de gás                               |
+| `5`  | Perda ou corrupção de dados durante o fluxo de hardware, software e visualização | Estrutura de dados mais robusta                                 |
+| `6`  | Falta de manutenção do sistema IoT                                               | Otimização e atualização contínua do produto                    |
+| `7`  | Concorrência com outras plataformas de monitoramento                             | Maior aceitação e diferenciação no mercado                      |
+| `8`  | Não conformidade com regulamentações do INMETRO                                  | Aumento da proposta de valor e credibilidade técnica            |
+| `9`  | Violação da Lei Geral de Proteção de Dados (LGPD)                                | Produto com governança e conformidade em dados                  |
+| `10` | Alto custo de implementação e manutenção                                         | Maior qualidade, durabilidade e menor manutenção futura         |
+| `11` | Leituras imprecisas em ambiente real devido a limitações dos sensores            | Expansão da gama de testes e simulações de ambientes reais      |
 
 ---
 
 #### Conformidade e Segurança
 
-Parte significativa dos riscos está relacionada ao **atendimento de normas e regulamentações** (como ANATEL, INMETRO e LGPD).  
+Parte significativa dos riscos está relacionada ao **atendimento de normas e regulamentações** (como ANATEL, INMETRO e LGPD).
 
-Embora a não conformidade possa representar riscos operacionais e legais, na contrapartida abrem espaço para o **fortalecimento da reputação institucional**, uma vez que o cumprimento de padrões técnicos e jurídicos reforça a credibilidade da Comgás e demonstra comprometimento com boas práticas de governança.  
+Embora a não conformidade possa representar riscos operacionais e legais, na contrapartida abrem espaço para o **fortalecimento da reputação institucional**, uma vez que o cumprimento de padrões técnicos e jurídicos reforça a credibilidade da Comgás e demonstra comprometimento com boas práticas de governança.
 
 Da mesma forma, a adoção de **protocolos de segurança e criptografia de dados** são aspectos essenciais em soluções IoT conectadas à nuvem.
 
@@ -340,9 +398,9 @@ Da mesma forma, a adoção de **protocolos de segurança e criptografia de dados
 
 #### Confiabilidade Operacional e Integridade dos Dados
 
-Instabilidades na comunicação entre microcontrolador e nuvem, bem como a perda ou corrupção de dados, trazem consigo a necessidade de uma **infraestrutura mais resiliente e redundante**.  
+Instabilidades na comunicação entre microcontrolador e nuvem, bem como a perda ou corrupção de dados, trazem consigo a necessidade de uma **infraestrutura mais resiliente e redundante**.
 
-Nesse sentido, a adoção de **estruturas de dados robustas**, **realocação de serviços** e **testes simulados** permite melhorar a confiabilidade do sistema, reduzindo o tempo de inatividade e garantindo a consistência das medições em tempo real.  
+Nesse sentido, a adoção de **estruturas de dados robustas**, **realocação de serviços** e **testes simulados** permite melhorar a confiabilidade do sistema, reduzindo o tempo de inatividade e garantindo a consistência das medições em tempo real.
 
 Além disso, o risco de leituras imprecisas serve de estímulo para a **ampliação dos cenários de teste** e o **refinamento dos algoritmos de cálculo térmico**, assegurando maior precisão e eficiência energética.
 
@@ -352,7 +410,7 @@ Além disso, o risco de leituras imprecisas serve de estímulo para a **ampliaç
 
 Os riscos associados a **falhas de cálculo e conversão de energia térmica**, **falta de manutenção** e **custos de implementação** refletem desafios técnicos e econômicos.
 
-Porém, esses fatores também impulsionam melhorias contínuas como o desenvolvimento de **sistemas de medição mais precisos**, **protocolos de manutenção preventiva** e **uso de componentes de maior qualidade**.  
+Porém, esses fatores também impulsionam melhorias contínuas como o desenvolvimento de **sistemas de medição mais precisos**, **protocolos de manutenção preventiva** e **uso de componentes de maior qualidade**.
 
 Essas ações resultam não apenas em um produto mais confiável, mas também em ganhos de **eficiência energética**, **redução de desperdícios** e **melhoria da sustentabilidade operacional**.
 
@@ -360,7 +418,7 @@ Essas ações resultam não apenas em um produto mais confiável, mas também em
 
 #### Mercado e Estratégia
 
-Por fim, riscos relacionados à **concorrência de mercado** representam uma oportunidade de diferenciação.  
+Por fim, riscos relacionados à **concorrência de mercado** representam uma oportunidade de diferenciação.
 
 A pressão competitiva estimula o desenvolvimento de uma **plataforma modular, adaptável e voltada às necessidades específicas da Comgás**, criando valor estratégico e fortalecendo a posição da empresa frente a soluções semelhantes já disponíveis no mercado.
 
@@ -368,13 +426,11 @@ A pressão competitiva estimula o desenvolvimento de uma **plataforma modular, a
 
 #### Conclusão
 
-De maneira geral, a análise mostra que os principais riscos do projeto não se limitam a ameaças, mas configuram **oportunidade de aprimoramento técnico, organizacional e estratégico**.  
+De maneira geral, a análise mostra que os principais riscos do projeto não se limitam a ameaças, mas configuram **oportunidade de aprimoramento técnico, organizacional e estratégico**.
 
 Assim, a matriz de riscos serve como um instrumento essencial para garantir **a integridade do produto e o alinhamento da equipe** com os objetivos da Comgás.
 
-
-### 3.1.6. Política de Privacidade de acordo com a LGPD 
-
+### 3.1.6. Política de Privacidade de acordo com a LGPD
 
 **POLÍTICA DE PRIVACIDADE — COMPANHIA DE GAS DE SAO PAULO COMGAS**
 
@@ -386,7 +442,6 @@ Além disso, a Política de Privacidade não se aplica a quaisquer aplicativos, 
 
 Caso você nos envie Dados Pessoais referentes a outras pessoas físicas, você declara ter a competência para fazê-lo e declara ter obtido o consentimento necessário para autorizar o uso de tais informações nos termos desta Política de Privacidade.
 
-
 #### _*Definições*_
 
 Para os fins desta Política de Privacidade:
@@ -396,20 +451,15 @@ Para os fins desta Política de Privacidade:
 “Tratamento de Dados Pessoais” significa qualquer operação efetuada no âmbito dos Dados Pessoais, por meio de meios automáticos ou não, tal como a recolha, gravação, organização, estruturação, armazenamento, adaptação ou alteração, recuperação, consulta, utilização, divulgação por transmissão, disseminação ou, alternativamente, disponibilização, harmonização ou associação, restrição, eliminação ou destruição. Também é considerado Tratamento de Dados Pessoais qualquer outra operação prevista nos termos da legislação aplicável;
 “Leis de Proteção de Dados” significa todas as disposições legais que regulem o Tratamento de Dados Pessoais, incluindo, porém sem se limitar, a Lei nº 13.709/18, Lei Geral de Proteção de Dados Pessoais (“LGPD”).
 
-
-
 #### 3.1.6.1 Informações gerais sobre a empresa / organização
 
 A COMPANHIA DE GAS DE SAO PAULO COMGAS, pessoa jurídica de direito privado, com sede na BRIG FARIA LIMA 3732 ANDAR 27 SALA 01 ITAIM BIBI SAO PAULO SP 04538132, inscrita no CNPJ/MF sob o nº 61856571000117. Nós levamos a sua privacidade a sério e zelamos pela segurança e proteção de dados de todos os seus clientes, parceiros, fornecedores e usuários do site https://www.comgas.com.br/ e qualquer outro site, plataforma, aplicativo operado pelo usuário.
-
 
 #### 3.1.6.2 Informações sobre o tratamento de dados
 
 “Tratamento de Dados Pessoais” significa qualquer operação efetuada no âmbito dos Dados Pessoais, por meio de meios automáticos ou não, tal como a recolha, gravação, organização, estruturação, armazenamento, adaptação ou alteração, recuperação, consulta, utilização, divulgação por transmissão, disseminação ou, alternativamente, disponibilização, harmonização ou associação, restrição, eliminação ou destruição. Também é considerado Tratamento de Dados Pessoais qualquer outra operação prevista nos termos da legislação aplicável.
 
-
 #### 3.1.6.3 Quais são os dados coletados
-
 
 Quando você visita a plataforma, ela pode armazenar ou recuperar informações em seu navegador, seja na forma de cookies e de outras tecnologias semelhantes. Essas informações podem ser sobre você, suas preferências ou seu dispositivo e são usadas principalmente para que a plataforma funcione como você espera. As informações geralmente não o identificam diretamente, mas podem oferecer uma experiência na internet mais personalizada.
 
@@ -417,26 +467,28 @@ De acordo com esta Política de Privacidade, nós e nossos prestadores de servi�
 
 Por meio do navegador ou do dispositivo: Algumas informações são coletadas pela maior parte dos navegadores ou automaticamente por meio de dispositivos de acesso à internet, como o tipo de computador, resolução da tela, nome e versão do sistema operacional, modelo e fabricante do dispositivo, idioma, tipo e versão do navegador de Internet que está utilizando. Podemos utilizar essas informações para assegurar que a plataforma funcione adequadamente.
 Uso de cookies: Os cookies permitem a coleta de informações tais como o tipo de navegador, o tempo dispendido na plataforma, as páginas visitadas, as preferências de idioma, e outros dados de tráfego anônimos. Nós e nossos prestadores de serviços podemos utilizar essas informações para, dentre outros, personalizar sua experiência ao utilizar a plataforma, assim como para direcionar publicidade para você, de acordo com os seus interesses. Também coletamos informações estatísticas sobre o uso da plataforma para aprimoramento contínuo do nosso design e funcionalidade.
-       
+
+
 
 Caso não deseje que suas informações sejam coletadas por meio de cookies, você pode configurar os cookies no menu "opções" ou "preferências" do seu browser. Nos links abaixo você encontra mais detalhes sobre como ajustar as preferências de cookies dos navegadores de internet mais populares:
-               
 
-- Google Chrome        
+
+
+- Google Chrome
 - Mozilla Firefox
 - Safari
 - Internet Explorer
 - Microsoft Edge
 - Opera
 
-
 Caso deseje saber um pouco mais sobre os cookies de publicidade e remarketing, que servem para direcionarmos publicidade em função dos interesses de cada usuário e do número de visitas que realizou em nosso site e suas buscas na internet, acesse:
+
 - Facebook
 - Google
 - Bing
 
-
 Uso de pixel tags e outras tecnologias similares: Pixel tags (também conhecidos como Web beacons e GIFs invisíveis) podem ser utilizados para rastrear ações de usuários da plataforma (incluindo destinatários de e-mails), medir o sucesso das nossas campanhas de marketing e coletar dados estatísticos sobre o uso da plataforma e taxas de resposta. Em caso de ter ativa a personalização de anúncios em ferramentas como Facebook, Google ou Bing, a informação pode ser usada para mostrar anúncios em seus serviços. No caso de você não desejar ser rastreado pode pedir para cada um dos serviços:
+
 - Facebook
 - Google
 - Bing
@@ -446,12 +498,12 @@ Podemos contratar empresas de publicidade comportamental, para obter relatórios
 O público em geral poderá navegar na plataforma sem necessidade de qualquer cadastro e envio de Dados Pessoais. No entanto, algumas das funcionalidades da plataforma poderão depender de cadastro e envio de Dados Pessoais como concluir a compra/contratação do serviço e/ou a viabilizar a entrega do produto/prestação do serviço por nós.
 
 No contato a plataforma, nós podemos coletar:
+
 - Dados de contato: Nome, sobrenome, número de telefone, cidade, Estado e endereço de e-mail;
 - Informações que você envia via formulário;
 - Dados de localização, preferências, dados de navegação na plataforma, dados anônimos ou agregados, e outras informações que possam ser coletadas.
 
-
-#### 3.1.6.4 Onde os dados são coletados 
+#### 3.1.6.4 Onde os dados são coletados
 
 O público em geral poderá navegar na plataforma sem necessidade de qualquer cadastro e envio de Dados Pessoais. No entanto, algumas das funcionalidades da plataforma poderão depender de cadastro e envio de Dados Pessoais como concluir a compra/contratação do serviço e/ou a viabilizar a entrega do produto/prestação do serviço por nós.
 
@@ -466,10 +518,10 @@ Outras informações que podemos coletar. Outras informações que não revelem 
 
 Ao menos que você informe em algum formulário livre preenchido por você, nós não coletamos Dados Pessoais Sensíveis.
 
-
 #### 3.1.6.5 Para quais finalidades os dados serão utilizadas
 
 Coletamos e usamos Dados Pessoais para gerenciar seu relacionamento conosco e melhor atendê-lo quando você estiver adquirindo produtos e/ou serviços na plataforma, personalizando e melhorando sua experiência. Exemplos de como usamos os dados incluem:
+
 - Viabilizar que você adquira produtos e/ou serviços na plataforma;
 - Para confirmar ou corrigir as informações que temos sobre você;
 - Para enviar informações que acreditamos ser do seu interesse;
@@ -481,16 +533,13 @@ Além disso, os Dados Pessoais fornecidos também podem ser utilizados na forma 
 
 A NOSSA PLATAFORMA NÃO SE DESTINA A PESSOAS COM MENOS DE 18 (DEZOITO) ANOS E PEDIMOS QUE TAIS PESSOAS NÃO NOS FORNEÇAM QUALQUER DADO PESSOAL
 
-
-#### 3.1.6.6 Onde os dados ficam armazenados 
+#### 3.1.6.6 Onde os dados ficam armazenados
 
 Os Dados Pessoais e informações de outras naturezas coletadas por nós podem ser transferidos ou acessados por entidades pertencentes ao grupo corporativo das empresas parceiras em todo o mundo de acordo com esta Política de Privacidade.
-
 
 #### 3.1.6.7 Qual o período de armazenamento dos dados (retenção)
 
 O período de armazenamento segue as disposições legais aplicáveis e as finalidades informadas. Os dados são mantidos enquanto forem necessários para o cumprimento de obrigações legais, contratuais ou legítimas.
-
 
 #### 3.1.6.8 Uso de cookies e/ou tecnologias semelhantes
 
@@ -498,9 +547,7 @@ Quando você visita a plataforma, ela pode armazenar ou recuperar informações 
 
 São utilizados cookies, pixel tags, web beacons e tecnologias de rastreamento de terceiros (como Google, Facebook e Bing).
 
-
 #### 3.1.6.9 Com quem esses dados são compartilhados (parceiros, fornecedores, subcontratados)
-
 
 Nós poderemos compartilhar seus Dados Pessoais:
 
@@ -510,7 +557,6 @@ Com terceiros, caso ocorra qualquer reorganização, fusão, venda, joint ventur
 
 Dados Pessoais e informações de outras naturezas coletadas por nós podem ser transferidos ou acessados por entidades pertencentes ao grupo corporativo das empresas parceiras em todo o mundo de acordo com esta Política de Privacidade.
 
-
 #### 3.1.6.10 Informações sobre medidas de segurança adotadas pela empresa
 
 Buscamos adotar as medidas técnicas e organizacionais previstas pelas Leis de Proteção de Dados adequadas para proteção dos Dados Pessoais na nossa organização. Infelizmente, nenhuma transmissão ou sistema de armazenamento de dados tem a garantia de serem 100% seguros. Caso tenha motivos para acreditar que sua interação conosco tenha deixado de ser segura (por exemplo, caso acredite que a segurança de qualquer uma de suas contas foi comprometida), favor nos notificar imediatamente.
@@ -519,11 +565,9 @@ A plataforma poderá, de tempos a tempos, conter links de hipertexto que redirec
 
 Não nos responsabilizamos pelas políticas e práticas de coleta, uso e divulgação (incluindo práticas de proteção de dados) de outras organizações, tais como Facebook, Apple, Google, Microsoft, ou de qualquer outro desenvolvedor de software ou provedor de aplicativo, plataforma de mídia social, sistema operacional, prestador de serviços de internet sem fio ou fabricante de dispositivos, incluindo todos os Dados Pessoais que divulgar para outras organizações por meio dos aplicativos, relacionadas a tais aplicativos, ou publicadas em nossas páginas em mídias sociais. Nós recomendamos que você se informe sobre a política de privacidade de cada site visitado ou de cada prestador de serviço utilizado.
 
-
 #### 3.1.6.11 Orientações sobre como a empresa/organização atende aos direitos dos usuários
 
 Você pode requerer confirmação de tratamento, acesso, correção, anonimização, bloqueio, portabilidade, eliminação, informações sobre compartilhamento, e revogação do consentimento. Os pedidos serão tratados com cuidado e podem depender de comprovação de identidade.
-
 
 #### 3.1.6.12 Informações sobre como o titular de dados pode solicitar e exercer os seus direitos
 
@@ -531,54 +575,47 @@ Você pode, a qualquer momento, requerer: (i) confirmação de que seus Dados Pe
 
 Você deverá ter em mente que, em certos casos (por exemplo, devido a requisitos legais), o seu pedido poderá não ser imediatamente satisfeito, além de que nós poderemos não conseguir atendê-lo por conta de cumprimento de obrigações legais.
 
-
 #### 3.1.6.13 Informações de contato do Data Protection Officer (DPO) ou encarregado de proteção de dados da organização
 
 Caso pretenda exercer qualquer um dos direitos previstos nesta Política de Privacidade e/ou nas Leis de Proteção de Dados, ou resolver quaisquer dúvidas relacionadas ao Tratamento de seus Dados Pessoais, favor contatar-nos através do e-mail raiane.brandao@sou.inteli.edu.br.
 
 Esta política de privacidade é válida a partir de outubro 2025.
 
-
 ### 3.1.7. Bill of Material (BOM)
 
- A tabela a seguir detalha os componentes de hardware necessários para a construção do protótipo físico do MVP, refletindo a arquitetura validada na simulação Wokwi ("Bancada Virtual").
+A tabela a seguir detalha os componentes de hardware necessários para a construção do protótipo físico do MVP, refletindo a arquitetura validada na simulação Wokwi ("Bancada Virtual").
 
-| Item | Qtd | Ref. Designator (Ex.) | Descrição / Part Number | Fabricante (Ex.) | Custo Unit. (Est.) | Custo Total (Est.) |
-|------|-----|-----------------------|-------------------------|------------------|--------------------|--------------------|
-| 1    | 1   | U1                    | ESP32 DevKitC V4 WROOM-32E | Espressif        | R$ 45,00           | R$ 45,00           |
-| 2    | 1   | SENS1                 | Sensor de Vazão de Água YF-S201 (1/2") | Seeed Studio/Gen | R$ 30,00           | R$ 30,00           |
-| 3    | 2   | SENS2, SENS3          | Sensor de Temperatura DS18B20 (à prova d'água) | Maxim/Gen | R$ 15,00           | R$ 30,00           |
-| 4    | 1   | DISP1                 | Display LCD 16x2 | Adafruit/Gen | R$ 30,00          | R$ 60,00           |
-| 5    | 1   | LED1                  | LED RGB 5mm (Cátodo Comum) | Genérico | R$ 2,00            | R$ 2,00            |
-| 6    | 1   | BZ1                   | Buzzer Ativo 5V         | Genérico | R$ 3,00            | R$ 3,00            |
-| 7    | 1   | SW1                   | Push Button (Botão Táctil) 6x6mm | Genérico | R$ 0,50            | R$ 0,50            |
-| 8    | 3   | R1, R2, R3            | Resistor 220 Ohm (1/4W) | Genérico | R$ 0,10            | R$ 0,30            |
-| 9    | 1   | R4                    | Resistor 4.7 kOhm (1/4W) | Genérico | R$ 0,10            | R$ 0,10            |
-| 10   | 1   | RELAY1                | Módulo Relé 1 Canal 5V  | Genérico | R$ 10,00           | R$ 10,00           |
-| 11   | 1   | PUMP1                 | Mini Bomba D'água Submersível 5V/12V | Genérico | R$ 25,00           | R$ 25,00           |
-| 12   | 1   | BB1                   | Protoboard 830 pontos   | Genérico | R$ 20,00           | R$ 20,00           |
-| 13   | 1   | JMP1                  | Kit Jumpers Macho-Macho/Macho-Fêmea | Genérico | R$ 15,00           | R$ 15,00           |
-| 14   | 1   | PWR1                  | Fonte 5V ou 12V (depende da bomba) | Genérico | R$ 20,00           | R$ 20,00           |
-| 15   | 2   | TUBE1, TUBE2          | Mangueira Cristal (ex: 1/2", 1 metro) | Genérico | R$ 5,00            | R$ 10,00           |
-| **TOTAL ESTIMADO** |     |                       |                         |          |                    | **R$ 240,90**      |
-
+| Item               | Qtd | Ref. Designator (Ex.) | Descrição / Part Number                        | Fabricante (Ex.) | Custo Unit. (Est.) | Custo Total (Est.) |
+| ------------------ | --- | --------------------- | ---------------------------------------------- | ---------------- | ------------------ | ------------------ |
+| 1                  | 1   | U1                    | ESP32 DevKitC V4 WROOM-32E                     | Espressif        | R$ 45,00           | R$ 45,00           |
+| 2                  | 1   | SENS1                 | Sensor de Vazão de Água YF-S201 (1/2")         | Seeed Studio/Gen | R$ 30,00           | R$ 30,00           |
+| 3                  | 2   | SENS2, SENS3          | Sensor de Temperatura DS18B20 (à prova d'água) | Maxim/Gen        | R$ 15,00           | R$ 30,00           |
+| 4                  | 1   | DISP1                 | Display LCD 16x2                               | Adafruit/Gen     | R$ 30,00           | R$ 60,00           |
+| 5                  | 1   | LED1                  | LED RGB 5mm (Cátodo Comum)                     | Genérico         | R$ 2,00            | R$ 2,00            |
+| 6                  | 1   | BZ1                   | Buzzer Ativo 5V                                | Genérico         | R$ 3,00            | R$ 3,00            |
+| 7                  | 1   | SW1                   | Push Button (Botão Táctil) 6x6mm               | Genérico         | R$ 0,50            | R$ 0,50            |
+| 8                  | 3   | R1, R2, R3            | Resistor 220 Ohm (1/4W)                        | Genérico         | R$ 0,10            | R$ 0,30            |
+| 9                  | 1   | R4                    | Resistor 4.7 kOhm (1/4W)                       | Genérico         | R$ 0,10            | R$ 0,10            |
+| 10                 | 1   | RELAY1                | Módulo Relé 1 Canal 5V                         | Genérico         | R$ 10,00           | R$ 10,00           |
+| 11                 | 1   | PUMP1                 | Mini Bomba D'água Submersível 5V/12V           | Genérico         | R$ 25,00           | R$ 25,00           |
+| 12                 | 1   | BB1                   | Protoboard 830 pontos                          | Genérico         | R$ 20,00           | R$ 20,00           |
+| 13                 | 1   | JMP1                  | Kit Jumpers Macho-Macho/Macho-Fêmea            | Genérico         | R$ 15,00           | R$ 15,00           |
+| 14                 | 1   | PWR1                  | Fonte 5V ou 12V (depende da bomba)             | Genérico         | R$ 20,00           | R$ 20,00           |
+| 15                 | 2   | TUBE1, TUBE2          | Mangueira Cristal (ex: 1/2", 1 metro)          | Genérico         | R$ 5,00            | R$ 10,00           |
+| **TOTAL ESTIMADO** |     |                       |                                                |                  |                    | **R$ 240,90**      |
 
 **Observação Importante**: Os itens 11 (Bomba d'água) e 15 (Mangueiras), são utilizados exclusivamente para montar a bancada de testes que simula o fluxo de água. Eles não fazem parte do sistema eletrônico de monitoramento que constitui o protótipo do MVP.
-
-
 
 ### 3.2.1. Personas
 
 &emsp; Antes de apresentar as personas criadas, é importante contextualizar o conceito e sua relevância.  
 **Personas** são representações semifictícias de usuários ideais, baseadas em dados reais, pesquisas e observações de comportamento.  
 Elas ajudam a **humanizar o público-alvo**, facilitando o design de soluções centradas nas necessidades e expectativas dos usuários (Nielsen Norman Group, 2014).  
-De acordo com Alan Cooper (1999), criador do conceito, personas permitem que equipes projetem produtos “para alguém específico”, evitando generalizações e aumentando a empatia no processo de design. Com base nesses conceitos, foram desenvolvidas as personas apresentadas a seguir, que representam os principais perfis envolvidos no projeto. 
+De acordo com Alan Cooper (1999), criador do conceito, personas permitem que equipes projetem produtos “para alguém específico”, evitando generalizações e aumentando a empatia no processo de design. Com base nesses conceitos, foram desenvolvidas as personas apresentadas a seguir, que representam os principais perfis envolvidos no projeto.
 
 **As personas completas podem ser acessadas neste link:** [Link para o documento ou protótipo de personas](https://www.canva.com/design/DAG2iTNgHFc/lF--HefvWf7WDTctiKr1Zw/edit?utm_content=DAG2iTNgHFc&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
 
-
 ---
-
 
 <div align="center" style="margin-bottom: 1em;">
 <p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - Persona 1 - Comgás</p>
@@ -588,47 +625,50 @@ De acordo com Alan Cooper (1999), criador do conceito, personas permitem que equ
 </p>
 </div>
 
-### **Persona 1 – George Menezes (Síndico)** 
+### **Persona 1 – George Menezes (Síndico)**
 
-
-- **Idade:** 46 anos  
-- **Profissão:** Síndico profissional  
-- **Localização:** São Paulo – SP  
-- **Perfil socioeconômico:** Classe média alta  
-- **Formação:** Bacharel em Administração de Empresas  
-- **Letramento digital:** Avançado  
+- **Idade:** 46 anos
+- **Profissão:** Síndico profissional
+- **Localização:** São Paulo – SP
+- **Perfil socioeconômico:** Classe média alta
+- **Formação:** Bacharel em Administração de Empresas
+- **Letramento digital:** Avançado
 
 ### Background:
+
 George é um síndico experiente, responsável pela gestão de diversos condomínios residenciais. Seu foco é garantir o bom funcionamento das estruturas prediais, reduzir custos e manter a transparência com os condôminos. Ele valoriza soluções tecnológicas que simplificam a rotina de gestão, fornecendo dados confiáveis e de fácil interpretação. Preza por eficiência, agilidade e comunicação clara com todos os envolvidos.
 
- ### Dores, necessidades e desejos:
+### Dores, necessidades e desejos:
 
-**Dores:**  
-- Falta de visibilidade em tempo real sobre o funcionamento das caldeiras.  
-- Dificuldade em justificar gastos de manutenção e consumo de gás aos moradores.  
-- Reclamações frequentes dos condôminos quando há falha no sistema de aquecimento.  
+**Dores:**
 
-**Necessidades:**  
-- Painel de controle intuitivo com dados consolidados e relatórios automáticos.  
-- Alertas antecipados sobre falhas ou consumo anormal.  
-- Histórico de consumo e desempenho acessível via web ou app.  
+- Falta de visibilidade em tempo real sobre o funcionamento das caldeiras.
+- Dificuldade em justificar gastos de manutenção e consumo de gás aos moradores.
+- Reclamações frequentes dos condôminos quando há falha no sistema de aquecimento.
 
-**Desejos:**  
-- Reduzir custos operacionais e evitar surpresas financeiras.  
-- Melhorar a comunicação e a confiança com os condôminos.  
-- Adotar soluções tecnológicas que elevem a eficiência do condomínio.  
+**Necessidades:**
 
- ### Cenários de interação:
-George utilizara o sistema no escritório do condomínio ou em casa, via notebook, para acompanhar os relatórios semanais de consumo e status das caldeiras. Também acessa o aplicativo no celular durante reuniões com condôminos ou quando recebe notificações de falhas.  
+- Painel de controle intuitivo com dados consolidados e relatórios automáticos.
+- Alertas antecipados sobre falhas ou consumo anormal.
+- Histórico de consumo e desempenho acessível via web ou app.
 
+**Desejos:**
 
+- Reduzir custos operacionais e evitar surpresas financeiras.
+- Melhorar a comunicação e a confiança com os condôminos.
+- Adotar soluções tecnológicas que elevem a eficiência do condomínio.
 
-###  Nível de letramento digital:
- Médio – familiarizado com planilhas e aplicativos de gestão, mas prefere interfaces simples e objetivas.  
+### Cenários de interação:
 
-###  Citação direta:
-“Preciso de informações confiáveis e fáceis de entender para tomar decisões rápidas e mostrar transparência aos moradores.”  
+George utilizara o sistema no escritório do condomínio ou em casa, via notebook, para acompanhar os relatórios semanais de consumo e status das caldeiras. Também acessa o aplicativo no celular durante reuniões com condôminos ou quando recebe notificações de falhas.
 
+### Nível de letramento digital:
+
+Médio – familiarizado com planilhas e aplicativos de gestão, mas prefere interfaces simples e objetivas.
+
+### Citação direta:
+
+“Preciso de informações confiáveis e fáceis de entender para tomar decisões rápidas e mostrar transparência aos moradores.”
 
 ---
 
@@ -642,44 +682,51 @@ George utilizara o sistema no escritório do condomínio ou em casa, via noteboo
 
 ### **Persona 2 – Juvenal Silva (Zelador)**
 
--  **Idade:** 46 anos  
-- **Profissão:** Zelador de condomínio  
-- **Localização:** São Paulo – SP  
-- **Perfil socioeconômico:** Classe média baixa  
-- **Formação:** Ensino médio completo  
+- **Idade:** 46 anos
+- **Profissão:** Zelador de condomínio
+- **Localização:** São Paulo – SP
+- **Perfil socioeconômico:** Classe média baixa
+- **Formação:** Ensino médio completo
 - **Letramento digital:** Intermediario
 
-###  Background:
+### Background:
+
 Juvenal é responsável pela manutenção e pelo bom funcionamento diário do prédio. Ele realiza inspeções nas caldeiras, acompanha prestadores de serviço e garante que todos os sistemas operem corretamente. Apesar de não ter formação técnica, domina a rotina prática do edifício e busca ferramentas simples e visuais que facilitem seu trabalho. É reconhecido pelos moradores como alguém confiável, dedicado e sempre disposto a resolver problemas rapidamente.
+
 ### Dores, necessidades e desejos:
 
-**Dores:**  
-- Precisa se deslocar várias vezes por dia para verificar o funcionamento das caldeiras.  
-- Não possui um sistema que informe quando há falhas ou vazamentos.  
-- Relatórios técnicos complexos são difíceis de entender.  
+**Dores:**
 
-**Necessidades:**  
-- Sistema com alertas visuais e notificações simples no celular.  
-- Acesso rápido ao status das caldeiras e consumo.  
-- Histórico de falhas que o ajude a identificar padrões de problemas.  
+- Precisa se deslocar várias vezes por dia para verificar o funcionamento das caldeiras.
+- Não possui um sistema que informe quando há falhas ou vazamentos.
+- Relatórios técnicos complexos são difíceis de entender.
 
-**Objetivos:**  
-- Ter mais autonomia para agir antes que ocorram reclamações.  
-- Evitar emergências e retrabalhos.  
-- Ser reconhecido pelo bom desempenho e cuidado preventivo.  
+**Necessidades:**
+
+- Sistema com alertas visuais e notificações simples no celular.
+- Acesso rápido ao status das caldeiras e consumo.
+- Histórico de falhas que o ajude a identificar padrões de problemas.
+
+**Objetivos:**
+
+- Ter mais autonomia para agir antes que ocorram reclamações.
+- Evitar emergências e retrabalhos.
+- Ser reconhecido pelo bom desempenho e cuidado preventivo.
 
 ### Cenários de interação:
-Juveal acessa o sistema principalmente pelo celular enquanto faz suas rondas diárias. Recebe notificações instantâneas sobre falhas e consulta o histórico de consumo para reportar ao síndico.  
 
+Juveal acessa o sistema principalmente pelo celular enquanto faz suas rondas diárias. Recebe notificações instantâneas sobre falhas e consulta o histórico de consumo para reportar ao síndico.
 
-###  Nível de letramento digital:
-Baixo a médio – sabe usar smartphone e aplicativos simples, mas tem dificuldade com sistemas complexos.  
+### Nível de letramento digital:
+
+Baixo a médio – sabe usar smartphone e aplicativos simples, mas tem dificuldade com sistemas complexos.
 
 ### Citação direta:
- “Quero saber quando algo dá problema antes que o morador venha reclamar que ficou sem água quente.”  
 
+“Quero saber quando algo dá problema antes que o morador venha reclamar que ficou sem água quente.”
 
 ---
+
 <div align="center" style="margin-bottom: 1em;">
 <p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - Persona 3 - Comgás</p>
 <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/Carlospersona"><br />
@@ -690,47 +737,57 @@ Baixo a médio – sabe usar smartphone e aplicativos simples, mas tem dificulda
 
 ### **Persona 3 – Carlos Andrade (Engenheiro de Operações da Comgás)**
 
-- **Idade:** 42 anos  
-- **Profissão:** Engenheiro de Operações da Comgás  
-- **Localização:** São Paulo – SP  
-- **Perfil socioeconômico:** Classe média alta  
-- **Formação:** Engenharia Mecânica  
-- **Letramento digital:** Avançado  
+- **Idade:** 42 anos
+- **Profissão:** Engenheiro de Operações da Comgás
+- **Localização:** São Paulo – SP
+- **Perfil socioeconômico:** Classe média alta
+- **Formação:** Engenharia Mecânica
+- **Letramento digital:** Avançado
 
 ### Background:
+
 Carlos atua na Comgás há mais de 10 anos e é responsável por supervisionar a operação e manutenção dos sistemas de gás em condomínios residenciais e comerciais. Ele garante a segurança, eficiência e confiabilidade das instalações, além de atuar como o principal ponto de contato técnico entre a empresa e os condomínios.  
-É metódico, comunicativo e valoriza soluções digitais que otimizem o monitoramento remoto, permitindo agir de forma preventiva. Para ele, a colaboração com síndicos e zeladores é essencial para evitar riscos e melhorar a transparência do serviço. Carlos é reconhecido internamente por sua postura colaborativa e foco em resultados.  
+É metódico, comunicativo e valoriza soluções digitais que otimizem o monitoramento remoto, permitindo agir de forma preventiva. Para ele, a colaboração com síndicos e zeladores é essencial para evitar riscos e melhorar a transparência do serviço. Carlos é reconhecido internamente por sua postura colaborativa e foco em resultados.
 
 ### Dores, necessidades e desejos:
 
-**Dores:**  
-- Dificuldade em obter informações atualizadas sobre o consumo e o status dos sistemas.  
-- Falhas na comunicação entre técnicos, síndicos e zeladores.  
-- Falta de padronização nos relatórios enviados pelos condomínios.  
-- Resistência de alguns clientes à adoção de novas tecnologias.  
+**Dores:**
 
-**Necessidades:**  
-- Sistema centralizado com dados de consumo e manutenção.  
-- Alertas automáticos e históricos digitais de falhas.  
-- Acesso remoto e interface intuitiva, inclusive para não técnicos.  
-- Integração entre as informações da Comgás e dos condomínios.  
+- Dificuldade em obter informações atualizadas sobre o consumo e o status dos sistemas.
+- Falhas na comunicação entre técnicos, síndicos e zeladores.
+- Falta de padronização nos relatórios enviados pelos condomínios.
+- Resistência de alguns clientes à adoção de novas tecnologias.
 
-**Objetivos:**  
-- Aumentar a eficiência das operações com menos deslocamentos.  
-- Melhorar a relação e o suporte técnico oferecido aos condomínios.  
-- Garantir confiabilidade e transparência nos serviços da Comgás.  
-- Ser reconhecido como referência em inovação e segurança operacional.  
+**Necessidades:**
+
+- Sistema centralizado com dados de consumo e manutenção.
+- Alertas automáticos e históricos digitais de falhas.
+- Acesso remoto e interface intuitiva, inclusive para não técnicos.
+- Integração entre as informações da Comgás e dos condomínios.
+
+**Objetivos:**
+
+- Aumentar a eficiência das operações com menos deslocamentos.
+- Melhorar a relação e o suporte técnico oferecido aos condomínios.
+- Garantir confiabilidade e transparência nos serviços da Comgás.
+- Ser reconhecido como referência em inovação e segurança operacional.
 
 ### Cenários de interação:
+
 ---
-Carlos utiliza o sistema da Comgás tanto no notebook quanto no celular durante inspeções. Ele acompanha alertas de consumo anormal, consulta o histórico de falhas e entra em contato com o síndico (George) ou o zelador (Juvenal) quando identifica irregularidades. Também usa relatórios automáticos para orientar equipes de manutenção e apresentar resultados à gerência.  
+
+Carlos utiliza o sistema da Comgás tanto no notebook quanto no celular durante inspeções. Ele acompanha alertas de consumo anormal, consulta o histórico de falhas e entra em contato com o síndico (George) ou o zelador (Juvenal) quando identifica irregularidades. Também usa relatórios automáticos para orientar equipes de manutenção e apresentar resultados à gerência.
 
 ### Nível de letramento digital:
-Alto – domina softwares de monitoramento e análise de dados, utiliza dashboards e aplicativos corporativos com facilidade.  
+
+Alto – domina softwares de monitoramento e análise de dados, utiliza dashboards e aplicativos corporativos com facilidade.
 
 ### Citação direta:
-> “Segurança e eficiência andam juntas — o desafio é garantir que o cliente entenda isso com clareza e confie nas soluções que oferecemos.”  
+
+> “Segurança e eficiência andam juntas — o desafio é garantir que o cliente entenda isso com clareza e confie nas soluções que oferecemos.”
+
 ---
+
 ---
 
 ### **Síntese final das personas**
@@ -746,14 +803,9 @@ Essas diferenças reforçam a importância de um **sistema flexível e colaborat
 
 Em conjunto, as personas revelam um ecossistema interdependente, onde **comunicação eficiente e acesso à informação** são fatores essenciais para o sucesso da solução. Essa compreensão orienta o design do produto e as próximas etapas do projeto, como o mapeamento da jornada do usuário e a definição de requisitos funcionais.
 
-
-
 ---
 
-
-
-
-### 3.2.2. Jornada do Usuário	
+### 3.2.2. Jornada do Usuário
 
 A **Jornada do Usuário** é uma ferramenta essencial para mapear o caminho completo que um usuário percorre ao interagir com um produto, desde o primeiro contato até a sua utilização contínua. Ela nos permite visualizar não apenas as ações, mas também os pensamentos, sentimentos e pontos de contato do usuário em cada etapa. Ao compreender essas experiências, podemos identificar oportunidades de melhoria, atender às suas necessidades de forma mais eficaz e delimitar as responsabilidades da equipe em cada fase do processo.
 
@@ -776,7 +828,6 @@ Após a aprovação e instalação, ele passa a acompanhar regularmente o painel
 Com o uso contínuo, cresce a confiança no processo. As interações com o zelador ficam mais diretas, apoiadas por evidências, e o histórico de consumo embasa negociações e planejamento de manutenção. Satisfeito com os resultados, George recomenda a solução a outros síndicos e encaminha sugestões, como integrações de rateio e materiais de onboarding mais simples.
 
 Do ponto de vista de evolução, destacam‑se oportunidades de tornar relatórios ainda mais visuais e simplificar o treinamento inicial para perfis com menor familiaridade digital. Nessa frente, a equipe de Desenvolvimento pode evoluir a UX do painel, o Suporte atuar de modo proativo no acompanhamento e a área de Produto manter um ciclo contínuo de coleta de feedback e priorização.
-
 
 #### Jornada — Juvenal Silva (Zelador)
 
@@ -814,7 +865,6 @@ Para o projeto ThermoFlow, os storyboards a seguir representam visualmente as in
 
 No recorte do síndico, relatórios e alertas estruturam a tomada de decisão. George consulta um painel com gráficos e indicadores, identifica tendências e possíveis anomalias e, a partir dessa leitura, coordena ações com a equipe do condomínio. Em assembleias, os mesmos dados sustentam explicações objetivas sobre gastos e manutenções, reforçando a transparência e sua credibilidade perante os moradores.
 
-
 **Storyboard — Zelador**
 
 <div align="center" style="margin-bottom: 1em;">
@@ -831,59 +881,50 @@ Do ponto de vista do zelador, a experiência se concentra na resposta ágil a in
 
 A criação dos storyboards para as personas Juvenal (zelador) e George (síndico) alinhou o conceito apresentado por Nielsen Norman Group à prática do projeto. As imagens desenvolvidas ilustram, de forma objetiva, como a solução **Thermo Flow** facilita a rotina dos usuários, antecipando problemas técnicos. Esse recurso visual não apenas orienta o desenvolvimento e priorização de funcionalidades, mas também fortalece o entendimento coletivo sobre as demandas reais dos stakeholders, valorizando transparência, eficiência e experiência do usuário.
 
-## 3.3. Solução Técnica	
+## 3.3. Solução Técnica
 
 _Nesta seção, detalhe a especificação da solução, de acordo com o disposto nas subseções._
 
 ### 3.3.1. Requisitos Funcionais
+
 Esta seção descreve os requisitos funcionais e as regras de negócio que orientam o desenvolvimento da solução IoT. Os requisitos funcionais definem as funções e comportamentos esperados do sistema, abrangendo desde a coleta de dados via sensores até a visualização e análise dos indicadores na plataforma digital. Já as regras de negócio estabelecem as condições, restrições e lógicas operacionais que garantem o correto funcionamento do sistema dentro do contexto da Comgás e dos usuários finais. A definição clara desses elementos é essencial para assegurar que o sistema atenda aos objetivos do parceiro.
 
 Segue abaixo a tabela comos requisitos funcionais e as regras de negócio:
 
-
-| RF#  | Requisito Funcional | Regras de Negócio Relacionadas  |
-|------|----------------------|----------------------------------------------------------|
-| RF01 | O sistema deve realizar a leitura periódica dos sensores de temperatura (ida e retorno) e de vazão de água quente. | A leitura frequente (intervalo configurável) e precisa dos sensores é crucial para que o Síndico/Gestor possa confiar nos dados de operação em tempo real e para que o Engenheiro da Comgás realize análises de eficiência consistentes. |
-| RF02 | O microcontrolador deve calcular a energia térmica instantânea, em kWh térmicos, a partir das medições. | O cálculo local e padronizado da energia térmica (kWh) fornece ao Engenheiro da Comgás um indicador direto da performance da caldeira, permitindo comparações justas entre equipamentos e a identificação rápida de desvios de eficiência, independentemente da qualidade do gás. |
+| RF#  | Requisito Funcional                                                                                                                                                                                           | Regras de Negócio Relacionadas                                                                                                                                                                                                                                                                                                 |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| RF01 | O sistema deve realizar a leitura periódica dos sensores de temperatura (ida e retorno) e de vazão de água quente.                                                                                            | A leitura frequente (intervalo configurável) e precisa dos sensores é crucial para que o Síndico/Gestor possa confiar nos dados de operação em tempo real e para que o Engenheiro da Comgás realize análises de eficiência consistentes.                                                                                       |
+| RF02 | O microcontrolador deve calcular a energia térmica instantânea, em kWh térmicos, a partir das medições.                                                                                                       | O cálculo local e padronizado da energia térmica (kWh) fornece ao Engenheiro da Comgás um indicador direto da performance da caldeira, permitindo comparações justas entre equipamentos e a identificação rápida de desvios de eficiência, independentemente da qualidade do gás.                                              |
 | RF03 | O sistema deve enviar os dados coletados e calculados para a plataforma em nuvem via conexão Wi‑Fi utilizando o protocolo MQTT, de forma contínua e segura, garantindo a integridade dos dados de telemetria. | A transmissão contínua e segura por Wi‑Fi/MQTT assegura atualização em tempo real dos dashboards, integridade e confiabilidade dos dados para o Síndico/Zelador e Engenheiro da Comgás, habilitando alertas proativos; requer definição de tópicos, QoS adequado, reconexão automática e criptografia (TLS) quando disponível. |
-| RF04 | O sistema deve estimar o consumo de gás com base na energia térmica calculada. | A estimativa do consumo de gás traduz a energia térmica em uma unidade familiar, permitindo que o Síndico acompanhe e preveja os custos operacionais e que os Moradores entendam a base de cálculo do rateio de forma transparente. |
-| RF05 | O sistema deve garantir a identificação única e autenticação segura de cada dispositivo IoT. | A identificação e autenticação seguras asseguram a todas as personas que os dados exibidos são confiáveis, pertencem ao equipamento correto e não foram adulterados, garantindo a integridade da informação para tomada de decisão. |
-| RF06 | A plataforma nuvem deve armazenar os dados de telemetria recebidos, garantindo histórico e rastreabilidade. | O armazenamento histórico permite ao Engenheiro da Comgás analisar tendências de longo prazo e ao Síndico auditar consumos passados, justificar variações de custo e cumprir eventuais exigências de registro. |
-| RF07 | O sistema deve disponibilizar uma interface visual exibindo dados, gráficos e histórico de consumo. | A interface visual traduz dados técnicos em informações acessíveis, permitindo que o Síndico/Gestor monitore a performance, o Zelador verifique a operação diária e o Morador consulte seu consumo, promovendo a gestão eficiente e a transparência. |
-| RF08 | O sistema deve indicar visualmente o estado operacional do dispositivo através do LED RGB. | O LED de status fornece um diagnóstico visual imediato para o Zelador ou Técnico no local, permitindo identificar rapidamente se o sistema opera normalmente (Verde), requer atenção (Verde em modo intermitente) ou está em falha (Vermelho), agilizando a resposta a problemas. |
-| RF09 | O sistema deve fornecer alertas sonoros para indicar condições de Atenção ou Erro Crítico no dispositivo. | O alerta sonoro garante que o Zelador seja notificado imediatamente sobre condições que exigem atenção (Atenção/Erro), mesmo sem visualização direta do equipamento, possibilitando uma reação rápida a eventos críticos. |
-| RF10 | O sistema deve permitir que um usuário local silencie os alertas sonoros ativos através do Botão de Ação. | A função de silenciar o alarme permite que o Zelador/Técnico confirme o recebimento do alerta e investigue a causa sem o incômodo contínuo do som, melhorando a usabilidade e o foco durante a verificação ou manutenção. |
-| RF11 | O sistema deve implementar diferentes níveis de acesso à interface visual baseados em perfis de usuário. | Os níveis de acesso garantem que cada persona (Síndico, Zelador, Técnico) visualize apenas informações pertinentes à sua função e condomínio, protegendo dados sensíveis e a privacidade, ao mesmo tempo que oferece a transparência necessária a cada perfil. |
-| RF12 | O sistema deve permitir a exportação dos dados de consumo em formatos compatíveis com planilhas (CSV/Excel). | A exportação de dados oferece flexibilidade ao Síndico/Gestor e ao Engenheiro da Comgás para realizarem análises personalizadas, cruzarem informações com outros sistemas ou gerarem relatórios específicos para auditoria, planejamento ou apresentações. |
-| RF13 | A plataforma deve identificar e sinalizar condições anômalas com base em regras estatísticas básicas. | A sinalização automática de anomalias fornece insights proativos ao Síndico/Gestor e Engenheiro da Comgás, direcionando a atenção para possíveis problemas (baixa eficiência, consumo atípico) e habilitando ações preventivas antes que resultem em custos elevados. |
-
+| RF04 | O sistema deve estimar o consumo de gás com base na energia térmica calculada.                                                                                                                                | A estimativa do consumo de gás traduz a energia térmica em uma unidade familiar, permitindo que o Síndico acompanhe e preveja os custos operacionais e que os Moradores entendam a base de cálculo do rateio de forma transparente.                                                                                            |
+| RF05 | O sistema deve garantir a identificação única e autenticação segura de cada dispositivo IoT.                                                                                                                  | A identificação e autenticação seguras asseguram a todas as personas que os dados exibidos são confiáveis, pertencem ao equipamento correto e não foram adulterados, garantindo a integridade da informação para tomada de decisão.                                                                                            |
+| RF06 | A plataforma nuvem deve armazenar os dados de telemetria recebidos, garantindo histórico e rastreabilidade.                                                                                                   | O armazenamento histórico permite ao Engenheiro da Comgás analisar tendências de longo prazo e ao Síndico auditar consumos passados, justificar variações de custo e cumprir eventuais exigências de registro.                                                                                                                 |
+| RF07 | O sistema deve disponibilizar uma interface visual exibindo dados, gráficos e histórico de consumo.                                                                                                           | A interface visual traduz dados técnicos em informações acessíveis, permitindo que o Síndico/Gestor monitore a performance, o Zelador verifique a operação diária e o Morador consulte seu consumo, promovendo a gestão eficiente e a transparência.                                                                           |
+| RF08 | O sistema deve indicar visualmente o estado operacional do dispositivo através do LED RGB.                                                                                                                    | O LED de status fornece um diagnóstico visual imediato para o Zelador ou Técnico no local, permitindo identificar rapidamente se o sistema opera normalmente (Verde), requer atenção (Verde em modo intermitente) ou está em falha (Vermelho), agilizando a resposta a problemas.                                              |
+| RF09 | O sistema deve fornecer alertas sonoros para indicar condições de Atenção ou Erro Crítico no dispositivo.                                                                                                     | O alerta sonoro garante que o Zelador seja notificado imediatamente sobre condições que exigem atenção (Atenção/Erro), mesmo sem visualização direta do equipamento, possibilitando uma reação rápida a eventos críticos.                                                                                                      |
+| RF10 | O sistema deve permitir que um usuário local silencie os alertas sonoros ativos através do Botão de Ação.                                                                                                     | A função de silenciar o alarme permite que o Zelador/Técnico confirme o recebimento do alerta e investigue a causa sem o incômodo contínuo do som, melhorando a usabilidade e o foco durante a verificação ou manutenção.                                                                                                      |
+| RF11 | O sistema deve implementar diferentes níveis de acesso à interface visual baseados em perfis de usuário.                                                                                                      | Os níveis de acesso garantem que cada persona (Síndico, Zelador, Técnico) visualize apenas informações pertinentes à sua função e condomínio, protegendo dados sensíveis e a privacidade, ao mesmo tempo que oferece a transparência necessária a cada perfil.                                                                 |
+| RF12 | O sistema deve permitir a exportação dos dados de consumo em formatos compatíveis com planilhas (CSV/Excel).                                                                                                  | A exportação de dados oferece flexibilidade ao Síndico/Gestor e ao Engenheiro da Comgás para realizarem análises personalizadas, cruzarem informações com outros sistemas ou gerarem relatórios específicos para auditoria, planejamento ou apresentações.                                                                     |
+| RF13 | A plataforma deve identificar e sinalizar condições anômalas com base em regras estatísticas básicas.                                                                                                         | A sinalização automática de anomalias fornece insights proativos ao Síndico/Gestor e Engenheiro da Comgás, direcionando a atenção para possíveis problemas (baixa eficiência, consumo atípico) e habilitando ações preventivas antes que resultem em custos elevados.                                                          |
 
 Os requisitos funcionais aqui descritos definem de forma clara e detalhada as funcionalidades essenciais que o sistema IoT deve oferecer para atender às necessidades operacionais da Comgás e de seus usuários finais. A correta implementação dessas funções garantirá que os dados coletados sejam confiáveis, seguros e apresentados de forma acessível, promovendo eficiência no monitoramento e na gestão do consumo de energia térmica. Além disso, as regras de negócio associadas asseguram que o sistema opere dentro dos parâmetros esperados, dando suporte à tomada de decisão e à manutenção preventiva, fortalecendo a transparência e a satisfação dos envolvidos.
 
-
-
-### 3.3.2. Requisitos Não Funcionais (sprint 2)	
+### 3.3.2. Requisitos Não Funcionais (sprint 2)
 
 Esta seção detalha os Requisitos Não-Funcionais (RNFs) do sistema de monitoramento IoT para a Comgás. Diferentemente dos Requisitos Funcionais (que descrevem o que o sistema faz), os RNFs descrevem como o sistema deve operar, definindo suas qualidades, restrições e atributos essenciais para garantir seu sucesso e adequação ao contexto de uso.
 
-
-| **Código** | **Categoria** | **Nome** | **Descrição** | **Requisitos Funcionais Relacionados** |
-|-------------|---------------|-----------|----------------|-----------------------------------------|
-| **RNF01** | Segurança | Criptografia de Transporte | Toda a comunicação de telemetria entre o dispositivo IoT (ESP32) e a plataforma na nuvem (via MQTT) deve utilizar **criptografia de transporte** (ex: TLS 1.2 ou superior) para garantir a **confidencialidade** e **integridade** dos dados transmitidos contra interceptação ou adulteração. | **RF03** - Transmissão via MQTT<br>**RF05** - Autenticação de dispositivos |
-| **RNF02** | Segurança | Autenticação e Autorização de Usuários | O acesso à plataforma web deve ser protegido por **HTTPS** e senhas armazenadas com **hash**. Deve haver **controle de acesso baseado em papéis (RBAC)**, garantindo que cada perfil (Síndico, Zelador, Engenheiro) acesse apenas as funcionalidades e dados correspondentes ao seu condomínio. | **RF04** - Estimativa de consumo<br>**RF05** - Autenticação de dispositivos<br>**RF06** - Armazenamento histórico<br>**RF07** - Dashboard<br>**RF11** - Níveis de acesso<br>**RF12** - Exportação de dados |
-| **RNF03** | Confiabilidade | Conectividade e Buffer | O dispositivo IoT deve **operar autonomamente** e tentar **reconectar-se automaticamente** à rede (Wi-Fi/LoRa) e ao broker MQTT em caso de falha. Deve ter um **buffer local** capaz de armazenar dados por pelo menos **60 minutos** e reenviá-los automaticamente após a reconexão. | **RF01** - Leitura de sensores<br>**RF03** - Transmissão via MQTT<br>**RF09** - Alertas sonoros |
-| **RNF04** | Performance | Latência de Dados na Interface | Os dados exibidos no dashboard devem refletir o estado do sistema com **latência aceitável** (ex: atualização a cada 60 segundos), garantindo uma **visão atualizada e confiável** da operação. | **RF01** - Leitura de sensores<br>**RF02** - Cálculo de energia<br>**RF03** - Transmissão via MQTT<br>**RF07** - Dashboard<br>**RF13** - Detecção de anomalias |
-| **RNF05** | Performance | Consultas Históricas | As consultas de dados históricos (ex: gráficos mensais) devem ter **tempo de resposta < 5 segundos** em condições normais, garantindo **boa experiência de uso** e exigindo **otimização da API e do banco de dados**. | **RF04** - Estimativa de consumo<br>**RF06** - Armazenamento histórico<br>**RF12** - Exportação de dados<br>**RF13** - Detecção de anomalias |
-| **RNF06** | Manutenibilidade | Atualização Remota (OTA) | O firmware do dispositivo IoT deve suportar **atualizações remotas seguras (Over-the-Air)** para permitir **correções, melhorias e novas funcionalidades** sem necessidade de acesso físico. | **RF02** - Cálculo de energia<br>**RF13** - Detecção de anomalias |
-| **RNF07** | Usabilidade | HMI Local | A interface local (LED RGB, Buzzer, Botão) deve fornecer **indicações de status e alertas** de forma **clara e intuitiva**, permitindo **diagnóstico rápido** por Zeladores e Técnicos. | **RF08** - LED de status<br>**RF09** - Alertas sonoros<br>**RF10** - Silenciar alertas |
-| **RNF08** | Usabilidade | Interface Web | A interface web deve ser **responsiva** (desktop e mobile) e ter **navegação clara e intuitiva**, facilitando o acesso às informações e funcionalidades para todos os perfis de usuário. | **RF07** - Dashboard<br>**RF11** - Níveis de acesso |
-
-
+| **Código** | **Categoria**    | **Nome**                               | **Descrição**                                                                                                                                                                                                                                                                                   | **Requisitos Funcionais Relacionados**                                                                                                                                                                     |
+| ---------- | ---------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **RNF01**  | Segurança        | Criptografia de Transporte             | Toda a comunicação de telemetria entre o dispositivo IoT (ESP32) e a plataforma na nuvem (via MQTT) deve utilizar **criptografia de transporte** (ex: TLS 1.2 ou superior) para garantir a **confidencialidade** e **integridade** dos dados transmitidos contra interceptação ou adulteração.  | **RF03** - Transmissão via MQTT<br>**RF05** - Autenticação de dispositivos                                                                                                                                 |
+| **RNF02**  | Segurança        | Autenticação e Autorização de Usuários | O acesso à plataforma web deve ser protegido por **HTTPS** e senhas armazenadas com **hash**. Deve haver **controle de acesso baseado em papéis (RBAC)**, garantindo que cada perfil (Síndico, Zelador, Engenheiro) acesse apenas as funcionalidades e dados correspondentes ao seu condomínio. | **RF04** - Estimativa de consumo<br>**RF05** - Autenticação de dispositivos<br>**RF06** - Armazenamento histórico<br>**RF07** - Dashboard<br>**RF11** - Níveis de acesso<br>**RF12** - Exportação de dados |
+| **RNF03**  | Confiabilidade   | Conectividade e Buffer                 | O dispositivo IoT deve **operar autonomamente** e tentar **reconectar-se automaticamente** à rede (Wi-Fi/LoRa) e ao broker MQTT em caso de falha. Deve ter um **buffer local** capaz de armazenar dados por pelo menos **60 minutos** e reenviá-los automaticamente após a reconexão.           | **RF01** - Leitura de sensores<br>**RF03** - Transmissão via MQTT<br>**RF09** - Alertas sonoros                                                                                                            |
+| **RNF04**  | Performance      | Latência de Dados na Interface         | Os dados exibidos no dashboard devem refletir o estado do sistema com **latência aceitável** (ex: atualização a cada 60 segundos), garantindo uma **visão atualizada e confiável** da operação.                                                                                                 | **RF01** - Leitura de sensores<br>**RF02** - Cálculo de energia<br>**RF03** - Transmissão via MQTT<br>**RF07** - Dashboard<br>**RF13** - Detecção de anomalias                                             |
+| **RNF05**  | Performance      | Consultas Históricas                   | As consultas de dados históricos (ex: gráficos mensais) devem ter **tempo de resposta < 5 segundos** em condições normais, garantindo **boa experiência de uso** e exigindo **otimização da API e do banco de dados**.                                                                          | **RF04** - Estimativa de consumo<br>**RF06** - Armazenamento histórico<br>**RF12** - Exportação de dados<br>**RF13** - Detecção de anomalias                                                               |
+| **RNF06**  | Manutenibilidade | Atualização Remota (OTA)               | O firmware do dispositivo IoT deve suportar **atualizações remotas seguras (Over-the-Air)** para permitir **correções, melhorias e novas funcionalidades** sem necessidade de acesso físico.                                                                                                    | **RF02** - Cálculo de energia<br>**RF13** - Detecção de anomalias                                                                                                                                          |
+| **RNF07**  | Usabilidade      | HMI Local                              | A interface local (LED RGB, Buzzer, Botão) deve fornecer **indicações de status e alertas** de forma **clara e intuitiva**, permitindo **diagnóstico rápido** por Zeladores e Técnicos.                                                                                                         | **RF08** - LED de status<br>**RF09** - Alertas sonoros<br>**RF10** - Silenciar alertas                                                                                                                     |
+| **RNF08**  | Usabilidade      | Interface Web                          | A interface web deve ser **responsiva** (desktop e mobile) e ter **navegação clara e intuitiva**, facilitando o acesso às informações e funcionalidades para todos os perfis de usuário.                                                                                                        | **RF07** - Dashboard<br>**RF11** - Níveis de acesso                                                                                                                                                        |
 
 Os requisitos não funcionais detalhados nesta seção são imprescindíveis para garantir que o sistema não apenas funcione conforme esperado, mas também apresente atributos de segurança, confiabilidade, desempenho e usabilidade alinhados às melhores práticas tecnológicas. Estes aspectos contribuem para a robustez, atualização contínua e facilidade de uso do sistema, tornando-o adequado ao ambiente operacional e às demandas dos usuários. A atenção a esses requisitos assegura uma experiência consistente e segura, fomentando a durabilidade e a eficiência da solução IoT no contexto da Comgás.
-
-
-
 
 ### 3.3.3. Arquitetura da Solução (sprint 3)
 
@@ -901,19 +942,16 @@ O quarto microcontrolador, denominado ESP-Central (Gateway), atua como o cérebr
 
 O ESP-Central é responsável por publicar os dados processados para o Broker MQTT na nuvem e gerenciar toda a lógica de resiliência e recuperação de dados. Além disso, o ESP-Central também gerencia a Interface Homem-Máquina (HMI) local. Esta HMI consiste em um display LCD 16x2, três LEDs de status individuais (Verde, Amarelo, Vermelho), um Buzzer para alertas e dois botões de interação (um para silenciar o alarme e outro para alternar as informações do LCD). Por fim, o Backend, desenvolvido em Node.js, assina os tópicos no Broker MQTT, recebe os dados do ESP-Central e os armazena no Banco de Dados (Supabase/PostgreSQL) para serem consumidos pela Aplicação Web (Dashboard).
 
-_Descreva a arquitetura técnica da solução de forma detalhada (visão de arquitetura).
-
 Justifique como a arquitetura suporta os requisitos funcionais e não funcionais.
 
-O diagrama de arquitetura deve:_
+O diagrama de arquitetura deve:\_
+
 - _Mostrar microcontroladores, incluindo descrições de sua função no sistema (por exemplo: "Irá processar o sinal dos sensores a cada X minutos")_
 - _Mostrar sensores, incluindo descrição de função e especificações técnicas do tipo de informação que será coletada_
 - _Mostrar apresentadores de informação (displays), incluindo descrição de que tipo de informação será apresentada (por exemplo, "Mostrar temperatura dos sensores")_
 - _Mostrar atuadores, caso existam na solução, incluindo descrições do que irão acionar (por exemplo, "Ligar motor de irrigação durante x minutos")_
 - _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
 - _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros_
-
-
 
 ### Ligação da Arquitetura com os Requisitos
 
@@ -931,46 +969,42 @@ A tabela a seguir demonstra como cada componente da arquitetura técnica distrib
 | **Frontend (Aplicação Web)** | **RF07 (Interface Visual - Dashboard):** Atende ao exibir os dados do backend em gráficos e dashboards.<br>**RF11 (Níveis de Acesso):** Atendido pela lógica de login e controle de acesso baseado em perfis (Síndico, Zelador, Engenheiro).<br>**RF12 (Exportação de Dados):** Atendido pela funcionalidade de exportação de dados (CSV/Excel).<br>**RNF02 (Autenticação de Usuários):** Atendido pela implementação de HTTPS e login seguro.<br>**RNF08 (Usabilidade Web):** Atendido pela escolha de um framework moderno que permite design responsivo (desktop/mobile). |
 | **Arquitetura Geral (Modular)** | **RNF06 (Manutenibilidade - OTA):** Atendido ao centralizar a lógica complexa (cálculo, comunicação, HMI) no ESP-Central (Gateway). Isso torna o Gateway o principal (ou único) alvo para atualizações OTA, simplificando o gerenciamento do firmware em campo. |
 
-
-
 Em síntese, a arquitetura técnica modular apresentada — composta por pods de sensores independentes e um gateway central — constitui a base que possibilita ao sistema atender plenamente aos requisitos funcionais e não funcionais definidos.  
 O uso de um modelo distribuído garante alta confiabilidade na coleta de dados, graças ao mecanismo de armazenamento redundante (Micro SD tanto nos pods quanto no gateway), atendendo diretamente ao **RNF03 (Confiabilidade)**.
 
 Além disso, o projeto fortalece a segurança ao utilizar comunicação criptografada (**TLS/MQTT**) em todos os dispositivos conectados à rede Wi-Fi, em conformidade com o **RNF01 (Criptografia)** e o **RF05 (Autenticação)**.  
 Dessa forma, a arquitetura não apenas satisfaz as demandas imediatas de monitoramento, processamento e interface homem-máquina (**RF01–RF13**), como também estabelece uma estrutura escalável e de fácil manutenção, preparada para atualizações remotas (**OTA**) e alinhada com a visão de longo prazo do parceiro, garantindo flexibilidade para futuras inovações.
 
-
-
 ### 3.3.4. Arquitetura do Protótipo(sprint 4)	
 
 _Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui o link do vídeo)_
 
-_Descreva as tecnologias utilizadas de forma detalhada (visão de tecnologia).
+\_Descreva as tecnologias utilizadas de forma detalhada (visão de tecnologia).
 
-Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, porém especificando as tecnologias utilizadas. O diagrama de arquitetura deve:_
+Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, porém especificando as tecnologias utilizadas. O diagrama de arquitetura deve:\_
+
 - _Mostrar microcontroladores, incluindo descrições de sua função no sistema (por exemplo: "Irá processar o sinal dos sensores a cada X minutos")_
 - _Mostrar sensores, incluindo descrição de função e especificações técnicas do tipo de informação que será coletada_
 - _Mostrar apresentadores de informação (displays), incluindo descrição de que tipo de informação será apresentada (por exemplo, "Mostrar temperatura dos sensores")_
 - _Mostrar atuadores, caso existam na solução, incluindo descrições do que irão acionar (por exemplo, "Ligar motor de irrigação durante x minutos")_
 - _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
 - _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros._
-_Faça uma tabela dos possíveis componentes utilizados. Todos os componentes devem estar presentes na arquitetura._
+  _Faça uma tabela dos possíveis componentes utilizados. Todos os componentes devem estar presentes na arquitetura._
 
-| **Componente** | **Descrição** | **Tipo** | 
-|----------|----------|----------|
-|E.g. ESP32 WROOM 32 Devkit|E.g. Trata-se de um microcontrolador amplamente usado na indústria e em projetos educacionais, que possui interfaces mais amigáveis para conexão de componentes diversos...|E.g. Microcontrolador|
-|E.g. sensor XPTO|E.g. Este sensor mede o sinal de XYZ em unidades q/s, e possui tolerância de abcd...|E.g. Sensor|
+| **Componente**             | **Descrição**                                                                                                                                                               | **Tipo**              |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| E.g. ESP32 WROOM 32 Devkit | E.g. Trata-se de um microcontrolador amplamente usado na indústria e em projetos educacionais, que possui interfaces mais amigáveis para conexão de componentes diversos... | E.g. Microcontrolador |
+| E.g. sensor XPTO           | E.g. Este sensor mede o sinal de XYZ em unidades q/s, e possui tolerância de abcd...                                                                                        | E.g. Sensor           |
 
-### 3.3.5. Arquitetura Refinada da Solução (sprint 5)	
+### 3.3.5. Arquitetura Refinada da Solução (sprint 5)
 
-_Descreva a revisão da arquitetura técnica da solução de forma detalhada (visão de arquitetura). <br>
+\_Descreva a revisão da arquitetura técnica da solução de forma detalhada (visão de arquitetura). <br>
 
 Justifique como a arquitetura suporta os requisitos funcionais e não funcionais. <br>
 
-A revisão deverá incluir comentários sobre cada ponto levantado, mostrando como os ajustes foram realizados, além da descrição da arquitetura revisada._
+A revisão deverá incluir comentários sobre cada ponto levantado, mostrando como os ajustes foram realizados, além da descrição da arquitetura revisada.\_
 
-
-## 3.4. Resultados	
+## 3.4. Resultados
 
 _Nesta seção, detalhe os resultados obtidos com a implementação, de acordo com o disposto nas subseções._
 
@@ -990,51 +1024,52 @@ Toda a lógica de transição entre estados e controle da interface homem-máqui
 
 A figura apresentada ilustra toda a configuração da simulação na plataforma Wokwi, mostrando claramente o ESP32 como elemento central, rodeado pelos componentes periféricos: os três potenciômetros simulando as entradas dos sensores, o display TFT exibindo os dados em tempo real, o LED RGB indicando o status operacional, o buzzer pronto para emitir alertas sonoros, e o botão permitindo a interação do usuário com o sistema. Esta "Bancada Virtual" demonstra efetivamente todos os conceitos e funcionalidades que serão implementados no dispositivo físico final.
 
-- Três potenciômetros (entradas dos sensores)  
-- Display TFT (dados em tempo real)  
-- LED RGB (status operacional)  
-- Buzzer (alertas sonoros)  
+- Três potenciômetros (entradas dos sensores)
+- Display TFT (dados em tempo real)
+- LED RGB (status operacional)
+- Buzzer (alertas sonoros)
 - Botão (interação do usuário)
 
 Esta **“Bancada Virtual”** demonstra efetivamente todos os conceitos e funcionalidades que serão implementados no dispositivo físico final.
 
-*FIGURA X - Protótipo no Simulador Wokwi*  
+_FIGURA X - Protótipo no Simulador Wokwi_  
 ![Protótipo Wokwi](https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/prototipo-wokwi_iqowdc)  
 <sub>Fonte: autoria própria (grupo: ComIoT), 2025</sub>
-</div>
 
+</div>
 
 #### Casos de Teste e Registros de Simulação
 
 A tabela a seguir detalha os testes realizados para validar a lógica do protótipo e a HMI em diferentes cenários operacionais.
 
-| **#** | **Bloco**                    | **Componente de entrada**                                 | **Leitura da entrada**                                 | **Componente de saída**                   | **Leitura da saída**                                                                 | **Descrição**                                                                                                                            |
-| ----- | ---------------------------- | --------------------------------------------------------- | ------------------------------------------------------ | ----------------------------------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| 01    | Inicialização                | (Nenhum, apenas energização)                              | Sistema é energizado                                   | 1. Display TFT<br>2. LED RGB              | 1. Exibe "Inicializando..."<br>2. Verde Sólido (após init)                           | Teste de Sucesso (Boot): Confirma que o ESP32 iniciou, o display foi detectado e a HMI entrou no estado Normal padrão.                   |
-| 02    | Operação Normal              | Potenciômetros (D34, D35, D32)                            | Ajustados para Vazao > 0 e T_Ida > T_Retorno + 5°C     | 1. Display TFT<br>2. LED RGB<br>3. Buzzer | 1. Exibe valores e Potencia > 0<br>2. Verde Sólido<br>3. Silencioso                  | Teste de Sucesso (Normal): Simula operação padrão. O sistema calcula a potência e indica status normal.                                  |
+| **#** | **Bloco**                    | **Componente de entrada**                                 | **Leitura da entrada**                                 | **Componente de saída**                   | **Leitura da saída**                                                                           | **Descrição**                                                                                                                            |
+| ----- | ---------------------------- | --------------------------------------------------------- | ------------------------------------------------------ | ----------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| 01    | Inicialização                | (Nenhum, apenas energização)                              | Sistema é energizado                                   | 1. Display TFT<br>2. LED RGB              | 1. Exibe "Inicializando..."<br>2. Verde Sólido (após init)                                     | Teste de Sucesso (Boot): Confirma que o ESP32 iniciou, o display foi detectado e a HMI entrou no estado Normal padrão.                   |
+| 02    | Operação Normal              | Potenciômetros (D34, D35, D32)                            | Ajustados para Vazao > 0 e T_Ida > T_Retorno + 5°C     | 1. Display TFT<br>2. LED RGB<br>3. Buzzer | 1. Exibe valores e Potencia > 0<br>2. Verde Sólido<br>3. Silencioso                            | Teste de Sucesso (Normal): Simula operação padrão. O sistema calcula a potência e indica status normal.                                  |
 | 03    | Atenção (Baixo dT)           | Potenciômetros (D34, D35, D32)                            | Ajustados para Vazao > 0 e 0 < T_Ida - T_Retorno < 5°C | 1. Display TFT<br>2. LED RGB<br>3. Buzzer | 1. Exibe valores e Potencia baixa<br>2. verde em modo intermitente (0.5s)<br>3. Beep a cada 2s | Teste de Sucesso (Warning): Simula baixa eficiência. O sistema calcula a potência e ativa os alertas visual e sonoro de Atenção.         |
-| 04    | Silenciar Atenção            | 1. Pots em Atenção (Teste 03)<br>2. Botão Silenciar (D25) | 2. Pressionado (LOW)                                   | 1. Buzzer<br>2. LED RGB                   | 1. Silencia<br>2. Continua verde em modo intermitente                                        | Teste de Sucesso (Interação): Usuário pressiona o botão durante o estado de Atenção. O alarme sonoro para, mas o alerta visual persiste. |
-| 05    | Erro (dT <= 0)               | Potenciômetros (D34, D35, D32)                            | Ajustados para T_Retorno >= T_Ida                      | 1. Display TFT<br>2. LED RGB<br>3. Buzzer | 1. Exibe valores e Potencia = 0.0<br>2. Vermelho Sólido<br>3. Tom Contínuo           | Teste de Falha (Sucesso na Detecção): Simula leitura inválida. O sistema zera a potência e ativa os alertas visual e sonoro de Erro.     |
-|06|Erro (Vazão <= 0)|Potenciômetro Vazão (D34)|Ajustado para Zero (Vazao = 0)|1. Display TFT 2. LED RGB 3. Buzzer|1. Exibe Vazao: 0.0 e Potencia = 0.0 2. Vermelho Sólido 3. Tom Contínuo|Teste de Falha (Sucesso na Detecção - Vazão): Simula ausência de fluxo. Sistema entra em Erro e ativa alertas visual e sonoro.|
-| 07    | Silenciar Erro               | 1. Pots em Erro (Teste 05)<br>2. Botão Silenciar (D25)    | 2. Pressionado (LOW)                                   | 1. Buzzer<br>2. LED RGB                   | 1. Silencia<br>2. Continua Vermelho Sólido                                           | Teste de Sucesso (Interação): Usuário pressiona o botão durante o estado de Erro. O alarme sonoro para, mas o alerta visual persiste.    |
-| 08    | Recuperação (Erro -> Normal) | 1. Pots em Erro<br>2. Pots ajustados para Normal          | 2. T_Ida > T_Retorno + 5°C                             | 1. LED RGB<br>2. Buzzer                   | 1. Muda para Verde Sólido<br>2. Silencia (e reseta flag buzzerMuted)                 | Teste de Sucesso (Recuperação): A condição de erro é corrigida. O sistema retorna ao estado Normal e reseta a lógica de silêncio.        |
-
+| 04    | Silenciar Atenção            | 1. Pots em Atenção (Teste 03)<br>2. Botão Silenciar (D25) | 2. Pressionado (LOW)                                   | 1. Buzzer<br>2. LED RGB                   | 1. Silencia<br>2. Continua verde em modo intermitente                                          | Teste de Sucesso (Interação): Usuário pressiona o botão durante o estado de Atenção. O alarme sonoro para, mas o alerta visual persiste. |
+| 05    | Erro (dT <= 0)               | Potenciômetros (D34, D35, D32)                            | Ajustados para T_Retorno >= T_Ida                      | 1. Display TFT<br>2. LED RGB<br>3. Buzzer | 1. Exibe valores e Potencia = 0.0<br>2. Vermelho Sólido<br>3. Tom Contínuo                     | Teste de Falha (Sucesso na Detecção): Simula leitura inválida. O sistema zera a potência e ativa os alertas visual e sonoro de Erro.     |
+| 06    | Erro (Vazão <= 0)            | Potenciômetro Vazão (D34)                                 | Ajustado para Zero (Vazao = 0)                         | 1. Display TFT 2. LED RGB 3. Buzzer       | 1. Exibe Vazao: 0.0 e Potencia = 0.0 2. Vermelho Sólido 3. Tom Contínuo                        | Teste de Falha (Sucesso na Detecção - Vazão): Simula ausência de fluxo. Sistema entra em Erro e ativa alertas visual e sonoro.           |
+| 07    | Silenciar Erro               | 1. Pots em Erro (Teste 05)<br>2. Botão Silenciar (D25)    | 2. Pressionado (LOW)                                   | 1. Buzzer<br>2. LED RGB                   | 1. Silencia<br>2. Continua Vermelho Sólido                                                     | Teste de Sucesso (Interação): Usuário pressiona o botão durante o estado de Erro. O alarme sonoro para, mas o alerta visual persiste.    |
+| 08    | Recuperação (Erro -> Normal) | 1. Pots em Erro<br>2. Pots ajustados para Normal          | 2. T_Ida > T_Retorno + 5°C                             | 1. LED RGB<br>2. Buzzer                   | 1. Muda para Verde Sólido<br>2. Silencia (e reseta flag buzzerMuted)                           | Teste de Sucesso (Recuperação): A condição de erro é corrigida. O sistema retorna ao estado Normal e reseta a lógica de silêncio.        |
 
 ### 3.4.2. Protótipo Físico do Projeto (offline)
 
 Para validar o conceito do sistema IoT proposto, foi desenvolvido um protótipo físico funcional utilizando componentes eletrônicos de fácil integração com o microcontrolador ESP32. O protótipo físico desenvolvido tem como objetivo representar, de forma prática, a prova de conceito de um sistema IoT para monitorar o funcionamento de caldeiras a gás, projeto proposto em parceria com a Comgás. Esse sistema visa medir e acompanhar, em tempo real, as temperaturas da água de ida e de retorno e a vazão do fluido, permitindo calcular a energia térmica gerada e, com isso, estimar o consumo de gás e a eficiência do equipamento.
 
-O circuito foi montado com base protótipo inicial no simulador Wokwi utilizando uma placa ESP32, responsável por processar os dados coletados e se comunicar com os demais componentes do sistema.  No lugar dos três potenciômetros utilizados na simulação, foram implementados 3 sensores: dois sensores de temperatura (ida e retorno da água), e o terceiro sendo o sensor de vazão, responsável por medir a quantidade de água que circula na caldeira. Esses foram conectados às entradas analógicas do ESP32 (pinos GPIO xx,xx,xx). Cada um gera um valor entre 0 e 5V, que é lido pela função analogRead(). Esses valores representam, respectivamente:
+O circuito foi montado com base protótipo inicial no simulador Wokwi utilizando uma placa ESP32, responsável por processar os dados coletados e se comunicar com os demais componentes do sistema. No lugar dos três potenciômetros utilizados na simulação, foram implementados 3 sensores: dois sensores de temperatura (ida e retorno da água), e o terceiro sendo o sensor de vazão, responsável por medir a quantidade de água que circula na caldeira. Esses foram conectados às entradas analógicas do ESP32 (pinos GPIO xx,xx,xx). Cada um gera um valor entre 0 e 5V, que é lido pela função analogRead(). Esses valores representam, respectivamente:
+
 - Temperatura de ida (T₁) - GPIO 16;
 - Temperatura de retorno (T₂) - GPIO 18;
 - Vazão (Q) - GPIO 19 .
 
-O ESP32 converte as leituras analógicas em valores de temperatura (em °C) e vazão (em L/min) por meio de funções de mapeamento. Essas leituras são processadas pelo ESP32, que realiza o cálculo da energia térmica instantânea com base nas variações de temperatura e na vazão simulada. 
+O ESP32 converte as leituras analógicas em valores de temperatura (em °C) e vazão (em L/min) por meio de funções de mapeamento. Essas leituras são processadas pelo ESP32, que realiza o cálculo da energia térmica instantânea com base nas variações de temperatura e na vazão simulada.
 
-O resultado é exibido em um display LCD, onde o usuário pode visualizar informações como as temperaturas, a taxa de vazão e a potência térmica estimada (em kW).  O display LCD foi conectado nos seguintes pinos: GND; CVV ; SDA (GPIO 21); SCL (GPIO 22). A escolha desse modelo se deve à sua compatibilidade com o ESP32, baixo consumo e boa resolução, ideais para demonstração do MVP.
+O resultado é exibido em um display LCD, onde o usuário pode visualizar informações como as temperaturas, a taxa de vazão e a potência térmica estimada (em kW). O display LCD foi conectado nos seguintes pinos: GND; CVV ; SDA (GPIO 21); SCL (GPIO 22). A escolha desse modelo se deve à sua compatibilidade com o ESP32, baixo consumo e boa resolução, ideais para demonstração do MVP.
 
-Para sinalização visual do estado operacional do sistema, foi implementado um LED RGB conectado ao ESP32. Este componente permite indicar três estados distintos através de cores diferentes: 
-- Verde para operação normal, 
+Para sinalização visual do estado operacional do sistema, foi implementado um LED RGB conectado ao ESP32. Este componente permite indicar três estados distintos através de cores diferentes:
+
+- Verde para operação normal,
 - Verde em modo intermitente para situação de atenção,
 - Vermelho para condições de erro ou urgência.
 
@@ -1046,7 +1081,6 @@ LED Verde - GPIO 12;
 
 LED Azul - GPIO 14.
 
-
 Além disso, dois botões push-button foram integrados ao sistema para permitir interação do usuário com a interface. Esses botões possibilitam o controle manual de funções específicas sem necessidade de reprogramação ou acesso ao código-fonte.
 
 Os botões foram conectados aos seguintes pinos digitais do ESP32, configurados com resistores pull-up internos:
@@ -1054,7 +1088,7 @@ Os botões foram conectados aos seguintes pinos digitais do ESP32, configurados 
 - Botão MUTE (silenciamento) - GPIO 26;
 - Botão DISPLAY (troca de telas) - GPIO 27.
 
-O botão MUTE permite ao usuário silenciar o alarme sonoro em situações de atenção ou erro, sendo necessário mantê-lo pressionado por 3 segundos para ativar a função. 
+O botão MUTE permite ao usuário silenciar o alarme sonoro em situações de atenção ou erro, sendo necessário mantê-lo pressionado por 3 segundos para ativar a função.
 
 Já o botão DISPLAY possibilita a navegação entre as três telas disponíveis no LCD (vazão/potência, temperaturas e energia acumulada). Ambos os botões utilizam debounce por software (300ms) para evitar leituras múltiplas acidentais causadas por ruídos elétricos ou trepidações mecânicas.
 
@@ -1068,23 +1102,21 @@ Por último, para alertas sonoros em situações que requerem atenção do opera
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
-
 Caso queira aprofundar na estrutura do código, acesse **`outros/doc-code.md`** ou [clique aqui](../document/outros/doc-code.md).
 
-| #  | Bloco                  | Componente de entrada                | Leitura da entrada                       | Componente de saída           | Leitura da saída                                | Descrição                                                                                   |
-|----|----------------------------------------|--------------------------------------|------------------------------------------|-------------------------------|-------------------------------------------------|---------------------------------------------------------------------------------------------|
-| 01 | Medição de temperatura                 | 2 sensores analógicos de temperatura | Ambos ativos, simular leitura            | LCD                           | Exibe medição de temperatura                     | Quando ambos sensores estão funcionando, exibe a medição de temperatura no LCD.              |
-| 02 | Medição de vazão de água               | Sensor de vazão de água              | Sistema ligado, medir nível entre entradas| LCD                           | Exibe valor de vazão                             | O sistema mede a vazão entre entradas e exibe o valor de vazão de água.                      |
-| 03 | Visualização no LCD                    | Botão do LCD                         | Pressionado                              | LCD                           | Mudança de visualização esperada ou falha        | Pressionar o botão alterna entre 3 telas no LCD. Se falhar, pode ser mau contato do jumper.  |
-| 04 | Alerta RGB         | Sensor de vazão/temperatura          | Vazão = 0 ou delta T = 0                 | RGB                           | Verde para vermelho (alerta)                     | Se vazão ou delta T forem zero, RGB muda de verde (normal) para vermelho (alerta).           |
-| 05 | Atenção RGB              | Sensor de vazão/temperatura          | delta T ≤ 5                              | RGB                           | Oscilação verde em modo intermitente                               | Se delta T ≤ 5, o RGB oscila em verde (atenção).                                          |
-| 06 | Alerta Buzzer                          | Sensor de vazão/temperatura          | Vazão = 0 ou delta T = 0                 | Buzzer                        | Som constante                                    | Se vazão ou delta T forem zero, o buzzer emite som constante (alerta).                       |
-| 07 | Atenção Buzzer                         | Sensor de vazão/temperatura          | delta T ≤ 5                              | Buzzer                        | Som oscila a cada 2 segundos                     | Se delta T ≤ 5, o buzzer oscila som a cada 2 segundos (atenção).                             |
-| 08 | Mute do Buzzer                         | Botão mute                           | Pressionado por até 3s                   | Buzzer                        | Som interrompido                                 | Ao pressionar botão mute por até 3s, buzzer para o som (atenção ou alerta).                  |
-| 09 | Exibição no display               | ESP alimentação                      | Conectar ESP à fonte de energia          | LCD                           | "olá, aperte o botão para mais informações"      | Ao conectar ESP, display liga e exibe mensagem de boas-vindas.                               |
+| #   | Bloco                    | Componente de entrada                | Leitura da entrada                         | Componente de saída | Leitura da saída                            | Descrição                                                                                   |
+| --- | ------------------------ | ------------------------------------ | ------------------------------------------ | ------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| 01  | Medição de temperatura   | 2 sensores analógicos de temperatura | Ambos ativos, simular leitura              | LCD                 | Exibe medição de temperatura                | Quando ambos sensores estão funcionando, exibe a medição de temperatura no LCD.             |
+| 02  | Medição de vazão de água | Sensor de vazão de água              | Sistema ligado, medir nível entre entradas | LCD                 | Exibe valor de vazão                        | O sistema mede a vazão entre entradas e exibe o valor de vazão de água.                     |
+| 03  | Visualização no LCD      | Botão do LCD                         | Pressionado                                | LCD                 | Mudança de visualização esperada ou falha   | Pressionar o botão alterna entre 3 telas no LCD. Se falhar, pode ser mau contato do jumper. |
+| 04  | Alerta RGB               | Sensor de vazão/temperatura          | Vazão = 0 ou delta T = 0                   | RGB                 | Verde para vermelho (alerta)                | Se vazão ou delta T forem zero, RGB muda de verde (normal) para vermelho (alerta).          |
+| 05  | Atenção RGB              | Sensor de vazão/temperatura          | delta T ≤ 5                                | RGB                 | Oscilação verde em modo intermitente        | Se delta T ≤ 5, o RGB oscila em verde (atenção).                                            |
+| 06  | Alerta Buzzer            | Sensor de vazão/temperatura          | Vazão = 0 ou delta T = 0                   | Buzzer              | Som constante                               | Se vazão ou delta T forem zero, o buzzer emite som constante (alerta).                      |
+| 07  | Atenção Buzzer           | Sensor de vazão/temperatura          | delta T ≤ 5                                | Buzzer              | Som oscila a cada 2 segundos                | Se delta T ≤ 5, o buzzer oscila som a cada 2 segundos (atenção).                            |
+| 08  | Mute do Buzzer           | Botão mute                           | Pressionado por até 3s                     | Buzzer              | Som interrompido                            | Ao pressionar botão mute por até 3s, buzzer para o som (atenção ou alerta).                 |
+| 09  | Exibição no display      | ESP alimentação                      | Conectar ESP à fonte de energia            | LCD                 | "olá, aperte o botão para mais informações" | Ao conectar ESP, display liga e exibe mensagem de boas-vindas.                              |
 
- Os **casos de teste.** foram registrados em vídeo estão disponíveis neste [link](https://drive.google.com/drive/u/0/folders/1ERzODHHnysajaZ-oC62v-DSnM8Oq37WY).
-
+Os **casos de teste.** foram registrados em vídeo estão disponíveis neste [link](https://drive.google.com/drive/u/0/folders/1ERzODHHnysajaZ-oC62v-DSnM8Oq37WY).
 
 Durante o desenvolvimento, foram aplicados os princípios de prototipagem rápida e testes incrementais, iniciando pela montagem dos sensores simulados, seguida da integração dos atuadores visuais e sonoros, e finalizando com a configuração do display para apresentação compreensível dos dados.
 
@@ -1092,22 +1124,31 @@ Essa abordagem possibilitou validar o fluxo de dados e o funcionamento lógico d
 
 O protótipo físico demonstra, de forma acessível, como um sistema IoT pode coletar, processar e exibir dados automaticamente e em tempo real, contribuindo para uma gestão mais eficiente e sustentável dos recursos energéticos.
 
-### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)	
+### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)
 
 _Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
 Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo. A tabela a seguir serve como exemplo._
 
-**#** | **Configuração do ambiente** | **Ação do usuário** | **Resposta esperada do sistema** 
-|----------|----------|----------|----------|
-|01|ex. precisa de um computador conectado na interface, dois ou mais dispositivos que simulem o posicionamento de um item X no espaço físico etc. | ex. usuário logado busca a localização do item X, que está ativo e operando normalmente | ex. interface do sistema acessa os dados da última localização registrada do item X e apresenta, constando local e horário de última atualização | 
+## Casos de Teste — Falhas (Thermo Flow)
 
-### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)	
+| ID   | Cenário                            | Pré-condição                  | Ação                           | Resultado Esperado                                  |
+|:-----|:-----------------------------------|:------------------------------|:-------------------------------|:----------------------------------------------------|
+| CT01 | Falha na entrega de alerta         | Rede instável                 | Gerar alerta                   | Sistema tenta reenvio automático                               |
+| CT02 | Sensor desconectado                | Sensor desligado              | Ler sensor                     | Exibe alerta de falha 'sensor offline'              |
+| CT03 | Leitura fora da faixa              | Sensor ativo                  | Fornecer valor inválido        | Valor descartado e erro registrado                  |
+| CT04 | Erro de cálculo térmico            | Dado nulo                     | Executar cálculo               | Operação abortada e log gerado                      |
+| CT05 | Falha no módulo Wi-Fi              | Wi-Fi desativado              | Transmitir                     | Exibe alerta e log de falha                         |
+| CT06 | API indisponível                   | Servidor offline              | Abrir painel                   | Aviso 'dados temporariamente indisponíveis' exibido |
+| CT07 | Acesso negado                      | Usuário sem permissão         | Tentar acessar dados restritos | Acesso bloqueado e log gerado                       |
+| CT08 | Dados corrompidos                  | Arquivo de dados inválido     | Visualizar painel              | Aviso de inconsistência exibido                     |
+
+### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
 
 _Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
 **Desta vez, utilize diagramas de sequência UML para descrever os fluxos de teste do sistema.** <br>
 Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
 
-### 3.4.5. Protótipo Final do Projeto (sprint 5)	
+### 3.4.5. Protótipo Final do Projeto (sprint 5)
 
 _Registre as situações de uso do sistema revisadas utilizando a modelagem UML para descrever os fluxos de teste. <br>
 Também inclua figuras da versão final do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
@@ -1124,7 +1165,7 @@ SOBRENOME, Nome. Título do livro: subtítulo do livro. Edição. Cidade de publ
 Disponível em: https://adalove.inteli.edu.br/feed. Acesso em: 1 out. 2023 <br>
 Disponível em: LINK DO SITE. Acesso em: Dia Mês Ano_
 
-<br><a name="ref1">[1]:</a> Investopedia. SWOT: What Is It, How It Works, and How to Perform an Analysis. Available from: [https://www.investopedia.com/terms/s/swot.asp](https://www.investopedia.com/terms/s/swot.asp). Accessed 2025 Oct 23. 
+<br><a name="ref1">[1]:</a> Investopedia. SWOT: What Is It, How It Works, and How to Perform an Analysis. Available from: [https://www.investopedia.com/terms/s/swot.asp](https://www.investopedia.com/terms/s/swot.asp). Accessed 2025 Oct 23.
 <br><a name="ref2">[2]:</a> Harvard Business Review. Are You Doing the SWOT Analysis Backwards? Available from: [https://hbr.org/2021/02/are-you-doing-the-swot-analysis-backwards](https://hbr.org/2021/02/are-you-doing-the-swot-analysis-backwards). Accessed 2025 Oct 23.
 [1] COMPANHIA DE GÁS DE SÃO PAULO – COMGÁS. Perfil corporativo. Disponível em: https://ri.comgas.com.br/a-companhia/perfil-corporativo/
 . Acesso em: 24 out. 2025.
@@ -1215,3 +1256,40 @@ Ray, P. P. (2016). A survey on Internet of Things architectures. Journal of King
 Sicari, S., Rizzardi, A., Grieco, L. A., & Coen-Porisini, A. (2015). Security, privacy and trust in Internet of Things: The road ahead. Computer Networks, 76, 146–164.
 
 Thangavel, D., Ma, X., Valera, A., Tan, H. X., & Tan, C. K. Y. (2014). Performance evaluation of MQTT and CoAP via a common middleware. 2014 IEEE Ninth International Conference on Intelligent Sensors, Sensor Networks and Information Processing (ISSNIP).
+ACADEMIA.EDU. Reference Model of Open Distributed Processing (RM-ODP). 1994. Disponível em: https://www.academia.edu. Acesso em: 10 nov. 2025.
+
+ICS.UCI.EDU. Reference Model of Open Distributed Processing (RM-ODP). 2024. Disponível em: https://www.ics.uci.edu. Acesso em: 10 nov. 2025.
+
+ISO/IEC. ISO/IEC 10746: Information technology — Open distributed processing — Reference model. Geneva: ISO/IEC, 2009.
+
+LININGTON, P. F. et al. Building Enterprise Systems with ODP: An Introduction to Open Distributed Processing. Boca Raton: CRC Press, 2011.
+
+SITE.UOTTAWA.CA. The ISO Reference Model for Open Distributed Processing. 2024. Disponível em: https://site.uottawa.ca. Acesso em: 10 nov. 2025.
+
+XANTHUS CONSULTING. RM-ODP Viewpoints. 2024. Disponível em: https://www.xanthus-consulting.com. Acesso em: 10 nov. 2025.
+
+
+## <a name="c6"></a>6. Anexos
+
+## Circuito RC
+
+### Fundamentação Teórica
+
+
+### Projeto e Cálculo
+
+
+### Montagem do Protótipo
+
+
+### Coleta de Dados Experimentais
+
+
+### Gráfico Experimental
+
+
+### Análise Comparativa
+
+
+### Interpretação e Conclusão
+
