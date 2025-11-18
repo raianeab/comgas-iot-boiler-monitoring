@@ -1,4 +1,5 @@
 import { GoogleGenerativeAI } from '@google/generative-ai';
+import crypto from 'crypto';
 import {
   getUserConsumptionData,
   getUserAlerts,
@@ -455,6 +456,13 @@ export function generateQuestionSuggestions(): string[] {
     'Como o clima afeta o consumo de gás nesta semana?',
   ];
 
-  // Retornar 10 sugestões aleatórias
-  return suggestions.sort(() => Math.random() - 0.5).slice(0, 10);
+  // Retornar 10 sugestões embaralhadas com PRNG seguro
+  const arr = [...suggestions];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = crypto.randomInt(0, i + 1);
+    const tmp = arr[i];
+    arr[i] = arr[j];
+    arr[j] = tmp;
+  }
+  return arr.slice(0, 10);
 }

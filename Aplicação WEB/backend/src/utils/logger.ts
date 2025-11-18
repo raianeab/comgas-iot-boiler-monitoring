@@ -16,7 +16,7 @@
  */
 
 import winston from 'winston';
-import path from 'path';
+import path from 'node:path';
 
 /**
  * Níveis de log customizados

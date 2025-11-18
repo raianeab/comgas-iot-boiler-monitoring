@@ -135,7 +135,7 @@ export function errorHandler(err: any, req: any, res: any, next: any) {
   if (err.name === 'ZodError' && 'issues' in err) {
     return res.status(400).json({
       error: 'Dados inválidos',
-      details: (err as any).issues,
+      details: err.issues,
     });
   }
 
@@ -146,5 +146,22 @@ export function errorHandler(err: any, req: any, res: any, next: any) {
       ? 'Erro interno do servidor' 
       : err.message,
   });
+}
+
+/**
+ * Formata erro para resposta padronizada (uso em testes/unit)
+ */
+export function formatErrorResponse(err: any) {
+  if (err instanceof AppError) {
+    const response: any = { error: err.message };
+    if (err instanceof ValidationError && err.details) {
+      response.details = err.details;
+    }
+    if (err instanceof RateLimitError && err.retryAfter) {
+      response.retryAfter = err.retryAfter;
+    }
+    return { status: err.statusCode, ...response };
+  }
+  return { status: 500, error: err?.message || 'Erro interno' };
 }
 

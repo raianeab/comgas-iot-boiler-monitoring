@@ -81,6 +81,7 @@ export async function sendAlarmEmail(
     });
 
     // Renderizar template React para HTML
+    const dashboardUrl = process.env.DASHBOARD_URL || '';
     const htmlContent = await render(
       AlarmEmail({
         alarmName: alarmData.name,
@@ -91,7 +92,7 @@ export async function sendAlarmEmail(
         currentValue: alarmData.currentValue,
         severity: alarmData.severity,
         timestamp: timestampFormatted,
-        dashboardUrl: 'http://localhost:5173/dashboard',
+        dashboardUrl,
       })
     );
 
@@ -125,7 +126,7 @@ DETALHES:
 AÇÃO NECESSÁRIA:
 Acesse o dashboard para mais informações e tome as medidas necessárias.
 
-Dashboard: http://localhost:5173/dashboard
+Dashboard: ${dashboardUrl || 'ACESSE O DASHBOARD EM SUA URL CONFIGURADA'}
 
 ---
 Este é um email automático do Sistema de Monitoramento ThermoFlow.

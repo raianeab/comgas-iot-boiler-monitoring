@@ -18,7 +18,7 @@
 
 import mqtt, { MqttClient } from 'mqtt';
 import dotenv from 'dotenv';
-import { saveTelemetryData, saveAlert, updateDeviceHeartbeat } from './databaseService';
+import { saveTelemetryData, updateDeviceHeartbeat } from './databaseService';
 import { evaluateAlertRules } from './alertEvaluationService';
 import pool from '../config/supabaseClient';
 

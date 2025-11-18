@@ -52,6 +52,19 @@ export function StatusCard({ status, lastUpdate, message, error_detail }: Status
   const config = statusConfig[status];
   const updateTime = new Date(lastUpdate).toLocaleTimeString("pt-BR");
 
+  const sensorName = (id?: string) => (
+    id?.endsWith('-sensorTempIda') ? 'Sensor de Temperatura de Ida' :
+    id?.endsWith('-sensorTempVolta') ? 'Sensor de Temperatura de Volta' :
+    id?.endsWith('-sensorVazao') ? 'Sensor de Vazão' : id
+  );
+
+  const friendlyError = (() => {
+    if (status !== 'error' || !error_detail) return null;
+    const name = sensorName(error_detail.sensor_id) || '';
+    const baseName = name.replace(/^Sensor\s+de\s+/i, '').replace(/^Sensor\s+/i, '');
+    return baseName ? `Falha no sensor ${baseName}` : 'Falha no sensor';
+  })();
+
   return (
     <Card>
       <CardHeader className="pb-3">
@@ -67,17 +80,8 @@ export function StatusCard({ status, lastUpdate, message, error_detail }: Status
           </Badge>
           <div>
             <p className="text-sm text-muted-foreground">
-              {message || config.description}
+              {friendlyError || message || config.description}
             </p>
-            {status === 'error' && error_detail?.sensor_id && (
-              <p className="text-xs text-muted-foreground mt-1">
-                {error_detail.code === 'timeout_sensor' && 'Timeout de sensor'}
-                {error_detail.code === 'temp_return_gt_supply' && 'Temperatura de volta maior que a de ida'}
-                {error_detail.code === 'sensor_temp_ida_failed' && 'Falha no sensor de temperatura de ida'}
-                {error_detail.code === 'sensor_temp_volta_failed' && 'Falha no sensor de temperatura de volta'}
-                {error_detail.code === 'sensor_vazao_failed' && 'Falha no sensor de vazão'}
-              </p>
-            )}
             <p className="text-xs text-muted-foreground mt-1">
               Última atualização: {updateTime}
             </p>

@@ -12,7 +12,7 @@ export const updateDeviceLocation = asyncHandler(async (req: AuthRequest, res: R
   const { deviceId } = req.params;
   const { cep } = req.body;
 
-  const success = await updateDeviceLocationFromCEP(parseInt(deviceId), cep);
+  const success = await updateDeviceLocationFromCEP(Number.parseInt(deviceId), cep);
 
   if (!success) {
     throw new ValidationError('Não foi possível atualizar a localização. Verifique o CEP.');
@@ -36,7 +36,7 @@ export const updateDeviceLocation = asyncHandler(async (req: AuthRequest, res: R
 export const getDeviceWeatherData = asyncHandler(async (req: AuthRequest, res: Response) => {
   const { deviceId } = req.params;
 
-  const weather = await getDeviceWeather(parseInt(deviceId));
+  const weather = await getDeviceWeather(Number.parseInt(deviceId));
 
   if (!weather.current) {
     throw new NotFoundError('Dados de clima. Configure o CEP do dispositivo primeiro');

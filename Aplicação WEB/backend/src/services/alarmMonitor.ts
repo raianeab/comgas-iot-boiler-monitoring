@@ -119,7 +119,7 @@ export async function checkAlarms() {
           console.log('\n' + '⚠️'.repeat(40));
           console.log('⚠️ TEST_EMAIL NÃO CONFIGURADO NO .ENV!');
           console.log('⚠️'.repeat(40));
-          console.log('� A dicione no arquivo .env:');
+          console.log('⚠️ Adicione no arquivo .env:');
           console.log('   TEST_EMAIL=seu-email@gmail.com');
           console.log('⚠️'.repeat(40) + '\n');
           continue;

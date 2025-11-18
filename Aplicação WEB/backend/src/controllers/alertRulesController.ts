@@ -64,10 +64,7 @@ export const createAlertRule = asyncHandler(async (req: AuthRequest, res: Respon
     throw new AuthenticationError('Usuário não autenticado');
   }
 
-  // Apenas admin e engenheiro podem criar regras
-  if (user.role !== 'admin' && user.role !== 'engenheiro') {
-    throw new AuthorizationError('Apenas administradores e engenheiros podem criar regras');
-  }
+  // Qualquer usuário autenticado pode criar regras
 
   // 🔍 DEBUG: Logar dados recebidos
   console.log('📝 Criando regra de alarme:', JSON.stringify(req.body, null, 2));
@@ -138,9 +135,7 @@ export const deleteAlertRule = asyncHandler(async (req: AuthRequest, res: Respon
     throw new AuthenticationError('Usuário não autenticado');
   }
 
-  if (user.role !== 'admin' && user.role !== 'engenheiro') {
-    throw new AuthorizationError('Apenas administradores e engenheiros podem deletar regras');
-  }
+  // Qualquer usuário autenticado pode deletar regras
 
   const { id } = req.params;
 

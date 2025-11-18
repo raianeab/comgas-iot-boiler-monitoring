@@ -41,7 +41,20 @@ export class ParallelTTSPlayer {
     }
     
     // Dividir por sentenças completas (ponto, exclamação, interrogação)
-    const sentences = cleanText.match(/[^.!?]+[.!?]+/g) || [cleanText];
+    const sentences: string[] = [];
+    let start = 0;
+    for (let i = 0; i < cleanText.length; i++) {
+      const ch = cleanText[i];
+      if (ch === '.' || ch === '!' || ch === '?') {
+        const segment = cleanText.slice(start, i + 1).trim();
+        if (segment) sentences.push(segment);
+        start = i + 1;
+      }
+    }
+    if (start < cleanText.length) {
+      const tail = cleanText.slice(start).trim();
+      if (tail) sentences.push(tail);
+    }
     
     // Agrupar sentenças pequenas
     const groupedSentences: string[] = [];

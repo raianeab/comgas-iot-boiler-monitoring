@@ -32,7 +32,7 @@ export const getAlerts = asyncHandler(async (req: AuthRequest, res: Response) =>
       throw new AuthenticationError('Usuário não autenticado');
     }
 
-    const limit = parseInt(req.query.limit as string) || 10;
+    const limit = Number.parseInt(req.query.limit as string) || 10;
     
     // Buscar device_id usando helper
     const finalDeviceId = await getUserDeviceIdOrDefault(user.userId);

@@ -533,7 +533,14 @@ const SidebarMenuSkeleton = React.forwardRef<
 >(({ className, showIcon = false, ...props }, ref) => {
   // Random width between 50 to 90%.
   const width = React.useMemo(() => {
-    return `${Math.floor(Math.random() * 40) + 50}%`;
+    try {
+      const arr = new Uint32Array(1);
+      (window.crypto || globalThis.crypto).getRandomValues(arr);
+      const n = arr[0] % 41; // 0..40
+      return `${Math.min(40, n) + 50}%`;
+    } catch {
+      return `70%`;
+    }
   }, []);
 
   return (

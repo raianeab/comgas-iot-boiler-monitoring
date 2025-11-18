@@ -116,7 +116,6 @@ export const sanitizeObject = (obj: any): any => {
   if (typeof obj === 'object') {
     const sanitized: any = {};
     for (const key in obj) {
-      // Usar Object.prototype.hasOwnProperty.call() para evitar erro
       if (Object.prototype.hasOwnProperty.call(obj, key)) {
         sanitized[key] = sanitizeObject(obj[key]);
       }

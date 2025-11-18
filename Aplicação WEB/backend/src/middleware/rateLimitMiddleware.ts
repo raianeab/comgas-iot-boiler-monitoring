@@ -14,7 +14,7 @@
  */
 
 import rateLimit from 'express-rate-limit';
-import { logWarn, logInfo } from '../utils/logger';
+import { logWarn } from '../utils/logger';
 
 // Store compartilhado para permitir reset
 const MemoryStore = require('express-rate-limit').MemoryStore;
@@ -107,10 +107,7 @@ export const chatbotLimiter = rateLimit({
   message: {
     error: 'Muitas mensagens enviadas, aguarde um momento',
   },
-  skip: (req) => {
-    // Pular rate limit se o usuário estiver autenticado
-    return !!(req as any).user;
-  },
+  skip: () => false,
   handler: (req, res) => {
     const user = (req as any).user;
     logWarn('Rate limit do chatbot excedido', {
@@ -142,10 +139,7 @@ export const exportLimiter = rateLimit({
   message: {
     error: 'Limite de exportações atingido, tente novamente em 1 hora',
   },
-  skip: (req) => {
-    // Pular rate limit se o usuário estiver autenticado
-    return !!(req as any).user;
-  },
+  skip: () => false,
   handler: (req, res) => {
     const user = (req as any).user;
     logWarn('Rate limit de exportação excedido', {

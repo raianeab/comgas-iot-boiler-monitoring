@@ -4,7 +4,7 @@
  * Proteção contra OWASP #2: Cryptographic Failures
  */
 
-import crypto from 'crypto';
+import crypto from 'node:crypto';
 import zxcvbn from 'zxcvbn';
 
 /**
@@ -334,7 +334,7 @@ export function validatePasswordStrength(password: string): {
   }
 
   // Caractere especial
-  if (!/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password)) {
+  if (!/[^A-Za-z0-9]/.test(password)) {
     errors.push('Senha deve conter pelo menos um caractere especial');
   } else {
     score++;
@@ -383,9 +383,9 @@ export function validatePasswordStrength(password: string): {
     feedback.push(zxcvbnResult.feedback.warning);
   }
   
-  zxcvbnResult.feedback.suggestions.forEach(suggestion => {
+  for (const suggestion of zxcvbnResult.feedback.suggestions) {
     feedback.push(suggestion);
-  });
+  }
 
   // 5. Determinar força final
   let strength: 'weak' | 'medium' | 'strong';

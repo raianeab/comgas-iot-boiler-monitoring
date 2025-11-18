@@ -52,20 +52,49 @@ export default function Alertas() {
     refetchInterval: 5000,
   });
   const statusErrors = statusErrorsHistoryData?.errors || [];
-  const statusErrorsNormalized = statusErrors.map((e: any) => ({
-    id: `status-${e.id}`,
-    severity: e.severity === 'high' ? 'critical' : e.severity === 'medium' ? 'medium' : 'low',
-    message:
-      e.code === 'timeout_sensor' ? 'Timeout de sensor'
-      : e.code === 'temp_return_gt_supply' ? 'Temperatura de volta maior que a de ida'
-      : e.code === 'sensor_temp_ida_failed' ? 'Falha no sensor de temperatura de ida'
-      : e.code === 'sensor_temp_volta_failed' ? 'Falha no sensor de temperatura de volta'
-      : e.code === 'sensor_vazao_failed' ? 'Falha no sensor de vazão'
-      : `Erro: ${e.code}`,
-    timestamp: e.timestamp,
-    acknowledged: false,
-    _rawId: e.id,
-  }));
+  const statusErrorsNormalized = statusErrors.map((e: any) => {
+    const sensorName = (id?: string) => (
+      id?.endsWith('-sensorTempIda') ? 'Sensor de Temperatura de Ida' :
+      id?.endsWith('-sensorTempVolta') ? 'Sensor de Temperatura de Volta' :
+      id?.endsWith('-sensorVazao') ? 'Sensor de Vazão' : id
+    );
+    const name = sensorName(e.sensor_id);
+    let desc = '';
+    let tip = '';
+    switch (e.code) {
+      case 'timeout_sensor':
+        desc = 'Sem resposta do sensor';
+        tip = 'Verifique cabos/conexões e alimentação; confirme o intervalo de leitura.';
+        break;
+      case 'temp_return_gt_supply':
+        desc = 'Retorno mais quente que a ida';
+        tip = 'Cheque inversão de sondas, fluxo hidráulico e parâmetros de calibração.';
+        break;
+      case 'sensor_temp_ida_failed':
+        desc = 'Falha no sensor de temperatura de ida';
+        tip = 'Inspecione o sensor e cabeamento; substitua se necessário.';
+        break;
+      case 'sensor_temp_volta_failed':
+        desc = 'Falha no sensor de temperatura de volta';
+        tip = 'Inspecione o sensor e cabeamento; substitua se necessário.';
+        break;
+      case 'sensor_vazao_failed':
+        desc = 'Falha no sensor de vazão';
+        tip = 'Verifique obstruções/pulsos; recalibre e confira o circuito.';
+        break;
+      default:
+        desc = `Erro: ${e.code}`;
+        tip = 'Verifique o dispositivo e conexões físicas.';
+    }
+    return {
+      id: `status-${e.id}`,
+      severity: e.severity === 'high' ? 'critical' : e.severity === 'medium' ? 'medium' : 'low',
+      message: `${name ? name + ': ' : ''}${desc}. ${tip}`,
+      timestamp: e.timestamp,
+      acknowledged: false,
+      _rawId: e.id,
+    };
+  });
   const alertsCombined = [...statusErrorsNormalized, ...alerts];
 
   const filteredAlerts = alertsCombined.filter((alert: any) => {

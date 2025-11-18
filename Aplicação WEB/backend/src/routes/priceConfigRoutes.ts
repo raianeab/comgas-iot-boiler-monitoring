@@ -10,6 +10,7 @@ import { Router } from 'express';
 import { authenticateToken } from '../middleware/authMiddleware';
 import { getPriceConfig, updatePriceConfig } from '../controllers/priceConfigController';
 import { requireAdminOrEngineer } from '../middleware/accessControlMiddleware';
+import { validateCsrfToken } from '../middleware/csrfMiddleware';
 
 const router = Router();
 
@@ -30,7 +31,7 @@ router.get('/', requireAdminOrEngineer, getPriceConfig);
  * Atualiza configuração de preços.
  * Apenas engenheiros e admins podem atualizar.
  */
-router.put('/', requireAdminOrEngineer, updatePriceConfig);
+router.put('/', requireAdminOrEngineer, validateCsrfToken, updatePriceConfig);
 
 export default router;
 

@@ -73,10 +73,12 @@ class SimpleCache {
 // Cache global
 const cache = new SimpleCache();
 
-// Limpar cache expirado a cada minuto
-setInterval(() => {
-  cache.clearExpired();
-}, 60000);
+// Limpar cache expirado a cada minuto (desabilitado em testes para evitar handles abertos)
+if ((process.env.NODE_ENV || '').toLowerCase() !== 'test') {
+  setInterval(() => {
+    cache.clearExpired();
+  }, 60000).unref();
+}
 
 /**
  * Gera chave de cache baseada em função e parâmetros

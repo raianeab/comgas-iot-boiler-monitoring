@@ -90,14 +90,14 @@ function parseNumericList(value: string | string[] | undefined): number[] | null
   const list = Array.isArray(value) ? value : value.split(',');
 
   const numbers = list
-    .map((item) => parseInt(item.trim(), 10))
+    .map((item) => Number.parseInt(item.trim(), 10))
     .filter((num) => !Number.isNaN(num));
 
   return numbers.length > 0 ? numbers : null;
 }
 
 function parseMetrics(value: string | string[] | undefined): MetricKey[] {
-  const allowed: MetricKey[] = ['cost', 'gas', 'energy', 'readings'];
+  const allowed = new Set<MetricKey>(['cost', 'gas', 'energy', 'readings']);
   if (!value) {
     return ['cost', 'gas', 'energy'];
   }
@@ -106,7 +106,7 @@ function parseMetrics(value: string | string[] | undefined): MetricKey[] {
   const tokens = raw
     .split(',')
     .map((token) => token.trim().toLowerCase())
-    .filter((token) => allowed.includes(token as MetricKey));
+    .filter((token) => allowed.has(token as MetricKey));
 
   const unique = Array.from(new Set(tokens)) as MetricKey[];
   return unique.length > 0 ? unique : ['cost', 'gas', 'energy'];
@@ -173,7 +173,7 @@ function determinePrimaryRange(
     return { start, end: endExclusive };
   }
 
-  const months = monthsParam ? parseInt(Array.isArray(monthsParam) ? monthsParam[0] : monthsParam, 10) : NaN;
+  const months = monthsParam ? Number.parseInt(Array.isArray(monthsParam) ? monthsParam[0] : monthsParam, 10) : Number.NaN;
   if (!Number.isNaN(months) && months > 0) {
     const start = startOfDay(addMonths(now, -months));
     start.setDate(1);
@@ -282,16 +282,16 @@ async function fetchDeviceMetadata(deviceIds: number[]): Promise<Map<number, str
   );
 
   const map = new Map<number, string>();
-  rows.forEach((row: any) => {
+  for (const row of rows as any[]) {
     map.set(row.id, row.name || `Dispositivo ${row.id}`);
-  });
+  }
 
   // Garantir que todos os dispositivos tenham algum nome
-  deviceIds.forEach((id) => {
+  for (const id of deviceIds) {
     if (!map.has(id)) {
       map.set(id, `Dispositivo ${id}`);
     }
-  });
+  }
 
   return map;
 }
@@ -315,18 +315,11 @@ async function fetchAggregatedData(
       COALESCE(pc.gas_price_per_m3, $4) AS gas_price_per_m3,
       SUM(sr.gas_m3 * COALESCE(pc.gas_price_per_m3, $4)) AS total_cost
     FROM sensor_readings sr
-    LEFT JOIN LATERAL (
-      SELECT gas_price_per_m3
-      FROM price_config
-      WHERE device_id = sr.device_id
-        AND updated_at <= sr.time
-      ORDER BY updated_at DESC NULLS LAST
-      LIMIT 1
-    ) pc ON TRUE
+    LEFT JOIN price_config pc ON pc.device_id = sr.device_id
     WHERE sr.device_id = ANY($1::int[])
       AND sr.time >= $2::timestamptz
       AND sr.time < $3::timestamptz
-    GROUP BY period, sr.device_id
+    GROUP BY period, sr.device_id, pc.gas_price_per_m3
     ORDER BY period ASC
   `;
 
@@ -349,14 +342,14 @@ function formatDatasets(
   const metricsSet = new Set<MetricKey>(metrics);
   const datasetMap = new Map<number, DatasetSummary>();
 
-  rows.forEach((row) => {
+  for (const row of rows) {
     const deviceId = Number(row.device_id);
     if (!datasetMap.has(deviceId)) {
       datasetMap.set(deviceId, {
         deviceId,
         deviceName: deviceNames.get(deviceId),
         gasPrice: typeof row.gas_price_per_m3 === 'string'
-          ? parseFloat(row.gas_price_per_m3)
+          ? Number.parseFloat(row.gas_price_per_m3)
           : (row.gas_price_per_m3 ?? DEFAULT_GAS_PRICE),
         data: [],
         totals: {},
@@ -369,11 +362,11 @@ function formatDatasets(
     const periodEndExclusive = computePeriodEndExclusive(periodStart, granularity);
     const label = formatLabelForGranularity(periodStart, periodEndExclusive, granularity);
 
-    const costValue = typeof row.total_cost === 'string' ? parseFloat(row.total_cost) : row.total_cost || 0;
-    const gasValue = typeof row.total_gas_m3 === 'string' ? parseFloat(row.total_gas_m3) : row.total_gas_m3 || 0;
-    const energyValue = typeof row.total_energy_kwh === 'string' ? parseFloat(row.total_energy_kwh) : row.total_energy_kwh || 0;
+    const costValue = typeof row.total_cost === 'string' ? Number.parseFloat(row.total_cost) : row.total_cost || 0;
+    const gasValue = typeof row.total_gas_m3 === 'string' ? Number.parseFloat(row.total_gas_m3) : row.total_gas_m3 || 0;
+    const energyValue = typeof row.total_energy_kwh === 'string' ? Number.parseFloat(row.total_energy_kwh) : row.total_energy_kwh || 0;
     const readingsValue =
-      typeof row.total_readings === 'string' ? parseInt(row.total_readings, 10) : row.total_readings || 0;
+      typeof row.total_readings === 'string' ? Number.parseInt(row.total_readings, 10) : row.total_readings || 0;
 
     const metricsPayload: Partial<Record<MetricKey | 'gasPrice', number>> = {
       gasPrice: dataset.gasPrice,
@@ -405,21 +398,21 @@ function formatDatasets(
       label,
       metrics: metricsPayload,
     });
-  });
+  }
 
-  datasetMap.forEach((dataset) => {
+  for (const dataset of datasetMap.values()) {
     const points = dataset.data.length;
     if (points === 0) {
-      return;
+      continue;
     }
 
-    (Object.keys(dataset.totals) as MetricKey[]).forEach((metric) => {
+    for (const metric of Object.keys(dataset.totals) as MetricKey[]) {
       const total = dataset.totals[metric];
       if (typeof total === 'number') {
         dataset.averages[metric] = total / points;
       }
-    });
-  });
+    }
+  }
 
   return Array.from(datasetMap.values());
 }
@@ -442,7 +435,7 @@ function buildMetricComparison(
   const summary: Record<string, { current: number; previous: number; difference: number; percentDifference: number }> =
     {};
 
-  metricsSet.forEach((metric) => {
+  for (const metric of metricsSet) {
     const currentTotal = sumMetricAcrossDatasets(primaryDatasets, metric);
     const previousTotal = sumMetricAcrossDatasets(comparisonDatasets, metric);
     const difference = currentTotal - previousTotal;
@@ -454,7 +447,7 @@ function buildMetricComparison(
       difference,
       percentDifference,
     };
-  });
+  }
 
   return summary;
 }
@@ -464,7 +457,7 @@ function aggregatePeriods(
 ): Map<string, { date: Date; cost: number; gas: number; energy: number; readings: number }> {
   const map = new Map<string, { date: Date; cost: number; gas: number; energy: number; readings: number }>();
 
-  rows.forEach((row) => {
+  for (const row of rows) {
     const periodDate = new Date(row.period);
     const key = periodDate.toISOString();
 
@@ -476,12 +469,12 @@ function aggregatePeriods(
       readings: 0,
     };
 
-    const costValue = typeof row.total_cost === 'string' ? parseFloat(row.total_cost) : row.total_cost || 0;
-    const gasValue = typeof row.total_gas_m3 === 'string' ? parseFloat(row.total_gas_m3) : row.total_gas_m3 || 0;
+    const costValue = typeof row.total_cost === 'string' ? Number.parseFloat(row.total_cost) : row.total_cost || 0;
+    const gasValue = typeof row.total_gas_m3 === 'string' ? Number.parseFloat(row.total_gas_m3) : row.total_gas_m3 || 0;
     const energyValue =
-      typeof row.total_energy_kwh === 'string' ? parseFloat(row.total_energy_kwh) : row.total_energy_kwh || 0;
+      typeof row.total_energy_kwh === 'string' ? Number.parseFloat(row.total_energy_kwh) : row.total_energy_kwh || 0;
     const readingsValue =
-      typeof row.total_readings === 'string' ? parseInt(row.total_readings, 10) : row.total_readings || 0;
+      typeof row.total_readings === 'string' ? Number.parseInt(row.total_readings, 10) : row.total_readings || 0;
 
     existing.cost += costValue;
     existing.gas += gasValue;
@@ -489,7 +482,7 @@ function aggregatePeriods(
     existing.readings += readingsValue;
 
     map.set(key, existing);
-  });
+  }
 
   return map;
 }
@@ -538,14 +531,7 @@ async function fetchBreakdownData(
       COUNT(*) AS total_readings,
       SUM(sr.gas_m3 * COALESCE(pc.gas_price_per_m3, $4)) AS total_cost
     FROM sensor_readings sr
-    LEFT JOIN LATERAL (
-      SELECT gas_price_per_m3
-      FROM price_config
-      WHERE device_id = sr.device_id
-        AND updated_at <= sr.time
-      ORDER BY updated_at DESC NULLS LAST
-      LIMIT 1
-    ) pc ON TRUE
+    LEFT JOIN price_config pc ON pc.device_id = sr.device_id
     WHERE sr.device_id = ANY($1::int[])
       AND sr.time >= $2::timestamptz
       AND sr.time < $3::timestamptz
@@ -571,14 +557,7 @@ async function fetchBreakdownData(
       COUNT(*) AS total_readings,
       SUM(sr.gas_m3 * COALESCE(pc.gas_price_per_m3, $4)) AS total_cost
     FROM sensor_readings sr
-    LEFT JOIN LATERAL (
-      SELECT gas_price_per_m3
-      FROM price_config
-      WHERE device_id = sr.device_id
-        AND updated_at <= sr.time
-      ORDER BY updated_at DESC NULLS LAST
-      LIMIT 1
-    ) pc ON TRUE
+    LEFT JOIN price_config pc ON pc.device_id = sr.device_id
     WHERE sr.device_id = ANY($1::int[])
       AND sr.time >= $2::timestamptz
       AND sr.time < $3::timestamptz
@@ -596,14 +575,7 @@ async function fetchBreakdownData(
       COUNT(*) AS total_readings,
       SUM(sr.gas_m3 * COALESCE(pc.gas_price_per_m3, $4)) AS total_cost
     FROM sensor_readings sr
-    LEFT JOIN LATERAL (
-      SELECT gas_price_per_m3
-      FROM price_config
-      WHERE device_id = sr.device_id
-        AND updated_at <= sr.time
-      ORDER BY updated_at DESC NULLS LAST
-      LIMIT 1
-    ) pc ON TRUE
+    LEFT JOIN price_config pc ON pc.device_id = sr.device_id
     WHERE sr.device_id = ANY($1::int[])
       AND sr.time >= $2::timestamptz
       AND sr.time < $3::timestamptz
@@ -621,14 +593,7 @@ async function fetchBreakdownData(
       COUNT(*) AS total_readings,
       SUM(sr.gas_m3 * COALESCE(pc.gas_price_per_m3, $4)) AS total_cost
     FROM sensor_readings sr
-    LEFT JOIN LATERAL (
-      SELECT gas_price_per_m3
-      FROM price_config
-      WHERE device_id = sr.device_id
-        AND updated_at <= sr.time
-      ORDER BY updated_at DESC NULLS LAST
-      LIMIT 1
-    ) pc ON TRUE
+    LEFT JOIN price_config pc ON pc.device_id = sr.device_id
     LEFT JOIN devices d ON d.id = sr.device_id
     WHERE sr.device_id = ANY($1::int[])
       AND sr.time >= $2::timestamptz
@@ -655,17 +620,17 @@ async function fetchBreakdownData(
 function transformBreakdown(rows: RawBreakdownRow[], deviceNames: Map<number, string>): BreakdownBucketSummary[] {
   const buckets = new Map<string, BreakdownBucketSummary>();
 
-  rows.forEach((row) => {
+  for (const row of rows) {
     const label = row.bucket_label;
     const order =
-      typeof row.bucket_order === 'string' ? parseInt(row.bucket_order, 10) : Number(row.bucket_order) || 0;
+      typeof row.bucket_order === 'string' ? Number.parseInt(row.bucket_order, 10) : Number(row.bucket_order) || 0;
     const deviceId = Number(row.device_id);
-    const gas = typeof row.total_gas_m3 === 'string' ? parseFloat(row.total_gas_m3) : row.total_gas_m3 || 0;
+    const gas = typeof row.total_gas_m3 === 'string' ? Number.parseFloat(row.total_gas_m3) : row.total_gas_m3 || 0;
     const energy =
-      typeof row.total_energy_kwh === 'string' ? parseFloat(row.total_energy_kwh) : row.total_energy_kwh || 0;
-    const cost = typeof row.total_cost === 'string' ? parseFloat(row.total_cost) : row.total_cost || 0;
+      typeof row.total_energy_kwh === 'string' ? Number.parseFloat(row.total_energy_kwh) : row.total_energy_kwh || 0;
+    const cost = typeof row.total_cost === 'string' ? Number.parseFloat(row.total_cost) : row.total_cost || 0;
     const readings =
-      typeof row.total_readings === 'string' ? parseInt(row.total_readings, 10) : row.total_readings || 0;
+      typeof row.total_readings === 'string' ? Number.parseInt(row.total_readings, 10) : row.total_readings || 0;
 
     if (!buckets.has(label)) {
       buckets.set(label, {
@@ -690,11 +655,11 @@ function transformBreakdown(rows: RawBreakdownRow[], deviceNames: Map<number, st
       energy,
       readings,
     });
-  });
+  }
 
-  buckets.forEach((bucket) => {
+  for (const bucket of buckets.values()) {
     bucket.devices.sort((a, b) => a.deviceId - b.deviceId);
-  });
+  }
 
   return Array.from(buckets.values()).sort((a, b) => {
     if (a.order === b.order) {
@@ -813,17 +778,17 @@ async function computeEfficiencyMetricsForRange(deviceIds: number[], range: Rang
   };
 
   const totalGas =
-    typeof aggregateRow.total_gas_m3 === 'string' ? parseFloat(aggregateRow.total_gas_m3) : aggregateRow.total_gas_m3 || 0;
+    typeof aggregateRow.total_gas_m3 === 'string' ? Number.parseFloat(aggregateRow.total_gas_m3) : aggregateRow.total_gas_m3 || 0;
   const totalEnergy =
     typeof aggregateRow.total_energy_kwh === 'string'
-      ? parseFloat(aggregateRow.total_energy_kwh)
+      ? Number.parseFloat(aggregateRow.total_energy_kwh)
       : aggregateRow.total_energy_kwh || 0;
   const totalReadings =
     typeof aggregateRow.total_readings === 'string'
-      ? parseInt(aggregateRow.total_readings, 10)
+      ? Number.parseInt(aggregateRow.total_readings, 10)
       : aggregateRow.total_readings || 0;
   const totalCost =
-    typeof aggregateRow.total_cost === 'string' ? parseFloat(aggregateRow.total_cost) : aggregateRow.total_cost || 0;
+    typeof aggregateRow.total_cost === 'string' ? Number.parseFloat(aggregateRow.total_cost) : aggregateRow.total_cost || 0;
 
   const daysWithData = dailyStatsResult.rows.length;
   const millisDiff = range.end.getTime() - range.start.getTime();
@@ -835,7 +800,7 @@ async function computeEfficiencyMetricsForRange(deviceIds: number[], range: Rang
   const baselineAverageDailyCostRaw = baselineResult.rows[0]?.avg_daily_cost;
   const baselineAverageDailyCost =
     baselineAverageDailyCostRaw !== null && baselineAverageDailyCostRaw !== undefined
-      ? parseFloat(baselineAverageDailyCostRaw)
+      ? Number.parseFloat(baselineAverageDailyCostRaw)
       : averageDailyCostCurrent;
   const projectedCostBasedOnAverage = baselineAverageDailyCost * totalDays;
 
@@ -1097,7 +1062,7 @@ export const getCostBreakdown = asyncHandler(async (req: AuthRequest, res: Respo
     const end = endOfDayExclusive(endFromParam);
     primaryRange = { start, end };
   } else {
-    const days = periodParam ? Math.max(1, parseInt(periodParam, 10) || 0) : 30;
+    const days = periodParam ? Math.max(1, Number.parseInt(periodParam, 10) || 0) : 30;
     const end = endOfDayExclusive(now);
     const start = startOfDay(new Date(end));
     start.setDate(start.getDate() - (days - 1));

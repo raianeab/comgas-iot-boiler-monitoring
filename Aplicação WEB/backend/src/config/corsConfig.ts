@@ -45,10 +45,9 @@ export const corsOptions: CorsOptions = {
    * mas devem ser bloqueadas em produção para maior segurança.
    */
   origin: (origin, callback) => {
-    // Permitir requisições sem origin (ferramentas de teste, mesmo domínio)
-    // Em produção, considere remover para maior segurança
     if (!origin) {
-      return callback(null, true);
+      const isProd = (process.env.NODE_ENV || '').toLowerCase() === 'production';
+      return callback(null, !isProd);
     }
 
     // Verificar se origem está na whitelist
@@ -84,6 +83,7 @@ export const corsOptions: CorsOptions = {
     'X-Requested-With',
     'Accept',
     'Origin',
+    'X-CSRF-Token',
   ],
 
   /**

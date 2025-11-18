@@ -668,7 +668,7 @@ export function AdvancedChart({
                               // Permitir vazio, números e ponto decimal
                               if (
                                 value === "" ||
-                                /^[0-9]*\.?[0-9]*$/.test(value)
+                                /^\d*(?:\.\d*)?$/.test(value)
                               ) {
                                 updateThresholdInput(metric.key, value);
                               }
@@ -833,7 +833,7 @@ export function AdvancedChart({
                                 const value = e.target.value;
                                 if (
                                   value === "" ||
-                                  /^[0-9]*\.?[0-9]*$/.test(value)
+                                  /^\d*(?:\.\d*)?$/.test(value)
                                 ) {
                                   setBaselines((prev) => ({
                                     ...prev,

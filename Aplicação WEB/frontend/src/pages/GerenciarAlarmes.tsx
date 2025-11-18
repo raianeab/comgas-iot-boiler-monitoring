@@ -113,13 +113,16 @@ export default function GerenciarAlarmes() {
     mutationFn: async (data: any) => {
       const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
       const token = localStorage.getItem("token");
+      const csrfToken = localStorage.getItem('csrfToken');
 
       const response = await fetch(`${API_URL}/api/alert-rules`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
+          ...(csrfToken ? { 'X-CSRF-Token': csrfToken } : {}),
         },
+        credentials: 'include',
         body: JSON.stringify(data),
       });
 
@@ -142,13 +145,16 @@ export default function GerenciarAlarmes() {
     mutationFn: async ({ id, data }: { id: number; data: any }) => {
       const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
       const token = localStorage.getItem("token");
+      const csrfToken = localStorage.getItem('csrfToken');
 
       const response = await fetch(`${API_URL}/api/alert-rules/${id}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
+          ...(csrfToken ? { 'X-CSRF-Token': csrfToken } : {}),
         },
+        credentials: 'include',
         body: JSON.stringify(data),
       });
 
@@ -172,12 +178,15 @@ export default function GerenciarAlarmes() {
     mutationFn: async (id: number) => {
       const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
       const token = localStorage.getItem("token");
+      const csrfToken = localStorage.getItem('csrfToken');
 
       const response = await fetch(`${API_URL}/api/alert-rules/${id}`, {
         method: "DELETE",
         headers: {
           Authorization: `Bearer ${token}`,
+          ...(csrfToken ? { 'X-CSRF-Token': csrfToken } : {}),
         },
+        credentials: 'include',
       });
 
       if (!response.ok) throw new Error("Erro ao deletar regra");
@@ -197,13 +206,16 @@ export default function GerenciarAlarmes() {
     mutationFn: async ({ id, is_active }: { id: number; is_active: boolean }) => {
       const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
       const token = localStorage.getItem("token");
+      const csrfToken = localStorage.getItem('csrfToken');
 
       const response = await fetch(`${API_URL}/api/alert-rules/${id}/toggle`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
+          ...(csrfToken ? { 'X-CSRF-Token': csrfToken } : {}),
         },
+        credentials: 'include',
         body: JSON.stringify({ is_active }),
       });
 

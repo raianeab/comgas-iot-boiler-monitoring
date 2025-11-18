@@ -196,3 +196,9 @@ export function validateQuery<T>(schema: z.ZodSchema<T>) {
     }
   };
 }
+/**
+ * Schema de configuração de preço do gás
+ */
+export const priceConfigSchema = z.object({
+  gasPricePerM3: z.number().positive('Preço do gás deve ser positivo')
+});

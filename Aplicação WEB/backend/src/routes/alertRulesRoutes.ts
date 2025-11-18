@@ -15,6 +15,7 @@ import {
 } from '../utils/validationSchemas';
 import { createResourceLimiter } from '../middleware/rateLimitMiddleware';
 import { requireRole, UserRole, requirePermission } from '../middleware/accessControlMiddleware';
+import { validateCsrfToken } from '../middleware/csrfMiddleware';
 
 const router = Router();
 
@@ -27,10 +28,11 @@ router.get('/', requirePermission('alerts:read'), getAlertRules);
 // POST /api/alert-rules - Criar nova regra (apenas admin e engenheiro)
 router.post(
   '/',
-  requireRole(UserRole.ADMIN, UserRole.ENGENHEIRO, UserRole.OPERADOR),
+  requireRole(UserRole.ADMIN, UserRole.ENGENHEIRO, UserRole.OPERADOR, UserRole.VISUALIZADOR),
   requirePermission('alerts:write'),
   createResourceLimiter,
   validateRequest(createAlertRuleSchema),
+  validateCsrfToken,
   createAlertRule
 );
 
@@ -40,14 +42,16 @@ router.put(
   requireRole(UserRole.ADMIN, UserRole.ENGENHEIRO, UserRole.OPERADOR),
   requirePermission('alerts:write'),
   validateRequest(updateAlertRuleSchema),
+  validateCsrfToken,
   updateAlertRule
 );
 
 // DELETE /api/alert-rules/:id - Deletar regra (apenas admin e engenheiro)
 router.delete(
   '/:id',
-  requireRole(UserRole.ADMIN, UserRole.ENGENHEIRO, UserRole.OPERADOR),
+  requireRole(UserRole.ADMIN, UserRole.ENGENHEIRO, UserRole.OPERADOR, UserRole.VISUALIZADOR),
   requirePermission('alerts:delete'),
+  validateCsrfToken,
   deleteAlertRule
 );
 
@@ -57,6 +61,7 @@ router.patch(
   requireRole(UserRole.ADMIN, UserRole.ENGENHEIRO, UserRole.OPERADOR),
   requirePermission('alerts:write'),
   validateRequest(toggleAlertRuleSchema),
+  validateCsrfToken,
   toggleAlertRule
 );
 

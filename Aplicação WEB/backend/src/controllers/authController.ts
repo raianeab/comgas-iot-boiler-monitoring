@@ -7,7 +7,7 @@
 
 import { Request, Response } from 'express';
 import { loginSchema, registerSchema, validateRequest } from '../utils/validationSchemas';
-import { asyncHandler, AppError } from '../utils/errors';
+import { asyncHandler } from '../utils/errors';
 import { authenticateUser, registerUser } from '../services/authService';
 import { generateCsrfToken } from '../middleware/csrfMiddleware';
 

@@ -18,7 +18,7 @@
  * - flow: Vazão em L/min
  */
 
-import { Request, Response } from 'express';
+import { Response } from 'express';
 import { AuthRequest } from '../middleware/authMiddleware';
 import pool from '../config/supabaseClient';
 import ExcelJS from 'exceljs';
@@ -225,11 +225,11 @@ async function generateExcel(data: any[], metrics: string[], granularity: string
     values.push(new Date(timestamp).toLocaleString('pt-BR'));
 
     // Métricas
-    if (metrics.includes('energy')) values.push(parseFloat(row.energy_kwh?.toFixed(4) || '0'));
-    if (metrics.includes('gas')) values.push(parseFloat(row.gas_m3?.toFixed(6) || '0'));
-    if (metrics.includes('temp_in')) values.push(parseFloat(row.temp_in?.toFixed(1) || '0'));
-    if (metrics.includes('temp_out')) values.push(parseFloat(row.temp_out?.toFixed(1) || '0'));
-    if (metrics.includes('flow')) values.push(parseFloat(row.flow_rate?.toFixed(2) || '0'));
+    if (metrics.includes('energy')) values.push(Number.parseFloat(row.energy_kwh?.toFixed(4) || '0'));
+    if (metrics.includes('gas')) values.push(Number.parseFloat(row.gas_m3?.toFixed(6) || '0'));
+    if (metrics.includes('temp_in')) values.push(Number.parseFloat(row.temp_in?.toFixed(1) || '0'));
+    if (metrics.includes('temp_out')) values.push(Number.parseFloat(row.temp_out?.toFixed(1) || '0'));
+    if (metrics.includes('flow')) values.push(Number.parseFloat(row.flow_rate?.toFixed(2) || '0'));
 
     worksheet.addRow(values);
   });

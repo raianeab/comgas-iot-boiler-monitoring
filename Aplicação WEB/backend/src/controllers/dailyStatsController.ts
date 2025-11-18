@@ -84,12 +84,12 @@ export const getDailyStats = asyncHandler(async (req: AuthRequest, res: Response
     date: dateStr,
     serverTime: stats.server_time,
     stats: {
-      totalReadings: parseInt(stats.total_readings) || 0,
-      totalEnergyKwh: parseFloat(stats.total_energy_kwh) || 0,
-      totalGasM3: parseFloat(stats.total_gas_m3) || 0,
-      avgTempIda: parseFloat(stats.avg_temp_ida) || 0,
-      avgTempRetorno: parseFloat(stats.avg_temp_retorno) || 0,
-      avgFlowRate: parseFloat(stats.avg_flow_rate) || 0,
+      totalReadings: Number.parseInt(stats.total_readings) || 0,
+      totalEnergyKwh: Number.parseFloat(stats.total_energy_kwh) || 0,
+      totalGasM3: Number.parseFloat(stats.total_gas_m3) || 0,
+      avgTempIda: Number.parseFloat(stats.avg_temp_ida) || 0,
+      avgTempRetorno: Number.parseFloat(stats.avg_temp_retorno) || 0,
+      avgFlowRate: Number.parseFloat(stats.avg_flow_rate) || 0,
       firstReading: stats.first_reading,
       lastReading: stats.last_reading,
     }

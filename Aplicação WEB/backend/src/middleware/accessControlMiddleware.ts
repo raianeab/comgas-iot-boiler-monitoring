@@ -64,6 +64,8 @@ const rolePermissions: Record<UserRole, string[]> = {
   [UserRole.VISUALIZADOR]: [
     'devices:read',
     'alerts:read',
+    'alerts:write',
+    'alerts:delete',
     'data:read',
     'chatbot:use',
   ],

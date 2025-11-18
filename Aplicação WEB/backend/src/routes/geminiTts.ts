@@ -1,4 +1,6 @@
 import { Router } from 'express';
+import { authenticateToken } from '../middleware/authMiddleware';
+import { chatbotLimiter } from '../middleware/rateLimitMiddleware';
 // Node.js 18+ tem fetch nativo, não precisa de node-fetch
 
 const router = Router();
@@ -64,7 +66,7 @@ function pcmToWav(pcmBuffer: Buffer, sampleRate: number, channels: number, bitDe
 }
 
 // Endpoint para gerar áudio com Gemini TTS (SEM autenticação)
-router.post('/generate-speech', async (req, res) => {
+router.post('/generate-speech', authenticateToken, chatbotLimiter, async (req, res) => {
   try {
     const { text, voiceName } = req.body;
 

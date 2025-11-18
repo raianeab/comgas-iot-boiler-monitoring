@@ -41,7 +41,7 @@ import { requestLogger } from './middleware/loggingMiddleware';
 import { sanitizeInputs } from './middleware/sanitizationMiddleware';
 import { generalLimiter } from './middleware/rateLimitMiddleware';
 import { authenticateIfPresent } from './middleware/authMiddleware';
-import { logInfo, logError } from './utils/logger';
+import { logInfo } from './utils/logger';
 import { corsOptions } from './config/corsConfig';
 import helmet from 'helmet';
 
@@ -76,7 +76,9 @@ app.use(helmet({
     action: 'deny', // Previne clickjacking - bloqueia iframes maliciosos
   },
   noSniff: true, // Previne MIME type sniffing - força tipos corretos
-  xssFilter: true, // Filtro XSS básico do navegador
+  referrerPolicy: { policy: 'no-referrer' },
+  crossOriginOpenerPolicy: { policy: 'same-origin' },
+  crossOriginResourcePolicy: { policy: 'same-origin' },
 }));
 
 // CORS configurado com whitelist de origens permitidas
@@ -135,9 +137,9 @@ app.use('/auth', authRoutes);
 // Rotas públicas para dispositivos IoT (não requerem autenticação JWT)
 // Essas rotas são acessadas por ESP32 e outros dispositivos sem token
 app.use('/api/gemini-tts', geminiTtsRoutes);
-logInfo('✅ /api/gemini-tts/generate-speech registrado (SEM autenticação)');
+logInfo('✅ /api/gemini-tts/generate-speech registrado (requer autenticação)');
 app.use('/api/ota', otaRoutes);
-logInfo('✅ /api/ota registrado (upload, deploy, firmware)');
+logInfo('✅ /api/ota registrado (upload, deploy, firmware) protegido');
 
 // Rotas autenticadas - ordem específica antes da genérica
 app.use('/api/chatbot', chatbotRoutes);
@@ -180,37 +182,56 @@ app.use(errorHandler);
 
 // Cliente MQTT para receber dados dos dispositivos ESP32
 // Conecta-se ao broker MQTT e subscreve aos tópicos dos sensores
-startMqttClient();
+if ((process.env.NODE_ENV || '').toLowerCase() !== 'test') {
+  startMqttClient();
+}
 
 // Sistema de monitoramento de alarmes com notificações por email
 // Verifica condições de alarme periodicamente e envia alertas
-console.log('\n' + '='.repeat(80));
-console.log('📧 Iniciando sistema de notificação por email...');
-console.log('='.repeat(80));
+if ((process.env.NODE_ENV || '').toLowerCase() !== 'test') {
+  console.log('\n' + '='.repeat(80));
+  console.log('📧 Iniciando sistema de notificação por email...');
+  console.log('='.repeat(80));
+  testEmailConfiguration().then((isValid) => {
+    if (isValid) {
+      console.log('✅ Configuração de email válida');
+      console.log(`📬 Emails serão enviados para: ${process.env.TEST_EMAIL}`);
+      console.log('🔍 Iniciando monitoramento de alarmes...');
+      startAlarmMonitoring(30);
+      console.log('✅ Sistema de notificação ativo!');
+    } else {
+      console.log('⚠️ Email não configurado - alarmes NÃO serão enviados por email');
+      console.log('💡 Configure EMAIL_USER e EMAIL_PASSWORD no .env');
+    }
+    console.log('='.repeat(80) + '\n');
+  });
+}
 
-testEmailConfiguration().then((isValid) => {
-  if (isValid) {
-    console.log('✅ Configuração de email válida');
-    console.log(`📬 Emails serão enviados para: ${process.env.TEST_EMAIL}`);
-    console.log('🔍 Iniciando monitoramento de alarmes...');
-    // Verifica condições de alarme a cada 30 segundos
-    // Este intervalo é um balanceamento entre responsividade e carga no servidor
-    startAlarmMonitoring(30);
-    console.log('✅ Sistema de notificação ativo!');
-  } else {
-    console.log('⚠️ Email não configurado - alarmes NÃO serão enviados por email');
-    console.log('💡 Configure EMAIL_USER e EMAIL_PASSWORD no .env');
-  }
-  console.log('='.repeat(80) + '\n');
-});
-
-// Iniciar servidor
-app.listen(PORT, () => {
-  logInfo(`🚀 Servidor rodando na porta ${PORT}`);
-  logInfo(`🌍 Ambiente: ${process.env.NODE_ENV || 'development'}`);
-  logInfo(`📝 Logs sendo salvos em: logs/`);
-  logInfo(`🛡️ Rate limiting ativo`);
-  logInfo(`🧹 Sanitização de inputs ativa`);
-});
+// Iniciar servidor somente fora de ambiente de teste
+if ((process.env.NODE_ENV || '').toLowerCase() !== 'test') {
+  app.listen(PORT, () => {
+    logInfo(`🚀 Servidor rodando na porta ${PORT}`);
+    logInfo(`🌍 Ambiente: ${process.env.NODE_ENV || 'development'}`);
+    logInfo(`📝 Logs sendo salvos em: logs/`);
+    logInfo(`🛡️ Rate limiting ativo`);
+    logInfo(`🧹 Sanitização de inputs ativa`);
+  });
+}
 
 export default app;
+export async function __startBackground(force: boolean = false) {
+  const isTest = (process.env.NODE_ENV || '').toLowerCase() === 'test'
+  if (force || !isTest) {
+    startMqttClient()
+    await testEmailConfiguration().then((isValid) => {
+      if (isValid) {
+        startAlarmMonitoring(30)
+      }
+    })
+    if (force || !isTest) {
+      app.listen(PORT, () => {
+        logInfo(`🚀 Servidor rodando na porta ${PORT}`)
+      })
+    }
+  }
+}

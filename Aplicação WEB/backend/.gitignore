@@ -28,3 +28,7 @@ Thumbs.db
 # Temporários
 *.tmp
 *.temp
+.env
+*.env
+env.local
+env.production
