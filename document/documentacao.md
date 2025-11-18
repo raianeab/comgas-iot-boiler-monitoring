@@ -1129,8 +1129,16 @@ O protótipo físico demonstra, de forma acessível, como um sistema IoT pode co
 
 ### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)
 
-_Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo. A tabela a seguir serve como exemplo._
+
+## Cenários Operacionais
+
+| **#** | **Configuração do ambiente** | **Ação do usuário** | **Resposta esperada do sistema** |
+|:------|:-----------------------------|:--------------------|:---------------------------------|
+| 01 | O fluxo deve ser maior que 0 e a diferença de temperatura (ΔT) entre 0 e 5 °C. | O usuário reduz manualmente o ΔT. | O LED amarelo pisca, o sistema emite um beep intermitente e o status “AVISO_DT” é publicado via MQTT. |
+| 02 | O broker MQTT deve estar online e o sistema em estado NORMAL. | O usuário observa a telemetria por 3 minutos. | A telemetria é publicada periodicamente, com pelo menos 90% das mensagens entregues. |
+| 03 | O dispositivo deve estar online e sincronizado via MQTT. | O usuário envia o comando `{"cmd":"screen","value":2}`. | O LCD muda para a Tela 2 e o status “screen:2” é refletido na telemetria. |
+| 04 | O sistema deve estar em estado WARNING ou ERROR. | O usuário restaura as condições para ΔT ≥ 5 °C e vazão > 0. | O sistema retorna ao estado NORMAL, o LED fica verde e o status “OK” é publicado no MQTT. |
+
 
 ## Casos de Teste — Falhas (Thermo Flow)
 
