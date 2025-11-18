@@ -1271,7 +1271,7 @@ $$
 R_{Th} = \frac{R_1 \cdot R_2}{R_1 + R_2}
 $$ 
 
-Desejamos obter uma constante de tempo τ ≈ 60 s utilizando o capacitor:
+Espera-se obter uma constante de tempo τ ≈ 60 s utilizando o capacitor:
 
 $$
 C = 2200 \, \mu F = 2{,}2 \times 10^{-3} \, F
@@ -1308,7 +1308,7 @@ $$
 R_2 = 37.5   ohms
 $$
 
-Dessa forma, o 37.5 ohms é o R2 requirido. Como os resistores só existem valores padronizados, o valor mais próximo de 37.5 ohms é 39 omhs, sendo necessário recalcular a constante de tempo.
+Dessa forma, o 37.5 ohms é o R2 requirido. Como em resistores só existem valores padronizados, o valor mais próximo de 37.5 ohms é 39 omhs, sendo necessário recalcular a constante de tempo.
 
 $$
 \tau = \frac{100.000 \cdot 39.000}{100.000 + 39.000} \cdot 0,0022
@@ -1329,7 +1329,7 @@ Dessa forma, os resultados confirmam a consistência entre o modelo teórico e a
 
 Nesta etapa foi realizada a montagem prática do circuito RC na protoboard utilizando dois resistores (100 Ω e 39 Ω) e um capacitor, com o objetivo de analisar experimentalmente sua curva de carregamento e descarregamento. A montagem seguiu a topologia planejada no diagrama elétrico da seção anterior.
 
----
+
 
 ### 3.1. Componentes Utilizados
 
@@ -1341,29 +1341,28 @@ Nesta etapa foi realizada a montagem prática do circuito RC na protoboard utili
 - Arduino (utilizado como microcontrolador e fonte de 5V)  
 - Cabo USB para alimentação e comunicação  
 
----
+
 
 ### 3.2. Procedimento de Montagem
 
 A montagem foi realizada seguindo os passos abaixo:
 
-#### **Inserção dos resistores**
+#### Inserção dos resistores
 - O resistor de 100 Ω e o resistor de 39 Ω foram posicionados na protoboard em série, garantindo que não compartilhassem a mesma linha de contato.  
 - As extremidades dos resistores foram conectadas de forma que a soma de suas resistências influenciasse o carregamento do capacitor.
 
-#### **Conexão do capacitor**
+#### Conexão do capacitor
 - O capacitor eletrolítico foi ligado em série aos resistores, respeitando sua polaridade (polo positivo voltado à junção com os resistores).  
 - O polo negativo do capacitor foi conectado ao GND do Arduino.
 
-#### **Alimentação do circuito**
+#### Alimentação do circuito
 - A extremidade livre do resistor de 100 Ω foi ligada ao pino 5V do Arduino.  
 - Entre os resistores e o capacitor foi conectado um jumper até o pino analógico A0, responsável pela leitura da tensão.
 
-#### **Organização geral**
+#### Organização geral
 - Jumpers curtos foram utilizados para reduzir ruído elétrico.  
 - A montagem foi organizada para facilitar leitura visual e evitar cruzamento excessivo de fios.
 
----
 
 ### 3.3. Critérios de Qualidade e Boas Práticas
 
@@ -1373,7 +1372,6 @@ A montagem foi realizada seguindo os passos abaixo:
 - Conexões firmes na protoboard para evitar falsos contatos.  
 - Alimentação do Arduino feita via USB e fornecendo 5V estáveis.
 
----
 
 ### 3.4. Evidências Visuais da Montagem
 
@@ -1403,7 +1401,7 @@ As imagens devem demonstrar claramente todos os componentes e conexões, permiti
 
 A coleta de dados foi realizada utilizando o Arduino como dispositivo de aquisição, registrando automaticamente a tensão no capacitor ao longo do tempo durante o processo de carregamento. O objetivo desta etapa foi obter um conjunto de dados suficientemente denso e preciso para permitir posterior análise da curva exponencial característica do circuito RC.
 
----
+
 
 ### 4.1. Metodologia de Leitura da Tensão
 
@@ -1411,7 +1409,6 @@ Para registrar a evolução da tensão no capacitor, o ponto entre o resistor de
 
 A aquisição foi programada para registrar medições em intervalos regulares de tempo, possibilitando a análise temporal do carregamento.
 
----
 
 ### 4.2. Código Utilizado para a Coleta
 
@@ -1451,14 +1448,14 @@ void loop() {
 }
 
 ```
----
+
 
 ### 4.3. Explicação Detalhada do Funcionamento do Código
 
 #### 4.3.1. Leitura do ADC  
 A função `analogRead(pinLeitura)` retorna um valor inteiro entre **0 e 1023**, correspondente à tensão medida no pino A0. Esse valor representa a leitura bruta do conversor analógico-digital (ADC) do Arduino.
 
----
+
 
 #### 4.3.2. Conversão para Tensão Real  
 Para converter o valor do ADC para volts, foi utilizada a seguinte expressão:
@@ -1469,7 +1466,7 @@ V = \frac{ADC}{1023} \times 5.0
 
 Essa conversão ajusta a leitura bruta para o intervalo de **0 a 5V**, valor da alimentação utilizada no experimento. Isso permite comparar diretamente o resultado obtido com o comportamento teórico do circuito RC.
 
----
+
 
 #### 4.3.3. Registro do Tempo  
 O tempo é obtido por meio da função `millis()`, que retorna o número de milissegundos desde que o Arduino foi iniciado. A conversão para segundos foi realizada dividindo o valor por 1000:
@@ -1480,7 +1477,7 @@ t = \frac{millis}{1000}
 
 Esse tempo acumulado é utilizado como eixo temporal da curva de carregamento do capacitor.
 
----
+
 
 #### 4.3.4. Intervalo entre Medições  
 O intervalo foi configurado para **200 ms**, garantindo:
@@ -1491,7 +1488,7 @@ O intervalo foi configurado para **200 ms**, garantindo:
 
 Esse intervalo é verificado comparando o tempo atual (`agora`) com o último registro (`ultimoTempo`).
 
----
+
 
 #### 4.3.5. Saída dos Dados  
 Os resultados são enviados via porta serial no formato **CSV**, permitindo fácil importação para softwares de análise.
@@ -1615,8 +1612,6 @@ A tabela completa com os dados coletados deve ser inserida nesta seção.
 | 18.400 | 1.349 |
 | 18.600 | 1.354 |
 
-
----
 
 
 
