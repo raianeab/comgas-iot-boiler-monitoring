@@ -1324,9 +1324,302 @@ Esse pequeno desvio demonstra que o circuito projetado mantém um comportamento 
 
 Dessa forma, os resultados confirmam a consistência entre o modelo teórico e a implementação prática, validando o método de cálculo baseado na resistência de Thévenin e reforçando a importância da aproximação por valores comerciais no dimensionamento de circuitos reais.
 
-### Montagem do Protótipo
+
+## 3) Montagem do Protótipo
+
+Nesta etapa foi realizada a montagem prática do circuito RC na protoboard utilizando dois resistores (100 Ω e 39 Ω) e um capacitor, com o objetivo de analisar experimentalmente sua curva de carregamento e descarregamento. A montagem seguiu a topologia planejada no diagrama elétrico da seção anterior.
+
+---
+
+### 3.1. Componentes Utilizados
+
+- 1 Resistor de 100 Ω  
+- 1 Resistor de 39 Ω  
+- 1 Capacitor eletrolítico 2200 µF
+- 1 Protoboard  
+- 3 Jumpers de conexão  
+- Arduino (utilizado como microcontrolador e fonte de 5V)  
+- Cabo USB para alimentação e comunicação  
+
+---
+
+### 3.2. Procedimento de Montagem
+
+A montagem foi realizada seguindo os passos abaixo:
+
+#### **Inserção dos resistores**
+- O resistor de 100 Ω e o resistor de 39 Ω foram posicionados na protoboard em série, garantindo que não compartilhassem a mesma linha de contato.  
+- As extremidades dos resistores foram conectadas de forma que a soma de suas resistências influenciasse o carregamento do capacitor.
+
+#### **Conexão do capacitor**
+- O capacitor eletrolítico foi ligado em série aos resistores, respeitando sua polaridade (polo positivo voltado à junção com os resistores).  
+- O polo negativo do capacitor foi conectado ao GND do Arduino.
+
+#### **Alimentação do circuito**
+- A extremidade livre do resistor de 100 Ω foi ligada ao pino 5V do Arduino.  
+- Entre os resistores e o capacitor foi conectado um jumper até o pino analógico A0, responsável pela leitura da tensão.
+
+#### **Organização geral**
+- Jumpers curtos foram utilizados para reduzir ruído elétrico.  
+- A montagem foi organizada para facilitar leitura visual e evitar cruzamento excessivo de fios.
+
+---
+
+### 3.3. Critérios de Qualidade e Boas Práticas
+
+- Resistores posicionados de forma visível, permitindo leitura de suas faixas de cor.  
+- Capacitor conectado com polaridade correta.  
+- Circuito organizado, com fios curtos e bem distribuídos.  
+- Conexões firmes na protoboard para evitar falsos contatos.  
+- Alimentação do Arduino feita via USB e fornecendo 5V estáveis.
+
+---
+
+### 3.4. Evidências Visuais da Montagem
+
+As imagens devem demonstrar claramente todos os componentes e conexões, permitindo que os avaliadores validem a montagem.
+
+- **FOTO 1:** <div style="text-align: center;">
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - visão superior da protoboard com resistores e capacitor. </p>
+  <img src="../assets/fotofisica1.png" alt="Descrição da imagem" />
+  <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
+</div>
+ 
+- **FOTO 2:** <div style="text-align: center;">
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - detalhe dos resistores de 100 Ω e 39 Ω conectados em série.  </p>
+  <img src="../assets/fotofisica2.png" alt="Descrição da imagem" />
+  <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
+</div>
+
+- **FOTO 3:**  <div style="text-align: center;">
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - visão geral do Arduino ligado à protoboard (5V, GND e pino A0).   </p>
+  <img src="../assets/fotofisica3.png" alt="Descrição da imagem" />
+  <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
+</div> 
+
 
 ### Coleta de Dados Experimentais
+## 4) Coleta de Dados Experimentais
+
+A coleta de dados foi realizada utilizando o Arduino como dispositivo de aquisição, registrando automaticamente a tensão no capacitor ao longo do tempo durante o processo de carregamento. O objetivo desta etapa foi obter um conjunto de dados suficientemente denso e preciso para permitir posterior análise da curva exponencial característica do circuito RC.
+
+---
+
+### 4.1. Metodologia de Leitura da Tensão
+
+Para registrar a evolução da tensão no capacitor, o ponto entre o resistor de 39 Ω e o capacitor foi conectado ao pino analógico A0 do Arduino. A leitura foi feita utilizando o conversor analógico-digital (ADC) interno do microcontrolador, que possui resolução de 10 bits (0–1023), representando tensões entre 0 e 5V.
+
+A aquisição foi programada para registrar medições em intervalos regulares de tempo, possibilitando a análise temporal do carregamento.
+
+---
+
+### 4.2. Código Utilizado para a Coleta
+
+O código abaixo foi utilizado para realizar as medições e imprimir no monitor serial os valores de tempo e tensão no formato CSV, facilitando a exportação para Excel ou Google Sheets:
+
+```cpp
+const int pinLeitura = A0;
+
+// Intervalo entre medições (em ms)
+unsigned long intervalo = 200;
+
+unsigned long ultimoTempo = 0;
+
+void setup() {
+  Serial.begin(115200);
+  delay(1000);
+
+  Serial.println("Tempo(s),Tensao(V)");
+}
+
+void loop() {
+  unsigned long agora = millis();
+
+  if (agora - ultimoTempo >= intervalo) {
+    ultimoTempo = agora;
+
+    int valorADC = analogRead(pinLeitura);
+
+    float tensao = (valorADC / 1023.0) * 5.0;
+
+    float tempo_s = agora / 1000.0;
+
+    Serial.print(tempo_s, 3);
+    Serial.print(",");
+    Serial.println(tensao, 3);
+  }
+}
+
+```
+---
+
+### 4.3. Explicação Detalhada do Funcionamento do Código
+
+#### 4.3.1. Leitura do ADC  
+A função `analogRead(pinLeitura)` retorna um valor inteiro entre **0 e 1023**, correspondente à tensão medida no pino A0. Esse valor representa a leitura bruta do conversor analógico-digital (ADC) do Arduino.
+
+---
+
+#### 4.3.2. Conversão para Tensão Real  
+Para converter o valor do ADC para volts, foi utilizada a seguinte expressão:
+
+\[
+V = \frac{ADC}{1023} \times 5.0
+\]
+
+Essa conversão ajusta a leitura bruta para o intervalo de **0 a 5V**, valor da alimentação utilizada no experimento. Isso permite comparar diretamente o resultado obtido com o comportamento teórico do circuito RC.
+
+---
+
+#### 4.3.3. Registro do Tempo  
+O tempo é obtido por meio da função `millis()`, que retorna o número de milissegundos desde que o Arduino foi iniciado. A conversão para segundos foi realizada dividindo o valor por 1000:
+
+\[
+t = \frac{millis}{1000}
+\]
+
+Esse tempo acumulado é utilizado como eixo temporal da curva de carregamento do capacitor.
+
+---
+
+#### 4.3.4. Intervalo entre Medições  
+O intervalo foi configurado para **200 ms**, garantindo:
+
+- boa densidade de pontos;  
+- facilidade de visualização em Excel ou Google Sheets;  
+- compatibilidade com a constante de tempo esperada para os resistores de 100 Ω e 39 Ω.
+
+Esse intervalo é verificado comparando o tempo atual (`agora`) com o último registro (`ultimoTempo`).
+
+---
+
+#### 4.3.5. Saída dos Dados  
+Os resultados são enviados via porta serial no formato **CSV**, permitindo fácil importação para softwares de análise.
+
+Exemplo de saída:
+
+``` 
+Tempo(s),Tensao(V)
+0.000,0.000
+0.200,0.241
+0.400,0.482
+
+``` 
+---
+
+### 4.4. Procedimento de Coleta  
+
+- O capacitor foi descarregado manualmente antes de cada nova coleta.  
+- O Arduino foi conectado via USB para garantir **5V estáveis**.  
+- O monitor serial foi configurado em **115200 baud**, evitando perdas de dados.  
+- Todos os pontos foram copiados para uma planilha.  
+- A coleta foi encerrada após registrar **pelo menos 50 medições**.
+
+---
+
+### 4.5. Tabela de Dados Brutos  
+
+A tabela completa com os dados coletados deve ser inserida nesta seção.
+
+** TABELA COMPLETA (mínimo de 50 linhas).**
+
+| Tempo (s) | Tensão (V) |
+|-----------|------------|
+| 0.999 | 0.274 |
+| 1.199 | 0.288 |
+| 1.399 | 0.298 |
+| 1.599 | 0.318 |
+| 1.799 | 0.327 |
+| 1.999 | 0.342 |
+| 2.199 | 0.362 |
+| 2.399 | 0.371 |
+| 2.599 | 0.386 |
+| 2.799 | 0.396 |
+| 2.999 | 0.415 |
+| 3.200 | 0.425 |
+| 3.400 | 0.440 |
+| 3.600 | 0.455 |
+| 3.800 | 0.469 |
+| 4.000 | 0.484 |
+| 4.200 | 0.494 |
+| 4.400 | 0.503 |
+| 4.600 | 0.523 |
+| 4.800 | 0.528 |
+| 5.000 | 0.547 |
+| 5.200 | 0.552 |
+| 5.400 | 0.572 |
+| 5.600 | 0.587 |
+| 5.800 | 0.606 |
+| 6.000 | 0.616 |
+| 6.200 | 0.626 |
+| 6.400 | 0.645 |
+| 6.600 | 0.655 |
+| 6.800 | 0.665 |
+| 7.000 | 0.674 |
+| 7.200 | 0.694 |
+| 7.400 | 0.699 |
+| 7.600 | 0.723 |
+| 7.800 | 0.733 |
+| 8.000 | 0.738 |
+| 8.200 | 0.753 |
+| 8.400 | 0.767 |
+| 8.600 | 0.782 |
+| 8.800 | 0.792 |
+| 9.000 | 0.811 |
+| 9.200 | 0.811 |
+| 9.400 | 0.826 |
+| 9.600 | 0.846 |
+| 9.800 | 0.855 |
+| 10.000 | 0.870 |
+| 10.200 | 0.875 |
+| 10.400 | 0.890 |
+| 10.600 | 0.894 |
+| 10.800 | 0.914 |
+| 11.000 | 0.924 |
+| 11.200 | 0.938 |
+| 11.400 | 0.953 |
+| 11.600 | 0.958 |
+| 11.800 | 0.978 |
+| 12.000 | 0.987 |
+| 12.200 | 0.997 |
+| 12.400 | 1.012 |
+| 12.600 | 1.022 |
+| 12.800 | 1.031 |
+| 13.000 | 1.041 |
+| 13.200 | 1.051 |
+| 13.400 | 1.065 |
+| 13.600 | 1.080 |
+| 13.800 | 1.090 |
+| 14.000 | 1.100 |
+| 14.200 | 1.119 |
+| 14.400 | 1.124 |
+| 14.600 | 1.144 |
+| 14.800 | 1.153 |
+| 15.000 | 1.158 |
+| 15.200 | 1.178 |
+| 15.400 | 1.183 |
+| 15.600 | 1.193 |
+| 15.800 | 1.202 |
+| 16.000 | 1.217 |
+| 16.200 | 1.227 |
+| 16.400 | 1.232 |
+| 16.600 | 1.246 |
+| 16.800 | 1.256 |
+| 17.000 | 1.271 |
+| 17.200 | 1.281 |
+| 17.400 | 1.290 |
+| 17.600 | 1.310 |
+| 17.800 | 1.315 |
+| 18.000 | 1.334 |
+| 18.200 | 1.334 |
+| 18.400 | 1.349 |
+| 18.600 | 1.354 |
+
+
+---
+
+
+
 
 ### Gráfico Experimental
 
