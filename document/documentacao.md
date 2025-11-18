@@ -468,11 +468,7 @@ De acordo com esta Política de Privacidade, nós e nossos prestadores de servi�
 Por meio do navegador ou do dispositivo: Algumas informações são coletadas pela maior parte dos navegadores ou automaticamente por meio de dispositivos de acesso à internet, como o tipo de computador, resolução da tela, nome e versão do sistema operacional, modelo e fabricante do dispositivo, idioma, tipo e versão do navegador de Internet que está utilizando. Podemos utilizar essas informações para assegurar que a plataforma funcione adequadamente.
 Uso de cookies: Os cookies permitem a coleta de informações tais como o tipo de navegador, o tempo dispendido na plataforma, as páginas visitadas, as preferências de idioma, e outros dados de tráfego anônimos. Nós e nossos prestadores de serviços podemos utilizar essas informações para, dentre outros, personalizar sua experiência ao utilizar a plataforma, assim como para direcionar publicidade para você, de acordo com os seus interesses. Também coletamos informações estatísticas sobre o uso da plataforma para aprimoramento contínuo do nosso design e funcionalidade.
 
-
-
 Caso não deseje que suas informações sejam coletadas por meio de cookies, você pode configurar os cookies no menu "opções" ou "preferências" do seu browser. Nos links abaixo você encontra mais detalhes sobre como ajustar as preferências de cookies dos navegadores de internet mais populares:
-
-
 
 - Google Chrome
 - Mozilla Firefox
@@ -926,7 +922,7 @@ Esta seção detalha os Requisitos Não-Funcionais (RNFs) do sistema de monitora
 
 Os requisitos não funcionais detalhados nesta seção são imprescindíveis para garantir que o sistema não apenas funcione conforme esperado, mas também apresente atributos de segurança, confiabilidade, desempenho e usabilidade alinhados às melhores práticas tecnológicas. Estes aspectos contribuem para a robustez, atualização contínua e facilidade de uso do sistema, tornando-o adequado ao ambiente operacional e às demandas dos usuários. A atenção a esses requisitos assegura uma experiência consistente e segura, fomentando a durabilidade e a eficiência da solução IoT no contexto da Comgás.
 
-### 3.3.3. Arquitetura da Solução (sprint 3)
+### 3.3.3. Arquitetura da Solução
 
 _Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link do vídeo)_
 
@@ -944,7 +940,7 @@ O ESP-Central é responsável por publicar os dados processados para o Broker MQ
 
 Justifique como a arquitetura suporta os requisitos funcionais e não funcionais.
 
-O diagrama de arquitetura deve:\_
+O diagrama de arquitetura deve:
 
 - _Mostrar microcontroladores, incluindo descrições de sua função no sistema (por exemplo: "Irá processar o sinal dos sensores a cada X minutos")_
 - _Mostrar sensores, incluindo descrição de função e especificações técnicas do tipo de informação que será coletada_
@@ -953,6 +949,13 @@ O diagrama de arquitetura deve:\_
 - _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
 - _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros_
 
+<div style="text-align: center;">
+   <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Diagrama da Arquitetura</p>
+   <img src="https://res.cloudinary.com/dx1sljffq/image/upload/v1762973504/diagrama-arquitetura_ykzprk.png" alt="Diagrama da Arquitetura" />
+   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
+</div>
+
+### 3.3.4. Arquitetura do Protótipo(sprint 4)
 ### Ligação da Arquitetura com os Requisitos
 
 A tabela a seguir demonstra como cada componente da arquitetura técnica distribuída (Pods + Gateway) atende diretamente aos requisitos funcionais (RFs) e não funcionais (RNFs) definidos:
@@ -1131,16 +1134,16 @@ Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esq
 
 ## Casos de Teste — Falhas (Thermo Flow)
 
-| ID   | Cenário                            | Pré-condição                  | Ação                           | Resultado Esperado                                  |
-|:-----|:-----------------------------------|:------------------------------|:-------------------------------|:----------------------------------------------------|
-| CT01 | Falha na entrega de alerta         | Rede instável                 | Gerar alerta                   | Sistema tenta reenvio automático                               |
-| CT02 | Sensor desconectado                | Sensor desligado              | Ler sensor                     | Exibe alerta de falha 'sensor offline'              |
-| CT03 | Leitura fora da faixa              | Sensor ativo                  | Fornecer valor inválido        | Valor descartado e erro registrado                  |
-| CT04 | Erro de cálculo térmico            | Dado nulo                     | Executar cálculo               | Operação abortada e log gerado                      |
-| CT05 | Falha no módulo Wi-Fi              | Wi-Fi desativado              | Transmitir                     | Exibe alerta e log de falha                         |
-| CT06 | API indisponível                   | Servidor offline              | Abrir painel                   | Aviso 'dados temporariamente indisponíveis' exibido |
-| CT07 | Acesso negado                      | Usuário sem permissão         | Tentar acessar dados restritos | Acesso bloqueado e log gerado                       |
-| CT08 | Dados corrompidos                  | Arquivo de dados inválido     | Visualizar painel              | Aviso de inconsistência exibido                     |
+| ID   | Cenário                    | Pré-condição              | Ação                           | Resultado Esperado                                  |
+| :--- | :------------------------- | :------------------------ | :----------------------------- | :-------------------------------------------------- |
+| CT01 | Falha na entrega de alerta | Rede instável             | Gerar alerta                   | Sistema tenta reenvio automático                    |
+| CT02 | Sensor desconectado        | Sensor desligado          | Ler sensor                     | Exibe alerta de falha 'sensor offline'              |
+| CT03 | Leitura fora da faixa      | Sensor ativo              | Fornecer valor inválido        | Valor descartado e erro registrado                  |
+| CT04 | Erro de cálculo térmico    | Dado nulo                 | Executar cálculo               | Operação abortada e log gerado                      |
+| CT05 | Falha no módulo Wi-Fi      | Wi-Fi desativado          | Transmitir                     | Exibe alerta e log de falha                         |
+| CT06 | API indisponível           | Servidor offline          | Abrir painel                   | Aviso 'dados temporariamente indisponíveis' exibido |
+| CT07 | Acesso negado              | Usuário sem permissão     | Tentar acessar dados restritos | Acesso bloqueado e log gerado                       |
+| CT08 | Dados corrompidos          | Arquivo de dados inválido | Visualizar painel              | Aviso de inconsistência exibido                     |
 
 ### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
 
