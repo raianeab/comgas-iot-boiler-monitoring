@@ -1129,6 +1129,12 @@ O protótipo físico demonstra, de forma acessível, como um sistema IoT pode co
 
 ### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)
 
+Nesta etapa do projeto, foi desenvolvido o protótipo físico utilizando um microcontrolador ESP32, montado em protoboard com organização adequada dos fios e conexões. O objetivo desta fase foi garantir que o dispositivo estivesse totalmente funcional, capaz de coletar informações, exibir dados localmente e trocar mensagens via MQTT, seguindo os requisitos técnicos estabelecidos para o módulo.
+
+Além disso, o grupo implementou a comunicação com um display utilizando protocolo I2C, configurou a assinatura e publicação em tópicos MQTT, e estruturou o código de maneira clara, com funções bem nomeadas, variáveis descritivas e comentários que facilitam o entendimento do fluxo lógico. Também foram criados casos de teste objetivos, que validaram o funcionamento do protótipo e confirmaram que todos os requisitos mínimos foram atendidos.
+
+A seguir, cada item solicitado é detalhado com base no desenvolvimento realizado.
+
 
 ## Cenários Operacionais
 
@@ -1152,6 +1158,7 @@ O protótipo físico demonstra, de forma acessível, como um sistema IoT pode co
 | CT06 | API indisponível           | Servidor offline          | Abrir painel                   | Aviso 'dados temporariamente indisponíveis' exibido |
 | CT07 | Acesso negado              | Usuário sem permissão     | Tentar acessar dados restritos | Acesso bloqueado e log gerado                       |
 | CT08 | Dados corrompidos          | Arquivo de dados inválido | Visualizar painel              | Aviso de inconsistência exibido                     |
+
 
 ### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
 
