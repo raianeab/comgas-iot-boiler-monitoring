@@ -57,6 +57,7 @@ import {
   import { EfficiencyIndicators } from "@/components/dashboard/EfficiencyIndicators";
   import { Collapsible, CollapsibleContent } from "@/components/ui/collapsible";
   
+  import { useIsMobile } from "@/hooks/use-mobile";
 
 type MetricKey = "cost" | "gas" | "energy";
 type ComparisonMode = "year_over_year" | "previous_period" | "custom_range" | "custom_device" | "none";
@@ -165,6 +166,7 @@ function loadSavedFilters(): StoredFilters | null {
 }
 
 export default function CostAnalysis() {
+  const isMobile = useIsMobile();
   const { data: devicesData } = useDevices();
   const devices = devicesData?.devices ?? [];
   const hasMultipleDevices = devices.length > 1;
@@ -832,7 +834,7 @@ export default function CostAnalysis() {
       : "Selecione período comparativo";
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 overflow-x-hidden">
       <div>
         <h2 className="text-3xl font-bold text-foreground">Análise de Custos</h2>
         <p className="text-muted-foreground">
@@ -852,25 +854,27 @@ export default function CostAnalysis() {
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => {
-                setSelectedDevices(devices.length > 0 ? [String(devices[0].id)] : []);
-                setComparisonDevices([]);
-                setPrimaryRange(getDefaultPrimaryRange());
-                setComparisonRange(getDefaultComparisonRange(getDefaultPrimaryRange()));
-                setComparisonMode("year_over_year");
-                setGranularity("month");
-                setActiveMetric("cost");
-                setViewMode("aggregated");
-                setChartType("line");
-              }}
-              className="gap-2"
-            >
-              <RefreshCw className="h-4 w-4" />
-              Resetar filtros
-            </Button>
+            {!isMobile && (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  setSelectedDevices(devices.length > 0 ? [String(devices[0].id)] : []);
+                  setComparisonDevices([]);
+                  setPrimaryRange(getDefaultPrimaryRange());
+                  setComparisonRange(getDefaultComparisonRange(getDefaultPrimaryRange()));
+                  setComparisonMode("year_over_year");
+                  setGranularity("month");
+                  setActiveMetric("cost");
+                  setViewMode("aggregated");
+                  setChartType("line");
+                }}
+                className="gap-2"
+              >
+                <RefreshCw className="h-4 w-4" />
+                Resetar filtros
+              </Button>
+            )}
           </div>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -1015,14 +1019,14 @@ export default function CostAnalysis() {
                       {primaryRangeDisplay}
                     </Button>
                   </PopoverTrigger>
-                  <PopoverContent className="w-auto p-4 space-y-4" align="start">
+                  <PopoverContent className="w-auto max-w-[90vw] p-4 space-y-4" align="start">
                     <Calendar
                       mode="range"
                       defaultMonth={primaryRange?.from}
                       selected={primaryRange}
                       onSelect={(range) => range && setPrimaryRange(range)}
                       locale={ptBR}
-                      numberOfMonths={2}
+                      numberOfMonths={isMobile ? 1 : 2}
                     />
                     <div className="flex flex-wrap gap-2">
                       {[3, 6, 12].map((months) => (
@@ -1150,7 +1154,7 @@ export default function CostAnalysis() {
       </Card>
 
       <Tabs defaultValue="temporal" className="space-y-4">
-        <TabsList>
+        <TabsList className="flex-wrap overflow-x-auto">
           <TabsTrigger value="temporal">Evolução Temporal</TabsTrigger>
           <TabsTrigger value="comparative">Comparativos</TabsTrigger>
           <TabsTrigger value="breakdown">Breakdown de Consumo</TabsTrigger>
@@ -1178,13 +1182,14 @@ export default function CostAnalysis() {
             </CardHeader>
             <CardContent>
               {historicalLoading ? (
-                <Skeleton className="h-80" />
+                <Skeleton className="h-[280px] md:h-80" />
               ) : chartData.length === 0 ? (
                 <div className="h-80 flex items-center justify-center text-muted-foreground">
                   Nenhum dado disponível para os filtros selecionados.
                 </div>
               ) : (
-                <ResponsiveContainer width="100%" height={360}>
+                <div className="h-[260px] md:h-[360px]">
+                  <ResponsiveContainer width="100%" height="100%">
                   {chartType === "line" ? (
                     <RechartsLineChart data={chartData}>
                       <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
@@ -1304,7 +1309,8 @@ export default function CostAnalysis() {
                       )}
                     </RechartsBarChart>
                   )}
-                </ResponsiveContainer>
+                  </ResponsiveContainer>
+                </div>
               )}
             </CardContent>
           </Card>
@@ -1430,42 +1436,44 @@ export default function CostAnalysis() {
                     Por período do dia
                   </h4>
                   {breakdownLoading ? (
-                    <Skeleton className="h-64" />
+                    <Skeleton className="h-[220px] md:h-64" />
                   ) : periodChartData.length === 0 ? (
                     <div className="h-64 flex items-center justify-center text-muted-foreground">
                       Nenhum dado disponível
                     </div>
                   ) : (
-                    <ResponsiveContainer width="100%" height={260}>
-                      <RechartsBarChart data={periodChartData} margin={{ top: 8, right: 16, bottom: 8, left: 48 }}>
-                        <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-                        <XAxis dataKey="label" className="text-xs" tick={{ fill: "currentColor" }} />
-                        <YAxis
-                          className="text-xs"
-                          tick={{ fill: "currentColor" }}
-                          tickFormatter={(value) => breakdownFormatter(value as number)}
-                          width={64}
-                          tickMargin={8}
-                        />
-                        <Tooltip
-                          formatter={(value: number, name: string) =>
-                            name === "comparison"
-                              ? [breakdownFormatter(value), "Comparativo"]
-                              : [breakdownFormatter(value), "Atual"]
-                          }
-                        />
-                        <Legend />
-                        <Bar dataKey="primary" name="Atual" fill={CHART_COLORS[0]} radius={[4, 4, 0, 0]} />
-                        {periodChartData.some((item) => item.comparison !== undefined) && (
-                          <Bar
-                            dataKey="comparison"
-                            name="Comparativo"
-                            fill={CHART_COLORS[1]}
-                            radius={[4, 4, 0, 0]}
+                    <div className="h-[220px] md:h-[260px]">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <RechartsBarChart data={periodChartData} margin={{ top: 8, right: 16, bottom: 8, left: 48 }}>
+                          <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
+                          <XAxis dataKey="label" className="text-xs" tick={{ fill: "currentColor" }} />
+                          <YAxis
+                            className="text-xs"
+                            tick={{ fill: "currentColor" }}
+                            tickFormatter={(value) => breakdownFormatter(value as number)}
+                            width={64}
+                            tickMargin={8}
                           />
-                        )}
-                      </RechartsBarChart>
-                    </ResponsiveContainer>
+                          <Tooltip
+                            formatter={(value: number, name: string) =>
+                              name === "comparison"
+                                ? [breakdownFormatter(value), "Comparativo"]
+                                : [breakdownFormatter(value), "Atual"]
+                            }
+                          />
+                          <Legend />
+                          <Bar dataKey="primary" name="Atual" fill={CHART_COLORS[0]} radius={[4, 4, 0, 0]} />
+                          {periodChartData.some((item) => item.comparison !== undefined) && (
+                            <Bar
+                              dataKey="comparison"
+                              name="Comparativo"
+                              fill={CHART_COLORS[1]}
+                              radius={[4, 4, 0, 0]}
+                            />
+                          )}
+                        </RechartsBarChart>
+                      </ResponsiveContainer>
+                    </div>
                   )}
                 </div>
 
@@ -1474,42 +1482,44 @@ export default function CostAnalysis() {
                     Por dia da semana
                   </h4>
                   {breakdownLoading ? (
-                    <Skeleton className="h-64" />
+                    <Skeleton className="h-[220px] md:h-64" />
                   ) : dayChartData.length === 0 ? (
                     <div className="h-64 flex items-center justify-center text-muted-foreground">
                       Nenhum dado disponível
                     </div>
                   ) : (
-                    <ResponsiveContainer width="100%" height={260}>
-                      <RechartsBarChart data={dayChartData} margin={{ top: 8, right: 16, bottom: 8, left: 48 }}>
-                        <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-                        <XAxis dataKey="label" className="text-xs" tick={{ fill: "currentColor" }} />
-                        <YAxis
-                          className="text-xs"
-                          tick={{ fill: "currentColor" }}
-                          tickFormatter={(value) => breakdownFormatter(value as number)}
-                          width={64}
-                          tickMargin={8}
-                        />
-                        <Tooltip
-                          formatter={(value: number, name: string) =>
-                            name === "comparison"
-                              ? [breakdownFormatter(value), "Comparativo"]
-                              : [breakdownFormatter(value), "Atual"]
-                          }
-                        />
-                        <Legend />
-                        <Bar dataKey="primary" name="Atual" fill={CHART_COLORS[0]} radius={[4, 4, 0, 0]} />
-                        {dayChartData.some((item) => item.comparison !== undefined) && (
-                          <Bar
-                            dataKey="comparison"
-                            name="Comparativo"
-                            fill={CHART_COLORS[1]}
-                            radius={[4, 4, 0, 0]}
+                    <div className="h-[220px] md:h-[260px]">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <RechartsBarChart data={dayChartData} margin={{ top: 8, right: 16, bottom: 8, left: 48 }}>
+                          <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
+                          <XAxis dataKey="label" className="text-xs" tick={{ fill: "currentColor" }} />
+                          <YAxis
+                            className="text-xs"
+                            tick={{ fill: "currentColor" }}
+                            tickFormatter={(value) => breakdownFormatter(value as number)}
+                            width={64}
+                            tickMargin={8}
                           />
-                        )}
-                      </RechartsBarChart>
-                    </ResponsiveContainer>
+                          <Tooltip
+                            formatter={(value: number, name: string) =>
+                              name === "comparison"
+                                ? [breakdownFormatter(value), "Comparativo"]
+                                : [breakdownFormatter(value), "Atual"]
+                            }
+                          />
+                          <Legend />
+                          <Bar dataKey="primary" name="Atual" fill={CHART_COLORS[0]} radius={[4, 4, 0, 0]} />
+                          {dayChartData.some((item) => item.comparison !== undefined) && (
+                            <Bar
+                              dataKey="comparison"
+                              name="Comparativo"
+                              fill={CHART_COLORS[1]}
+                              radius={[4, 4, 0, 0]}
+                            />
+                          )}
+                        </RechartsBarChart>
+                      </ResponsiveContainer>
+                    </div>
                   )}
                 </div>
               </div>
@@ -1520,52 +1530,54 @@ export default function CostAnalysis() {
                     Por hora do dia
                   </h4>
                   {breakdownLoading ? (
-                    <Skeleton className="h-64" />
+                    <Skeleton className="h-[220px] md:h-64" />
                   ) : hourChartData.length === 0 ? (
                     <div className="h-64 flex items-center justify-center text-muted-foreground">
                       Nenhum dado disponível
                     </div>
                   ) : (
-                    <ResponsiveContainer width="100%" height={260}>
-                      <RechartsLineChart data={hourChartData} margin={{ top: 8, right: 16, bottom: 8, left: 48 }}>
-                        <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-                        <XAxis dataKey="label" className="text-xs" tick={{ fill: "currentColor" }} />
-                        <YAxis
-                          className="text-xs"
-                          tick={{ fill: "currentColor" }}
-                          tickFormatter={(value) => breakdownFormatter(value as number)}
-                          width={64}
-                          tickMargin={8}
-                        />
-                        <Tooltip
-                          formatter={(value: number, name: string) =>
-                            name === "comparison"
-                              ? [breakdownFormatter(value), "Comparativo"]
-                              : [breakdownFormatter(value), "Atual"]
-                          }
-                        />
-                        <Legend />
-                        <Line
-                          type="monotone"
-                          dataKey="primary"
-                          name="Atual"
-                          stroke={CHART_COLORS[0]}
-                          strokeWidth={2}
-                          dot={false}
-                        />
-                        {hourChartData.some((item) => item.comparison !== undefined) && (
+                    <div className="h-[220px] md:h-[260px]">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <RechartsLineChart data={hourChartData} margin={{ top: 8, right: 16, bottom: 8, left: 48 }}>
+                          <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
+                          <XAxis dataKey="label" className="text-xs" tick={{ fill: "currentColor" }} />
+                          <YAxis
+                            className="text-xs"
+                            tick={{ fill: "currentColor" }}
+                            tickFormatter={(value) => breakdownFormatter(value as number)}
+                            width={64}
+                            tickMargin={8}
+                          />
+                          <Tooltip
+                            formatter={(value: number, name: string) =>
+                              name === "comparison"
+                                ? [breakdownFormatter(value), "Comparativo"]
+                                : [breakdownFormatter(value), "Atual"]
+                            }
+                          />
+                          <Legend />
                           <Line
                             type="monotone"
-                            dataKey="comparison"
-                            name="Comparativo"
-                            stroke={CHART_COLORS[1]}
+                            dataKey="primary"
+                            name="Atual"
+                            stroke={CHART_COLORS[0]}
                             strokeWidth={2}
-                            strokeDasharray="5 5"
                             dot={false}
                           />
-                        )}
-                      </RechartsLineChart>
-                    </ResponsiveContainer>
+                          {hourChartData.some((item) => item.comparison !== undefined) && (
+                            <Line
+                              type="monotone"
+                              dataKey="comparison"
+                              name="Comparativo"
+                              stroke={CHART_COLORS[1]}
+                              strokeWidth={2}
+                              strokeDasharray="5 5"
+                              dot={false}
+                            />
+                          )}
+                        </RechartsLineChart>
+                      </ResponsiveContainer>
+                    </div>
                   )}
                 </div>
 

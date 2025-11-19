@@ -30,6 +30,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { useChartInteraction } from "@/hooks/useChartInteraction";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface ChartDataPoint {
   time: string;
@@ -63,6 +64,7 @@ export function AdvancedChart({
 }: AdvancedChartProps) {
   // Hook para pan e zoom interativo
   const { containerRef, visibleRange, zoomLevel, isInteracting, resetView } = useChartInteraction(data.length);
+  const isMobile = useIsMobile();
   
   // Carregar métricas selecionadas do localStorage
   const [selectedMetrics, setSelectedMetrics] = useState<MetricConfig[]>(() => {
@@ -893,15 +895,8 @@ export function AdvancedChart({
         {/* Barra de ferramentas acima do gráfico */}
         <div className="flex items-center justify-between mb-3 pb-3 border-b">
           {/* Instruções de interação */}
-          <div className="flex items-center gap-4 text-xs text-muted-foreground">
-            {typeof window !== 'undefined' && window.innerWidth < 768 ? (
-              <div className="flex items-center gap-2">
-                <span>👆 Arraste para navegar</span>
-                {zoomLevel !== 1 && (
-                  <span className="text-primary font-medium">Zoom {zoomLevel.toFixed(1)}x</span>
-                )}
-              </div>
-            ) : (
+        <div className="flex items-center gap-4 text-xs text-muted-foreground">
+            {!isMobile && (
               <div className="flex items-center gap-3">
                 <span className="flex items-center gap-1">
                   ⌨️ <kbd className="px-1.5 py-0.5 bg-muted rounded text-[10px] font-mono">Shift</kbd>
@@ -917,23 +912,22 @@ export function AdvancedChart({
 
           {/* Controles à direita */}
           <div className="flex items-center gap-3">
-            {/* Indicador de zoom */}
-            {zoomLevel !== 1 && (
+            {!isMobile && zoomLevel !== 1 && (
               <div className="px-2 py-1 bg-muted/50 rounded text-xs font-medium">
                 Zoom: {zoomLevel.toFixed(1)}x
               </div>
             )}
-            
-            {/* Botão de reset */}
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={resetView}
-              className="h-8"
-            >
-              <RotateCcw className="h-3.5 w-3.5 mr-1.5" />
-              {typeof window !== 'undefined' && window.innerWidth < 768 ? 'Reset' : 'Resetar Zoom'}
-            </Button>
+            {!isMobile && (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={resetView}
+                className="h-8"
+              >
+                <RotateCcw className="h-3.5 w-3.5 mr-1.5" />
+                Resetar Zoom
+              </Button>
+            )}
           </div>
         </div>
 

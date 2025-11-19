@@ -101,7 +101,11 @@ export function AppSidebar() {
             <SidebarMenu>
               {visibleItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild isActive={isActive(item.url)}>
+                  <SidebarMenuButton
+                    asChild
+                    isActive={isActive(item.url)}
+                    className="h-12 md:h-8 text-base md:text-sm gap-3 md:gap-2"
+                  >
                     <NavLink
                       to={item.url}
                       className={({ isActive }) =>
@@ -110,7 +114,7 @@ export function AppSidebar() {
                           : ""
                       }
                     >
-                      <item.icon className="h-4 w-4" />
+                      <item.icon className="h-5 w-5 md:h-4 md:w-4" />
                       <span>{item.title}</span>
                     </NavLink>
                   </SidebarMenuButton>

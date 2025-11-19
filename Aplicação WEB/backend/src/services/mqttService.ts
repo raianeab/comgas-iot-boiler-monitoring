@@ -27,8 +27,8 @@ dotenv.config();
 const MQTT_BROKER_URL = process.env.MQTT_BROKER_URL || 'mqtt://localhost:1883';
 // Tópicos com wildcard (+) para receber dados de todos os dispositivos
 // Formatos: comgas/prototype/{device_uuid}/telemetry e /status
-const TELEMETRY_TOPIC = 'comgas/prototype/+/telemetry';
-const STATUS_TOPIC = 'comgas/prototype/+/status';
+const TELEMETRY_TOPIC = 'comgas/prototype/550e8400-e29b-41d4-a716-446655440000/telemetry';
+const STATUS_TOPIC = 'comgas/prototype/550e8400-e29b-41d4-a716-446655440000/status';
 
 // Último status recebido por dispositivo central (em memória)
 const lastStatusByUuid: Record<string, { payload: any; receivedAt: number }> = {};

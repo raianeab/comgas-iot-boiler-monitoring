@@ -24,10 +24,8 @@ export function MainLayout({ children }: MainLayoutProps) {
   return (
     <SidebarProvider>
       <div className="min-h-screen flex w-full">
-        {/* Sidebar - Oculta no mobile */}
-        <div className="hidden md:block">
-          <AppSidebar />
-        </div>
+        {/* Sidebar - renderizada em todas as plataformas (desktop e mobile via Sheet) */}
+        <AppSidebar />
         
         <div className="flex-1 flex flex-col">
           <AppHeader />

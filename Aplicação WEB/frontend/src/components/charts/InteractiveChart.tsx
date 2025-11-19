@@ -10,6 +10,7 @@ import {
   Legend,
 } from 'recharts';
 import { useChartInteraction } from '@/hooks/useChartInteraction';
+import { useIsMobile } from '@/hooks/use-mobile';
 import { Button } from '@/components/ui/button';
 import { RotateCcw } from 'lucide-react';
 
@@ -37,6 +38,7 @@ export function InteractiveChart({
   showLegend = true,
 }: InteractiveChartProps) {
   const { containerRef, visibleRange, zoomLevel, isInteracting, resetView } = useChartInteraction(data.length);
+  const isMobile = useIsMobile();
 
   // Throttle dos dados visíveis durante interação para evitar re-renders excessivos
   const [throttledVisibleRange, setThrottledVisibleRange] = useState(visibleRange);
@@ -81,37 +83,36 @@ export function InteractiveChart({
     <div className="relative">
       {/* Barra de ferramentas acima do gráfico */}
       <div className="flex items-center justify-between mb-3 pb-3 border-b">
-        {/* Instruções de interação */}
-        <div className="flex items-center gap-3 text-xs text-muted-foreground">
-          <span className="flex items-center gap-1">
-            ⌨️ <kbd className="px-1.5 py-0.5 bg-muted rounded text-[10px] font-mono">Shift</kbd>
-            <span>+ Scroll = Pan</span>
-          </span>
-          <span className="flex items-center gap-1">
-            ⌨️ <kbd className="px-1.5 py-0.5 bg-muted rounded text-[10px] font-mono">Ctrl</kbd>
-            <span>+ Scroll = Zoom</span>
-          </span>
-        </div>
+        {!isMobile && (
+          <div className="flex items-center gap-3 text-xs text-muted-foreground">
+            <span className="flex items-center gap-1">
+              ⌨️ <kbd className="px-1.5 py-0.5 bg-muted rounded text-[10px] font-mono">Shift</kbd>
+              <span>+ Scroll = Pan</span>
+            </span>
+            <span className="flex items-center gap-1">
+              ⌨️ <kbd className="px-1.5 py-0.5 bg-muted rounded text-[10px] font-mono">Ctrl</kbd>
+              <span>+ Scroll = Zoom</span>
+            </span>
+          </div>
+        )}
 
-        {/* Controles à direita */}
         <div className="flex items-center gap-3">
-          {/* Indicador de zoom */}
-          {zoomLevel !== 1 && (
+          {!isMobile && zoomLevel !== 1 && (
             <div className="px-2 py-1 bg-muted/50 rounded text-xs font-medium">
               Zoom: {zoomLevel.toFixed(1)}x
             </div>
           )}
-          
-          {/* Botão de reset */}
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={resetView}
-            className="h-8"
-          >
-            <RotateCcw className="h-3.5 w-3.5 mr-1.5" />
-            Resetar
-          </Button>
+          {!isMobile && (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={resetView}
+              className="h-8"
+            >
+              <RotateCcw className="h-3.5 w-3.5 mr-1.5" />
+              Resetar
+            </Button>
+          )}
         </div>
       </div>
 
