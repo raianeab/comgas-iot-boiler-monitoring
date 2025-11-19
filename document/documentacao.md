@@ -1165,6 +1165,9 @@ Explique o tópico utilizado para publicação, o que é enviado (ex.: leituras,
 
 O ESP32 publica seus dados no tópico de telemetria comgas/prototype/<device_uuid>/telemetry, enviando informações como temperatura de ida, temperatura de volta ou vazão, dependendo do sensor. Cada publicação inclui um JSON com device_uuid, timestamp e o valor lido, garantindo rastreabilidade e consistência dos dados. A lógica de envio segue intervalos configuráveis: para alguns sensores, o envio ocorre a cada leitura válida; no caso do sensor de vazão, a publicação é feita conforme o tempo definido em sending_interval_sec. Essa estrutura mantém o fluxo de dados contínuo e permite monitoramento preciso do protótipo em tempo real.
 
+5. Código estruturado com nomes descritivos, funções claras e comentários
+
+O código foi estruturado de forma modular, separando responsabilidades em classes específicas como WifiMqtt, TempSensorIda, FlowMeter, Indicators, Display e Central, o que facilita manutenção e leitura. Cada classe possui funções bem definidas e nomes intuitivos — como connectWifi(), publishTelemetry(), onMessage() e render() — deixando claro o propósito de cada método. Os comentários explicativos descrevem comportamentos, intervalos de leitura, callbacks e regras de negócio, ajudando a entender o fluxo interno sem ambiguidade. A padronização também aparece na criação dos tópicos MQTT e no uso consistente de JSON para envio de dados. Essa organização torna o sistema mais escalável, permitindo adicionar novos sensores ou funcionalidades sem comprometer o restante do código.
 
 ## Cenários Operacionais
 
