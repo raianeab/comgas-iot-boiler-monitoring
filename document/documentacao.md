@@ -1139,6 +1139,10 @@ A seguir, cada item solicitado é detalhado com base no desenvolvimento realizad
 
 A montagem do ESP32 no protoboard foi organizada para garantir clareza e fácil manutenção. Utilizamos cores neutras para o GND e cores vivas correspondentes aos LEDs — vermelho para o LED vermelho e verde para o LED verde — o que facilita a identificação rápida das conexões. A disposição dos componentes foi feita de forma estratégica: LEDs à direita, botões na parte central e o ESP32 à esquerda, criando zonas funcionais bem definidas. Também evitamos cruzamentos desnecessários de fios, mantendo trajetos curtos e organizados, o que contribuiu para um protótipo mais estável e fácil de depurar.
 
+2. Montagem do protótipo com display utilizando comunicação I2C
+
+O display LCD foi conectado ao ESP32 utilizando o protocolo I2C, ligado aos pinos SDA e SCL do microcontrolador, que permitem comunicação serial com apenas dois fios. No código, essa interface é inicializada por meio da biblioteca LiquidCrystal_I2C, configurada no endereço 0x27, padrão para esse módulo. O uso do I2C reduz significativamente a quantidade de conexões necessárias, já que dispensa o cabeamento individual de vários pinos de dados do LCD. Isso deixou o protótipo mais limpo, organizado e menos suscetível a erros de contato, facilitando tanto a montagem quanto a leitura das informações exibidas durante os testes.
+
 
 ## Cenários Operacionais
 
