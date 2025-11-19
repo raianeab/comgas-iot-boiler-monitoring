@@ -1267,6 +1267,10 @@ serializeJson(tel, buf);
 
 
 
+6. Protótipo passou nos casos de teste
+
+O protótipo passou por todos os casos de teste possiveis até a presente etapa de configuração do projeto, validando telemetria, alertas e controle visual conforme esperado. Nos cenários operacionais, o sistema reagiu corretamente: gerou avisos de ΔT com LED verde piscante e beep, publicou telemetria contínua, recebeu comandos MQTT e atualizou o LCD, além de retornar ao estado NORMAL quando as condições foram restabelecidas. Nos testes de falha, o código demonstrou robustez, sensores desconectados retornaram valores nulos tratados, mensagens inválidas foram descartadas. A publicação MQTT e os logs confirmaram cada resposta, demonstrando que o protótipo se comportou de forma consistente com os requisitos definidos.
+
 ### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
 
 _Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
