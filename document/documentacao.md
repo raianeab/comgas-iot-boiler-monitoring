@@ -1153,6 +1153,18 @@ O display LCD foi conectado ao ESP32 utilizando o protocolo I2C, ligado aos pino
 
 O ESP32 se inscreve principalmente no tópico de configuração (comgas/prototype/<base_uuid>/config), permitindo que o dispositivo receba parâmetros enviados remotamente, como novos intervalos de leitura e envio da vazão. Sempre que uma mensagem chega nesse tópico, o callback decodifica o JSON e atualiza valores como reading_interval_sec e sending_interval_sec, ajustando o comportamento do sensor em tempo real. Essa assinatura torna o protótipo flexível e facilmente reconfigurável sem necessidade de reprogramação, garantindo maior controle durante os testes e integração do sistema.
 
+<div style="text-align: center;">
+   <p style="font-size: smaller; margin-bottom: 5px;"> Leitura do protótipo de vazão</p>
+   <img src="https://res.cloudinary.com/dt8qannja/image/upload/v1763577303/WhatsApp_Image_2025-11-18_at_15.07.03_hjz64j.jpg" alt="Protótipo inscrito em ao menos um tópico MQTT " />
+   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
+</div>
+
+4. Protótipo publica em ao menos um tópico MQTT (publish)
+
+Explique o tópico utilizado para publicação, o que é enviado (ex.: leituras, status, mensagens de teste) e qual a frequência ou lógica de envio.
+
+O ESP32 publica seus dados no tópico de telemetria comgas/prototype/<device_uuid>/telemetry, enviando informações como temperatura de ida, temperatura de volta ou vazão, dependendo do sensor. Cada publicação inclui um JSON com device_uuid, timestamp e o valor lido, garantindo rastreabilidade e consistência dos dados. A lógica de envio segue intervalos configuráveis: para alguns sensores, o envio ocorre a cada leitura válida; no caso do sensor de vazão, a publicação é feita conforme o tempo definido em sending_interval_sec. Essa estrutura mantém o fluxo de dados contínuo e permite monitoramento preciso do protótipo em tempo real.
+
 
 ## Cenários Operacionais
 
