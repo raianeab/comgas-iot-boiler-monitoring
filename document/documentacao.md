@@ -1161,8 +1161,6 @@ O ESP32 se inscreve principalmente no tópico de configuração (comgas/prototyp
 
 4. Protótipo publica em ao menos um tópico MQTT (publish)
 
-Explique o tópico utilizado para publicação, o que é enviado (ex.: leituras, status, mensagens de teste) e qual a frequência ou lógica de envio.
-
 O ESP32 publica seus dados no tópico de telemetria comgas/prototype/<device_uuid>/telemetry, enviando informações como temperatura de ida, temperatura de volta ou vazão, dependendo do sensor. Cada publicação inclui um JSON com device_uuid, timestamp e o valor lido, garantindo rastreabilidade e consistência dos dados. A lógica de envio segue intervalos configuráveis: para alguns sensores, o envio ocorre a cada leitura válida; no caso do sensor de vazão, a publicação é feita conforme o tempo definido em sending_interval_sec. Essa estrutura mantém o fluxo de dados contínuo e permite monitoramento preciso do protótipo em tempo real.
 
 5. Código estruturado com nomes descritivos, funções claras e comentários
