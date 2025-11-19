@@ -1169,6 +1169,79 @@ O ESP32 publica seus dados no tópico de telemetria comgas/prototype/<device_uui
 
 O código foi estruturado de forma modular, separando responsabilidades em classes específicas como WifiMqtt, TempSensorIda, FlowMeter, Indicators, Display e Central, o que facilita manutenção e leitura. Cada classe possui funções bem definidas e nomes intuitivos — como connectWifi(), publishTelemetry(), onMessage() e render() — deixando claro o propósito de cada método. Os comentários explicativos descrevem comportamentos, intervalos de leitura, callbacks e regras de negócio, ajudando a entender o fluxo interno sem ambiguidade. A padronização também aparece na criação dos tópicos MQTT e no uso consistente de JSON para envio de dados. Essa organização torna o sistema mais escalável, permitindo adicionar novos sensores ou funcionalidades sem comprometer o restante do código.
 
+Exemplos de modularização e classes separadas
+
+```
+class WifiMqtt {
+  WiFiClient* wifi;
+  PubSubClient* mqtt;
+  char topicTelemetry[128];
+  char topicConfig[128];
+  char topicOta[128];
+};
+```
+
+```
+class TempSensorIda {
+  DallasTemperature* dallas;
+  WifiMqtt* net;
+  unsigned long lastPublish;
+  unsigned long lastRead;
+};
+```
+
+```
+class FlowMeter {
+  int pin;
+  volatile unsigned long pulses;
+  float factor;
+};
+```
+
+Exemplos de funções com nomes intuitivos
+```
+void connectWifi(const char* ssid, const char* pass)
+```
+
+```
+void setupTopics(const char* deviceUuid, const char* baseUuid)
+```
+
+```
+void onMessage(char* topic, byte* payload, unsigned int length, const char* cfgTopic)
+```
+
+Exemplos de comentários explicativos dentro do código
+
+```
+// Conecta ao WiFi de forma bloqueante
+WiFi.begin(ssid, pass);
+```
+```
+// Processa mensagens de configuração e atualiza intervalos
+readIntervalSec = doc["reading_interval_sec"] | readIntervalSec;
+```
+
+```
+// Renderiza visão atual com dados
+lcd->clear();
+```
+
+Exemplo de padronização dos tópicos MQTT
+```
+snprintf(topicTelemetry, sizeof(topicTelemetry), "comgas/prototype/%s/telemetry", deviceUuid);
+```
+
+Exemplo de JSON padronizado
+
+```
+StaticJsonDocument<256> tel;
+tel["device_uuid"] = deviceUuid;
+tel["timestamp"] = now;
+tel["temperature_ida"] = t;
+serializeJson(tel, buf);
+```
+
 ## Cenários Operacionais
 
 | **#** | **Configuração do ambiente** | **Ação do usuário** | **Resposta esperada do sistema** |
