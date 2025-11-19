@@ -30,6 +30,7 @@ import Exportar from "./pages/Exportar";
 import GerenciarAlarmes from "./pages/GerenciarAlarmes";
 import OTAManager from "./pages/OTAManager";
 import CostAnalysis from "./pages/CostAnalysis";
+import DetailedFinancialDashboard from "./pages/DetailedFinancialDashboard";
 import NotFound from "./pages/NotFound";
 
 // QueryClient gerencia cache, refetch e estado de todas as requisições
@@ -60,6 +61,17 @@ function AppRoutes() {
           <ProtectedRoute>
             <MainLayout>
               <Dashboard />
+            </MainLayout>
+          </ProtectedRoute>
+        }
+      />
+      {/* Dashboard financeiro detalhado - rota protegida */}
+      <Route
+        path="/dashboard-detalhado"
+        element={
+          <ProtectedRoute>
+            <MainLayout>
+              <DetailedFinancialDashboard />
             </MainLayout>
           </ProtectedRoute>
         }

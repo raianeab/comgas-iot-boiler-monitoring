@@ -6,7 +6,8 @@
  */
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { TrendingUp, TrendingDown, Minus, DollarSign } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { TrendingUp, TrendingDown, Minus, DollarSign, ChevronRight, ChevronLeft } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 
@@ -15,6 +16,8 @@ interface FinancialSummaryCardProps {
   previousCost?: number;
   comparisonType?: 'year_over_year' | 'month_over_month';
   isLoading?: boolean;
+  onShowDetailed?: () => void;
+  isDetailedOpen?: boolean;
 }
 
 export function FinancialSummaryCard({
@@ -22,6 +25,8 @@ export function FinancialSummaryCard({
   previousCost,
   comparisonType = 'month_over_month',
   isLoading = false,
+  onShowDetailed,
+  isDetailedOpen = false,
 }: FinancialSummaryCardProps) {
   if (isLoading) {
     return (
@@ -55,10 +60,22 @@ export function FinancialSummaryCard({
   return (
     <Card className="border-2">
       <CardHeader>
-        <CardTitle className="text-lg flex items-center gap-2">
-          <DollarSign className="h-5 w-5 text-primary" />
-          Resumo Financeiro do Mês
-        </CardTitle>
+        <div className="flex items-center justify-between">
+          <CardTitle className="text-lg flex items-center gap-2">
+            <DollarSign className="h-5 w-5 text-primary" />
+            Resumo Financeiro do Mês
+          </CardTitle>
+          {onShowDetailed && (
+            <Button variant="outline" size="lg" onClick={onShowDetailed} className="gap-2">
+              {isDetailedOpen ? (
+                <ChevronLeft className="h-5 w-5" />
+              ) : (
+                <ChevronRight className="h-5 w-5" />
+              )}
+              Análise detalhada
+            </Button>
+          )}
+        </div>
       </CardHeader>
       <CardContent>
         <div className="space-y-4">

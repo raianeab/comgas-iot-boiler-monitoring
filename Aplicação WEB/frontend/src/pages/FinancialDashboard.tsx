@@ -23,9 +23,11 @@ import { FinancialSummaryCard } from "@/components/dashboard/FinancialSummaryCar
 import { TrendChart } from "@/components/dashboard/TrendChart";
 import { EfficiencyIndicators } from "@/components/dashboard/EfficiencyIndicators";
 import { MonthlyEstimateCard } from "@/components/dashboard/MonthlyEstimateCard";
+import { useNavigate } from "react-router-dom";
 
 export default function FinancialDashboard() {
   const { user } = useAuth();
+  const navigate = useNavigate();
 
   // Buscar estimativa mensal
   const { data: monthlyEstimateData, isLoading: monthlyEstimateLoading } = useQuery({
@@ -43,7 +45,7 @@ export default function FinancialDashboard() {
       if (!response.ok) throw new Error("Erro ao buscar estimativa mensal");
       return response.json();
     },
-    refetchInterval: 300000, // Atualizar a cada 5 minutos
+    refetchInterval: 10000,
   });
 
   // Buscar dados históricos
@@ -123,6 +125,8 @@ export default function FinancialDashboard() {
         </p>
       </div>
 
+      {/* Seção detalhada movida para outra página para evitar poluição visual */}
+
       {/* Alertas de Gastos */}
       {spendingAlerts.length > 0 && (
         <div className="space-y-2">
@@ -144,6 +148,8 @@ export default function FinancialDashboard() {
         previousCost={efficiencyData?.sameMonthLastYear?.cost}
         comparisonType={"year_over_year"}
         isLoading={monthlyEstimateLoading || efficiencyLoading}
+        onShowDetailed={() => navigate("/dashboard-detalhado")}
+        isDetailedOpen={false}
       />
 
       {/* Indicadores de Eficiência */}
