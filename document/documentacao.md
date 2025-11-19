@@ -1129,6 +1129,116 @@ O protótipo físico demonstra, de forma acessível, como um sistema IoT pode co
 
 ### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)
 
+Nesta etapa do projeto, foi desenvolvido o protótipo físico utilizando um microcontrolador ESP32, montado em protoboard com organização adequada dos fios e conexões. O objetivo desta fase foi garantir que o dispositivo estivesse totalmente funcional, capaz de coletar informações, exibir dados localmente e trocar mensagens via MQTT, seguindo os requisitos técnicos estabelecidos para o módulo.
+
+Além disso, o grupo implementou a comunicação com um display utilizando protocolo I2C, configurou a assinatura e publicação em tópicos MQTT, e estruturou o código de maneira clara, com funções bem nomeadas, variáveis descritivas e comentários que facilitam o entendimento do fluxo lógico. Também foram criados casos de teste objetivos, que validaram o funcionamento do protótipo e confirmaram que todos os requisitos mínimos foram atendidos.
+
+A seguir, cada item solicitado é detalhado com base no desenvolvimento realizado.
+
+1. Uso do ESP32 no protoboard com organização dos fios
+
+A montagem do ESP32 no protoboard foi organizada para garantir clareza e fácil manutenção. Utilizamos cores neutras para o GND e cores vivas correspondentes aos LEDs — vermelho para o LED vermelho e verde para o LED verde — o que facilita a identificação rápida das conexões. A disposição dos componentes foi feita de forma estratégica: LEDs à direita, botões na parte central e o ESP32 à esquerda, criando zonas funcionais bem definidas. Também evitamos cruzamentos desnecessários de fios, mantendo trajetos curtos e organizados, o que contribuiu para um protótipo mais estável e fácil de depurar.
+
+2. Montagem do protótipo com display utilizando comunicação I2C
+
+O display LCD foi conectado ao ESP32 utilizando o protocolo I2C, ligado aos pinos SDA e SCL do microcontrolador, que permitem comunicação serial com apenas dois fios. No código, essa interface é inicializada por meio da biblioteca LiquidCrystal_I2C, configurada no endereço 0x27, padrão para esse módulo. O uso do I2C reduz significativamente a quantidade de conexões necessárias, já que dispensa o cabeamento individual de vários pinos de dados do LCD. Isso deixou o protótipo mais limpo, organizado e menos suscetível a erros de contato, facilitando tanto a montagem quanto a leitura das informações exibidas durante os testes.
+
+<div style="text-align: center;">
+   <p style="font-size: smaller; margin-bottom: 5px;"> ESP32 no protoboard com organização dos fios</p>
+   <img src="https://res.cloudinary.com/dt8qannja/image/upload/v1763574312/WhatsApp_Image_2025-11-19_at_09.57.11_puxegu.jpg" alt="Aplicação com uso do LDR" />
+   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
+</div>
+
+3. Protótipo inscrito em ao menos um tópico MQTT
+
+O ESP32 se inscreve principalmente no tópico de configuração (comgas/prototype/<base_uuid>/config), permitindo que o dispositivo receba parâmetros enviados remotamente, como novos intervalos de leitura e envio da vazão. Sempre que uma mensagem chega nesse tópico, o callback decodifica o JSON e atualiza valores como reading_interval_sec e sending_interval_sec, ajustando o comportamento do sensor em tempo real. Essa assinatura torna o protótipo flexível e facilmente reconfigurável sem necessidade de reprogramação, garantindo maior controle durante os testes e integração do sistema.
+
+<div style="text-align: center;">
+   <p style="font-size: smaller; margin-bottom: 5px;"> Leitura do protótipo de vazão</p>
+   <img src="https://res.cloudinary.com/dt8qannja/image/upload/v1763577303/WhatsApp_Image_2025-11-18_at_15.07.03_hjz64j.jpg" alt="Protótipo inscrito em ao menos um tópico MQTT " />
+   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
+</div>
+
+4. Protótipo publica em ao menos um tópico MQTT (publish)
+
+O ESP32 publica seus dados no tópico de telemetria comgas/prototype/<device_uuid>/telemetry, enviando informações como temperatura de ida, temperatura de volta ou vazão, dependendo do sensor. Cada publicação inclui um JSON com device_uuid, timestamp e o valor lido, garantindo rastreabilidade e consistência dos dados. A lógica de envio segue intervalos configuráveis: para alguns sensores, o envio ocorre a cada leitura válida; no caso do sensor de vazão, a publicação é feita conforme o tempo definido em sending_interval_sec. Essa estrutura mantém o fluxo de dados contínuo e permite monitoramento preciso do protótipo em tempo real.
+
+5. Código estruturado com nomes descritivos, funções claras e comentários
+
+O código foi estruturado de forma modular, separando responsabilidades em classes específicas como WifiMqtt, TempSensorIda, FlowMeter, Indicators, Display e Central, o que facilita manutenção e leitura. Cada classe possui funções bem definidas e nomes intuitivos — como connectWifi(), publishTelemetry(), onMessage() e render() — deixando claro o propósito de cada método. Os comentários explicativos descrevem comportamentos, intervalos de leitura, callbacks e regras de negócio, ajudando a entender o fluxo interno sem ambiguidade. A padronização também aparece na criação dos tópicos MQTT e no uso consistente de JSON para envio de dados. Essa organização torna o sistema mais escalável, permitindo adicionar novos sensores ou funcionalidades sem comprometer o restante do código.
+
+Exemplos de modularização e classes separadas
+
+```
+class WifiMqtt {
+  WiFiClient* wifi;
+  PubSubClient* mqtt;
+  char topicTelemetry[128];
+  char topicConfig[128];
+  char topicOta[128];
+};
+```
+
+```
+class TempSensorIda {
+  DallasTemperature* dallas;
+  WifiMqtt* net;
+  unsigned long lastPublish;
+  unsigned long lastRead;
+};
+```
+
+```
+class FlowMeter {
+  int pin;
+  volatile unsigned long pulses;
+  float factor;
+};
+```
+
+Exemplos de funções com nomes intuitivos
+```
+void connectWifi(const char* ssid, const char* pass)
+```
+
+```
+void setupTopics(const char* deviceUuid, const char* baseUuid)
+```
+
+```
+void onMessage(char* topic, byte* payload, unsigned int length, const char* cfgTopic)
+```
+
+Exemplos de comentários explicativos dentro do código
+
+```
+// Conecta ao WiFi de forma bloqueante
+WiFi.begin(ssid, pass);
+```
+```
+// Processa mensagens de configuração e atualiza intervalos
+readIntervalSec = doc["reading_interval_sec"] | readIntervalSec;
+```
+
+```
+// Renderiza visão atual com dados
+lcd->clear();
+```
+
+Exemplo de padronização dos tópicos MQTT
+```
+snprintf(topicTelemetry, sizeof(topicTelemetry), "comgas/prototype/%s/telemetry", deviceUuid);
+```
+
+Exemplo de JSON padronizado
+
+```
+StaticJsonDocument<256> tel;
+tel["device_uuid"] = deviceUuid;
+tel["timestamp"] = now;
+tel["temperature_ida"] = t;
+serializeJson(tel, buf);
+```
 
 ## Cenários Operacionais
 
@@ -1152,6 +1262,12 @@ O protótipo físico demonstra, de forma acessível, como um sistema IoT pode co
 | CT06 | API indisponível           | Servidor offline          | Abrir painel                   | Aviso 'dados temporariamente indisponíveis' exibido |
 | CT07 | Acesso negado              | Usuário sem permissão     | Tentar acessar dados restritos | Acesso bloqueado e log gerado                       |
 | CT08 | Dados corrompidos          | Arquivo de dados inválido | Visualizar painel              | Aviso de inconsistência exibido                     |
+
+
+
+6. Protótipo passou nos casos de teste
+
+O protótipo passou por todos os casos de teste possiveis até a presente etapa de configuração do projeto, validando telemetria, alertas e controle visual conforme esperado. Nos cenários operacionais, o sistema reagiu corretamente: gerou avisos de ΔT com LED verde piscante e beep, publicou telemetria contínua, recebeu comandos MQTT e atualizou o LCD, além de retornar ao estado NORMAL quando as condições foram restabelecidas. Nos testes de falha, o código demonstrou robustez, sensores desconectados retornaram valores nulos tratados, mensagens inválidas foram descartadas. A publicação MQTT e os logs confirmaram cada resposta, demonstrando que o protótipo se comportou de forma consistente com os requisitos definidos.
 
 ### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
 
