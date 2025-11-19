@@ -1143,6 +1143,12 @@ A montagem do ESP32 no protoboard foi organizada para garantir clareza e fácil 
 
 O display LCD foi conectado ao ESP32 utilizando o protocolo I2C, ligado aos pinos SDA e SCL do microcontrolador, que permitem comunicação serial com apenas dois fios. No código, essa interface é inicializada por meio da biblioteca LiquidCrystal_I2C, configurada no endereço 0x27, padrão para esse módulo. O uso do I2C reduz significativamente a quantidade de conexões necessárias, já que dispensa o cabeamento individual de vários pinos de dados do LCD. Isso deixou o protótipo mais limpo, organizado e menos suscetível a erros de contato, facilitando tanto a montagem quanto a leitura das informações exibidas durante os testes.
 
+<div style="text-align: center;">
+   <p style="font-size: smaller; margin-bottom: 5px;"> ESP32 no protoboard com organização dos fios</p>
+   <img src="https://res.cloudinary.com/dt8qannja/image/upload/v1763574312/WhatsApp_Image_2025-11-19_at_09.57.11_puxegu.jpg" alt="Aplicação com uso do LDR" />
+   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
+</div>
+
 
 ## Cenários Operacionais
 
@@ -1166,6 +1172,8 @@ O display LCD foi conectado ao ESP32 utilizando o protocolo I2C, ligado aos pino
 | CT06 | API indisponível           | Servidor offline          | Abrir painel                   | Aviso 'dados temporariamente indisponíveis' exibido |
 | CT07 | Acesso negado              | Usuário sem permissão     | Tentar acessar dados restritos | Acesso bloqueado e log gerado                       |
 | CT08 | Dados corrompidos          | Arquivo de dados inválido | Visualizar painel              | Aviso de inconsistência exibido                     |
+
+
 
 ### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
 
