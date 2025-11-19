@@ -1149,6 +1149,10 @@ O display LCD foi conectado ao ESP32 utilizando o protocolo I2C, ligado aos pino
    <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
+3. Protótipo inscrito em ao menos um tópico MQTT
+
+O ESP32 se inscreve principalmente no tópico de configuração (comgas/prototype/<base_uuid>/config), permitindo que o dispositivo receba parâmetros enviados remotamente, como novos intervalos de leitura e envio da vazão. Sempre que uma mensagem chega nesse tópico, o callback decodifica o JSON e atualiza valores como reading_interval_sec e sending_interval_sec, ajustando o comportamento do sensor em tempo real. Essa assinatura torna o protótipo flexível e facilmente reconfigurável sem necessidade de reprogramação, garantindo maior controle durante os testes e integração do sistema.
+
 
 ## Cenários Operacionais
 
