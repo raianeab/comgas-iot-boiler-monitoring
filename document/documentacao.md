@@ -924,7 +924,7 @@ Os requisitos não funcionais detalhados nesta seção são imprescindíveis par
 
 ### 3.3.3. Arquitetura da Solução
 
-_Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link do vídeo)_
+[Vídeo de explicação sobre a arquitetura da solução](https://www.youtube.com/watch?v=DObiben0wNE)
 
 A arquitetura técnica é o alicerce de qualquer projeto IoT (Internet of Things), pois organiza os componentes e processos necessários para o funcionamento do sistema. Uma arquitetura bem estruturada define como os dispositivos conectados, os sistemas de comunicação, o processamento de dados e as aplicações interagem, garantindo eficiência, escalabilidade, segurança e interoperabilidade.
 
