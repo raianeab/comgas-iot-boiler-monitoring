@@ -1135,6 +1135,10 @@ Além disso, o grupo implementou a comunicação com um display utilizando proto
 
 A seguir, cada item solicitado é detalhado com base no desenvolvimento realizado.
 
+1. Uso do ESP32 no protoboard com organização dos fios
+
+A montagem do ESP32 no protoboard foi organizada para garantir clareza e fácil manutenção. Utilizamos cores neutras para o GND e cores vivas correspondentes aos LEDs — vermelho para o LED vermelho e verde para o LED verde — o que facilita a identificação rápida das conexões. A disposição dos componentes foi feita de forma estratégica: LEDs à direita, botões na parte central e o ESP32 à esquerda, criando zonas funcionais bem definidas. Também evitamos cruzamentos desnecessários de fios, mantendo trajetos curtos e organizados, o que contribuiu para um protótipo mais estável e fácil de depurar.
+
 
 ## Cenários Operacionais
 
@@ -1158,7 +1162,6 @@ A seguir, cada item solicitado é detalhado com base no desenvolvimento realizad
 | CT06 | API indisponível           | Servidor offline          | Abrir painel                   | Aviso 'dados temporariamente indisponíveis' exibido |
 | CT07 | Acesso negado              | Usuário sem permissão     | Tentar acessar dados restritos | Acesso bloqueado e log gerado                       |
 | CT08 | Dados corrompidos          | Arquivo de dados inválido | Visualizar painel              | Aviso de inconsistência exibido                     |
-
 
 ### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
 
