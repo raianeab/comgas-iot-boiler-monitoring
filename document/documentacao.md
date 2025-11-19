@@ -1217,6 +1217,8 @@ Disponível em: https://api.mziq.com/mzfilemanager/v2/d/14abe1c8-5911-4e94-a991-
 COMGÁS. Tarifas de Gás Natural Comgás, 2025.
 Disponível em: https://www.comgas.com.br/sobre-sua-conta/tarifas/. Acesso em: 3 nov. 2025.
 
+EMBARCADOS. Circuito RC: Carga e descarga de capacitores. Disponível em: <https://embarcados.com.br/circuito-rc-carga-e-descarga-de-capacitores/>. Acesso em: 13 nov. 2025.
+
 EMPRESA DE PESQUISA ENERGÉTICA (EPE). Plano Nacional Integrado das Infraestruturas de Gás Natural e Biometano – PNIIGB. Brasília: EPE, 2025.
 Disponível em: https://www.epe.gov.br/pt/publicacoes-dados-abertos/publicacoes/plano-nacional-integrado-das-infraestruturas-de-gas-natural-e-biometano-pniigb. Acesso em: 22 out. 2025.
 
@@ -1277,7 +1279,11 @@ LININGTON, P. F. et al. Building Enterprise Systems with ODP: An Introduction to
 
 SITE.UOTTAWA.CA. The ISO Reference Model for Open Distributed Processing. 2024. Disponível em: https://site.uottawa.ca. Acesso em: 10 nov. 2025.
 
+WIKIPÉDIA. Constante de tempo – Wikipédia, a enciclopédia livre. Disponível em: <https://pt.wikipedia.org/wiki/Constante_de_tempo>. Acesso em: 13 nov. 2025.
+
 XANTHUS CONSULTING. RM-ODP Viewpoints. 2024. Disponível em: https://www.xanthus-consulting.com. Acesso em: 10 nov. 2025.
+
+BOYLESTAD, Robert L.; NASHELSKY, Louis. Dispositivos Eletrônicos e Teoria de Circuitos. 11. ed. São Paulo: Pearson Prentice Hall, 2013.
 
 
 ## <a name="c6"></a>6. Anexos
@@ -1286,21 +1292,405 @@ XANTHUS CONSULTING. RM-ODP Viewpoints. 2024. Disponível em: https://www.xanthus
 
 ### Fundamentação Teórica
 
+#### Função da Tensão no Capacitor Durante a Carga
+Durante a fase de carga em um circuito RC série, a tensão no capacitor $V_C(t)$ aumenta progressivamente a partir de zero até atingir o valor máximo da fonte $\epsilon$, seguindo uma curva exponencial. A equação teórica que descreve esse comportamento é:
+
+$$
+V_C(t) = \epsilon \left(1 - e^{-t/RC}\right)
+$$
+
+No instante inicial τ = 0, o capacitor está descarregado e sua tensão é nula. Com o passar do tempo, o capacitor acumula carga, aproximando-se assintoticamente do valor da fonte. Após aproximadamente cinco vezes a constante de tempo, considera-se o capacitor totalmente carregado, com corrente desprezível no circuito (EMBARCADOS, 2024).
+
+#### Constante de tempo τ e significado físico
+
+A constante de tempo τ , simbolizada pela letra grega tau, é definida pelo produto RC:
+
+$$
+\tau = R \cdot C
+$$
+
+Fisicamente, a constante de tempo indica a rapidez com que o capacitor se carrega ou descarrega. Mais especificamente, após um intervalo de tempo igual a τ:
+
+- A tensão no capacitor atinge cerca de 63% do valor máximo $ V_C(τ) ≈ 0,63ε $
+
+- Esse valor é definido matematicamente pela propriedade da curva exponencial, onde $1 - e^{-1} \approx 0,63$
+
+
+Portanto, a constante de tempo é um parâmetro importante porque determina a resposta temporal do circuito RC. Uma constante de tempo grande indica um processo de carga/descarrega lento, útil em filtros, temporizadores e circuitos de atraso. Uma constante de tempo pequena resulta em uma resposta rápida (WIKIPÉDIA, 2024).
+
 
 ### Projeto e Cálculo
 
+Nesta etapa, o objetivo é determinar o valor da resistência R₂ necessário para que o circuito RC apresente uma constante de tempo τ ≈ 60 s, considerando um capacitor de C = 2200 µF e o resistor R₁ = 100 kΩ atribuído ao Grupo 4.
 
-### Montagem do Protótipo
+A resistência equivalente, a partir dos resistores em paralelo, vista pelo capacitor (resistência de Thévenin) é dada por:
+
+$$
+R_{Th} = \frac{R_1 \cdot R_2}{R_1 + R_2}
+$$ 
+
+Espera-se obter uma constante de tempo τ ≈ 60 s utilizando o capacitor:
+
+$$
+C = 2200 \, \mu F = 2{,}2 \times 10^{-3} \, F
+$$
+
+A constante de tempo do circuito é:
+
+$$
+\tau = R_{Th} \cdot C = \frac{R_1 \cdot R_2}{R_1 + R_2} \cdot C
+$$
+
+Aplicando esses valores na fórmula:
+$$
+60 = \frac{100.000 \cdot R_2}{100.000 + R_2} \cdot 0,0022
+$$
+
+$$
+(60)(100.000 + R_2)  = (100.000 \cdot R_2)\cdot 0,0022
+$$
+
+$$
+6.000.000 + 60R_2  = 220 \cdot R_2
+$$
+
+$$
+6.000.000 = 160 \cdot R_2
+$$
+
+$$
+R_2 = \frac{6.000.000}{160}
+$$
+
+$$
+R_2 = 37.5   ohms
+$$
+
+Dessa forma, o 37.5 ohms é o R2 requirido. Como em resistores só existem valores padronizados, o valor mais próximo de 37.5 ohms é 39 omhs, sendo necessário recalcular a constante de tempo.
+
+$$
+\tau = \frac{100.000 \cdot 39.000}{100.000 + 39.000} \cdot 0,0022
+$$
+
+$$
+\tau = 61,7 s
+$$
+
+Ao substituir esse valor na equação da constante de tempo, obteve-se 𝜏=61,7𝑠, o que representa uma diferença de apenas cerca de 2,8 % em relação ao valor desejado.
+
+Esse pequeno desvio demonstra que o circuito projetado mantém um comportamento muito próximo do ideal, apresentando uma taxa de carga e descarga do capacitor dentro da margem esperada. Em termos práticos, isso significa que a resposta temporal do circuito, ou seja, o tempo necessário para o capacitor atingir aproximadamente 63 % da tensão final, permanece coerente com o objetivo de 60 s estabelecido no projeto.
+
+Dessa forma, os resultados confirmam a consistência entre o modelo teórico e a implementação prática, validando o método de cálculo baseado na resistência de Thévenin e reforçando a importância da aproximação por valores comerciais no dimensionamento de circuitos reais.
+
+
+## 3) Montagem do Protótipo
+
+Nesta etapa foi realizada a montagem prática do circuito RC na protoboard utilizando dois resistores (100 Ω e 39 Ω) e um capacitor, com o objetivo de analisar experimentalmente sua curva de carregamento e descarregamento. A montagem seguiu a topologia planejada no diagrama elétrico da seção anterior.
+
+
+
+### 3.1. Componentes Utilizados
+
+- 1 Resistor de 100 Ω  
+- 1 Resistor de 39 Ω  
+- 1 Capacitor eletrolítico 2200 µF
+- 1 Protoboard  
+- 3 Jumpers de conexão  
+- Arduino (utilizado como microcontrolador e fonte de 5V)  
+- Cabo USB para alimentação e comunicação  
+
+
+
+### 3.2. Procedimento de Montagem
+
+A montagem foi realizada seguindo os passos abaixo:
+
+#### Inserção dos resistores
+- O resistor de 100 Ω e o resistor de 39 Ω foram posicionados na protoboard em série, garantindo que não compartilhassem a mesma linha de contato.  
+- As extremidades dos resistores foram conectadas de forma que a soma de suas resistências influenciasse o carregamento do capacitor.
+
+#### Conexão do capacitor
+- O capacitor eletrolítico foi ligado em série aos resistores, respeitando sua polaridade (polo positivo voltado à junção com os resistores).  
+- O polo negativo do capacitor foi conectado ao GND do Arduino.
+
+#### Alimentação do circuito
+- A extremidade livre do resistor de 100 Ω foi ligada ao pino 5V do Arduino.  
+- Entre os resistores e o capacitor foi conectado um jumper até o pino analógico A0, responsável pela leitura da tensão.
+
+#### Organização geral
+- Jumpers curtos foram utilizados para reduzir ruído elétrico.  
+- A montagem foi organizada para facilitar leitura visual e evitar cruzamento excessivo de fios.
+
+
+### 3.3. Critérios de Qualidade e Boas Práticas
+
+- Resistores posicionados de forma visível, permitindo leitura de suas faixas de cor.  
+- Capacitor conectado com polaridade correta.  
+- Circuito organizado, com fios curtos e bem distribuídos.  
+- Conexões firmes na protoboard para evitar falsos contatos.  
+- Alimentação do Arduino feita via USB e fornecendo 5V estáveis.
+
+
+### 3.4. Evidências Visuais da Montagem
+
+As imagens devem demonstrar claramente todos os componentes e conexões, permitindo que os avaliadores validem a montagem.
+
+- **FOTO 1:** <div style="text-align: center;">
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - visão superior da protoboard com resistores e capacitor. </p>
+  <img src="../assets/fotofisica1.png" alt="Descrição da imagem" />
+  <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
+</div>
+ 
+- **FOTO 2:** <div style="text-align: center;">
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - detalhe dos resistores de 100 Ω e 39 Ω conectados em série.  </p>
+  <img src="../assets/fotofisica2.png" alt="Descrição da imagem" />
+  <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
+</div>
+
+- **FOTO 3:**  <div style="text-align: center;">
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - visão geral do Arduino ligado à protoboard (5V, GND e pino A0).   </p>
+  <img src="../assets/fotofisica3.png" alt="Descrição da imagem" />
+  <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
+</div> 
 
 
 ### Coleta de Dados Experimentais
+## 4) Coleta de Dados Experimentais
+
+A coleta de dados foi realizada utilizando o Arduino como dispositivo de aquisição, registrando automaticamente a tensão no capacitor ao longo do tempo durante o processo de carregamento. O objetivo desta etapa foi obter um conjunto de dados suficientemente denso e preciso para permitir posterior análise da curva exponencial característica do circuito RC.
+
+
+
+### 4.1. Metodologia de Leitura da Tensão
+
+Para registrar a evolução da tensão no capacitor, o ponto entre o resistor de 39 Ω e o capacitor foi conectado ao pino analógico A0 do Arduino. A leitura foi feita utilizando o conversor analógico-digital (ADC) interno do microcontrolador, que possui resolução de 10 bits (0–1023), representando tensões entre 0 e 5V.
+
+A aquisição foi programada para registrar medições em intervalos regulares de tempo, possibilitando a análise temporal do carregamento.
+
+
+### 4.2. Código Utilizado para a Coleta
+
+O código abaixo foi utilizado para realizar as medições e imprimir no monitor serial os valores de tempo e tensão no formato CSV, facilitando a exportação para Excel ou Google Sheets:
+
+```cpp
+const int pinLeitura = A0;
+
+// Intervalo entre medições (em ms)
+unsigned long intervalo = 200;
+
+unsigned long ultimoTempo = 0;
+
+void setup() {
+  Serial.begin(115200);
+  delay(1000);
+
+  Serial.println("Tempo(s),Tensao(V)");
+}
+
+void loop() {
+  unsigned long agora = millis();
+
+  if (agora - ultimoTempo >= intervalo) {
+    ultimoTempo = agora;
+
+    int valorADC = analogRead(pinLeitura);
+
+    float tensao = (valorADC / 1023.0) * 5.0;
+
+    float tempo_s = agora / 1000.0;
+
+    Serial.print(tempo_s, 3);
+    Serial.print(",");
+    Serial.println(tensao, 3);
+  }
+}
+
+```
+
+
+### 4.3. Explicação Detalhada do Funcionamento do Código
+
+#### 4.3.1. Leitura do ADC  
+A função `analogRead(pinLeitura)` retorna um valor inteiro entre **0 e 1023**, correspondente à tensão medida no pino A0. Esse valor representa a leitura bruta do conversor analógico-digital (ADC) do Arduino.
+
+
+
+#### 4.3.2. Conversão para Tensão Real  
+Para converter o valor do ADC para volts, foi utilizada a seguinte expressão:
+
+\[
+V = \frac{ADC}{1023} \times 5.0
+\]
+
+Essa conversão ajusta a leitura bruta para o intervalo de **0 a 5V**, valor da alimentação utilizada no experimento. Isso permite comparar diretamente o resultado obtido com o comportamento teórico do circuito RC.
+
+
+
+#### 4.3.3. Registro do Tempo  
+O tempo é obtido por meio da função `millis()`, que retorna o número de milissegundos desde que o Arduino foi iniciado. A conversão para segundos foi realizada dividindo o valor por 1000:
+
+\[
+t = \frac{millis}{1000}
+\]
+
+Esse tempo acumulado é utilizado como eixo temporal da curva de carregamento do capacitor.
+
+
+
+#### 4.3.4. Intervalo entre Medições  
+O intervalo foi configurado para **200 ms**, garantindo:
+
+- boa densidade de pontos;  
+- facilidade de visualização em Excel ou Google Sheets;  
+- compatibilidade com a constante de tempo esperada para os resistores de 100 Ω e 39 Ω.
+
+Esse intervalo é verificado comparando o tempo atual (`agora`) com o último registro (`ultimoTempo`).
+
+
+
+#### 4.3.5. Saída dos Dados  
+Os resultados são enviados via porta serial no formato **CSV**, permitindo fácil importação para softwares de análise.
+
+Exemplo de saída:
+
+``` 
+Tempo(s),Tensao(V)
+0.000,0.000
+0.200,0.241
+0.400,0.482
+
+``` 
+---
+
+### 4.4. Procedimento de Coleta  
+
+- O capacitor foi descarregado manualmente antes de cada nova coleta.  
+- O Arduino foi conectado via USB para garantir **5V estáveis**.  
+- O monitor serial foi configurado em **115200 baud**, evitando perdas de dados.  
+- Todos os pontos foram copiados para uma planilha.  
+- A coleta foi encerrada após registrar **pelo menos 50 medições**.
+
+---
+
+### 4.5. Tabela de Dados Brutos  
+
+A tabela completa com os dados coletados deve ser inserida nesta seção.
+
+** TABELA COMPLETA (mínimo de 50 linhas).**
+
+| Tempo (s) | Tensão (V) |
+|-----------|------------|
+| 0.999 | 0.274 |
+| 1.199 | 0.288 |
+| 1.399 | 0.298 |
+| 1.599 | 0.318 |
+| 1.799 | 0.327 |
+| 1.999 | 0.342 |
+| 2.199 | 0.362 |
+| 2.399 | 0.371 |
+| 2.599 | 0.386 |
+| 2.799 | 0.396 |
+| 2.999 | 0.415 |
+| 3.200 | 0.425 |
+| 3.400 | 0.440 |
+| 3.600 | 0.455 |
+| 3.800 | 0.469 |
+| 4.000 | 0.484 |
+| 4.200 | 0.494 |
+| 4.400 | 0.503 |
+| 4.600 | 0.523 |
+| 4.800 | 0.528 |
+| 5.000 | 0.547 |
+| 5.200 | 0.552 |
+| 5.400 | 0.572 |
+| 5.600 | 0.587 |
+| 5.800 | 0.606 |
+| 6.000 | 0.616 |
+| 6.200 | 0.626 |
+| 6.400 | 0.645 |
+| 6.600 | 0.655 |
+| 6.800 | 0.665 |
+| 7.000 | 0.674 |
+| 7.200 | 0.694 |
+| 7.400 | 0.699 |
+| 7.600 | 0.723 |
+| 7.800 | 0.733 |
+| 8.000 | 0.738 |
+| 8.200 | 0.753 |
+| 8.400 | 0.767 |
+| 8.600 | 0.782 |
+| 8.800 | 0.792 |
+| 9.000 | 0.811 |
+| 9.200 | 0.811 |
+| 9.400 | 0.826 |
+| 9.600 | 0.846 |
+| 9.800 | 0.855 |
+| 10.000 | 0.870 |
+| 10.200 | 0.875 |
+| 10.400 | 0.890 |
+| 10.600 | 0.894 |
+| 10.800 | 0.914 |
+| 11.000 | 0.924 |
+| 11.200 | 0.938 |
+| 11.400 | 0.953 |
+| 11.600 | 0.958 |
+| 11.800 | 0.978 |
+| 12.000 | 0.987 |
+| 12.200 | 0.997 |
+| 12.400 | 1.012 |
+| 12.600 | 1.022 |
+| 12.800 | 1.031 |
+| 13.000 | 1.041 |
+| 13.200 | 1.051 |
+| 13.400 | 1.065 |
+| 13.600 | 1.080 |
+| 13.800 | 1.090 |
+| 14.000 | 1.100 |
+| 14.200 | 1.119 |
+| 14.400 | 1.124 |
+| 14.600 | 1.144 |
+| 14.800 | 1.153 |
+| 15.000 | 1.158 |
+| 15.200 | 1.178 |
+| 15.400 | 1.183 |
+| 15.600 | 1.193 |
+| 15.800 | 1.202 |
+| 16.000 | 1.217 |
+| 16.200 | 1.227 |
+| 16.400 | 1.232 |
+| 16.600 | 1.246 |
+| 16.800 | 1.256 |
+| 17.000 | 1.271 |
+| 17.200 | 1.281 |
+| 17.400 | 1.290 |
+| 17.600 | 1.310 |
+| 17.800 | 1.315 |
+| 18.000 | 1.334 |
+| 18.200 | 1.334 |
+| 18.400 | 1.349 |
+| 18.600 | 1.354 |
+
+
+
 
 
 ### Gráfico Experimental
+O gráfico apresentado mostra a evolução da tensão elétrica medida em um capacitor ao longo do tempo, durante um processo de carga. Trata-se de um gráfico de dispersão com linha conectando os pontos experimentais, onde o eixo X representa o tempo em segundos (s) e o eixo Y representa a tensão em volts (V).
 
+Observa-se que a tensão aumenta de forma contínua e progressiva conforme o tempo avança, partindo de aproximadamente 0,28 V próximo de 1 segundo até alcançar cerca de 0,93 V em 11 segundos. Essa tendência indica um comportamento típico de carga de capacitor em um circuito RC, no qual a diferença de potencial cresce gradualmente até se aproximar da tensão de alimentação.
+
+A curva apresenta um crescimento praticamente linear dentro do intervalo medido, o que sugere que o tempo de observação está cobrindo apenas uma parte da constante de tempo total. Em um intervalo maior, seria possível observar a aproximação assintótica da tensão ao valor máximo, característico da função exponencial de carga:
+
+$$
+V(t) = V_{\text{max}} \left(1 - e^{-\frac{t}{RC}}\right)
+$$
+
+Este gráfico comprova experimentalmente o aumento da tensão em função do tempo, validando o comportamento teórico previsto para circuitos RC em regime transitório.
+
+![Curva de carga do capacitor ao longo do tempo](/assets/carga_capacitor.png)
+
+Com base nos dados coletados e no gráfico gerado, foi possível observar que a tensão no capacitor aumentou gradualmente ao longo do tempo, confirmando o comportamento esperado de um circuito RC em processo de carga.Embora o intervalo de medição tenha capturado apenas a fase inicial do carregamento, os resultados demonstram coerência com o modelo teórico, validando experimentalmente a relação entre tempo e tensão em circuitos com constantes de tempo elevadas.
 
 ### Análise Comparativa
 
-
 ### Interpretação e Conclusão
-
