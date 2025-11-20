@@ -28,7 +28,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import { Plus, Pencil, Trash2, AlertCircle } from "lucide-react";
+import { Plus, Pencil, Trash2, AlertCircle, ChevronDown } from "lucide-react";
+import Skeleton from "@/components/ui/Skeleton";
 import { toast } from "sonner";
 import { useAuth } from "@/contexts/AuthContext";
 
@@ -107,6 +108,8 @@ export default function GerenciarAlarmes() {
   });
 
   const rules: AlertRule[] = rulesData?.rules || [];
+  const [expanded, setExpanded] = useState<Record<number, boolean>>({});
+  const toggleExpanded = (id: number) => setExpanded((prev) => ({ ...prev, [id]: !prev[id] }));
 
   // Criar regra
   const createMutation = useMutation({
@@ -497,7 +500,11 @@ export default function GerenciarAlarmes() {
         </CardHeader>
         <CardContent>
           {isLoading ? (
-            <div className="text-center py-8">Carregando...</div>
+            <div className="p-4 space-y-3">
+              <Skeleton className="h-6" />
+              <Skeleton className="h-6" />
+              <Skeleton className="h-6" />
+            </div>
           ) : rules.length === 0 ? (
             <div className="text-center py-8">
               <AlertCircle className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
@@ -524,54 +531,84 @@ export default function GerenciarAlarmes() {
               </TableHeader>
               <TableBody>
                 {rules.map((rule) => (
-                  <TableRow key={rule.id}>
-                    <TableCell className="font-medium">{rule.name}</TableCell>
-                    <TableCell>{getMetricLabel(rule.metric)}</TableCell>
-                    <TableCell className="text-sm">{formatCondition(rule)}</TableCell>
-                    <TableCell>
-                      <Badge className={getSeverityColor(rule.severity)}>
-                        {getSeverityLabel(rule.severity)}
-                      </Badge>
-                    </TableCell>
-                    <TableCell>
-                      {canManage ? (
-                        <Switch
-                          checked={rule.is_active}
-                          onCheckedChange={(checked) =>
-                            toggleMutation.mutate({ id: rule.id, is_active: checked })
-                          }
-                        />
-                      ) : (
-                        <Badge variant={rule.is_active ? "default" : "secondary"}>
-                          {rule.is_active ? "Ativo" : "Inativo"}
+                  <>
+                    <TableRow key={rule.id} className="align-top">
+                      <TableCell className="font-medium">{rule.name}</TableCell>
+                      <TableCell>{getMetricLabel(rule.metric)}</TableCell>
+                      <TableCell className="text-sm">{formatCondition(rule)}</TableCell>
+                      <TableCell>
+                        <Badge className={getSeverityColor(rule.severity)}>
+                          {getSeverityLabel(rule.severity)}
                         </Badge>
-                      )}
-                    </TableCell>
-                    {canManage && (
-                      <TableCell className="text-right">
-                        <div className="flex justify-end gap-2">
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => handleEdit(rule)}
-                          >
-                            <Pencil className="h-4 w-4" />
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => {
-                              if (confirm("Tem certeza que deseja deletar esta regra?")) {
-                                deleteMutation.mutate(rule.id);
-                              }
-                            }}
-                          >
-                            <Trash2 className="h-4 w-4 text-destructive" />
-                          </Button>
-                        </div>
                       </TableCell>
+                      <TableCell>
+                        {canManage ? (
+                          <Switch
+                            checked={rule.is_active}
+                            onCheckedChange={(checked) =>
+                              toggleMutation.mutate({ id: rule.id, is_active: checked })
+                            }
+                          />
+                        ) : (
+                          <Badge variant={rule.is_active ? "default" : "secondary"}>
+                            {rule.is_active ? "Ativo" : "Inativo"}
+                          </Badge>
+                        )}
+                      </TableCell>
+                      {canManage && (
+                        <TableCell className="text-right">
+                          <div className="flex justify-end gap-2">
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => handleEdit(rule)}
+                            >
+                              <Pencil className="h-4 w-4" />
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => {
+                                if (confirm("Tem certeza que deseja deletar esta regra?")) {
+                                  deleteMutation.mutate(rule.id);
+                                }
+                              }}
+                            >
+                              <Trash2 className="h-4 w-4 text-destructive" />
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => toggleExpanded(rule.id)}
+                              aria-expanded={!!expanded[rule.id]}
+                            >
+                              <ChevronDown className={`h-4 w-4 transition-transform ${expanded[rule.id] ? 'rotate-180' : ''}`} />
+                            </Button>
+                          </div>
+                        </TableCell>
+                      )}
+                    </TableRow>
+                    {expanded[rule.id] && (
+                      <TableRow key={`details-${rule.id}`}>
+                        <TableCell colSpan={6}>
+                          <div className="rounded-md border bg-muted/30 p-3 grid md:grid-cols-3 gap-3 text-sm">
+                            <div>
+                              <span className="text-muted-foreground">Criado por</span>
+                              <div className="font-medium">{rule.created_by_name || '—'}</div>
+                            </div>
+                            <div>
+                              <span className="text-muted-foreground">Criado em</span>
+                              <div className="font-medium">{new Date(rule.created_at).toLocaleString('pt-BR')}</div>
+                            </div>
+                            <div>
+                              <span className="text-muted-foreground">UUID</span>
+                              <div className="font-mono">{rule.id}</div>
+                            </div>
+                          </div>
+                        </TableCell>
+                      </TableRow>
                     )}
-                  </TableRow>
+                  </>
                 ))}
               </TableBody>
             </Table>
