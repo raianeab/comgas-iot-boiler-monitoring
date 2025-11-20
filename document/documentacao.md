@@ -1127,6 +1127,38 @@ Essa abordagem possibilitou validar o fluxo de dados e o funcionamento lógico d
 
 O protótipo físico demonstra, de forma acessível, como um sistema IoT pode coletar, processar e exibir dados automaticamente e em tempo real, contribuindo para uma gestão mais eficiente e sustentável dos recursos energéticos.
 
+#### Solução Modularizada
+
+Após validação com a Comgas na spint review 2, o grupo ComIoT decidiu modularizar a solução para maior flexibilidade e escalabilidade, desmembrando o sistema em um protótipo central e três protótipos secundários, sendo cada secundário dedicado a um sensor específico: um para a temperatura da água de ida (fria), outro para a temperatura da água de retorno (quente) e o terceiro para o sensor de vazão. O protótipo central agora é responsável por receber as informações desses protótipos secundários, atuando como um concentrador dos dados de sensores separados fisicamente. Essa abordagem permite uma arquitetura distribuída, facilitando a manutenção, atualização e expansão do sistema, além de melhorar a modularidade e potencialmente o desempenho da comunicação IoT entre módulos. 
+
+Veja abaixo as imagens que representam a solução modularizada:
+
+<div style="text-align: center;">
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Protótipo Central</p>
+  <img src="../assets/central.png" alt="Descrição da imagem" />
+  <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (ComIoT, 2025)</em></p>
+</div>
+
+<div style="text-align: center;">
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Temperatura Ida (Protótipo Secundário)</p>
+  <img src="../assets/ida.png" alt="Descrição da imagem" />
+  <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (ComIoT, 2025)</em></p>
+</div>
+
+<div style="text-align: center;">
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Temperatura Volta (Protótipo Secundário)</p>
+  <img src="../assets/volta.png" alt="Descrição da imagem" />
+  <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (ComIoT, 2025)</em></p>
+</div>
+
+<div style="text-align: center;">
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Vazão (Protótipo Secundário)</p>
+  <img src="../assets/vazao.png" alt="Descrição da imagem" />
+  <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (ComIoT, 2025)</em></p>
+</div>
+
+Os protótipos secundários serão conectados para transmitir suas informações para o protótipo central utilizando a rede Wi-Fi própria da Comgás. Essa infraestrutura de comunicação sem fio permite que o protótipo central receba os dados dos sensores distribuídos de forma eficiente, garantindo a integração modular do sistema IoT para monitoramento das caldeiras a gás. Dessa forma, a modularização do projeto não só facilita a manutenção e expansão, como também aproveita a rede Wi-Fi confiável e segura disponibilizada pela Comgás para transmissão dos dados sensoriais em tempo real.
+
 ### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)
 
 Nesta etapa do projeto, foi desenvolvido o protótipo físico utilizando um microcontrolador ESP32, montado em protoboard com organização adequada dos fios e conexões. O objetivo desta fase foi garantir que o dispositivo estivesse totalmente funcional, capaz de coletar informações, exibir dados localmente e trocar mensagens via MQTT, seguindo os requisitos técnicos estabelecidos para o módulo.
