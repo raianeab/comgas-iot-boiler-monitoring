@@ -468,11 +468,7 @@ De acordo com esta Política de Privacidade, nós e nossos prestadores de servi�
 Por meio do navegador ou do dispositivo: Algumas informações são coletadas pela maior parte dos navegadores ou automaticamente por meio de dispositivos de acesso à internet, como o tipo de computador, resolução da tela, nome e versão do sistema operacional, modelo e fabricante do dispositivo, idioma, tipo e versão do navegador de Internet que está utilizando. Podemos utilizar essas informações para assegurar que a plataforma funcione adequadamente.
 Uso de cookies: Os cookies permitem a coleta de informações tais como o tipo de navegador, o tempo dispendido na plataforma, as páginas visitadas, as preferências de idioma, e outros dados de tráfego anônimos. Nós e nossos prestadores de serviços podemos utilizar essas informações para, dentre outros, personalizar sua experiência ao utilizar a plataforma, assim como para direcionar publicidade para você, de acordo com os seus interesses. Também coletamos informações estatísticas sobre o uso da plataforma para aprimoramento contínuo do nosso design e funcionalidade.
 
-
-
 Caso não deseje que suas informações sejam coletadas por meio de cookies, você pode configurar os cookies no menu "opções" ou "preferências" do seu browser. Nos links abaixo você encontra mais detalhes sobre como ajustar as preferências de cookies dos navegadores de internet mais populares:
-
-
 
 - Google Chrome
 - Mozilla Firefox
@@ -926,15 +922,25 @@ Esta seção detalha os Requisitos Não-Funcionais (RNFs) do sistema de monitora
 
 Os requisitos não funcionais detalhados nesta seção são imprescindíveis para garantir que o sistema não apenas funcione conforme esperado, mas também apresente atributos de segurança, confiabilidade, desempenho e usabilidade alinhados às melhores práticas tecnológicas. Estes aspectos contribuem para a robustez, atualização contínua e facilidade de uso do sistema, tornando-o adequado ao ambiente operacional e às demandas dos usuários. A atenção a esses requisitos assegura uma experiência consistente e segura, fomentando a durabilidade e a eficiência da solução IoT no contexto da Comgás.
 
-### 3.3.3. Arquitetura da Solução (sprint 3)
+### 3.3.3. Arquitetura da Solução
 
-_Vídeo de explicação sobre a arquitetura da solução: (coloque aqui o link do vídeo)_
+[Vídeo de explicação sobre a arquitetura da solução](https://www.youtube.com/watch?v=DObiben0wNE)
 
-\_Descreva a arquitetura técnica da solução de forma detalhada (visão de arquitetura).
+A arquitetura técnica é o alicerce de qualquer projeto IoT (Internet of Things), pois organiza os componentes e processos necessários para o funcionamento do sistema. Uma arquitetura bem estruturada define como os dispositivos conectados, os sistemas de comunicação, o processamento de dados e as aplicações interagem, garantindo eficiência, escalabilidade, segurança e interoperabilidade.
+
+Uma das principais funções da arquitetura técnica em IoT é definir os fluxos de dados. Ela organiza como os dados são coletados pelos sensores, transmitidos por protocolos de comunicação (como MQTT, HTTP ou CoAP), processados em servidores ou sistemas embarcados, armazenados em bancos de dados e apresentados em dashboards ou aplicações web. Além disso, é responsável por garantir a interoperabilidade, permitindo que dispositivos de diferentes fabricantes e tecnologias funcionem em conjunto, reduzindo o risco de incompatibilidades. Em suma, a arquitetura técnica não é apenas uma estrutura funcional de um projeto IoT; ela é a base que determina sua viabilidade e sucesso. Projetos bem-sucedidos dependem de uma arquitetura robusta que aborde suas necessidades específicas e seja flexível o suficiente para suportar inovações futuras.
+
+A arquitetura técnica específica para esta solução é baseada em um modelo distribuído, modular e resiliente, composto por múltiplos microcontroladores (ESP32) que formam uma rede de sensores e um gateway central. Essa arquitetura foi escolhida para aumentar a confiabilidade, manutenibilidade e escalabilidade do sistema. A arquitetura se divide em uma rede principal com funções e protocolos específicos.
+
+A rede utiliza Wi-Fi e MQTT com buffer local. O sistema usa três pods de sensores independentes, cada um composto por um microcontrolador ESP32 dedicado a uma única tarefa: um para o sensor de Temperatura de Ida (T_ida), um para o de Temperatura de Retorno (T_retorno) e um para o Sensor de Vazão. Cada pod de sensor é equipado com um módulo de cartão Micro SD para armazenamento interno, proporcionando capacidade de buffer. Em caso de perda de conexão com a rede Wi-Fi ou falha na comunicação com o Broker MQTT, o pod continuará suas leituras e as armazenará localmente no cartão SD. Quando a conexão for restabelecida, o pod iniciará um processo de sincronização para enviar os dados históricos armazenados ao Broker MQTT. A comunicação entre os pods e o broker é feita usando Wi-Fi conectado à rede local, com publicação direta via protocolo MQTT, garantindo confiabilidade na entrega de mensagens e controle de qualidade de serviço (QoS).
+
+O quarto microcontrolador, denominado ESP-Central (Gateway), atua como o cérebro do sistema e também se conecta à mesma rede Wi-Fi local. O ESP-Central assina os tópicos MQTT dos três pods de sensores, recebendo tanto os dados em tempo real quanto os dados sincronizados do Micro SD. Ele agrega essas três informações (Vazão, T_ida, T_retorno) e realiza o cálculo da energia térmica (kWh) localmente. O ESP-Central também é equipado com um módulo de cartão Micro SD próprio, que funciona como buffer de segurança para armazenar os dados processados caso ocorra perda de conexão Wi-Fi ou falha na comunicação com o Broker MQTT. Quando a conexão for restabelecida, o ESP-Central sincroniza automaticamente os dados armazenados localmente com a nuvem.
+
+O ESP-Central é responsável por publicar os dados processados para o Broker MQTT na nuvem e gerenciar toda a lógica de resiliência e recuperação de dados. Além disso, o ESP-Central também gerencia a Interface Homem-Máquina (HMI) local. Esta HMI consiste em um display LCD 16x2, três LEDs de status individuais (Verde, Amarelo, Vermelho), um Buzzer para alertas e dois botões de interação (um para silenciar o alarme e outro para alternar as informações do LCD). Por fim, o Backend, desenvolvido em Node.js, assina os tópicos no Broker MQTT, recebe os dados do ESP-Central e os armazena no Banco de Dados (Supabase/PostgreSQL) para serem consumidos pela Aplicação Web (Dashboard).
 
 Justifique como a arquitetura suporta os requisitos funcionais e não funcionais.
 
-O diagrama de arquitetura deve:\_
+O diagrama de arquitetura deve:
 
 - _Mostrar microcontroladores, incluindo descrições de sua função no sistema (por exemplo: "Irá processar o sinal dos sensores a cada X minutos")_
 - _Mostrar sensores, incluindo descrição de função e especificações técnicas do tipo de informação que será coletada_
@@ -943,7 +949,36 @@ O diagrama de arquitetura deve:\_
 - _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
 - _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros_
 
+<div style="text-align: center;">
+   <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Diagrama da Arquitetura</p>
+   <img src="https://res.cloudinary.com/dx1sljffq/image/upload/v1762973504/diagrama-arquitetura_ykzprk.png" alt="Diagrama da Arquitetura" />
+   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
+</div>
+
 ### 3.3.4. Arquitetura do Protótipo(sprint 4)
+### Ligação da Arquitetura com os Requisitos
+
+A tabela a seguir demonstra como cada componente da arquitetura técnica distribuída (Pods + Gateway) atende diretamente aos requisitos funcionais (RFs) e não funcionais (RNFs) definidos:
+
+| **Componente da Arquitetura** | **Requisitos Atendidos e Justificativa** |
+|-------------------------------|-------------------------------------------|
+| **3x Pods de Sensores (ESP32)** | **RF01 (Leitura Periódica):** Atendido ao dedicar um microcontrolador para cada sensor, garantindo leituras precisas e frequentes. |
+| **3x Módulos Micro SD (Nos Pods)** | **RNF03 (Confiabilidade - Buffer Local):** Atendido ao fornecer armazenamento nos pods para os dados brutos (RF01) em caso de falha de comunicação Wi-Fi/MQTT, garantindo que nenhuma medição seja perdida. |
+| **ESP-Central (Gateway)** | **RF02 (Cálculo de Energia):** Atendido ao centralizar as três leituras dos pods (via MQTT) e realizar o cálculo local da energia térmica (kWh).<br>**RF03 (Envio MQTT):** Atendido por agregar os dados dos sensores e publicá-los no broker MQTT na nuvem.<br>**RF05 (Identificação Segura):** Atendido ao gerenciar a autenticação e comunicação segura com a nuvem. |
+| **1x Módulo Micro SD (No Gateway)** | **RNF03 (Confiabilidade - Buffer de Gateway):** Atende à exigência de buffer de 60 minutos, armazenando dados processados (kWh) caso a conexão Wi-Fi/MQTT falhe, garantindo a integridade dos dados enviados (RF03). |
+| **HMI Local (LCD, 3 LEDs, Buzzer, 2 Botões)** | **RF07 (Interface Visual - Local):** Atendido pelo display LCD 16x2, que exibe os dados processados pelo Gateway.<br>**RF08 (Status Visual):** Atendido pelos 3 LEDs (Verde, Azul, Vermelho).<br>**RF09 (Alerta Sonoro):** Atendido pelo Buzzer.<br>**RF10 (Silenciar Alarme):** Atendido pelo "Botão 1".<br>**RNF07 (Usabilidade Local):** Atendido pelo conjunto da HMI (incluindo o "Botão 2" para alternar o LCD), permitindo diagnóstico rápido pelo Zelador/Técnico. |
+| **Comunicação (Wi-Fi/MQTT)** | **RNF01 (Criptografia):** Atendido ao usar MQTTS (TLS) na conexão Wi-Fi de todos os dispositivos ESP32.<br>**RNF04 (Performance - Latência):** Atendido pela arquitetura que envia dados agregados do Gateway (RF03) para a nuvem, permitindo atualizações no dashboard em intervalos regulares (ex: 60s). |
+| **Backend (Node.js/Supabase)** | **RF04 (Estimativa de Gás):** Atendido ao receber os dados de kWh (RF02) e aplicar a fórmula de estimativa usando os parâmetros de eficiência configurados.<br>**RF06 (Armazenamento Histórico):** Atendido pelo banco de dados (Supabase/PostgreSQL) que armazena toda a telemetria recebida.<br>**RF13 (Detecção de Anomalias):** Atendido pelo "Módulo de Análise" no backend, que processa os dados armazenados (RF06) para gerar alertas.<br>**RNF05 (Performance - Consultas):** Atendido pela escolha de um banco de dados otimizado (ex: TimescaleDB ou particionamento nativo), garantindo consultas rápidas (< 5s) para o frontend. |
+| **Frontend (Aplicação Web)** | **RF07 (Interface Visual - Dashboard):** Atende ao exibir os dados do backend em gráficos e dashboards.<br>**RF11 (Níveis de Acesso):** Atendido pela lógica de login e controle de acesso baseado em perfis (Síndico, Zelador, Engenheiro).<br>**RF12 (Exportação de Dados):** Atendido pela funcionalidade de exportação de dados (CSV/Excel).<br>**RNF02 (Autenticação de Usuários):** Atendido pela implementação de HTTPS e login seguro.<br>**RNF08 (Usabilidade Web):** Atendido pela escolha de um framework moderno que permite design responsivo (desktop/mobile). |
+| **Arquitetura Geral (Modular)** | **RNF06 (Manutenibilidade - OTA):** Atendido ao centralizar a lógica complexa (cálculo, comunicação, HMI) no ESP-Central (Gateway). Isso torna o Gateway o principal (ou único) alvo para atualizações OTA, simplificando o gerenciamento do firmware em campo. |
+
+Em síntese, a arquitetura técnica modular apresentada — composta por pods de sensores independentes e um gateway central — constitui a base que possibilita ao sistema atender plenamente aos requisitos funcionais e não funcionais definidos.  
+O uso de um modelo distribuído garante alta confiabilidade na coleta de dados, graças ao mecanismo de armazenamento redundante (Micro SD tanto nos pods quanto no gateway), atendendo diretamente ao **RNF03 (Confiabilidade)**.
+
+Além disso, o projeto fortalece a segurança ao utilizar comunicação criptografada (**TLS/MQTT**) em todos os dispositivos conectados à rede Wi-Fi, em conformidade com o **RNF01 (Criptografia)** e o **RF05 (Autenticação)**.  
+Dessa forma, a arquitetura não apenas satisfaz as demandas imediatas de monitoramento, processamento e interface homem-máquina (**RF01–RF13**), como também estabelece uma estrutura escalável e de fácil manutenção, preparada para atualizações remotas (**OTA**) e alinhada com a visão de longo prazo do parceiro, garantindo flexibilidade para futuras inovações.
+
+### 3.3.4. Arquitetura do Protótipo(sprint 4)	
 
 _Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui o link do vídeo)_
 
@@ -1092,23 +1127,179 @@ Essa abordagem possibilitou validar o fluxo de dados e o funcionamento lógico d
 
 O protótipo físico demonstra, de forma acessível, como um sistema IoT pode coletar, processar e exibir dados automaticamente e em tempo real, contribuindo para uma gestão mais eficiente e sustentável dos recursos energéticos.
 
+#### Solução Modularizada
+
+Após validação com a Comgas na spint review 2, o grupo ComIoT decidiu modularizar a solução para maior flexibilidade e escalabilidade, desmembrando o sistema em um protótipo central e três protótipos secundários, sendo cada secundário dedicado a um sensor específico: um para a temperatura da água de ida (fria), outro para a temperatura da água de retorno (quente) e o terceiro para o sensor de vazão. O protótipo central agora é responsável por receber as informações desses protótipos secundários, atuando como um concentrador dos dados de sensores separados fisicamente. Essa abordagem permite uma arquitetura distribuída, facilitando a manutenção, atualização e expansão do sistema, além de melhorar a modularidade e potencialmente o desempenho da comunicação IoT entre módulos. 
+
+Veja abaixo as imagens que representam a solução modularizada:
+
+<div style="text-align: center;">
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Protótipo Central</p>
+  <img src="../assets/central.png" alt="Descrição da imagem" />
+  <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (ComIoT, 2025)</em></p>
+</div>
+
+<div style="text-align: center;">
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Temperatura Ida (Protótipo Secundário)</p>
+  <img src="../assets/ida.png" alt="Descrição da imagem" />
+  <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (ComIoT, 2025)</em></p>
+</div>
+
+<div style="text-align: center;">
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Temperatura Volta (Protótipo Secundário)</p>
+  <img src="../assets/volta.png" alt="Descrição da imagem" />
+  <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (ComIoT, 2025)</em></p>
+</div>
+
+<div style="text-align: center;">
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Vazão (Protótipo Secundário)</p>
+  <img src="../assets/vazao.png" alt="Descrição da imagem" />
+  <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (ComIoT, 2025)</em></p>
+</div>
+
+Os protótipos secundários serão conectados para transmitir suas informações para o protótipo central utilizando a rede Wi-Fi própria da Comgás. Essa infraestrutura de comunicação sem fio permite que o protótipo central receba os dados dos sensores distribuídos de forma eficiente, garantindo a integração modular do sistema IoT para monitoramento das caldeiras a gás. Dessa forma, a modularização do projeto não só facilita a manutenção e expansão, como também aproveita a rede Wi-Fi confiável e segura disponibilizada pela Comgás para transmissão dos dados sensoriais em tempo real.
+
 ### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)
 
-_Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo. A tabela a seguir serve como exemplo._
+Nesta etapa do projeto, foi desenvolvido o protótipo físico utilizando um microcontrolador ESP32, montado em protoboard com organização adequada dos fios e conexões. O objetivo desta fase foi garantir que o dispositivo estivesse totalmente funcional, capaz de coletar informações, exibir dados localmente e trocar mensagens via MQTT, seguindo os requisitos técnicos estabelecidos para o módulo.
+
+Além disso, o grupo implementou a comunicação com um display utilizando protocolo I2C, configurou a assinatura e publicação em tópicos MQTT, e estruturou o código de maneira clara, com funções bem nomeadas, variáveis descritivas e comentários que facilitam o entendimento do fluxo lógico. Também foram criados casos de teste objetivos, que validaram o funcionamento do protótipo e confirmaram que todos os requisitos mínimos foram atendidos.
+
+A seguir, cada item solicitado é detalhado com base no desenvolvimento realizado.
+
+1. Uso do ESP32 no protoboard com organização dos fios
+
+A montagem do ESP32 no protoboard foi organizada para garantir clareza e fácil manutenção. Utilizamos cores neutras para o GND e cores vivas correspondentes aos LEDs — vermelho para o LED vermelho e verde para o LED verde — o que facilita a identificação rápida das conexões. A disposição dos componentes foi feita de forma estratégica: LEDs à direita, botões na parte central e o ESP32 à esquerda, criando zonas funcionais bem definidas. Também evitamos cruzamentos desnecessários de fios, mantendo trajetos curtos e organizados, o que contribuiu para um protótipo mais estável e fácil de depurar.
+
+2. Montagem do protótipo com display utilizando comunicação I2C
+
+O display LCD foi conectado ao ESP32 utilizando o protocolo I2C, ligado aos pinos SDA e SCL do microcontrolador, que permitem comunicação serial com apenas dois fios. No código, essa interface é inicializada por meio da biblioteca LiquidCrystal_I2C, configurada no endereço 0x27, padrão para esse módulo. O uso do I2C reduz significativamente a quantidade de conexões necessárias, já que dispensa o cabeamento individual de vários pinos de dados do LCD. Isso deixou o protótipo mais limpo, organizado e menos suscetível a erros de contato, facilitando tanto a montagem quanto a leitura das informações exibidas durante os testes.
+
+<div style="text-align: center;">
+   <p style="font-size: smaller; margin-bottom: 5px;"> ESP32 no protoboard com organização dos fios</p>
+   <img src="https://res.cloudinary.com/dt8qannja/image/upload/v1763574312/WhatsApp_Image_2025-11-19_at_09.57.11_puxegu.jpg" alt="Aplicação com uso do LDR" />
+   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
+</div>
+
+3. Protótipo inscrito em ao menos um tópico MQTT
+
+O ESP32 se inscreve principalmente no tópico de configuração (comgas/prototype/<base_uuid>/config), permitindo que o dispositivo receba parâmetros enviados remotamente, como novos intervalos de leitura e envio da vazão. Sempre que uma mensagem chega nesse tópico, o callback decodifica o JSON e atualiza valores como reading_interval_sec e sending_interval_sec, ajustando o comportamento do sensor em tempo real. Essa assinatura torna o protótipo flexível e facilmente reconfigurável sem necessidade de reprogramação, garantindo maior controle durante os testes e integração do sistema.
+
+<div style="text-align: center;">
+   <p style="font-size: smaller; margin-bottom: 5px;"> Leitura do protótipo de vazão</p>
+   <img src="https://res.cloudinary.com/dt8qannja/image/upload/v1763577303/WhatsApp_Image_2025-11-18_at_15.07.03_hjz64j.jpg" alt="Protótipo inscrito em ao menos um tópico MQTT " />
+   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
+</div>
+
+4. Protótipo publica em ao menos um tópico MQTT (publish)
+
+O ESP32 publica seus dados no tópico de telemetria comgas/prototype/<device_uuid>/telemetry, enviando informações como temperatura de ida, temperatura de volta ou vazão, dependendo do sensor. Cada publicação inclui um JSON com device_uuid, timestamp e o valor lido, garantindo rastreabilidade e consistência dos dados. A lógica de envio segue intervalos configuráveis: para alguns sensores, o envio ocorre a cada leitura válida; no caso do sensor de vazão, a publicação é feita conforme o tempo definido em sending_interval_sec. Essa estrutura mantém o fluxo de dados contínuo e permite monitoramento preciso do protótipo em tempo real.
+
+5. Código estruturado com nomes descritivos, funções claras e comentários
+
+O código foi estruturado de forma modular, separando responsabilidades em classes específicas como WifiMqtt, TempSensorIda, FlowMeter, Indicators, Display e Central, o que facilita manutenção e leitura. Cada classe possui funções bem definidas e nomes intuitivos — como connectWifi(), publishTelemetry(), onMessage() e render() — deixando claro o propósito de cada método. Os comentários explicativos descrevem comportamentos, intervalos de leitura, callbacks e regras de negócio, ajudando a entender o fluxo interno sem ambiguidade. A padronização também aparece na criação dos tópicos MQTT e no uso consistente de JSON para envio de dados. Essa organização torna o sistema mais escalável, permitindo adicionar novos sensores ou funcionalidades sem comprometer o restante do código.
+
+Exemplos de modularização e classes separadas
+
+```
+class WifiMqtt {
+  WiFiClient* wifi;
+  PubSubClient* mqtt;
+  char topicTelemetry[128];
+  char topicConfig[128];
+  char topicOta[128];
+};
+```
+
+```
+class TempSensorIda {
+  DallasTemperature* dallas;
+  WifiMqtt* net;
+  unsigned long lastPublish;
+  unsigned long lastRead;
+};
+```
+
+```
+class FlowMeter {
+  int pin;
+  volatile unsigned long pulses;
+  float factor;
+};
+```
+
+Exemplos de funções com nomes intuitivos
+```
+void connectWifi(const char* ssid, const char* pass)
+```
+
+```
+void setupTopics(const char* deviceUuid, const char* baseUuid)
+```
+
+```
+void onMessage(char* topic, byte* payload, unsigned int length, const char* cfgTopic)
+```
+
+Exemplos de comentários explicativos dentro do código
+
+```
+// Conecta ao WiFi de forma bloqueante
+WiFi.begin(ssid, pass);
+```
+```
+// Processa mensagens de configuração e atualiza intervalos
+readIntervalSec = doc["reading_interval_sec"] | readIntervalSec;
+```
+
+```
+// Renderiza visão atual com dados
+lcd->clear();
+```
+
+Exemplo de padronização dos tópicos MQTT
+```
+snprintf(topicTelemetry, sizeof(topicTelemetry), "comgas/prototype/%s/telemetry", deviceUuid);
+```
+
+Exemplo de JSON padronizado
+
+```
+StaticJsonDocument<256> tel;
+tel["device_uuid"] = deviceUuid;
+tel["timestamp"] = now;
+tel["temperature_ida"] = t;
+serializeJson(tel, buf);
+```
+
+## Cenários Operacionais
+
+| **#** | **Configuração do ambiente** | **Ação do usuário** | **Resposta esperada do sistema** |
+|:------|:-----------------------------|:--------------------|:---------------------------------|
+| 01 | O fluxo deve ser maior que 0 e a diferença de temperatura (ΔT) entre 0 e 5 °C. | O usuário reduz manualmente o ΔT. | O LED amarelo pisca, o sistema emite um beep intermitente e o status “AVISO_DT” é publicado via MQTT. |
+| 02 | O broker MQTT deve estar online e o sistema em estado NORMAL. | O usuário observa a telemetria por 3 minutos. | A telemetria é publicada periodicamente, com pelo menos 90% das mensagens entregues. |
+| 03 | O dispositivo deve estar online e sincronizado via MQTT. | O usuário envia o comando `{"cmd":"screen","value":2}`. | O LCD muda para a Tela 2 e o status “screen:2” é refletido na telemetria. |
+| 04 | O sistema deve estar em estado WARNING ou ERROR. | O usuário restaura as condições para ΔT ≥ 5 °C e vazão > 0. | O sistema retorna ao estado NORMAL, o LED fica verde e o status “OK” é publicado no MQTT. |
+
 
 ## Casos de Teste — Falhas (Thermo Flow)
 
-| ID   | Cenário                            | Pré-condição                  | Ação                           | Resultado Esperado                                  |
-|:-----|:-----------------------------------|:------------------------------|:-------------------------------|:----------------------------------------------------|
-| CT01 | Falha na entrega de alerta         | Rede instável                 | Gerar alerta                   | Sistema tenta reenvio automático                               |
-| CT02 | Sensor desconectado                | Sensor desligado              | Ler sensor                     | Exibe alerta de falha 'sensor offline'              |
-| CT03 | Leitura fora da faixa              | Sensor ativo                  | Fornecer valor inválido        | Valor descartado e erro registrado                  |
-| CT04 | Erro de cálculo térmico            | Dado nulo                     | Executar cálculo               | Operação abortada e log gerado                      |
-| CT05 | Falha no módulo Wi-Fi              | Wi-Fi desativado              | Transmitir                     | Exibe alerta e log de falha                         |
-| CT06 | API indisponível                   | Servidor offline              | Abrir painel                   | Aviso 'dados temporariamente indisponíveis' exibido |
-| CT07 | Acesso negado                      | Usuário sem permissão         | Tentar acessar dados restritos | Acesso bloqueado e log gerado                       |
-| CT08 | Dados corrompidos                  | Arquivo de dados inválido     | Visualizar painel              | Aviso de inconsistência exibido                     |
+| ID   | Cenário                    | Pré-condição              | Ação                           | Resultado Esperado                                  |
+| :--- | :------------------------- | :------------------------ | :----------------------------- | :-------------------------------------------------- |
+| CT01 | Falha na entrega de alerta | Rede instável             | Gerar alerta                   | Sistema tenta reenvio automático                    |
+| CT02 | Sensor desconectado        | Sensor desligado          | Ler sensor                     | Exibe alerta de falha 'sensor offline'              |
+| CT03 | Leitura fora da faixa      | Sensor ativo              | Fornecer valor inválido        | Valor descartado e erro registrado                  |
+| CT04 | Erro de cálculo térmico    | Dado nulo                 | Executar cálculo               | Operação abortada e log gerado                      |
+| CT05 | Falha no módulo Wi-Fi      | Wi-Fi desativado          | Transmitir                     | Exibe alerta e log de falha                         |
+| CT06 | API indisponível           | Servidor offline          | Abrir painel                   | Aviso 'dados temporariamente indisponíveis' exibido |
+| CT07 | Acesso negado              | Usuário sem permissão     | Tentar acessar dados restritos | Acesso bloqueado e log gerado                       |
+| CT08 | Dados corrompidos          | Arquivo de dados inválido | Visualizar painel              | Aviso de inconsistência exibido                     |
+
+
+
+6. Protótipo passou nos casos de teste
+
+O protótipo passou por todos os casos de teste possiveis até a presente etapa de configuração do projeto, validando telemetria, alertas e controle visual conforme esperado. Nos cenários operacionais, o sistema reagiu corretamente: gerou avisos de ΔT com LED verde piscante e beep, publicou telemetria contínua, recebeu comandos MQTT e atualizou o LCD, além de retornar ao estado NORMAL quando as condições foram restabelecidas. Nos testes de falha, o código demonstrou robustez, sensores desconectados retornaram valores nulos tratados, mensagens inválidas foram descartadas. A publicação MQTT e os logs confirmaram cada resposta, demonstrando que o protótipo se comportou de forma consistente com os requisitos definidos.
 
 ### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
 
@@ -1211,6 +1402,21 @@ Disponível em: https://www.epe.gov.br/pt/publicacoes-dados-abertos/publicacoes/
 SOMOS TERA. Canvas de proposta de valor: o que é e como usar no seu produto. Disponível em: https://blog.somostera.com/product-management/canvas-de-proposta-de-valor
 . Acesso em: 20 out. 2025.
 
+Atzori, L., Iera, A., & Morabito, G. (2010). The Internet of Things: A survey. Computer Networks, 54(15), 2787–2805.
+
+Espressif Systems. (2024). ESP-NOW Technical Overview and Developer Guide. Shenzhen: Espressif Systems.
+
+Gubbi, J., Buyya, R., Marusic, S., & Palaniswami, M. (2013). Internet of Things (IoT): A vision, architectural elements, and future directions. Future Generation Computer Systems, 29(7), 1645–1660.
+
+Hunkeler, U., Truong, H. L., & Stanford-Clark, A. (2008). MQTT-S - A publish/subscribe protocol for Wireless Sensor Networks. 2008 3rd International Conference on Communication Systems Software and Middleware, IEEE.
+
+Lee, E. A., & Seshia, S. A. (2017). Introduction to Embedded Systems: A Cyber-Physical Systems Approach. MIT Press.
+
+Ray, P. P. (2016). A survey on Internet of Things architectures. Journal of King Saud University - Computer and Information Sciences, 30(3), 291–319.
+
+Sicari, S., Rizzardi, A., Grieco, L. A., & Coen-Porisini, A. (2015). Security, privacy and trust in Internet of Things: The road ahead. Computer Networks, 76, 146–164.
+
+Thangavel, D., Ma, X., Valera, A., Tan, H. X., & Tan, C. K. Y. (2014). Performance evaluation of MQTT and CoAP via a common middleware. 2014 IEEE Ninth International Conference on Intelligent Sensors, Sensor Networks and Information Processing (ISSNIP).
 ACADEMIA.EDU. Reference Model of Open Distributed Processing (RM-ODP). 1994. Disponível em: https://www.academia.edu. Acesso em: 10 nov. 2025.
 
 ICS.UCI.EDU. Reference Model of Open Distributed Processing (RM-ODP). 2024. Disponível em: https://www.ics.uci.edu. Acesso em: 10 nov. 2025.
