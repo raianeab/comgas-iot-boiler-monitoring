@@ -1101,7 +1101,7 @@ Por último, para alertas sonoros em situações que requerem atenção do opera
 
 <div style="text-align: center;">
   <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Protótipo Físico</p>
-  <img src="../assets/fotoprototipo.jpg" alt="Descrição da imagem" />
+  <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/fotoprototipo" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
@@ -1135,25 +1135,25 @@ Veja abaixo as imagens que representam a solução modularizada:
 
 <div style="text-align: center;">
   <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Protótipo Central</p>
-  <img src="../assets/central.png" alt="Descrição da imagem" />
+  <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/central" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (ComIoT, 2025)</em></p>
 </div>
 
 <div style="text-align: center;">
   <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Temperatura Ida (Protótipo Secundário)</p>
-  <img src="../assets/ida.png" alt="Descrição da imagem" />
+  <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/ida" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (ComIoT, 2025)</em></p>
 </div>
 
 <div style="text-align: center;">
   <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Temperatura Volta (Protótipo Secundário)</p>
-  <img src="../assets/volta.png" alt="Descrição da imagem" />
+  <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/volta" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (ComIoT, 2025)</em></p>
 </div>
 
 <div style="text-align: center;">
   <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Vazão (Protótipo Secundário)</p>
-  <img src="../assets/vazao.png" alt="Descrição da imagem" />
+  <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/vazao" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (ComIoT, 2025)</em></p>
 </div>
 
@@ -1640,20 +1640,20 @@ As imagens devem demonstrar claramente todos os componentes e conexões, permiti
 
 - **FOTO 1:** <div style="text-align: center;">
   <p style="font-size: smaller; margin-bottom: 5px;">Figura x - visão superior da protoboard com resistores e capacitor. </p>
-  <img src="../assets/fotofisica1.jpeg" alt="Descrição da imagem" />
+  <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/fotofisica1" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
  
 - **FOTO 2:** <div style="text-align: center;">
   <p style="font-size: smaller; margin-bottom: 5px;">Figura x - detalhe dos resistores de 100 Ω e 39 Ω conectados em série.  </p>
-  <img src="../assets/fotofisica2.jpeg" alt="Descrição da imagem" />
+  <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/fotofisica2" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
 
 - **FOTO 3:**  <div style="text-align: center;">
   <p style="font-size: smaller; margin-bottom: 5px;">Figura x - visão geral do Arduino ligado à protoboard (5V, GND e pino A0).   </p>
-  <img src="../assets/fotofisica3.jpeg" alt="Descrição da imagem" />
+  <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/fotofisica3" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
@@ -1918,7 +1918,7 @@ O gráfico apresentado mostra a evolução da tensão elétrica medida em um cap
 
 **FOTO x:**  <div style="text-align: center;">
   <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Grafico 1.   </p>
-  <img src="../assets/grafico1.png" alt="Descrição da imagem" />
+  <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/grafico1" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
@@ -1947,7 +1947,7 @@ O gráfico apresentado mostra a evolução da tensão elétrica medida em um cap
 
 **FOTO x:**  <div style="text-align: center;">
   <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Grafico 2.   </p>
-  <img src="../assets/grafico2.png" alt="Descrição da imagem" />
+  <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/grafico2" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
