@@ -1012,7 +1012,109 @@ A figura acima ilustra a **camada de sensoriamento** do sistema, composta por tr
 
 - **Sensor de Temperatura de Retorno (T_retorno)**: Mede a temperatura do fluido na linha de retorno, permitindo calcular a diferença térmica (ΔT) entre ida e volta, indicador direto da eficiência da caldeira.
 
-Cada pod é equipado com um **microcontrolador ESP32 dedicado**, que realiza as leituras periódicas, armazena os dados localmente em um **módulo Micro SD** (garantindo resiliência em caso de perda de conectividade) e publica as medições via protocolo **MQTT** através da rede **WiFi local**. Esta arquitetura distribuída aumenta a confiabilidade do sistema, pois a falha de um pod não compromete a operação dos demais, e permite manutenção individualizada de cada unidade sensora.
+Cada pod é equipado com um **microcontrolador ESP32 dedicado**, que realiza as leituras periódicas, armazena os dados localmente em um **módulo Micro SD** (garantindo resiliência em caso de perda de conectividade) e publica as medições via protocolo **MQTT** através da rede **WiFi local**. Esta arquitetura distribuída aumenta a confiabilidade do sistema, pois a falha de um pod não compromete a operação dos demais, e permite manutenção individualizada de cada unidade sensora. Os dados coletados pelos três pods são transmitidos via **WiFi** para o **Gateway Central (ESP-Central)**, que será detalhado a seguir.
+
+#### Gateway Central (ESP-Central): Agregação de Dados e Interface Local
+
+<div align="center" style="margin-bottom: 1em;">
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura x</strong> - Gateway Central (ESP-Central): Componentes de Interface HMI</p>
+<img src="https://res.cloudinary.com/ddroasinb/image/upload/v1764329667/Dispositivos.png" alt="Gateway Central - ESP-Central"><br />
+<p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
+   Fonte: Grupo 4, Faculdade Inteli 2025.
+</p>
+</div>
+
+O **ESP-Central** atua como o **gateway central** do sistema, sendo responsável por receber os dados publicados pelos três pods de sensores via **protocolo MQTT** através da rede **WiFi local**. Ele agrega as três medições independentes (Temperatura de Ida, Temperatura de Retorno e Vazão), realiza o cálculo da **energia térmica (kWh)** localmente e gerencia toda a **Interface Homem-Máquina (HMI)** local do sistema.
+
+A figura acima ilustra os componentes físicos que compõem o **ESP-Central**, que incluem:
+
+**1. Microcontrolador ESP32 WROOM-32 DevKit**
+
+O ESP-Central utiliza o mesmo modelo de microcontrolador dos pods (ESP32 WROOM-32), garantindo uniformidade de firmware e facilidade de manutenção. Suas principais responsabilidades incluem:
+
+- **Subscrição MQTT**: Assina os tópicos MQTT publicados pelos três pods de sensores
+- **Agregação de Dados**: Consolida as três medições (T_ida, T_retorno, Vazão) em tempo real
+- **Cálculo de Energia Térmica**: Processa localmente a fórmula `kWh = (Vazão × ΔT × 4.184) / 3600`
+- **Gerenciamento HMI**: Controla todos os componentes da interface local (LCD, LEDs, Buzzer, Botões)
+- **Buffer Local**: Armazena dados processados no módulo Micro SD em caso de perda de conectividade
+- **Publicação para Nuvem**: Envia dados agregados e processados ao Broker MQTT na nuvem
+
+**2. Display LCD 16x2 com Módulo I2C**
+
+O display LCD 16x2 fornece feedback visual local dos dados processados, exibindo informações como:
+
+- Temperatura de Ida e Retorno em tempo real
+- Vazão atual do sistema
+- Energia térmica calculada (kWh)
+- Status operacional do sistema
+
+O módulo I2C simplifica a conexão ao ESP32, utilizando apenas dois pinos (SDA e SCL) para comunicação serial, reduzindo a complexidade da fiação.
+
+**3. LEDs de Status (Verde, Amarelo, Vermelho)**
+
+Três LEDs independentes fornecem indicação visual imediata do estado operacional do sistema:
+
+- **LED Verde**: Sistema operando normalmente (ΔT ≥ 5°C)
+- **LED Amarelo**: Atenção - baixa eficiência detectada (0°C < ΔT < 5°C), LED pisca em modo intermitente
+- **LED Vermelho**: Erro crítico - falha de sensor ou operação anômala (ΔT ≤ 0°C)
+
+Esta sinalização visual permite que o Zelador ou Técnico identifique rapidamente o status do sistema sem necessidade de consultar o display.
+
+**4. Buzzer Passivo (Alarme Sonoro)**
+
+O buzzer emite alertas sonoros para condições que requerem atenção:
+
+- **Estado de Atenção**: Beeps intermitentes a cada 2 segundos
+- **Estado de Erro**: Tom contínuo indicando condição crítica
+- **Modo Normal**: Silencioso
+
+O alarme sonoro garante que falhas sejam notificadas mesmo quando o equipamento não está sob visualização direta.
+
+**5. Botão 1 - Silenciar Alarme**
+
+Permite que o usuário local (Zelador/Técnico) silencie o buzzer após tomar conhecimento do alerta, sem afetar a sinalização visual (LEDs e LCD). Esta função melhora a usabilidade durante investigação de problemas.
+
+**6. Botão 2 - Alternar Informações do LCD**
+
+Permite alternar entre diferentes telas de informação no display LCD 16x2, possibilitando visualizar:
+
+- Tela 1: Temperaturas (T_ida e T_retorno)
+- Tela 2: Vazão e Energia Térmica (kWh)
+- Tela 3: Status e diagnósticos do sistema
+
+**7. Módulo Micro SD**
+
+Garante resiliência do sistema através de armazenamento local dos dados processados em caso de perda de conectividade WiFi ou falha na comunicação MQTT. Quando a conexão é restabelecida, o ESP-Central sincroniza automaticamente os dados armazenados com a nuvem.
+
+**8. Antena WiFi (Integrada ao ESP32)**
+
+Possibilita a comunicação sem fio via protocolo **802.11 b/g/n** na banda de 2.4 GHz, permitindo:
+
+- Subscrição aos tópicos MQTT dos pods de sensores
+- Publicação de dados processados ao Broker MQTT na nuvem
+- Reconexão automática em caso de perda de sinal
+
+#### Especificação Detalhada dos Componentes do Protótipo
+
+A tabela a seguir apresenta a especificação técnica completa de **todos os componentes de hardware** utilizados no protótipo físico, incluindo tanto os componentes dos **Pods de Sensores** quanto do **Gateway Central (ESP-Central)**:
+
+| **Componente** | **Descrição** | **Tipo/Especificação Técnica** |
+|----------------|---------------|--------------------------------|
+| **ESP32 (Pods de Sensores - 3x unidades)** | Microcontrolador dedicado para cada sensor (T_ida, T_retorno, Vazão). Realiza leitura periódica, armazenamento local (Micro SD) e publicação MQTT via WiFi. | Microcontrolador ESP32 WROOM-32 DevKit - Dual-core 240MHz, WiFi 802.11 b/g/n, Bluetooth 4.2, 34 GPIOs, 520KB SRAM |
+| **ESP32 (Gateway Central - 1x unidade)** | Microcontrolador central responsável por agregar dados dos pods via MQTT, calcular energia térmica (kWh), gerenciar HMI local e publicar dados processados à nuvem. | Microcontrolador ESP32 WROOM-32 DevKit - Dual-core 240MHz, WiFi 802.11 b/g/n, Bluetooth 4.2, 34 GPIOs, 520KB SRAM |
+| **Sensor de Temperatura DS18B20 (2x unidades)** | Sensor digital de temperatura para medição em T_ida e T_retorno. Protocolo 1-Wire, comunicação digital direta com ESP32. | Termômetro Digital DS18B20 (Dallas/Maxim) - Faixa: -55°C a +125°C, Precisão: ±0.5°C, Resolução: 9-12 bits, Protocolo: 1-Wire, Alimentação: 3.0V-5.5V |
+| **Sensor de Vazão YF-S201 (1x unidade)** | Sensor de fluxo de água baseado em efeito Hall. Gera pulsos digitais proporcionais à vazão, lidos por interrupção externa no ESP32. | Sensor de Fluxo YF-S201 (Hall Effect) - Faixa: 1-30 L/min, Precisão: ±10%, Saída: Pulsos digitais (~450 pulsos/litro), Alimentação: 5V DC, Conexão: Rosca 1/2" BSP |
+| **Módulo Micro SD (4x unidades)** | Armazenamento local de dados brutos (3x nos pods) e dados processados (1x no gateway) para buffer em caso de perda de conectividade WiFi/MQTT. | Módulo Leitor de Cartão Micro SD - Interface SPI, Suporta cartões até 32GB (FAT32), Alimentação: 3.3V-5V, Pinos: CS, SCK, MOSI, MISO, VCC, GND |
+| **Display LCD 16x2** | Exibe informações locais processadas pelo Gateway Central: temperaturas, vazão, energia térmica (kWh) e status operacional. | Display LCD 16x2 Serial com Módulo I2C - 2 linhas × 16 caracteres, Backlight LED, Interface: I2C (SDA/SCL), Alimentação: 5V, Endereço I2C: 0x27 ou 0x3F |
+| **LED Verde (3x unidades)** | Indicador visual de status operacional normal (ΔT ≥ 5°C). Localizado no Gateway Central. | LED 5mm Verde - Tensão Forward: 2.0-2.2V, Corrente: 20mA, Ângulo: 120°, Resistor de limitação: 220Ω-330Ω |
+| **LED Amarelo (1x unidade)** | Indicador visual de estado de atenção (0°C < ΔT < 5°C). Pisca em modo intermitente. Localizado no Gateway Central. | LED 5mm Amarelo - Tensão Forward: 2.0-2.2V, Corrente: 20mA, Ângulo: 120°, Resistor de limitação: 220Ω-330Ω |
+| **LED Vermelho (1x unidade)** | Indicador visual de erro crítico (ΔT ≤ 0°C ou falha de sensor). Localizado no Gateway Central. | LED 5mm Vermelho - Tensão Forward: 1.8-2.0V, Corrente: 20mA, Ângulo: 120°, Resistor de limitação: 220Ω-330Ω |
+| **Buzzer Passivo (1x unidade)** | Emite alertas sonoros para condições de atenção (beeps intermitentes) e erro (tom contínuo). Localizado no Gateway Central. | Buzzer Passivo Piezoelétrico 5V - Frequência: 2-4 kHz, Tensão: 3-5V, Corrente: 20-30mA, SPL: 85dBA @ 10cm |
+| **Botão 1 - Silenciar Alarme (1x unidade)** | Permite silenciar o buzzer após reconhecimento do alerta pelo usuário local. Localizado no Gateway Central. | Botão Push Button Momentâneo - Tipo: SPST (Normalmente Aberto), Tensão: até 12V, Corrente: até 50mA, Resistor pull-up interno habilitado no ESP32 |
+| **Botão 2 - Alternar LCD (1x unidade)** | Alterna entre diferentes telas de informação no display LCD 16x2. Localizado no Gateway Central. | Botão Push Button Momentâneo - Tipo: SPST (Normalmente Aberto), Tensão: até 12V, Corrente: até 50mA, Resistor pull-up interno habilitado no ESP32 |
+| **Antena WiFi (Integrada - 4x unidades)** | Antena PCB integrada ao ESP32 WROOM-32 para comunicação sem fio. Presente nos 3 pods e no gateway central. | Antena PCB 2.4 GHz integrada ao módulo ESP32 - Protocolo: 802.11 b/g/n, Banda: 2.4 GHz, Ganho: ~2dBi, Alcance típico: 50-100m (ambiente interno) |
+
+Esta especificação detalhada documenta todos os componentes de hardware utilizados no protótipo, fornecendo as informações técnicas necessárias para replicação, manutenção e futuras melhorias do sistema.
 
 ### 3.3.5. Arquitetura Refinada da Solução (sprint 5)
 
