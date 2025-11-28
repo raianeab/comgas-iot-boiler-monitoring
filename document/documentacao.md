@@ -978,26 +978,41 @@ O uso de um modelo distribuído garante alta confiabilidade na coleta de dados, 
 Além disso, o projeto fortalece a segurança ao utilizar comunicação criptografada (**TLS/MQTT**) em todos os dispositivos conectados à rede Wi-Fi, em conformidade com o **RNF01 (Criptografia)** e o **RF05 (Autenticação)**.  
 Dessa forma, a arquitetura não apenas satisfaz as demandas imediatas de monitoramento, processamento e interface homem-máquina (**RF01–RF13**), como também estabelece uma estrutura escalável e de fácil manutenção, preparada para atualizações remotas (**OTA**) e alinhada com a visão de longo prazo do parceiro, garantindo flexibilidade para futuras inovações.
 
-### 3.3.4. Arquitetura do Protótipo(sprint 4)	
+### 3.3.4. Arquitetura do Protótipo (sprint 4)
 
 _Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui o link do vídeo)_
 
-\_Descreva as tecnologias utilizadas de forma detalhada (visão de tecnologia).
+A arquitetura do protótipo físico representa a materialização dos conceitos apresentados na arquitetura da solução, traduzindo a visão lógica e funcional em componentes de hardware concretos e suas interconexões. Enquanto a arquitetura da solução (seção 3.3.3) descreveu a organização modular do sistema em pods de sensores e gateway central, esta seção detalha as **tecnologias específicas** utilizadas, as **especificações técnicas** de cada componente e as **conexões físicas** (com fio ou sem fio) que viabilizam a operação do sistema.
 
-Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, porém especificando as tecnologias utilizadas. O diagrama de arquitetura deve:\_
+O protótipo foi projetado seguindo os princípios de modularidade, resiliência e facilidade de manutenção. A escolha dos componentes baseou-se em critérios de confiabilidade industrial, disponibilidade no mercado, compatibilidade com o ecossistema ESP32 e custo-benefício adequado para implantação em escala. A arquitetura física está dividida em três camadas principais:
 
-- _Mostrar microcontroladores, incluindo descrições de sua função no sistema (por exemplo: "Irá processar o sinal dos sensores a cada X minutos")_
-- _Mostrar sensores, incluindo descrição de função e especificações técnicas do tipo de informação que será coletada_
-- _Mostrar apresentadores de informação (displays), incluindo descrição de que tipo de informação será apresentada (por exemplo, "Mostrar temperatura dos sensores")_
-- _Mostrar atuadores, caso existam na solução, incluindo descrições do que irão acionar (por exemplo, "Ligar motor de irrigação durante x minutos")_
-- _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
-- _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros._
-  _Faça uma tabela dos possíveis componentes utilizados. Todos os componentes devem estar presentes na arquitetura._
+1. **Camada de Sensoriamento (Pods)**: Composta por três unidades independentes dedicadas à coleta de dados de temperatura e vazão, cada uma equipada com seu próprio microcontrolador ESP32 e módulo de armazenamento local.
 
-| **Componente**             | **Descrição**                                                                                                                                                               | **Tipo**              |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| E.g. ESP32 WROOM 32 Devkit | E.g. Trata-se de um microcontrolador amplamente usado na indústria e em projetos educacionais, que possui interfaces mais amigáveis para conexão de componentes diversos... | E.g. Microcontrolador |
-| E.g. sensor XPTO           | E.g. Este sensor mede o sinal de XYZ em unidades q/s, e possui tolerância de abcd...                                                                                        | E.g. Sensor           |
+2. **Camada de Processamento e Interface (Gateway Central)**: Responsável pela agregação de dados, cálculo de energia térmica, gerenciamento da interface homem-máquina (HMI) local e comunicação com a nuvem.
+
+3. **Camada de Conectividade e Armazenamento (Backend/Nuvem)**: Broker MQTT, banco de dados e aplicação web para visualização e análise dos dados.
+
+A seguir, apresentamos a visualização modular da arquitetura, começando pela **Parte Física** (microcontroladores e sensores), que demonstra como os componentes de hardware se conectam e interagem para viabilizar a coleta de dados do mundo real.
+
+#### Parte Física: Pods de Sensores - Rede Local WiFi
+
+<div align="center" style="margin-bottom: 1em;">
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura x</strong> - Arquitetura do Protótipo: Parte Física (Microcontroladores e Sensores)</p>
+<img src="https://res.cloudinary.com/ddroasinb/image/upload/v1764328503/ParteFisica.png" alt="Arquitetura do Protótipo - Parte Física"><br />
+<p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
+   Fonte: Grupo 4, Faculdade Inteli 2025.
+</p>
+</div>
+
+A figura acima ilustra a **camada de sensoriamento** do sistema, composta por três pods independentes conectados via rede WiFi local. Cada pod é responsável por uma medição específica:
+
+- **Sensor de Temperatura de Ida (T_ida)**: Mede a temperatura do fluido na linha de ida da caldeira, fornecendo dados essenciais para o cálculo da energia térmica transferida.
+  
+- **Sensor de Vazão de Água**: Registra a quantidade de fluido circulante, essencial para determinar o volume de água aquecida e calcular o consumo energético (kWh).
+
+- **Sensor de Temperatura de Retorno (T_retorno)**: Mede a temperatura do fluido na linha de retorno, permitindo calcular a diferença térmica (ΔT) entre ida e volta, indicador direto da eficiência da caldeira.
+
+Cada pod é equipado com um **microcontrolador ESP32 dedicado**, que realiza as leituras periódicas, armazena os dados localmente em um **módulo Micro SD** (garantindo resiliência em caso de perda de conectividade) e publica as medições via protocolo **MQTT** através da rede **WiFi local**. Esta arquitetura distribuída aumenta a confiabilidade do sistema, pois a falha de um pod não compromete a operação dos demais, e permite manutenção individualizada de cada unidade sensora.
 
 ### 3.3.5. Arquitetura Refinada da Solução (sprint 5)
 
