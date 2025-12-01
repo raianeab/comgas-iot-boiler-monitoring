@@ -1380,19 +1380,19 @@ Descrição curta:
    <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
-<div style="text-align: center;">
-   <p style="font-size: smaller; margin-bottom: 5px;"> Close-up de um Pod (sensor DS18B20 + SD card + conector).</p>
-   <img src="/assets/volta.PNG" alt="Protótipo inscrito em ao menos um tópico MQTT " />
-   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
-</div>
-
 lcd_status.jpg — LCD 16×2 exibindo tela de status (ex.: “T: 82.4C | V: 12.3 L/min”).
 
 leds_buttons.jpg — LEDs e botões com código de cores e posições.
 
 <div style="text-align: center;">
-   <p style="font-size: smaller; margin-bottom: 5px;"> Print do dashboard com gráfico de energia térmica..</p>
+   <p style="font-size: smaller; margin-bottom: 5px;"> Print do dashboard com gráfico de energia térmica.</p>
    <img src="/assets/dashboard_graph.jpg" alt="Protótipo inscrito em ao menos um tópico MQTT " />
+   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
+</div>
+
+<div style="text-align: center;">
+   <p style="font-size: smaller; margin-bottom: 5px;"> Print do histórico de consumo</p>
+   <img src="/assets/history.jpg" alt="Protótipo inscrito em ao menos um tópico MQTT " />
    <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
