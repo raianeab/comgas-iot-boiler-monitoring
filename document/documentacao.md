@@ -1372,12 +1372,16 @@ Descrição curta:
 - **Resultado esperado:** Se o alerta persistir, o buzzer volta a tocar e o Dashboard registra o override. Se a condição crítica tiver sido resolvida dentro do período, o sistema permanece silencioso e retorna ao estado normal.
 
 ---
-Algumas evidências do nosso Dashboard e Protótipo:
-
-proto_overview.jpg — vista geral do protótipo (esp32 central, pods, cabos organizados).
+**Algumas evidências do nosso Dashboard e Protótipo:**
 
 <div style="text-align: center;">
-   <p style="font-size: smaller; margin-bottom: 5px;"> close-up de um Pod (sensor DS18B20 + SD card + conector).</p>
+   <p style="font-size: smaller; margin-bottom: 5px;"> Vista geral do protótipo (esp32 central, pods, cabos organizados).</p>
+   <img src="/assets/photo_overview.png" alt="Protótipo inscrito em ao menos um tópico MQTT " />
+   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
+</div>
+
+<div style="text-align: center;">
+   <p style="font-size: smaller; margin-bottom: 5px;"> Close-up de um Pod (sensor DS18B20 + SD card + conector).</p>
    <img src="/assets/volta.PNG" alt="Protótipo inscrito em ao menos um tópico MQTT " />
    <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
@@ -1386,7 +1390,11 @@ lcd_status.jpg — LCD 16×2 exibindo tela de status (ex.: “T: 82.4C | V: 12.3
 
 leds_buttons.jpg — LEDs e botões com código de cores e posições.
 
-dashboard_graph.jpg — print do dashboard com gráfico de energia térmica.
+<div style="text-align: center;">
+   <p style="font-size: smaller; margin-bottom: 5px;"> Print do dashboard com gráfico de energia térmica..</p>
+   <img src="/assets/dashboard_graph.jpg" alt="Protótipo inscrito em ao menos um tópico MQTT " />
+   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
+</div>
 
 > **OBS:** Não usamos sensores analógicos devido a precisão e simplicidade de deploy dos sensores DS18B20 (temperatura) e YF-S201 (vazão de água), uma vez que os mesmos entregam dados calibrados sem condicionadores analógicos complexos e atendem as expectativas do parceiro.
 
