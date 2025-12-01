@@ -78,7 +78,7 @@ void publishFlow(float lpm) {
   tel["device_uuid"] = DEVICE_UUID;
   tel["timestamp"] = timestamp;
   tel["flow_rate_lpm"] = lpm;
-  tel["vazao_lpm"] = lpm;
+  
   
   char tbuf[256];
   size_t tn = serializeJson(tel, tbuf);

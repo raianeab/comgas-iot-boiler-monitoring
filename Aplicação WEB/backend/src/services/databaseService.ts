@@ -62,6 +62,19 @@ export const saveTelemetryData = async (device_uuid: string, parsedData: Telemet
     const today = new Date();
     today.setHours(0, 0, 0, 0); // Início do dia (00:00:00)
     
+    // Buscar configurações do dispositivo para calcular gás
+    const configResult = await client.query(
+      'SELECT efficiency, calorific_value FROM device_configs WHERE device_id = $1',
+      [deviceId]
+    );
+
+    const efficiency = configResult.rows[0]?.efficiency || 0.85;
+    const calorificValue = configResult.rows[0]?.calorific_value || 10.0;
+
+    // Calcular gás baseado na energia recebida
+    // Fórmula: gás (m³) = energia (kWh) / (eficiência × valor_calorífico)
+    const gas_m3_calculated = (parsedData.calculated_kwh || 0) / (efficiency * calorificValue);
+    
     // Buscar última leitura do dia para obter valores já acumulados
     const lastReadingResult = await client.query(
       `SELECT energy_daily, gas_daily 
@@ -75,7 +88,7 @@ export const saveTelemetryData = async (device_uuid: string, parsedData: Telemet
 
     // Inicializar com valores atuais
     let energyDaily = parsedData.calculated_kwh || 0;
-    let gasDaily = parsedData.gas_m3 || 0;
+    let gasDaily = gas_m3_calculated;
 
     // Se já existem leituras no dia, somar aos valores acumulados
     if (lastReadingResult.rows.length > 0) {
@@ -95,13 +108,16 @@ export const saveTelemetryData = async (device_uuid: string, parsedData: Telemet
         parsedData.temperature_retorno,
         parsedData.flow_rate_lpm,
         parsedData.calculated_kwh,
-        parsedData.gas_m3,
+        gas_m3_calculated,
         energyDaily,
         gasDaily
       ]
     );
 
-    console.log(`✅ Telemetria salva: ${device_uuid} | Energia diária: ${energyDaily.toFixed(2)} kWh | Gás diário: ${gasDaily.toFixed(2)} m³`);
+    console.log(`✅ Telemetria salva: ${device_uuid}`);
+    console.log(`   📊 Energia: ${(parsedData.calculated_kwh || 0).toFixed(4)} kWh`);
+    console.log(`   ⛽ Gás calculado: ${gas_m3_calculated.toFixed(6)} m³ (eficiência: ${(efficiency * 100).toFixed(0)}%, valor calorífico: ${calorificValue} kWh/m³)`);
+    console.log(`   📈 Acumulado hoje - Energia: ${energyDaily.toFixed(2)} kWh | Gás: ${gasDaily.toFixed(4)} m³`);
     return true;
   } catch (error) {
     console.error('Erro ao salvar telemetria:', error);

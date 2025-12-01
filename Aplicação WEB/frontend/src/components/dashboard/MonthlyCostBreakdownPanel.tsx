@@ -1,11 +1,15 @@
 import { useMemo, useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+ 
 import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import SoftSection from "@/components/ui/SoftSection";
-import Skeleton from "@/components/ui/Skeleton";
+import Skeleton from "@/components/ui/skeleton";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { DollarSign, Flame, CalendarDays, TrendingUp, Info, Clock, BarChart2, LineChart } from "lucide-react";
 import {
   BarChart as RechartsBarChart,
@@ -185,6 +189,66 @@ export function MonthlyCostBreakdownPanel() {
     return list.slice(0, 3);
   }, [breakdownData]);
 
+  const [explanation, setExplanation] = useState<string>("");
+  const [explanationLoading, setExplanationLoading] = useState(false);
+  const [explanationError, setExplanationError] = useState<string>("");
+
+  const monthKey = new Date().toISOString().slice(0,7);
+  const storageKey = `monthly_explanation_${monthKey}`;
+
+  useEffect(() => {
+    const cached = localStorage.getItem(storageKey);
+    if (cached) setExplanation(cached);
+  }, [storageKey]);
+
+  function buildPrompt() {
+    return [
+      `Explique detalhadamente a projeção mensal de custos de gás.`,
+      `Parâmetros: média diária de gás = ${formatNumber(avgDailyGas, 3)} m³/dia; dias no mês = ${daysInMonth}; preço do gás = ${formatCurrency(gasPrice)}; custo projetado = ${formatCurrency(projectedCost)}.`,
+      topDays.length ? `Dias mais caros: ${topDays.map((d:any)=>`${new Date(d.date).toLocaleDateString('pt-BR')} (${formatCurrency(d.cost||0)})`).join(', ')}.` : `Sem dias mais caros identificados.`,
+      topPeriods.length ? `Períodos de maior custo: ${topPeriods.map((p:any)=>`${p.label} (${formatCurrency(p.cost||0)})`).join(', ')}.` : `Sem padrões por período do dia.`,
+      topDaysOfWeek.length ? `Dias da semana com maior custo: ${topDaysOfWeek.map((p:any)=>`${p.label} (${formatCurrency(p.cost||0)})`).join(', ')}.` : `Sem padrões por dia da semana.`,
+      `Diretriz de estilo: utilizar linguagem impessoal, profissional e objetiva; evitar saudações e referências diretas ao leitor; não utilizar emojis; apresentar justificativas de forma neutra.`,
+      `Formato: responder em Markdown com seções e listas quando adequado (títulos, bullets).`
+    ].join(' ');
+  }
+
+  async function generateExplanation() {
+    const ready = projectedCost > 0 && avgDailyGas > 0 && daysInMonth > 0;
+    if (!ready) return;
+    const token = localStorage.getItem("token");
+    setExplanationLoading(true);
+    setExplanationError("");
+    try {
+      const r = await fetch(`${API_URL}/api/chatbot/message`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify({ message: buildPrompt() })
+      });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const data = await r.json();
+      const text = data.reply || data.text || data.response || (typeof data === 'string' ? data : JSON.stringify(data));
+      setExplanation(text);
+      localStorage.setItem(storageKey, text);
+    } catch (e: any) {
+      setExplanationError(e.message || 'Falha ao gerar explicação');
+    } finally {
+      setExplanationLoading(false);
+    }
+  }
+
+  function handleGenerateClick() {
+    if (explanationLoading) return;
+    if (explanation) {
+      setExplanation("");
+      localStorage.removeItem(storageKey);
+    }
+    generateExplanation();
+  }
+
   return (
     <div className={`transition-opacity duration-150 ease-out ${visible ? 'opacity-100' : 'opacity-0'}`}>
     <Card>
@@ -194,36 +258,36 @@ export function MonthlyCostBreakdownPanel() {
           Custo Projetado do Mês
         </CardTitle>
       </CardHeader>
-      <CardContent className="space-y-6">
+      <CardContent className="space-y-4 sm:space-y-6">
         <SoftSection>
         <div className="grid gap-4 md:grid-cols-3">
-          <div className="p-4 rounded-lg border">
+          <div className="p-3 sm:p-4 rounded-lg border">
             <div className="text-base md:text-lg text-muted-foreground">Projeção Mensal</div>
             <div className="text-3xl md:text-4xl font-bold leading-tight">{formatCurrency(projectedCost)}</div>
-            <div className="mt-2 flex items-center gap-1 md:gap-2 text-xs md:text-sm text-muted-foreground flex-nowrap">
+            <div className="mt-2 flex items-center gap-1 md:gap-2 text-xs md:text-sm text-muted-foreground flex-nowrap overflow-x-auto pr-2">
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <span className="inline-flex items-center gap-1 whitespace-nowrap"><Flame className="h-4 w-4" /> <span className="font-medium">{formatNumber(volumeProj, 3)} m³</span></span>
+                  <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0"><Flame className="h-4 w-4" /> <span className="font-medium">{formatNumber(volumeProj, 3)} m³</span></span>
                 </TooltipTrigger>
                 <TooltipContent>Média diária × dias do mês</TooltipContent>
               </Tooltip>
               <span className="flex-none">•</span>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <span className="inline-flex items-center gap-1 whitespace-nowrap"><DollarSign className="h-4 w-4" /> <span className="font-medium">{formatCurrency(gasPrice)}</span></span>
+                  <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0"><DollarSign className="h-4 w-4" /> <span className="font-medium">{formatCurrency(gasPrice)}</span></span>
                 </TooltipTrigger>
                 <TooltipContent>Preço do gás por m³</TooltipContent>
               </Tooltip>
               <span className="flex-none">•</span>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <span className="inline-flex items-center gap-1 whitespace-nowrap"><CalendarDays className="h-4 w-4" /> <span className="font-medium">{daysInMonth} dias</span></span>
+                  <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0"><CalendarDays className="h-4 w-4" /> <span className="font-medium">{daysInMonth} dias</span></span>
                 </TooltipTrigger>
                 <TooltipContent>Dias no mês atual</TooltipContent>
               </Tooltip>
             </div>
           </div>
-          <div className="p-4 rounded-lg border">
+          <div className="p-3 sm:p-4 rounded-lg border">
             <div className="text-base md:text-lg text-muted-foreground">Comparativos</div>
             <div className="flex flex-col gap-1 mt-2">
               <div className="flex items-center justify-between">
@@ -243,7 +307,7 @@ export function MonthlyCostBreakdownPanel() {
               </div>
             </div>
           </div>
-          <div className="p-4 rounded-lg border">
+          <div className="p-3 sm:p-4 rounded-lg border">
             <div className="text-base md:text-lg text-muted-foreground">Média de Gás Consumido</div>
             <div className="text-3xl md:text-4xl font-bold leading-tight">{formatNumber(avgDailyGas, 3)} m³/dia</div>
             <div className="mt-2 text-xs md:text-sm text-muted-foreground">Atualiza em tempo real conforme novas leituras</div>
@@ -257,8 +321,8 @@ export function MonthlyCostBreakdownPanel() {
             <Info className="h-4 w-4" />
             Fórmula da projeção
           </div>
-          <div className="p-4 rounded bg-muted">
-            <div className="text-2xl md:text-3xl font-bold tracking-tight text-center">
+          <div className="p-3 sm:p-4 rounded bg-muted">
+            <div className="text-2xl md:text-3xl font-bold tracking-tight text-center break-words">
               {`${formatNumber(avgDailyGas, 3)} m³/dia × ${daysInMonth} dias × ${formatCurrency(gasPrice)} = ${formatCurrency(projectedCost)}`}
             </div>
           </div>
@@ -266,8 +330,90 @@ export function MonthlyCostBreakdownPanel() {
         </SoftSection>
 
         <SoftSection>
+          <Card className="border rounded-lg">
+          <CardHeader>
+              <div className="flex items-center justify-between gap-2">
+                <CardTitle className="text-base md:text-lg">Análise Automática</CardTitle>
+                <Button size="sm" onClick={handleGenerateClick} disabled={explanationLoading} className={explanationError ? 'border-destructive text-destructive' : ''}>
+                  {explanationLoading ? 'Gerando…' : explanation ? 'Regenerar' : 'Gerar análise'}
+                </Button>
+              </div>
+            </CardHeader>
+            <CardContent>
+              {explanationLoading ? (
+                <div className="space-y-2">
+                  <Skeleton className="h-4" />
+                  <Skeleton className="h-4" />
+                  <Skeleton className="h-4" />
+                </div>
+              ) : explanationError ? (
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-destructive">{explanationError}</span>
+                  <Button size="sm" variant="outline" onClick={()=>{
+                    setExplanation("");
+                    setExplanationError("");
+                    setExplanationLoading(true);
+                    const monthKey = new Date().toISOString().slice(0,7);
+                    localStorage.removeItem(`monthly_explanation_${monthKey}`);
+                    // retrigger by updating deps via state toggle
+                    fetch(`${API_URL}/api/chatbot/message`, {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json', ...(localStorage.getItem('token') ? { Authorization: `Bearer ${localStorage.getItem('token')}` } : {}) },
+                      body: JSON.stringify({ message: `Explique detalhadamente a projeção mensal de custos com custo ${formatCurrency(projectedCost)} e média diária ${formatNumber(avgDailyGas,3)} m³/dia, dias ${daysInMonth}, preço ${formatCurrency(gasPrice)}. Diretriz de estilo: linguagem impessoal, profissional e objetiva; sem saudações e sem referir-se ao leitor; sem emojis. Formato: Markdown claro com seções e listas quando apropriado.` })
+                    }).then(async r=>{
+                      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+                      const d = await r.json();
+                      const t = d.reply || d.text || d.response || (typeof d === 'string' ? d : JSON.stringify(d));
+                      setExplanation(t);
+                    }).catch(e=> setExplanationError(e.message || 'Falha ao gerar explicação')).finally(()=> setExplanationLoading(false));
+                  }}>Tentar novamente</Button>
+                </div>
+              ) : (
+                <div className="prose prose-sm sm:prose-base max-w-none text-foreground dark:prose-invert">
+                  {explanation ? (
+                    <ReactMarkdown
+                      remarkPlugins={[remarkGfm]}
+                      components={{
+                        h1: ({ children }) => <h2 className="text-lg md:text-xl font-bold mt-4 mb-2">{children}</h2>,
+                        h2: ({ children }) => <h3 className="text-base md:text-lg font-semibold mt-4 mb-2">{children}</h3>,
+                        h3: ({ children }) => <h4 className="text-base font-semibold mt-3 mb-2">{children}</h4>,
+                        p: ({ children }) => <p className="mb-3 leading-relaxed">{children}</p>,
+                        strong: ({ children }) => <strong className="font-semibold">{children}</strong>,
+                        em: ({ children }) => <em className="italic text-muted-foreground">{children}</em>,
+                        ul: ({ children }) => <ul className="list-disc pl-5 space-y-1">{children}</ul>,
+                        ol: ({ children }) => <ol className="list-decimal pl-5 space-y-1">{children}</ol>,
+                        li: ({ children }) => <li className="leading-relaxed">{children}</li>,
+                        blockquote: ({ children }) => (
+                          <blockquote className="border-l-2 pl-3 italic text-muted-foreground">{children}</blockquote>
+                        ),
+                        code: ({ inline, children }) => (
+                          inline ? (
+                            <code className="bg-muted rounded px-1 py-0.5">{children}</code>
+                          ) : (
+                            <pre className="bg-muted rounded p-3 overflow-x-auto">
+                              <code>{children}</code>
+                            </pre>
+                          )
+                        ),
+                        table: ({ children }) => <table className="table-auto w-full my-3">{children}</table>,
+                        th: ({ children }) => <th className="text-left font-semibold border-b p-2">{children}</th>,
+                        td: ({ children }) => <td className="border-b p-2 align-top">{children}</td>,
+                      }}
+                    >
+                      {explanation}
+                    </ReactMarkdown>
+                  ) : (
+                    'Aguardando geração da análise automática.'
+                  )}
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </SoftSection>
+
+        <SoftSection>
         <div className="grid gap-3 md:grid-cols-3">
-          <div className="p-4 md:p-5 rounded-lg border shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-md">
+          <div className="p-3 sm:p-4 md:p-5 rounded-lg border shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-md">
             <div className="flex items-center gap-2 text-sm font-semibold">
               <CalendarDays className="h-4 w-4" />
               Dias mais caros
@@ -290,7 +436,7 @@ export function MonthlyCostBreakdownPanel() {
               )}
             </div>
           </div>
-          <div className="p-4 md:p-5 rounded-lg border shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-md">
+          <div className="p-3 sm:p-4 md:p-5 rounded-lg border shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-md">
             <div className="flex items-center gap-2 text-sm font-semibold">
               <Clock className="h-4 w-4" />
               Padrões por período do dia
@@ -313,7 +459,7 @@ export function MonthlyCostBreakdownPanel() {
               )}
             </div>
           </div>
-          <div className="p-4 md:p-5 rounded-lg border shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-md">
+          <div className="p-3 sm:p-4 md:p-5 rounded-lg border shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-md">
             <div className="flex items-center gap-2 text-sm font-semibold">
               <CalendarDays className="h-4 w-4" />
               Padrões por dia da semana
@@ -340,10 +486,10 @@ export function MonthlyCostBreakdownPanel() {
         </SoftSection>
 
         <SoftSection>
-        <div className="p-4 rounded-lg border">
+        <div className="p-3 sm:p-4 rounded-lg border">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
             <div className="text-sm font-medium">Consumo diário de gás</div>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 flex-wrap">
               <div className="flex items-center gap-2 rounded-md border bg-muted/30 p-1">
                 <span className="text-xs font-medium text-muted-foreground">Período</span>
                 <ToggleGroup type="single" value={String(daysRange)} onValueChange={(v) => v && setDaysRange(Number(v) as 7 | 14 | 30)} className="flex">
@@ -361,7 +507,7 @@ export function MonthlyCostBreakdownPanel() {
               </div>
             </div>
           </div>
-          <div className="h-96 md:h-[28rem]">
+          <div className="h-72 sm:h-96 md:h-[28rem]">
             <ResponsiveContainer width="100%" height="100%">
               {historicalLoading ? (
                 <div className="p-4 space-y-3">
