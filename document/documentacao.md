@@ -1991,6 +1991,8 @@ Apesar do bom ajuste, pequenas discrepâncias entre os dados experimentais e a c
 - **Atrasos ou erros de medição**: atrasos no registro do tempo ou pequenas flutuações na leitura da tensão podem gerar variações nos pontos experimentais.
 - **Condições ambientais**: temperatura e interferências externas podem influenciar levemente o comportamento do capacitor e do resistor.
 
-A partir dos dados experimentais, foi possível estimar a **constante de tempo experimental** (\(\tau*{\text{exp}}\)) observando o tempo necessário para a tensão atingir aproximadamente 63% do valor máximo (\(V_0\)). Comparando \(\tau*{\text{exp}}\) com a constante de tempo teórica (\(\tau = 61,7\ \text{s}\)), nota-se uma boa concordância, confirmando que o modelo teórico é consistente com o comportamento real do circuito.
+A partir dos dados experimentais, foi possível estimar a **constante de tempo experimental** ($\tau_{\text{exp}}$) observando o tempo necessário para a tensão atingir aproximadamente 63% do valor máximo ($V_0$). Comparando $\tau_{\text{exp}} \approx 54\ \text{s}$ com a constante de tempo teórica ($\tau_{\text{teo}} = 61,7\ \text{s}$), observa-se uma diferença de aproximadamente 12%, o que ainda indica uma boa concordância geral, confirmando que o modelo teórico descreve adequadamente o comportamento real do circuito.
+
+
 
 Em conclusão, o experimento validou a relação entre tempo e tensão para um capacitor em carga, demonstrando que a função exponencial descreve adequadamente o processo de carregamento. Pequenas divergências entre teoria e prática foram identificadas e compreendidas, reforçando a importância de considerar tolerâncias de componentes e limitações experimentais ao analisar resultados em circuitos elétricos.
