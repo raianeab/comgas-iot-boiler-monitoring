@@ -955,8 +955,7 @@ O diagrama de arquitetura deve:
    <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
-### 3.3.4. Arquitetura do Protótipo(sprint 4)
-### Ligação da Arquitetura com os Requisitos
+#### Ligação da Arquitetura com os Requisitos
 
 A tabela a seguir demonstra como cada componente da arquitetura técnica distribuída (Pods + Gateway) atende diretamente aos requisitos funcionais (RFs) e não funcionais (RNFs) definidos:
 
@@ -978,7 +977,7 @@ O uso de um modelo distribuído garante alta confiabilidade na coleta de dados, 
 Além disso, o projeto fortalece a segurança ao utilizar comunicação criptografada (**TLS/MQTT**) em todos os dispositivos conectados à rede Wi-Fi, em conformidade com o **RNF01 (Criptografia)** e o **RF05 (Autenticação)**.  
 Dessa forma, a arquitetura não apenas satisfaz as demandas imediatas de monitoramento, processamento e interface homem-máquina (**RF01–RF13**), como também estabelece uma estrutura escalável e de fácil manutenção, preparada para atualizações remotas (**OTA**) e alinhada com a visão de longo prazo do parceiro, garantindo flexibilidade para futuras inovações.
 
-### 3.3.4. Arquitetura do Protótipo (sprint 4)
+### 3.3.4. Arquitetura do Protótipo Físico (sprint 4)
 
 _Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui o link do vídeo)_
 
