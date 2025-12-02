@@ -1303,6 +1303,7 @@ Dessa forma, definimos com clareza os papéis dos usuários (zelador e síndico)
 
 Antes de ir para o diagrama, é importante entender algumas convenções usadas nos diagramas:
 ![Legenda](/assets/legenda.jpg)
+
 - **Actor:** Síndico e Zelador;
 - **PodSensor:** Módulos sensores;
 - **Gateway:** Módulo central com processamento e IHM (interface humano máquina);
@@ -1310,7 +1311,9 @@ Antes de ir para o diagrama, é importante entender algumas convenções usadas 
 - **Backend e Dashboard:** Servidor Node.js e banco Supabase respectivamente;
 
 #### Cenário 1 — Fluxo de Alerta (sucesso)
+
 Descrição curta:
+
 1. Um pod detecta uma medida acima do limite configurado o Gateway;
 2. O Dashboard recebe o alerta;
 3. O zelador silencia o buzzer localmente (hold 3s);
@@ -1319,19 +1322,21 @@ Descrição curta:
 ![Cenario 1)](/assets/cenario1.jpg)
 
 - **Pré-condição:** Limite de temperatura configurado, rede/MQTT conectados e Pod gerando leitura acima do limite.
-<br>
+  <br>
 - **Procedimento:**
   1. Pod publica telemetria contendo valor acima do limite.
   2. Gateway recebe (assinatura), processa e publica alerta.
   3. Dashboard (backend) mostra pop-up e envia e-mail.
   4. Zelador vai até a IHM e segura botão de mute por 3s.
-<br>
+     <br>
 - **Pós-condição:** Buzzer silenciado (mute flag true), LED vermelho continua aceso e Dashboard registra evento de mute.
-<br>
+  <br>
 - **Resultado esperado:** Buzzer para ao detectar hold > 3s, LED vermelho fica aceso até o alerta cessar, mensagem MQTT de mute publicada e e-mail enviado ao contato configurado.
 
 #### Cenário 2 — Análise de Dados (sucesso)
-Descrição curta: 
+
+Descrição curta:
+
 1. Síndico acessa o dashboard;
 2. Visualiza gráficos de energia térmica;
 3. Gera relatório em PDF.
@@ -1339,18 +1344,20 @@ Descrição curta:
 ![Cenario 2)](/assets/cenario2.jpg)
 
 - **Pré-condição:** Dashboard com dados históricos (pelo menos 7 dias). Usuário autenticado.
-<br>
-- **Procedimento:** 
+  <br>
+- **Procedimento:**
   1. Síndico acessa seção de relatórios;
   2. Escolhe intervalo;
   3. Clica em gerar PDF.
-<br>
+     <br>
 - **Pós-condição:** PDF gerado e disponível para download.
-<br>
+  <br>
 - **Resultado esperado:** Relatório contém gráfico de energia térmica, resumo de consumo de gás e eventos de alerta, timestamp correto e download concluído sem erro.
 
 #### Cenário 3 — Falha operacional - fator humano (robustez)
-Descrição curta: 
+
+Descrição curta:
+
 1. Zelador silencia buzzer sem resolver a causa;
 2. Após timeout definido o sistema reativa o buzzer se a condição de alerta persistir.
 
@@ -1361,17 +1368,19 @@ Descrição curta:
 <br>
 
 - **Procedimento:**
+
   1. Zelador aciona o botão de mute por 3s, silenciando o buzzer temporariamente.
   2. O gateway inicia um timer com valor definido via configuração MQTT;
   3. O zelador deixa o local sem realizar qualquer ação corretiva, permitindo que a condição crítica permaneça ativa.
-<br>
+     <br>
 
 - **Pós-condição:** Ao término do timeout, caso a condição de alerta ainda esteja ativa, o sistema automaticamente reativa o buzzer e publica um evento de override indicando tentativa de silenciamento indevido.
-<br>
+  <br>
 
 - **Resultado esperado:** Se o alerta persistir, o buzzer volta a tocar e o Dashboard registra o override. Se a condição crítica tiver sido resolvida dentro do período, o sistema permanece silencioso e retorna ao estado normal.
 
 ---
+
 **Algumas evidências do nosso Dashboard e Protótipo:**
 
 <div style="text-align: center;">
@@ -1380,25 +1389,34 @@ Descrição curta:
    <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
-lcd_status.jpg — LCD 16×2 exibindo tela de status (ex.: “T: 82.4C | V: 12.3 L/min”).
+<div style="text-align: center;">
+   <p style="font-size: smaller; margin-bottom: 5px;"> LCD 16×2 exibindo tela de status.</p>
+   <img src="/assets/lcd-status.jpeg" alt="Protótipo inscrito em ao menos um tópico MQTT " />
+   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
+</div>
 
-leds_buttons.jpg — LEDs e botões com código de cores e posições.
+<div style="text-align: center;">
+   <p style="font-size: smaller; margin-bottom: 5px;"> LEDs e botões com código de cores e posições.</p>
+   <img src="/assets/leds.jpeg" alt="Protótipo inscrito em ao menos um tópico MQTT " />
+   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
+</div>
 
 <div style="text-align: center;">
    <p style="font-size: smaller; margin-bottom: 5px;"> Print do dashboard com gráfico de energia térmica.</p>
-   <img src="/assets/dashboard_graph.jpg" alt="Protótipo inscrito em ao menos um tópico MQTT " />
+   <img src="/assets/dashboard-graph.png" alt="Protótipo inscrito em ao menos um tópico MQTT " />
    <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
 <div style="text-align: center;">
    <p style="font-size: smaller; margin-bottom: 5px;"> Print do histórico de consumo</p>
-   <img src="/assets/history.jpg" alt="Protótipo inscrito em ao menos um tópico MQTT " />
+   <img src="/assets/history.png" alt="Protótipo inscrito em ao menos um tópico MQTT " />
    <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
 > **OBS:** Não usamos sensores analógicos devido a precisão e simplicidade de deploy dos sensores DS18B20 (temperatura) e YF-S201 (vazão de água), uma vez que os mesmos entregam dados calibrados sem condicionadores analógicos complexos e atendem as expectativas do parceiro.
 
 #### Conclusões
+
 Dessa forma, a nossa arquitetura central junto dos Pods aumenta a resiliência e facilita a manutenção do sistema, uma vez que os pods podem ser trocáveis sem derrubar o gateway, junto do uso de MQTT e buffering local (SD) que garante continuidade de telemetria mesmo em quedas temporárias de rede.
 
 Somado a isso, a interface local via LCD e botões fornece ações imediatas como mute e navegação, essencial para operações em campo onde a mobilidade e tempo de resposta são críticos.
