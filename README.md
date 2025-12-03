@@ -62,7 +62,7 @@ Posicione aqui um link para o Manual de Instruções. (Link do Template: https:/
 
 * 0.5.0 - 18/11/2025
     * Revisões
-    * Finalziação da prova de conceito e código
+    * Finalização da prova de conceito e código
 * 0.4.0 - 05/11/2025
     * Manual de instruções 
     * Arquitetura específica
