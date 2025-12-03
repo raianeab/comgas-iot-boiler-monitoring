@@ -42,10 +42,10 @@ export function StatusCard({ status, lastUpdate, message, error_detail }: Status
       description: "Dispositivo sem comunicação",
     },
     unknown: {
-      label: "Desconhecido",
-      variant: "secondary" as const,
-      className: "bg-muted text-foreground",
-      description: "Aguardando dados",
+      label: "Erro",
+      variant: "destructive" as const,
+      className: "bg-destructive text-destructive-foreground",
+      description: "Dispositivo sem dados",
     },
   };
 

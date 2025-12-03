@@ -96,17 +96,8 @@ export const getDeviceStatus = asyncHandler(async (req: AuthRequest, res: Respon
       status = 'error';
       const err = activeError.code as string;
       const sensorId = activeError.sensor_id as string | undefined;
-      const human = err === 'timeout_sensor'
-        ? 'Timeout de sensor'
-        : err === 'temp_return_gt_supply'
-        ? 'Temperatura de volta maior que a de ida'
-        : err === 'sensor_temp_ida_failed'
-        ? 'Falha no sensor de temperatura de ida'
-        : err === 'sensor_temp_volta_failed'
-        ? 'Falha no sensor de temperatura de volta'
-        : err === 'sensor_vazao_failed'
-        ? 'Falha no sensor de vazão'
-        : 'Erro de sensor';
+      
+      // Mapear nome amigável do sensor
       const friendlySensor = sensorId?.endsWith('-sensorTempIda')
         ? 'Sensor de Temperatura de Ida'
         : sensorId?.endsWith('-sensorTempVolta')
@@ -114,7 +105,17 @@ export const getDeviceStatus = asyncHandler(async (req: AuthRequest, res: Respon
         : sensorId?.endsWith('-sensorVazao')
         ? 'Sensor de Vazão'
         : sensorId;
-      message = friendlySensor ? `${human} • ${friendlySensor}` : human;
+      
+      // Para no_sensor_data e timeout_sensor, mostrar apenas "Erro: Falha no sensor <nome>"
+      if (err === 'no_sensor_data' || err === 'timeout_sensor') {
+        message = friendlySensor ? `Erro: Falha no sensor ${friendlySensor}` : 'Erro: Falha no sensor';
+      } else if (err === 'temp_return_gt_supply') {
+        message = 'Erro: Temperatura de volta maior que a de ida';
+      } else {
+        // Outros erros genéricos
+        message = friendlySensor ? `Erro: Falha no sensor ${friendlySensor}` : 'Erro de sensor';
+      }
+      
       error_detail = { code: err, sensor_id: sensorId };
     } else {
       // Offline/Warning/Online pelo heartbeat

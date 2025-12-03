@@ -32,12 +32,16 @@
   const int BTN_MUTE = 33;
   int lcdView = 0;
   bool muteBuzzer = false;
+  unsigned long muteBuzzerTimestamp = 0;                    // Quando o buzzer foi silenciado
+  const unsigned long MUTE_DURATION_MS = 300000;            // 5 minutos de silenciamento
   int lastBtnMute = HIGH;
   unsigned long lastDebounceMute = 0;
   const unsigned long debounceMs = 50;
   unsigned long beepUntil = 0;
   unsigned long lastLcdChange = 0;
-  const unsigned long LCD_ROTATION_MS = 10000; // 10 segundos
+  const unsigned long LCD_ROTATION_MS = 10000;              // 10 segundos
+  unsigned long errorStartTime = 0;                         // Quando o erro comecou
+  DeviceStatus lastErrorStatus = STATUS_OK;                 // Ultimo status de erro
 
   float tempIda = NAN;
   float tempVolta = NAN;
@@ -82,33 +86,65 @@
       if (doc.containsKey("flow_rate_lpm")) { vazao = doc["flow_rate_lpm"].as<float>(); lastVazaoTs = ts; }
       else if (doc.containsKey("vazao_lpm")) { vazao = doc["vazao_lpm"].as<float>(); lastVazaoTs = ts; }
 
-      Serial.println("Telemetria recebida de:");
+      Serial.println("Telemetria recebida:");
       Serial.println(topic);
-      Serial.print("T_ida:"); if (!isnan(tempIda)) Serial.print(tempIda); else Serial.print("--");
-      Serial.print(" T_volta:"); if (!isnan(tempVolta)) Serial.print(tempVolta); else Serial.print("--");
-      Serial.print(" Vazao:"); if (!isnan(vazao)) Serial.println(vazao); else Serial.println("--");
+      Serial.print("Temp Ida: "); if (!isnan(tempIda)) { Serial.print(tempIda); Serial.print(" C"); } else Serial.print("N/A");
+      Serial.print(" | Temp Retorno: "); if (!isnan(tempVolta)) { Serial.print(tempVolta); Serial.print(" C"); } else Serial.print("N/A");
+      Serial.print(" | Vazao: "); if (!isnan(vazao)) { Serial.print(vazao); Serial.println(" L/min"); } else Serial.println("N/A");
       return;
     }
     // Config para este dispositivo
     if (strcmp(topic, TOPIC_CONFIG) == 0) {
+      Serial.println("Mensagem de configuracao recebida");
+      
       StaticJsonDocument<256> ack;
       ack["device_uuid"] = DEVICE_UUID;
       ack["timestamp"] = millis();
+      
       if (err) {
         ack["ok"] = false;
         ack["error"] = "parse_error";
+        Serial.println("ERRO: Falha ao parsear JSON de configuracao");
       } else {
-        int s = doc["sending_interval_sec"] | sending_interval_sec;
-        sending_interval_sec = s;
+        // Processar intervalo de envio com validacao
+        if (doc.containsKey("sending_interval_sec")) {
+          int s = doc["sending_interval_sec"];
+          if (s >= 1 && s <= 3600) {
+            sending_interval_sec = s;
+            ack["sending_interval_sec"] = sending_interval_sec;
+            Serial.print("Intervalo de envio atualizado: ");
+            Serial.print(sending_interval_sec);
+            Serial.println(" segundos");
+          } else {
+            Serial.print("AVISO: Intervalo de envio invalido (");
+            Serial.print(s);
+            Serial.print("), mantendo ");
+            Serial.println(sending_interval_sec);
+          }
+        }
+        
+        // Nota: ESP32 central nao tem reading_interval_sec proprio
+        // Ele apenas consolida dados recebidos dos sensores
+        // Se reading_interval_sec for enviado, sera ignorado
+        if (doc.containsKey("reading_interval_sec")) {
+          Serial.println("AVISO: reading_interval_sec ignorado (ESP32 central nao le sensores diretamente)");
+        }
+        
         ack["ok"] = true;
-        ack["sending_interval_sec"] = sending_interval_sec;
       }
+      
       char out[256];
       size_t n = serializeJson(ack, out);
-      if (!mqttClient.publish(TOPIC_STATUS, out, n)) { Serial.println("Falha ao publicar ACK de config"); }
-      Serial.print("Config recebida, sending_interval_sec="); Serial.println(sending_interval_sec);
+      if (!mqttClient.publish(TOPIC_STATUS, out, n)) { 
+        Serial.println("ERRO: Falha ao publicar ACK de config"); 
+      } else {
+        Serial.println("ACK de configuracao enviado");
+      }
     }
-    else { Serial.print("Mensagem ignorada de "); Serial.println(topic); }
+    else { 
+      Serial.print("Mensagem ignorada de topico: "); 
+      Serial.println(topic); 
+    }
   }
 
   enum DeviceStatus { STATUS_OK, STATUS_TIMEOUT, STATUS_INCONSISTENCY, STATUS_OFFLINE };
@@ -125,13 +161,47 @@
     digitalWrite(LED_GREEN, green ? HIGH : LOW);
   }
 
+  /**
+   * Inicia beep do buzzer com verificacao de mute temporario
+   * Se o buzzer foi silenciado mas o erro persiste por muito tempo,
+   * o buzzer volta a apitar para alertar o usuario
+   */
   void beepStart(unsigned int freq = 2000, unsigned int ms = 150) {
+    unsigned long now = millis();
+    
+    // Verificar se o mute expirou (erro persistiu por muito tempo)
+    if (muteBuzzer && (now - muteBuzzerTimestamp > MUTE_DURATION_MS)) {
+      Serial.println("AVISO: Mute expirado - Erro persiste ha mais de 5 minutos");
+      Serial.println("Buzzer reativado automaticamente");
+      muteBuzzer = false;  // Reativar buzzer
+    }
+    
     if (muteBuzzer) return;
+    
     tone(BUZZER_PIN, freq, ms);
     beepUntil = millis() + ms;
   }
 
   void updateIndicators(DeviceStatus st) {
+    unsigned long now = millis();
+    
+    // Rastrear quando um erro comeca
+    if (st != STATUS_OK && lastStatus == STATUS_OK) {
+      errorStartTime = now;
+      lastErrorStatus = st;
+      Serial.println("ALERTA: Erro detectado - Iniciando contagem de tempo");
+    }
+    
+    // Se o erro foi resolvido, resetar mute
+    if (st == STATUS_OK && lastStatus != STATUS_OK) {
+      if (muteBuzzer) {
+        Serial.println("INFO: Erro resolvido - Resetando mute do buzzer");
+        muteBuzzer = false;
+        muteBuzzerTimestamp = 0;
+      }
+      errorStartTime = 0;
+    }
+    
     switch (st) {
       case STATUS_OK:
         setLEDs(false, false, true);
@@ -153,41 +223,72 @@
 
   void lcdRefresh(DeviceStatus st) {
     lcd.clear();
-    if (lcdView == 0) {
-      lcd.setCursor(0, 0);
-      lcd.print("Id:");
-      if (!isnan(tempIda)) lcd.print(String(tempIda, 1)); else lcd.print("--");
-      lcd.print(" V:");
-      if (!isnan(tempVolta)) lcd.print(String(tempVolta, 1)); else lcd.print("--");
-      lcd.setCursor(0, 1);
-      lcd.print("Vz:");
-      if (!isnan(vazao)) lcd.print(String(vazao, 1)); else lcd.print("--");
-      lcd.print(" ");
-      switch (st) {
-        case STATUS_OK: lcd.print("OK   "); break;
-        case STATUS_TIMEOUT: lcd.print("TIME "); break;
-        case STATUS_INCONSISTENCY: lcd.print("INC  "); break;
-        case STATUS_OFFLINE: lcd.print("OFF  "); break;
+    
+    // Mostrar indicador de mute se buzzer estiver silenciado
+    if (muteBuzzer && st != STATUS_OK) {
+      unsigned long now = millis();
+      unsigned long timeRemaining = MUTE_DURATION_MS - (now - muteBuzzerTimestamp);
+      
+      // Se faltam menos de 1 minuto, mostrar aviso
+      if (timeRemaining < 60000) {
+        lcd.setCursor(0, 0);
+        lcd.print("MUTE: <1min");
+        lcd.setCursor(0, 1);
+        lcd.print("Buzzer reativa");
+        return;
       }
-    } else if (lcdView == 1) {
+    }
+    
+    if (lcdView == 0) {
+      // Tela 1: Temp Ida, Temp Ret e Vazão
       lcd.setCursor(0, 0);
-      lcd.print("Int:");
-      lcd.print(String(sending_interval_sec));
-      lcd.print("s");
-      lcd.setCursor(0, 1);
-      if (WiFi.status() == WL_CONNECTED) {
-        lcd.print(WiFi.localIP());
+      lcd.print("I:");
+      if (!isnan(tempIda)) {
+        lcd.print(String(tempIda, 1));
       } else {
-        lcd.print("No WiFi");
+        lcd.print("--");
+      }
+      lcd.print("C R:");
+      if (!isnan(tempVolta)) {
+        lcd.print(String(tempVolta, 1));
+      } else {
+        lcd.print("--");
+      }
+      lcd.print("C");
+      
+      lcd.setCursor(0, 1);
+      lcd.print("Vazao:");
+      if (!isnan(vazao)) {
+        lcd.print(String(vazao, 1));
+        lcd.print("L/min");
+      } else {
+        lcd.print("--");
+      }
+      
+      // Indicador de mute no canto direito se ativo
+      if (muteBuzzer && st != STATUS_OK) {
+        lcd.setCursor(15, 1);
+        lcd.print("M");
       }
     } else {
+      // Tela 2: Apenas Energia em kWh
+      float lpm = isnan(vazao) ? 0.0f : vazao;
+      float deltaT = (isnan(tempIda) || isnan(tempVolta)) ? 0.0f : max(0.0f, tempIda - tempVolta);
+      float pkw = (lpm / 60.0f) * 4.186f * deltaT;
+      float ekwh = pkw * ((float)sending_interval_sec / 3600.0f);
+      
       lcd.setCursor(0, 0);
-      lcd.print("UUID:");
-      lcd.setCursor(5, 0);
-      lcd.print(String(DEVICE_UUID).substring(0, 11));
+      lcd.print("Energia:");
+      
       lcd.setCursor(0, 1);
-      lcd.print("Mute:");
-      lcd.print(muteBuzzer ? "ON " : "OFF");
+      lcd.print(String(ekwh, 4));
+      lcd.print(" kWh");
+      
+      // Indicador de mute no canto direito se ativo
+      if (muteBuzzer && st != STATUS_OK) {
+        lcd.setCursor(15, 1);
+        lcd.print("M");
+      }
     }
   }
 
@@ -241,15 +342,11 @@
     if (!mqttClient.publish(TOPIC_TELEMETRY, buf, n)) { 
       Serial.println("Falha ao publicar telemetria consolidada"); 
     } else {
-      Serial.print("Telemetria enviada | T_ida:"); 
-      Serial.print(tempIda); 
-      Serial.print("°C T_retorno:"); 
-      Serial.print(tempVolta); 
-      Serial.print("°C Vazao:"); 
-      Serial.print(vazao); 
-      Serial.print("L/min Energia:"); 
-      Serial.print(ekwh, 4); 
-      Serial.println("kWh");
+      Serial.println("Telemetria consolidada enviada:");
+      Serial.print("  Temp Ida: "); Serial.print(tempIda); Serial.println(" C");
+      Serial.print("  Temp Retorno: "); Serial.print(tempVolta); Serial.println(" C");
+      Serial.print("  Vazao: "); Serial.print(vazao); Serial.println(" L/min");
+      Serial.print("  Energia: "); Serial.print(ekwh, 4); Serial.println(" kWh");
     }
   }
 
@@ -266,6 +363,10 @@
 
   void setup() {
     Serial.begin(115200);
+    Serial.println("\n\n========================================");
+    Serial.println("   ESP32 CENTRAL - INICIALIZACAO");
+    Serial.println("========================================");
+    
     // Inicialização de LCD e IOs
     lcd.init();
     lcd.backlight();
@@ -284,7 +385,8 @@
 
     connectWiFi();
     connectMQTT();
-    Serial.println("Central pronta");
+    Serial.println("\nStatus: CENTRAL PRONTA");
+    Serial.println("Modo: OPERACIONAL\n");
   }
 
   void loop() {
@@ -294,26 +396,72 @@
     mqttClient.loop();
     unsigned long now = millis();
     if (now - lastPublish >= (unsigned long)sending_interval_sec * 1000) {
+      // Verifica se os dados são válidos (não NAN)
+      bool hasValidTempIda = !isnan(tempIda);
+      bool hasValidTempVolta = !isnan(tempVolta);
+      bool hasValidVazao = !isnan(vazao);
+      
+      // Verifica timeout: se já recebeu dados antes mas parou de receber
       bool timeoutTempIda = lastTempIdaTs > 0 && (now - lastTempIdaTs > TIMEOUT_MS);
       bool timeoutTempVolta = lastTempVoltaTs > 0 && (now - lastTempVoltaTs > TIMEOUT_MS);
       bool timeoutVazao = lastVazaoTs > 0 && (now - lastVazaoTs > TIMEOUT_MS);
-      bool timeout = timeoutTempIda || timeoutTempVolta || timeoutVazao;
-      bool inconsistency = (!isnan(tempIda) && !isnan(tempVolta) && tempVolta > tempIda);
-      if (timeout) {
+      
+      // Verifica se nunca recebeu dados (após tempo de inicialização)
+      bool neverReceivedData = (lastTempIdaTs == 0 || lastTempVoltaTs == 0 || lastVazaoTs == 0) && (now > 30000);
+      
+      bool timeout = timeoutTempIda || timeoutTempVolta || timeoutVazao || neverReceivedData;
+      bool inconsistency = (hasValidTempIda && hasValidTempVolta && tempVolta > tempIda);
+      bool missingData = !hasValidTempIda || !hasValidTempVolta || !hasValidVazao;
+      
+      if (timeout || missingData) {
         currentStatus = STATUS_TIMEOUT;
-        StaticJsonDocument<256> st; st["device_uuid"] = DEVICE_UUID; st["timestamp"] = millis(); st["status"] = "error"; st["error"] = "timeout_sensor";
-        if (timeoutTempIda) st["sensor_id"] = SENSOR_IDA; else if (timeoutTempVolta) st["sensor_id"] = SENSOR_VOLTA; else if (timeoutVazao) st["sensor_id"] = SENSOR_VAZAO;
-        char b[256]; size_t m = serializeJson(st, b); mqttClient.publish(TOPIC_STATUS, b, m);
-        Serial.println("Status ERROR: timeout de sensores");
+        
+        // Resetar valores para NAN quando houver timeout
+        // Isso evita que valores antigos sejam mantidos na memoria
+        if (timeoutTempIda) {
+          Serial.println("AVISO: Resetando temperatura ida (timeout)");
+          tempIda = NAN;
+        }
+        if (timeoutTempVolta) {
+          Serial.println("AVISO: Resetando temperatura retorno (timeout)");
+          tempVolta = NAN;
+        }
+        if (timeoutVazao) {
+          Serial.println("AVISO: Resetando vazao (timeout)");
+          vazao = NAN;
+        }
+        
+        // Envia apenas mensagem de erro, SEM enviar telemetria com zeros
+        StaticJsonDocument<256> st; 
+        st["device_uuid"] = DEVICE_UUID; 
+        st["timestamp"] = millis(); 
+        st["error"] = neverReceivedData ? "no_sensor_data" : "timeout_sensor";
+        if (timeoutTempIda || !hasValidTempIda) st["sensor_id"] = SENSOR_IDA; 
+        else if (timeoutTempVolta || !hasValidTempVolta) st["sensor_id"] = SENSOR_VOLTA; 
+        else if (timeoutVazao || !hasValidVazao) st["sensor_id"] = SENSOR_VAZAO;
+        char b[256]; 
+        size_t m = serializeJson(st, b); 
+        mqttClient.publish(TOPIC_STATUS, b, m);
+        Serial.print("ERRO: ");
+        Serial.print(neverReceivedData ? "Sem dados dos sensores" : "Timeout de sensores");
+        Serial.println(" - Telemetria NAO enviada");
       } else if (inconsistency) {
         currentStatus = STATUS_INCONSISTENCY;
-        StaticJsonDocument<256> st; st["device_uuid"] = DEVICE_UUID; st["timestamp"] = millis(); st["status"] = "error"; st["error"] = "temp_return_gt_supply"; st["sensor_id"] = SENSOR_VOLTA; char b[256]; size_t m = serializeJson(st, b); mqttClient.publish(TOPIC_STATUS, b, m);
-        Serial.println("Status ERROR: retorno > ida");
+        // Envia apenas mensagem de erro, SEM enviar telemetria
+        StaticJsonDocument<256> st; 
+        st["device_uuid"] = DEVICE_UUID; 
+        st["timestamp"] = millis(); 
+        st["error"] = "temp_return_gt_supply"; 
+        st["sensor_id"] = SENSOR_VOLTA; 
+        char b[256]; 
+        size_t m = serializeJson(st, b); 
+        mqttClient.publish(TOPIC_STATUS, b, m);
+        Serial.println("ERRO: Temperatura retorno maior que ida - Telemetria NAO enviada");
       } else {
         currentStatus = STATUS_OK;
+        // Só envia telemetria quando está OK e tem dados válidos
         publishConsolidated();
-        StaticJsonDocument<256> st; st["device_uuid"] = DEVICE_UUID; st["timestamp"] = millis(); st["status"] = "ok"; char b[256]; size_t m = serializeJson(st, b); mqttClient.publish(TOPIC_STATUS, b, m);
-        Serial.println("Status OK");
+        Serial.println("STATUS: OK - Telemetria enviada com sucesso");
       }
       lastPublish = now;
     }
@@ -327,9 +475,9 @@
       beepUntil = 0;
     }
     
-    // Rotação automática do LCD a cada 10 segundos
+    // Rotação automática do LCD a cada 10 segundos (2 telas)
     if (now - lastLcdChange >= LCD_ROTATION_MS) {
-      lcdView = (lcdView + 1) % 3;
+      lcdView = (lcdView + 1) % 2;
       lcdRefresh(currentStatus);
       lastLcdChange = now;
     }
@@ -340,41 +488,32 @@
       lastStatus = currentStatus; 
     }
     
-    // Botão de mute do buzzer
+    // Botão de mute do buzzer com timeout
     int curMute = digitalRead(BTN_MUTE);
     if (lastBtnMute == HIGH && curMute == LOW && (now - lastDebounceMute) > debounceMs) { 
       muteBuzzer = !muteBuzzer; 
-      if (muteBuzzer) { 
+      
+      if (muteBuzzer) {
+        // Silenciar buzzer e registrar timestamp
         noTone(BUZZER_PIN);
         digitalWrite(BUZZER_PIN, LOW);
-        beepUntil = 0; 
-      } 
+        beepUntil = 0;
+        muteBuzzerTimestamp = now;
+        
+        Serial.println("INFO: Buzzer silenciado pelo usuario");
+        Serial.print("Buzzer sera reativado automaticamente em ");
+        Serial.print(MUTE_DURATION_MS / 60000);
+        Serial.println(" minutos se o erro persistir");
+      } else {
+        // Reativar buzzer manualmente
+        muteBuzzerTimestamp = 0;
+        Serial.println("INFO: Buzzer reativado pelo usuario");
+      }
+      
       lcdRefresh(currentStatus); 
       lastDebounceMute = now; 
     }
     lastBtnMute = curMute;
   }
 
-  void handleConfig(char* topic, byte* payload, unsigned int length) {
-    if (strcmp(topic, "config") != 0) return;
-    StaticJsonDocument<256> doc;
-    DeserializationError err = deserializeJson(doc, payload, length);
-    StaticJsonDocument<256> ack;
-    ack["device_uuid"] = DEVICE_UUID;
-    ack["timestamp"] = millis();
-    if (err) {
-      ack["ok"] = false;
-      ack["error"] = "parse_error";
-      char out[256];
-      size_t n = serializeJson(ack, out);
-      mqttClient.publish("config/ack", out, n);
-      return;
-    }
-    int s = doc["sending_interval_sec"] | sending_interval_sec;
-    sending_interval_sec = s;
-    ack["ok"] = true;
-    ack["sending_interval_sec"] = sending_interval_sec;
-    char out[256];
-    size_t n = serializeJson(ack, out);
-    mqttClient.publish("config/ack", out, n);
-  }
+

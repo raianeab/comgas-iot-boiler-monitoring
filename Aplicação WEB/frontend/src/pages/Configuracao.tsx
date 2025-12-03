@@ -490,17 +490,18 @@ export default function Configuracao() {
                 variant={
                   deviceStatus?.status === 'online' ? 'default' :
                   deviceStatus?.status === 'warning' ? 'secondary' :
-                  deviceStatus?.status === 'offline' ? 'destructive' : 'secondary'
+                  deviceStatus?.status === 'offline' || deviceStatus?.status === 'error' || deviceStatus?.status === 'unknown' ? 'destructive' : 'secondary'
                 }
                 className={
                   deviceStatus?.status === 'online' ? 'bg-success text-success-foreground' :
                   deviceStatus?.status === 'warning' ? 'bg-warning text-warning-foreground' :
-                  deviceStatus?.status === 'offline' ? 'bg-destructive text-destructive-foreground' : 'bg-muted text-foreground'
+                  deviceStatus?.status === 'offline' || deviceStatus?.status === 'error' || deviceStatus?.status === 'unknown' ? 'bg-destructive text-destructive-foreground' : 'bg-muted text-foreground'
                 }
               >
                 {deviceStatus?.status === 'online' ? 'Online' :
                  deviceStatus?.status === 'warning' ? 'Atenção' :
-                 deviceStatus?.status === 'offline' ? 'Offline' : 'Desconhecido'}
+                 deviceStatus?.status === 'offline' ? 'Offline' :
+                 deviceStatus?.status === 'error' ? 'Erro' : 'Erro'}
               </Badge>
               {deviceStatus?.message && (
                 <p className="text-xs text-muted-foreground mt-1">

@@ -192,8 +192,10 @@ export const startMqttClient = (): void => {
       } else if (messageType === 'status') {
         // Guardar último status para consulta pela API de status
         lastStatusByUuid[device_uuid] = { payload: raw, receivedAt: Date.now() };
-        // Latchear erro até receber 'ok'
-        if (raw.status === 'error') {
+        
+        // Qualquer status diferente de "ok" é considerado erro
+        // Isso inclui: "error", undefined, null, ou qualquer outro valor
+        if (raw.status !== 'ok' && raw.error) {
           const prev = activeErrorByUuid[device_uuid];
           const changed = !prev || prev.code !== raw.error || prev.sensor_id !== raw.sensor_id;
           activeErrorByUuid[device_uuid] = {
@@ -205,7 +207,7 @@ export const startMqttClient = (): void => {
           if (changed) {
             const ts = Date.now();
             const fmt = new Date(ts).toLocaleString('pt-BR', { hour12: false });
-            const sev: RecentError['severity'] = raw.error === 'timeout_sensor' ? 'high'
+            const sev: RecentError['severity'] = raw.error === 'timeout_sensor' || raw.error === 'no_sensor_data' ? 'high'
               : raw.error === 'temp_return_gt_supply' ? 'medium'
               : 'high';
             const id = `${device_uuid}:${raw.sensor_id || ''}:${raw.error}:${ts}`;
@@ -221,12 +223,17 @@ export const startMqttClient = (): void => {
             });
             if (recentErrors.length > MAX_RECENT_ERRORS) recentErrors.pop();
           }
+          console.log(`❌ ERRO recebido de ${device_uuid}: ${raw.error} (sensor: ${raw.sensor_id || 'N/A'})`);
         } else if (raw.status === 'ok') {
           delete activeErrorByUuid[device_uuid];
+          console.log(`✅ Status OK recebido de ${device_uuid}`);
+        } else {
+          // Status não é "ok" mas também não tem campo "error"
+          console.log(`🟡 Status desconhecido recebido de ${device_uuid}:`, raw);
         }
+        
         // Atualizar heartbeat também ao receber status (considera conectado)
         await updateDeviceHeartbeat(device_uuid);
-        console.log(`🟡 Status recebido de ${device_uuid}: ${raw.status}`);
       }
     } catch (error) {
       // Erros no processamento de mensagens não devem quebrar o serviço
