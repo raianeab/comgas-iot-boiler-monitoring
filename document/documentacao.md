@@ -1486,7 +1486,7 @@ A análise cruzada com a planilha reforça que as tarefas estruturais: identific
 
 A entrevista final reforça o diagnóstico: os participantes consideraram o fluxo simples e rápido, não relataram inseguranças significativas no uso geral, mas destacaram que termos técnicos, como “energia térmica”, “temperatura de ida/retorno”, “estimativa de gás” e “vazão”, poderiam estar melhor explicados. Também apontaram que o infográfico ajudou, mas que a compreensão seria ainda mais eficiente com uma linguagem mais acessível e elementos visuais mais evidentes. Sugestões recorrentes incluíram melhorar a marcação visual das métricas prioritárias, reforçar o glosário e facilitar o processo de personalização de métricas no gráfico.
 
-
+Assim, a análise integrada conclui que o sistema atende aos critérios de sucesso definidos para o onboarding, com tempos excelentes, fluidez e boa interpretação geral. Contudo, permanecem oportunidades importantes de melhoria: simplificação de termos técnicos, rotulagem clara de temperaturas e métricas, reforço visual de informações prioritárias e otimização da usabilidade da aba de “Métricas”. O desempenho global demonstra que o fluxo está estruturado e intuitivo, sendo necessário apenas ajustar elementos de interpretação para reduzir fricções pontuais observadas em alguns participantes. O teste, como um todo, atingiu o objetivo e oferece insumos sólidos para aprimorar a etapa de onboarding e a clareza das informações do sistema.
 
 
 #### 3.4.6.6 Testes de Usuário da Interface do Síndico
