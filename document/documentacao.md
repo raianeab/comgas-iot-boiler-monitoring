@@ -1427,6 +1427,56 @@ Além de que, com as regras de negócio de mute timeout/override o sistema evita
 _Registre as situações de uso do sistema revisadas utilizando a modelagem UML para descrever os fluxos de teste. <br>
 Também inclua figuras da versão final do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
 
+### 3.4.6 Testes de Usabilidade
+
+#### 3.4.6.1 Objetivos
+Para realizar o teste referente à compreensão e controle das funções básicas do aparelho pelo zelador, o objetivo é avaliar como ele utiliza o onboarding inicial e interpretar as informações apresentadas, especialmente no infográfico.
+
+
+#### 3.4.6.2 Critérios de Sucesso
+
+O teste deve medir tanto aspectos quantitativos quanto qualitativos da experiência. Os critérios de sucesso envolvem:
+
+*Quantitativos*
+- Tempo (s): Onboarding: 10–15s ideal, até 30s aceitável;
+- Leitura de infográfico: 15–30s ideal, até 45s aceitável.
+- Taxa de erros (%): Esperado entre 5–10%
+- Taxa de sucesso (%): Esperado 90–100%
+
+
+*Qualitativos*
+- Fluidez e segurança na execução
+- Necessidade (ou não) de ajuda
+- Dúvidas e hesitações
+
+
+#### 3.4.6.3 Estratégia de Condução
+Para que esses dados sejam coletados de forma adequada, o moderador conduzirá uma sequência mediada de atividades(atitudinal), incentivando a pessoa a verbalizar seus pensamentos sem, no entanto, direcionar ou ensinar como agir. Durante essa etapa, o moderador pode fazer perguntas parciais, como “o que você acha que deve fazer agora?” ou “o que você entendeu desta tela?”, apenas para compreender o raciocínio da pessoa usuária.
+
+Após as tarefas, entrevista final (discursiva):
+“O que foi mais fácil ou mais difícil?”
+“Em algum momento você ficou inseguro?”
+“O que você mudaria nesta etapa do processo?”
+“Você sentiu que o infográfico ajudou? Por quê?”
+
+
+#### 3.4.6.4 Tarefas e Métricas 
+
+O teste consiste em passar pelo onboarding do dispositivo ou aplicativo. A pessoa usuária deve iniciar a solução e navegar pelas telas iniciais até concluir o processo. O moderador observa se ela compreende as instruções, se executa as ações de maneira intuitiva, se apresenta hesitação, se tenta voltar às etapas ou se comete cliques errados.
+
+Ao final das tarefas, é realizada uma breve entrevista discursiva para aprofundar a experiência vivida pela pessoa usuária. Pergunta-se o que foi mais fácil ou mais difícil, se houve momentos de insegurança, se algo foi confuso, e o que ela mudaria no processo de onboarding ou no infográfico. A entrevista também permite compreender se houve pontos de fricção que não foram totalmente claros durante a execução das tarefas.
+
+#### 3.4.6.5 Testes de Usuário da Interface do Zelador 
+
+
+
+#### 3.4.6.6 Testes de Usuário da Interface do Síndico
+
+
+#### 3.4.6.7 Testes de Usuário da Interface do Engenheiro 
+
+
+
 ## <a name="c4"></a>4. Conclusões e Recomendações
 
 _Escreva, de forma resumida, sobre os principais resultados do seu projeto e faça recomendações formais ao seu parceiro de projeto em relação ao uso dessa solução. Você pode aproveitar este espaço para comentar sobre possíveis materiais extras._
