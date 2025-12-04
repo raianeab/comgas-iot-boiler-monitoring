@@ -60,14 +60,19 @@ Posicione aqui um link para o Manual de Instruções. (Link do Template: https:/
 
 ## 🗃 Histórico de lançamentos
 
-* 0.5.0 - XX/XX/2025
-    * 
-* 0.4.0 - XX/XX/2025
-    * 
-* 0.3.0 - XX/XX/2025
-    * 
-* 0.2.0 - XX/XX/2025
-    * 
+* 0.5.0 - 18/11/2025
+    * Revisões
+    * Finalização da prova de conceito e código
+* 0.4.0 - 05/11/2025
+    * Manual de instruções 
+    * Arquitetura específica
+* 0.3.0 - 21/11/2025
+    * Modelo de arquitetura
+    * Protótipo do Projeto com MQTT e I2C
+* 0.2.0 - 07/11/2025
+    * Requisitos não funcionais
+    * Entendimento de Usuário
+    * Prova de conceito física
 * 0.1.0 - 24/10/2025
     - Entendimento de negócio;
     - Prova de Conceito;
