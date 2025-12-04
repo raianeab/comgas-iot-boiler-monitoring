@@ -1117,6 +1117,8 @@ Esta especificação detalhada documenta todos os componentes de hardware utiliz
 
 #### Arquitetura da Aplicação Web (Visão de Software)
 
+[Vídeo de explicação sobre a arquitetura da aplicação web](https://drive.google.com/file/d/1YyVZeyohnuJW2q1q6fnJk13_hWnd5TdI/view?usp=sharing)
+
 A arquitetura da aplicação web representa a camada de software responsável pelo processamento, armazenamento e visualização dos dados coletados pelos dispositivos IoT (ESP32). Esta camada foi projetada seguindo os princípios de arquitetura em três camadas (Backend, Database, Frontend), garantindo separação de responsabilidades, escalabilidade e manutenibilidade do sistema.
 
 Esta seção complementa a **Arquitetura do Protótipo Físico** (descrita anteriormente), fornecendo a visão de software da solução completa. Enquanto a arquitetura física detalha os componentes de hardware (ESP32, sensores, displays), esta seção documenta as tecnologias de software utilizadas para processar, armazenar e visualizar os dados coletados.
