@@ -64,11 +64,31 @@
   void connectWiFi() {
     WiFi.mode(WIFI_STA);
     WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+    
+    // Exibir mensagem no LCD
+    lcd.clear();
+    lcd.setCursor(0, 0);
+    lcd.print("Conectando WiFi");
+    lcd.setCursor(0, 1);
+    lcd.print("Aguarde...");
+    
     Serial.println("Conectando WiFi...");
-    while (WiFi.status() != WL_CONNECTED) { delay(500); Serial.print("."); }
+    while (WiFi.status() != WL_CONNECTED) { 
+      delay(500); 
+      Serial.print("."); 
+    }
+    
     Serial.println();
     Serial.print("WiFi conectado, IP: ");
     Serial.println(WiFi.localIP());
+    
+    // Exibir sucesso no LCD
+    lcd.clear();
+    lcd.setCursor(0, 0);
+    lcd.print("WiFi Conectado");
+    lcd.setCursor(0, 1);
+    lcd.print(WiFi.localIP());
+    delay(2000); // Mostrar por 2 segundos
   }
 
   void handleMessage(char* topic, byte* payload, unsigned int length) {
@@ -295,6 +315,14 @@
   void connectMQTT() {
     mqttClient.setServer(MQTT_BROKER, MQTT_PORT);
     mqttClient.setCallback(handleMessage);
+    
+    // Exibir mensagem no LCD
+    lcd.clear();
+    lcd.setCursor(0, 0);
+    lcd.print("Conectando MQTT");
+    lcd.setCursor(0, 1);
+    lcd.print("Broker...");
+    
     while (!mqttClient.connected()) {
       String cid = String(DEVICE_UUID) + String("_") + String(millis());
       Serial.print("Conectando MQTT...");
@@ -309,14 +337,27 @@
         if (!mqttClient.subscribe("comgas/prototype/+/telemetry")) Serial.println("Falha subscribe wildcard telemetry");
         if (!mqttClient.subscribe(TOPIC_CONFIG)) Serial.println("Falha subscribe config");
         if (!mqttClient.subscribe(TOPIC_OTA)) Serial.println("Falha subscribe ota");
+        
         Serial.println("MQTT conectado");
         Serial.print("Topico telemetry: "); Serial.println(TOPIC_TELEMETRY);
         Serial.print("Topico status: "); Serial.println(TOPIC_STATUS);
         Serial.print("Topico config: "); Serial.println(TOPIC_CONFIG);
         Serial.print("Topico ota: "); Serial.println(TOPIC_OTA);
+        
+        // Exibir sucesso no LCD
+        lcd.clear();
+        lcd.setCursor(0, 0);
+        lcd.print("Conectado ao");
+        lcd.setCursor(0, 1);
+        lcd.print("Broker MQTT");
+        delay(2000); // Mostrar por 2 segundos
+        
         break;
       }
-      else { Serial.print(" falhou, estado="); Serial.println(mqttClient.state()); }
+      else { 
+        Serial.print(" falhou, estado="); 
+        Serial.println(mqttClient.state()); 
+      }
       delay(1000);
     }
   }
