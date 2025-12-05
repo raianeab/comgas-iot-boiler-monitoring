@@ -1428,43 +1428,23 @@ _Registre as situações de uso do sistema revisadas utilizando a modelagem UML 
 Também inclua figuras da versão final do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
 
 ### 3.4.6 Testes de Usabilidade
+Os testes de usabilidade foram realizados no dia 2 de dezembro de 2025, no Inteli (Instituto de Tecnologia e Liderança), nas dependências da própria faculdade. O público-alvo foi composto por estudantes do primeiro ano, selecionados para representar usuários com pouca familiaridade prévia com a solução.
 
-#### 3.4.6.1 Objetivos
-Realizar o teste referente à compreensão e controle das funções básicas do aparelho pelos usuários, o objetivo é avaliar como eles utilizam as telas para analizar as informações apresentadas, especialmente os infográficos. Para exemplificar, todos os registros dos testes realizados estão disponíveis e podem ser acessados [aqui](https://docs.google.com/spreadsheets/d/10Do_zCtVZEwnvEgm9ixJJ6tTarIUF6n5UYYV89g_W4E/edit?usp=sharing).
+As atividades avaliadas incluíram:
+- Verificar o estado inicial do sistema, identificando se o IoT estava funcionando corretamente.
+- Interagir com o dispositivo IoT, percebendo alertas, erros e feedbacks do sistema.
+- Encontrar e interpretar informações no dashboard, avaliando clareza e organização dos dados apresentados.
 
+Como a solução foi projetada para três personas distintas (síndico, zelador e engenheiro) foram conduzidos testes individualizados para cada perfil, assegurando que a experiência e as interfaces fossem adequadas às necessidades e responsabilidades específicas de cada usuário.
 
-#### 3.4.6.2 Critérios de Sucesso
+O **objetivo** é realizar esses testes referente à compreensão e controle das funções básicas do aparelho pelo usuário, o objetivo é avaliar como ele utiliza o onboarding inicial e interpretar as informações apresentadas, especialmente no infográfico.
 
-O teste deve medir tanto aspectos quantitativos quanto qualitativos da experiência. Os critérios de sucesso envolvem:
+O teste consiste em passar pelo onboarding do dispositivo ou aplicativo. A pessoa usuária deve iniciar a solução e navegar pelas telas iniciais até concluir o processo. O teste mediu principalmente aspectos qualitativos da experiência, analisando a fluidez e segurança do usuário na execução, necessidade ou não de ajuda, dúvisa/hesitações e demora para o entendimento e leitura das informações.
 
-**Quantitativos**
-- Tempo (s): Onboarding: 10–15s ideal, até 30s aceitável;
-- Leitura de infográfico: 15–30s ideal, até 45s aceitável;
-- Taxa de erros (%): Esperado entre 5–10%;
-- Taxa de sucesso (%): Esperado 90–100%.
-
-
-**Qualitativos**
-- Fluidez e segurança na execução;
-- Necessidade (ou não) de ajuda;
-- Dúvidas e hesitações.
-
-
-#### 3.4.6.3 Estratégia de Condução
 Para que esses dados sejam coletados de forma adequada, o moderador conduzirá uma sequência mediada de atividades(atitudinal), incentivando a pessoa a verbalizar seus pensamentos sem, no entanto, direcionar ou ensinar como agir. Durante essa etapa, o moderador pode fazer perguntas parciais, como “o que você acha que deve fazer agora?” ou “o que você entendeu desta tela?”, apenas para compreender o raciocínio da pessoa usuária.
 
-Após as tarefas, entrevista final (discursiva):
-- “O que foi mais fácil ou mais difícil?”
-- “Em algum momento você ficou inseguro?”
-- “O que você mudaria nesta etapa do processo?”
-- “Você sentiu que o infográfico ajudou? Por quê?”
+Todos os registros dos testes realizados estão disponíveis e podem ser acessados nesse [link](https://docs.google.com/spreadsheets/d/10Do_zCtVZEwnvEgm9ixJJ6tTarIUF6n5UYYV89g_W4E/edit?usp=sharing).
 
-
-#### 3.4.6.4 Tarefas e Métricas 
-
-O teste consiste em passar pelo onboarding do dispositivo ou aplicativo. A pessoa usuária deve iniciar a solução e navegar pelas telas iniciais até concluir o processo. O moderador observa se ela compreende as instruções, se executa as ações de maneira intuitiva, se apresenta hesitação, se tenta voltar às etapas ou se comete cliques errados.
-
-Ao final das tarefas, é realizada uma breve entrevista discursiva para aprofundar a experiência vivida pela pessoa usuária. Pergunta-se o que foi mais fácil ou mais difícil, se houve momentos de insegurança, se algo foi confuso, e o que ela mudaria no processo de onboarding ou no infográfico. A entrevista também permite compreender se houve pontos de fricção que não foram totalmente claros durante a execução das tarefas.
 
 #### 3.4.6.5 Testes de Usuário da Interface do Zelador 
 
