@@ -119,114 +119,122 @@ export function ChartMessage({ chartData, timestamp }: ChartMessageProps) {
     switch (chartData.chartType) {
       case 'line':
         return (
-          <ResponsiveContainer width="100%" height={400}>
-            <LineChart data={data} margin={{ top: 5, right: 30, left: 0, bottom: 5 }}>
-              <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-              <XAxis 
-                dataKey="name" 
-                className="text-xs"
-                interval="preserveStartEnd"
-                minTickGap={50}
-              />
-              <YAxis className="text-xs" />
-              <Tooltip content={<CustomTooltip />} />
-              <Legend />
-              {datasets.map((dataset, index) => (
-                <Line
-                  key={index}
-                  type="monotone"
-                  dataKey={dataset.label}
-                  stroke={dataset.borderColor || CHART_COLORS.primary}
-                  strokeWidth={2}
-                  dot={false}
-                  name={dataset.label}
-                  animationDuration={500}
+          <div className="h-[240px] sm:h-[320px] md:h-[400px]">
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={data} margin={{ top: 5, right: 30, left: 0, bottom: 5 }}>
+                <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
+                <XAxis 
+                  dataKey="name" 
+                  className="text-xs"
+                  interval="preserveStartEnd"
+                  minTickGap={50}
                 />
-              ))}
-            </LineChart>
-          </ResponsiveContainer>
+                <YAxis className="text-xs" />
+                <Tooltip content={<CustomTooltip />} />
+                <Legend />
+                {datasets.map((dataset, index) => (
+                  <Line
+                    key={index}
+                    type="monotone"
+                    dataKey={dataset.label}
+                    stroke={dataset.borderColor || CHART_COLORS.primary}
+                    strokeWidth={2}
+                    dot={false}
+                    name={dataset.label}
+                    animationDuration={500}
+                  />
+                ))}
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
         );
 
       case 'area':
         return (
-          <ResponsiveContainer width="100%" height={400}>
-            <AreaChart data={data} margin={{ top: 5, right: 30, left: 0, bottom: 5 }}>
-              <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-              <XAxis 
-                dataKey="name" 
-                className="text-xs"
-                interval="preserveStartEnd"
-                minTickGap={50}
-              />
-              <YAxis className="text-xs" />
-              <Tooltip content={<CustomTooltip />} />
-              <Legend />
-              {datasets.map((dataset, index) => (
-                <Area
-                  key={index}
-                  type="monotone"
-                  dataKey={dataset.label}
-                  stroke={dataset.borderColor || CHART_COLORS.info}
-                  fill={dataset.backgroundColor || CHART_COLORS.info}
-                  fillOpacity={0.3}
-                  strokeWidth={2}
-                  name={dataset.label}
-                  animationDuration={500}
+          <div className="h-[240px] sm:h-[320px] md:h-[400px]">
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={data} margin={{ top: 5, right: 30, left: 0, bottom: 5 }}>
+                <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
+                <XAxis 
+                  dataKey="name" 
+                  className="text-xs"
+                  interval="preserveStartEnd"
+                  minTickGap={50}
                 />
-              ))}
-            </AreaChart>
-          </ResponsiveContainer>
+                <YAxis className="text-xs" />
+                <Tooltip content={<CustomTooltip />} />
+                <Legend />
+                {datasets.map((dataset, index) => (
+                  <Area
+                    key={index}
+                    type="monotone"
+                    dataKey={dataset.label}
+                    stroke={dataset.borderColor || CHART_COLORS.info}
+                    fill={dataset.backgroundColor || CHART_COLORS.info}
+                    fillOpacity={0.3}
+                    strokeWidth={2}
+                    name={dataset.label}
+                    animationDuration={500}
+                  />
+                ))}
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
         );
 
       case 'bar':
         return (
-          <ResponsiveContainer width="100%" height={400}>
-            <BarChart data={data} margin={{ top: 5, right: 30, left: 0, bottom: 5 }}>
-              <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-              <XAxis 
-                dataKey="name" 
-                className="text-xs"
-                interval="preserveStartEnd"
-                minTickGap={50}
-              />
-              <YAxis className="text-xs" />
-              <Tooltip content={<CustomTooltip />} />
-              <Legend />
-              {datasets.map((dataset, index) => (
-                <Bar
-                  key={index}
-                  dataKey={dataset.label}
-                  fill={dataset.backgroundColor || (index === 0 ? CHART_COLORS.accent : CHART_COLORS.warning)}
-                  radius={[4, 4, 0, 0]}
-                  name={dataset.label}
-                  animationDuration={500}
+          <div className="h-[240px] sm:h-[320px] md:h-[400px]">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={data} margin={{ top: 5, right: 30, left: 0, bottom: 5 }}>
+                <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
+                <XAxis 
+                  dataKey="name" 
+                  className="text-xs"
+                  interval="preserveStartEnd"
+                  minTickGap={50}
                 />
-              ))}
-            </BarChart>
-          </ResponsiveContainer>
+                <YAxis className="text-xs" />
+                <Tooltip content={<CustomTooltip />} />
+                <Legend />
+                {datasets.map((dataset, index) => (
+                  <Bar
+                    key={index}
+                    dataKey={dataset.label}
+                    fill={dataset.backgroundColor || (index === 0 ? CHART_COLORS.accent : CHART_COLORS.warning)}
+                    radius={[4, 4, 0, 0]}
+                    name={dataset.label}
+                    animationDuration={500}
+                  />
+                ))}
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
         );
 
       case 'pie':
         return (
-          <ResponsiveContainer width="100%" height={400}>
-            <PieChart>
-              <Pie
-                data={data}
-                cx="50%"
-                cy="50%"
-                outerRadius={120}
-                fill="#8884d8"
-                dataKey="value"
-                label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
-                animationDuration={500}
-              >
-                {data.map((entry: any, index: number) => (
-                  <Cell key={`cell-${index}`} fill={entry.color} />
-                ))}
-              </Pie>
-              <Tooltip content={<CustomTooltip />} />
-            </PieChart>
-          </ResponsiveContainer>
+          <div className="h-[240px] sm:h-[320px] md:h-[400px]">
+            <ResponsiveContainer width="100%" height="100%">
+              <PieChart>
+                <Pie
+                  data={data}
+                  cx="50%"
+                  cy="50%"
+                  outerRadius={100}
+                  fill="#8884d8"
+                  dataKey="value"
+                  label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
+                  animationDuration={500}
+                >
+                  {data.map((entry: any, index: number) => (
+                    <Cell key={`cell-${index}`} fill={entry.color} />
+                  ))}
+                </Pie>
+                <Tooltip content={<CustomTooltip />} />
+              </PieChart>
+            </ResponsiveContainer>
+          </div>
         );
 
       default:

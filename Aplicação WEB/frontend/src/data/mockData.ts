@@ -28,15 +28,15 @@ export function generateLast24HoursData(): Reading[] {
     
     // Simulação: consumo maior durante o dia, menor à noite
     const baseConsumption = hour >= 6 && hour <= 22 ? 1.5 : 0.5;
-    const randomFactor = 0.5 + Math.random();
+    const randomFactor = 0.5 + secureRand();
     
     data.push({
       timestamp: timestamp.toISOString(),
       kwh: baseConsumption * randomFactor,
       m3: (baseConsumption * randomFactor) / 10, // Aproximadamente 10 kWh por m³
-      tempIda: 70 + Math.random() * 10,
-      tempRetorno: 50 + Math.random() * 10,
-      vazao: 15 + Math.random() * 5,
+      tempIda: 70 + secureRand() * 10,
+      tempRetorno: 50 + secureRand() * 10,
+      vazao: 15 + secureRand() * 5,
     });
   }
   
@@ -55,15 +55,15 @@ export function generateDailyData(days: number): Reading[] {
     const dayOfWeek = date.getDay();
     // Consumo maior durante a semana, menor no fim de semana
     const baseConsumption = dayOfWeek >= 1 && dayOfWeek <= 5 ? 25 : 15;
-    const randomFactor = 0.8 + Math.random() * 0.4;
+    const randomFactor = 0.8 + secureRand() * 0.4;
     
     data.push({
       timestamp: date.toISOString(),
       kwh: baseConsumption * randomFactor,
       m3: (baseConsumption * randomFactor) / 10,
-      tempIda: 72 + Math.random() * 8,
-      tempRetorno: 52 + Math.random() * 8,
-      vazao: 16 + Math.random() * 4,
+      tempIda: 72 + secureRand() * 8,
+      tempRetorno: 52 + secureRand() * 8,
+      vazao: 16 + secureRand() * 4,
     });
   }
   
@@ -133,3 +133,12 @@ export const deviceParameters = {
   readingInterval: 30,
   sendingInterval: 300,
 };
+function secureRand(): number {
+  try {
+    const arr = new Uint32Array(1);
+    (typeof crypto !== 'undefined' ? crypto : (globalThis as any).crypto).getRandomValues(arr);
+    return arr[0] / 0xffffffff;
+  } catch {
+    return 0.5;
+  }
+}

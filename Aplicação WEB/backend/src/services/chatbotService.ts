@@ -1,4 +1,5 @@
 import { GoogleGenerativeAI } from '@google/generative-ai';
+import crypto from 'crypto';
 import {
   getUserConsumptionData,
   getUserAlerts,
@@ -80,10 +81,10 @@ export async function processUserQuestion(
       
       // Buscar apenas dados essenciais em paralelo
       const [deviceInfo, consumptionData, peakData] = await Promise.all([
-        getDeviceInfo(userId),
-        getUserConsumptionData(userId, days),
+        getDeviceInfo(userId, deviceId),
+        getUserConsumptionData(userId, days, deviceId),
         questionLower.includes('pico') || questionLower.includes('máximo') || questionLower.includes('maior') 
-          ? getPeakConsumption(userId, days) 
+          ? getPeakConsumption(userId, days, deviceId) 
           : Promise.resolve('')
       ]);
       
@@ -94,27 +95,27 @@ export async function processUserQuestion(
     } else {
       // Modo texto: buscar todos os dados (mais completo)
       // SEMPRE incluir informações básicas do dispositivo e sistema
-      context += await getDeviceInfo(userId);
-      context += '\n' + await getSystemStats(userId);
+      context += await getDeviceInfo(userId, deviceId);
+      context += '\n' + await getSystemStats(userId, deviceId);
 
       // Sempre buscar dados de consumo do período
-      context += '\n' + await getUserConsumptionData(userId, days);
+      context += '\n' + await getUserConsumptionData(userId, days, deviceId);
 
       // Dados adicionais baseados na pergunta
       if (questionLower.includes('alerta') || questionLower.includes('aviso') || questionLower.includes('problema')) {
-        context += '\n' + await getUserAlerts(userId, days);
+        context += '\n' + await getUserAlerts(userId, days, deviceId);
       }
 
       if (questionLower.includes('hora') || questionLower.includes('horário') || questionLower.includes('período do dia')) {
-        context += '\n' + await getHourlyData(userId, days);
+        context += '\n' + await getHourlyData(userId, days, deviceId);
       }
 
       if (questionLower.includes('pico') || questionLower.includes('máximo') || questionLower.includes('maior')) {
-        context += '\n' + await getPeakConsumption(userId, days);
+        context += '\n' + await getPeakConsumption(userId, days, deviceId);
       }
 
       if (questionLower.includes('dia') || questionLower.includes('diário') || questionLower.includes('diária')) {
-        context += '\n' + await getDailyData(userId, days);
+        context += '\n' + await getDailyData(userId, days, deviceId);
       }
 
       if (questionLower.includes('usuário') || questionLower.includes('user') || questionLower.includes('perfil')) {
@@ -144,10 +145,19 @@ export async function processUserQuestion(
     }
 
     // Se a pergunta for sobre dispositivo/configuração, garantir que temos os dados
-    if (questionLower.includes('dispositivo') || questionLower.includes('config') || questionLower.includes('sensor') || questionLower.includes('uuid') || questionLower.includes('intervalo')) {
+    if (questionLower.includes('dispositivo') || 
+        questionLower.includes('config') || 
+        questionLower.includes('configuração') || 
+        questionLower.includes('configurações') ||
+        questionLower.includes('sensor') || 
+        questionLower.includes('uuid') || 
+        questionLower.includes('intervalo') ||
+        questionLower.includes('eficiência') ||
+        questionLower.includes('calorífico') ||
+        questionLower.includes('sistema atual')) {
       // Já incluído no início, mas reforçar
       if (!context.includes('INFORMAÇÕES DO DISPOSITIVO')) {
-        context = await getDeviceInfo(userId) + '\n' + context;
+        context = await getDeviceInfo(userId, deviceId) + '\n' + context;
       }
     }
 
@@ -208,12 +218,23 @@ export async function processUserQuestion(
 🎯 ACESSO COMPLETO AOS DADOS:
 - Informações detalhadas do dispositivo (UUID, nome, localização, configurações)
 - Todas as leituras de sensores (temperatura, vazão, energia)
+- **NOVAS MÉTRICAS DIÁRIAS**: energy_daily (kWh acumulado no dia) e gas_daily (m³ acumulado no dia)
 - Estatísticas históricas completas
 - Alertas e eventos do sistema
 - Dados de usuários e perfis
 - Consumo por hora, dia, semana e mês
 - Picos de consumo e tendências
 - Dados climáticos e correlações
+
+📊 ESTRUTURA DO BANCO DE DADOS:
+Tabela sensor_readings contém:
+- temperature_ida, temperature_retorno (°C)
+- flow_rate_lpm (L/min)
+- calculated_kwh (kWh por leitura)
+- gas_m3 (m³ por leitura)
+- **energy_daily** (kWh acumulado desde 00:00 do dia atual)
+- **gas_daily** (m³ acumulado desde 00:00 do dia atual)
+- time (timestamp da leitura)
 
 📋 INSTRUÇÕES GERAIS:
 - Responda em português brasileiro claro e natural
@@ -417,6 +438,7 @@ export function generateQuestionSuggestions(): string[] {
     'Houve algum alerta registrado recentemente?',
     'Mostre os alertas críticos',
     'Quantos alertas tivemos esta semana?',
+    'Quais alertas por severidade nos últimos 30 dias?',
 
     // Configurações
     'Qual é a eficiência configurada do sistema?',
@@ -427,8 +449,20 @@ export function generateQuestionSuggestions(): string[] {
     'Qual é a projeção de consumo para o mês?',
     'Quanto estamos gastando por dia?',
     'Calcule o custo estimado do mês',
+
+    // Clima e impacto
+    'Qual é a previsão do tempo e impacto no consumo?',
+    'Mostre o clima atual do dispositivo',
+    'Como o clima afeta o consumo de gás nesta semana?',
   ];
 
-  // Retornar 10 sugestões aleatórias
-  return suggestions.sort(() => Math.random() - 0.5).slice(0, 10);
+  // Retornar 10 sugestões embaralhadas com PRNG seguro
+  const arr = [...suggestions];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = crypto.randomInt(0, i + 1);
+    const tmp = arr[i];
+    arr[i] = arr[j];
+    arr[j] = tmp;
+  }
+  return arr.slice(0, 10);
 }

@@ -1,5 +1,7 @@
 import { Router } from 'express';
-import fetch from 'node-fetch';
+import { authenticateToken } from '../middleware/authMiddleware';
+import { chatbotLimiter } from '../middleware/rateLimitMiddleware';
+// Node.js 18+ tem fetch nativo, não precisa de node-fetch
 
 const router = Router();
 
@@ -14,6 +16,10 @@ const TTS_API_KEYS = [
   process.env.GOOGLE_TTS_API_KEY_7,
   process.env.GOOGLE_TTS_API_KEY_8,
 ].filter(Boolean) as string[];
+
+if (TTS_API_KEYS.length === 0 && process.env.GOOGLE_API_KEY) {
+  TTS_API_KEYS.push(process.env.GOOGLE_API_KEY);
+}
 
 let currentKeyIndex = 0;
 
@@ -60,9 +66,9 @@ function pcmToWav(pcmBuffer: Buffer, sampleRate: number, channels: number, bitDe
 }
 
 // Endpoint para gerar áudio com Gemini TTS (SEM autenticação)
-router.post('/generate-speech', async (req, res) => {
+router.post('/generate-speech', authenticateToken, chatbotLimiter, async (req, res) => {
   try {
-    const { text } = req.body;
+    const { text, voiceName } = req.body;
 
     if (!text || typeof text !== 'string') {
       console.log('❌ Texto inválido');
@@ -76,7 +82,7 @@ router.post('/generate-speech', async (req, res) => {
 
     const apiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent';
 
-    const requestBody = {
+    let requestBody: any = {
       contents: [{
         parts: [{ text }]
       }],
@@ -85,14 +91,14 @@ router.post('/generate-speech', async (req, res) => {
         speechConfig: {
           voiceConfig: {
             prebuiltVoiceConfig: {
-              voiceName: 'Kore'
+              voiceName: voiceName || 'Kore'
             },
           },
         },
       },
     };
 
-    const response = await fetch(apiUrl, {
+    let response = await fetch(apiUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -100,6 +106,20 @@ router.post('/generate-speech', async (req, res) => {
       },
       body: JSON.stringify(requestBody),
     });
+
+    if (!response.ok) {
+      if (response.status === 401 && TTS_API_KEYS.length > 1) {
+        const altKey = getNextApiKey();
+        response = await fetch(apiUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': altKey,
+          },
+          body: JSON.stringify(requestBody),
+        });
+      }
+    }
 
     if (!response.ok) {
       const errorText = await response.text();

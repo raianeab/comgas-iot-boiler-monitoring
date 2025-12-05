@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import {
   LineChart,
   Line,
@@ -10,6 +10,7 @@ import {
   Legend,
 } from 'recharts';
 import { useChartInteraction } from '@/hooks/useChartInteraction';
+import { useIsMobile } from '@/hooks/use-mobile';
 import { Button } from '@/components/ui/button';
 import { RotateCcw } from 'lucide-react';
 
@@ -36,10 +37,42 @@ export function InteractiveChart({
   height = 400,
   showLegend = true,
 }: InteractiveChartProps) {
-  const { containerRef, visibleRange, zoomLevel, resetView } = useChartInteraction(data.length);
+  const { containerRef, visibleRange, zoomLevel, isInteracting, resetView } = useChartInteraction(data.length);
+  const isMobile = useIsMobile();
 
-  // Filtrar dados visíveis baseado no range
-  const visibleData = data.slice(visibleRange.start, visibleRange.end);
+  // Throttle dos dados visíveis durante interação para evitar re-renders excessivos
+  const [throttledVisibleRange, setThrottledVisibleRange] = useState(visibleRange);
+  const lastRangeRef = useRef(visibleRange);
+  
+  useEffect(() => {
+    if (!isInteracting) {
+      setThrottledVisibleRange(visibleRange);
+      lastRangeRef.current = visibleRange;
+      return;
+    }
+    
+    // Durante interação, só atualizar se mudança for significativa
+    const startDiff = Math.abs(visibleRange.start - lastRangeRef.current.start);
+    const endDiff = Math.abs(visibleRange.end - lastRangeRef.current.end);
+    const threshold = 5; // Só atualizar se mudou mais de 5 índices (reduz re-renders)
+    
+    if (startDiff > threshold || endDiff > threshold) {
+      setThrottledVisibleRange(visibleRange);
+      lastRangeRef.current = visibleRange;
+    }
+  }, [visibleRange, isInteracting]);
+  
+  useEffect(() => {
+    if (!isInteracting) {
+      setThrottledVisibleRange(visibleRange);
+      lastRangeRef.current = visibleRange;
+    }
+  }, [isInteracting, visibleRange]);
+
+  // Filtrar dados visíveis baseado no range throttled
+  const visibleData = useMemo(() => {
+    return data.slice(throttledVisibleRange.start, throttledVisibleRange.end);
+  }, [data, throttledVisibleRange.start, throttledVisibleRange.end]);
 
   const formatTimestamp = (timestamp: string) => {
     const date = new Date(timestamp);
@@ -48,33 +81,40 @@ export function InteractiveChart({
 
   return (
     <div className="relative">
-      {/* Controles */}
-      <div className="absolute top-2 right-2 z-10 flex gap-2">
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={resetView}
-          className="bg-background/80 backdrop-blur-sm"
-        >
-          <RotateCcw className="h-4 w-4 mr-1" />
-          Resetar
-        </Button>
-      </div>
+      {/* Barra de ferramentas acima do gráfico */}
+      <div className="flex items-center justify-between mb-3 pb-3 border-b">
+        {!isMobile && (
+          <div className="flex items-center gap-3 text-xs text-muted-foreground">
+            <span className="flex items-center gap-1">
+              ⌨️ <kbd className="px-1.5 py-0.5 bg-muted rounded text-[10px] font-mono">Shift</kbd>
+              <span>+ Scroll = Pan</span>
+            </span>
+            <span className="flex items-center gap-1">
+              ⌨️ <kbd className="px-1.5 py-0.5 bg-muted rounded text-[10px] font-mono">Ctrl</kbd>
+              <span>+ Scroll = Zoom</span>
+            </span>
+          </div>
+        )}
 
-      {/* Instruções */}
-      <div className="absolute top-2 left-2 z-10 bg-background/80 backdrop-blur-sm rounded-md px-3 py-2 text-xs text-muted-foreground">
-        <div className="flex flex-col gap-1">
-          <span>⌨️ <kbd className="px-1 py-0.5 bg-muted rounded">Shift</kbd> + Scroll = Pan horizontal</span>
-          <span>⌨️ <kbd className="px-1 py-0.5 bg-muted rounded">Ctrl</kbd> + Scroll = Zoom</span>
+        <div className="flex items-center gap-3">
+          {!isMobile && zoomLevel !== 1 && (
+            <div className="px-2 py-1 bg-muted/50 rounded text-xs font-medium">
+              Zoom: {zoomLevel.toFixed(1)}x
+            </div>
+          )}
+          {!isMobile && (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={resetView}
+              className="h-8"
+            >
+              <RotateCcw className="h-3.5 w-3.5 mr-1.5" />
+              Resetar
+            </Button>
+          )}
         </div>
       </div>
-
-      {/* Indicador de zoom */}
-      {zoomLevel !== 1 && (
-        <div className="absolute bottom-2 left-2 z-10 bg-background/80 backdrop-blur-sm rounded-md px-3 py-1 text-xs">
-          Zoom: {zoomLevel.toFixed(1)}x
-        </div>
-      )}
 
       {/* Gráfico */}
       <div ref={containerRef} className="cursor-grab active:cursor-grabbing">
@@ -119,6 +159,7 @@ export function InteractiveChart({
                 strokeWidth={2}
                 dot={false}
                 isAnimationActive={false}
+                animationDuration={0}
               />
             ))}
           </LineChart>

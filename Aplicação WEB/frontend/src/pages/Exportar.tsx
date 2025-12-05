@@ -116,7 +116,11 @@ export default function Exportar() {
             },
           });
 
-          if (!response.ok) throw new Error('Erro ao buscar dados');
+          if (!response.ok) {
+            const errorData = await response.json().catch(() => ({ error: 'Erro ao buscar dados' }));
+            const errorMessage = errorData.error || `Erro HTTP: ${response.status}`;
+            throw new Error(errorMessage);
+          }
           
           const data = await response.json();
           const readings = data.data || [];
@@ -133,6 +137,11 @@ export default function Exportar() {
           setPreviewData(preview);
         } catch (error: any) {
           console.error("Erro ao carregar pré-visualização:", error);
+          toast({
+            title: "Erro ao carregar dados",
+            description: error.message || "Erro ao buscar dados para pré-visualização. Verifique as datas selecionadas.",
+            variant: "destructive",
+          });
         } finally {
           setIsLoadingPreview(false);
         }
@@ -550,9 +559,9 @@ export default function Exportar() {
             ) : previewData.length > 0 ? (
               <>
                 <div className="mb-3 text-sm text-muted-foreground">
-                  {granularity === 'raw' && '📊 Dados Brutos - Leituras individuais'}
-                  {granularity === 'hourly' && '📊 Dados Horários - Soma (energia/gás) e Média (temp/vazão) por hora'}
-                  {granularity === 'daily' && '📊 Dados Diários - Soma (energia/gás) e Média (temp/vazão) por dia'}
+                  {granularity === 'raw' && 'Dados Brutos - Leituras individuais'}
+                  {granularity === 'hourly' && 'Dados Horários - Soma (energia/gás) e Média (temp/vazão) por hora'}
+                  {granularity === 'daily' && 'Dados Diários - Soma (energia/gás) e Média (temp/vazão) por dia'}
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse border border-border">

@@ -1,11 +1,52 @@
-import { Request, Response } from 'express';
+/**
+ * Controllers de Status de Dispositivos
+ * 
+ * Gerencia consulta de status de dispositivos IoT, incluindo:
+ * - Status online/offline baseado em heartbeat
+ * - Última vez que o dispositivo enviou dados
+ * - Cálculo dinâmico de timeout baseado na configuração do dispositivo
+ * 
+ * O status é calculado dinamicamente baseado no intervalo de envio
+ * configurado para cada dispositivo, permitindo diferentes frequências
+ * sem falsos positivos.
+ */
+
+import { Response } from 'express';
+import { AuthRequest } from '../middleware/authMiddleware';
 import pool from '../config/supabaseClient';
+import { getLastStatusForDevice, getActiveErrorForDevice } from '../services/mqttService';
 import { formatSeconds } from '../utils/timeFormatter';
+import { asyncHandler } from '../utils/asyncHandler';
 
-const DEFAULT_TIMEOUT = 15; // segundos (fallback se não houver configuração)
-const TIMEOUT_MULTIPLIER = 2.5; // Margem de segurança: timeout = sending_interval * 2.5
+/**
+ * Timeout padrão usado quando dispositivo não tem configuração
+ * Valor: 15 segundos (fallback conservador)
+ */
+const DEFAULT_TIMEOUT = 15;
 
-export const getDeviceStatus = async (req: Request, res: Response) => {
+/**
+ * Multiplicador para calcular timeout dinâmico
+ * 
+ * Timeout = sending_interval * TIMEOUT_MULTIPLIER
+ * 
+ * Valor 2.5 fornece margem de segurança para atrasos de rede
+ * sem gerar falsos positivos de dispositivos offline.
+ */
+const TIMEOUT_MULTIPLIER = 2.5;
+
+/**
+ * Obtém status de um dispositivo específico
+ * 
+ * Calcula status baseado no tempo desde o último heartbeat e no
+ * intervalo de envio configurado do dispositivo.
+ * 
+ * Status possíveis:
+ * - online: Dispositivo enviando dados normalmente
+ * - warning: Comunicação lenta (70% do timeout)
+ * - offline: Sem comunicação há mais que o timeout
+ * - unknown: Dispositivo nunca enviou dados
+ */
+export const getDeviceStatus = asyncHandler(async (req: AuthRequest, res: Response) => {
   const client = await pool.connect();
   
   try {
@@ -41,9 +82,51 @@ export const getDeviceStatus = async (req: Request, res: Response) => {
     const sendingInterval = heartbeat.sending_interval_sec || (DEFAULT_TIMEOUT / TIMEOUT_MULTIPLIER);
     const deviceTimeout = sendingInterval * TIMEOUT_MULTIPLIER;
 
-    // Determinar status baseado no timeout dinâmico
-    let status = 'online';
+    // Determinar status baseado no timeout dinâmico e último status específico
+    let status: 'online' | 'warning' | 'offline' | 'error' = 'online';
     let message = 'Dispositivo funcionando normalmente';
+    let error_detail: any = null;
+
+    // Verificar último status publicado pelo central
+    const activeError = getActiveErrorForDevice(device_uuid);
+    const lastStatus = getLastStatusForDevice(device_uuid);
+    const nowMs = Date.now();
+    const lastStatusRecent = lastStatus && (nowMs - lastStatus.receivedAt) <= deviceTimeout * 1000;
+    if (activeError) {
+      status = 'error';
+      const err = activeError.code as string;
+      const sensorId = activeError.sensor_id as string | undefined;
+      
+      // Mapear nome amigável do sensor
+      const friendlySensor = sensorId?.endsWith('-sensorTempIda')
+        ? 'Sensor de Temperatura de Ida'
+        : sensorId?.endsWith('-sensorTempVolta')
+        ? 'Sensor de Temperatura de Volta'
+        : sensorId?.endsWith('-sensorVazao')
+        ? 'Sensor de Vazão'
+        : sensorId;
+      
+      // Para no_sensor_data e timeout_sensor, mostrar apenas "Erro: Falha no sensor <nome>"
+      if (err === 'no_sensor_data' || err === 'timeout_sensor') {
+        message = friendlySensor ? `Erro: Falha no sensor ${friendlySensor}` : 'Erro: Falha no sensor';
+      } else if (err === 'temp_return_gt_supply') {
+        message = 'Erro: Temperatura de volta maior que a de ida';
+      } else {
+        // Outros erros genéricos
+        message = friendlySensor ? `Erro: Falha no sensor ${friendlySensor}` : 'Erro de sensor';
+      }
+      
+      error_detail = { code: err, sensor_id: sensorId };
+    } else {
+      // Offline/Warning/Online pelo heartbeat
+      if (secondsSinceLastSeen > deviceTimeout) {
+        status = 'offline';
+        message = `Sem comunicação há ${formatSeconds(secondsSinceLastSeen)} (timeout: ${formatSeconds(deviceTimeout)})`;
+      } else if (secondsSinceLastSeen > deviceTimeout * 0.7) {
+        status = 'warning';
+        message = `Comunicação lenta (${formatSeconds(secondsSinceLastSeen)} desde última mensagem)`;
+      }
+    }
 
     if (secondsSinceLastSeen > deviceTimeout) {
       status = 'offline';
@@ -59,18 +142,21 @@ export const getDeviceStatus = async (req: Request, res: Response) => {
       seconds_since_last_seen: secondsSinceLastSeen,
       timeout_threshold: deviceTimeout,
       sending_interval: sendingInterval,
-      message
+      message,
+      error_detail
     });
-
-  } catch (error) {
-    console.error('Erro ao buscar status do dispositivo:', error);
-    res.status(500).json({ error: 'Erro ao buscar status do dispositivo' });
   } finally {
     client.release();
   }
-};
+});
 
-export const getAllDevicesStatus = async (req: Request, res: Response) => {
+/**
+ * Obtém status de todos os dispositivos do sistema
+ * 
+ * Retorna lista completa de dispositivos com seus respectivos status.
+ * Útil para dashboards e visão geral do sistema.
+ */
+export const getAllDevicesStatus = asyncHandler(async (req: AuthRequest, res: Response) => {
   const client = await pool.connect();
   
   try {
@@ -120,11 +206,7 @@ export const getAllDevicesStatus = async (req: Request, res: Response) => {
     });
 
     res.status(200).json({ devices });
-
-  } catch (error) {
-    console.error('Erro ao buscar status dos dispositivos:', error);
-    res.status(500).json({ error: 'Erro ao buscar status dos dispositivos' });
   } finally {
     client.release();
   }
-};
+});

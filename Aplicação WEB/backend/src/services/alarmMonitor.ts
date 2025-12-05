@@ -1,7 +1,30 @@
+/**
+ * Monitor de Alarmes
+ * 
+ * Serviço em background que verifica periodicamente se regras de alarme
+ * foram violadas. Roda em intervalo configurável (padrão: 30 segundos)
+ * e envia notificações por email quando alarmes são disparados.
+ * 
+ * Este serviço complementa a avaliação em tempo real feita pelo
+ * alertEvaluationService, fornecendo verificação periódica adicional
+ * para garantir que nenhum alarme seja perdido.
+ */
+
 import pool from '../config/supabaseClient';
 import { sendAlarmEmail, AlarmData } from './emailService';
 
-// Verificar alarmes periodicamente
+/**
+ * Verifica todos os alarmes ativos e dispara notificações se necessário
+ * 
+ * Processo:
+ * 1. Busca todas as regras ativas
+ * 2. Para cada regra, busca última leitura do dispositivo
+ * 3. Avalia se condição foi violada
+ * 4. Cria alerta e envia email se for primeira vez
+ * 5. Atualiza estado do alarme para evitar spam de emails
+ * 
+ * @note Este processo é executado periodicamente pelo startAlarmMonitoring
+ */
 export async function checkAlarms() {
   try {
     console.log('🔍 Verificando alarmes...');
@@ -96,7 +119,7 @@ export async function checkAlarms() {
           console.log('\n' + '⚠️'.repeat(40));
           console.log('⚠️ TEST_EMAIL NÃO CONFIGURADO NO .ENV!');
           console.log('⚠️'.repeat(40));
-          console.log('� A dicione no arquivo .env:');
+          console.log('⚠️ Adicione no arquivo .env:');
           console.log('   TEST_EMAIL=seu-email@gmail.com');
           console.log('⚠️'.repeat(40) + '\n');
           continue;
@@ -183,19 +206,31 @@ export async function checkAlarms() {
   }
 }
 
-// Iniciar monitoramento (verificar a cada 30 segundos)
+/**
+ * Inicia o monitoramento periódico de alarmes
+ * 
+ * Executa verificação imediatamente e depois em intervalos regulares.
+ * O intervalo padrão de 30 segundos balanceia responsividade e carga no servidor.
+ * 
+ * @param intervalSeconds - Intervalo entre verificações em segundos (padrão: 30)
+ */
 export function startAlarmMonitoring(intervalSeconds: number = 30) {
   console.log(`🔍 Iniciando monitoramento de alarmes (intervalo: ${intervalSeconds}s)...`);
 
-  // Executar imediatamente
+  // Executar verificação imediatamente (não esperar primeiro intervalo)
   checkAlarms();
 
-  // Configurar intervalo
+  // Configurar intervalo para verificações periódicas
   const intervalMs = intervalSeconds * 1000;
   setInterval(checkAlarms, intervalMs);
 }
 
-// Parar monitoramento (útil para testes)
+/**
+ * Para o monitoramento de alarmes
+ * 
+ * Útil para testes ou quando o servidor está sendo desligado.
+ * Limpa o intervalo para evitar vazamentos de memória.
+ */
 let monitoringInterval: NodeJS.Timeout | null = null;
 
 export function stopAlarmMonitoring() {

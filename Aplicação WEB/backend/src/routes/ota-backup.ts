@@ -1,7 +1,7 @@
 import { Router, Request, Response } from 'express';
 import multer from 'multer';
-import path from 'path';
-import fs from 'fs';
+import path from 'node:path';
+import fs from 'node:fs';
 import mqtt from 'mqtt';
 import { Octokit } from '@octokit/rest';
 import axios from 'axios';
@@ -218,7 +218,7 @@ router.post('/upload', upload.single('firmware'), (req: Request, res: Response) 
     let serverHost = host;
     if (host.includes('localhost') || host.includes('127.0.0.1')) {
       // Tentar obter IP da rede local
-      const os = require('os');
+      const os = require('node:os');
       const networkInterfaces = os.networkInterfaces();
       
       // Procurar por interface de rede ativa (não loopback)
@@ -479,7 +479,7 @@ router.get('/list', (req: Request, res: Response) => {
     let serverHost = host;
     
     if (host.includes('localhost') || host.includes('127.0.0.1')) {
-      const os = require('os');
+      const os = require('node:os');
       const networkInterfaces = os.networkInterfaces();
       
       for (const interfaceName in networkInterfaces) {
