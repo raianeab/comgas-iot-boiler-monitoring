@@ -1430,34 +1430,34 @@ Também inclua figuras da versão final do protótipo físico e dashboards, alé
 ### 3.4.6 Testes de Usabilidade
 
 #### 3.4.6.1 Objetivos
-Para realizar o teste referente à compreensão e controle das funções básicas do aparelho pelo zelador, o objetivo é avaliar como ele utiliza o onboarding inicial e interpretar as informações apresentadas, especialmente no infográfico.
+Realizar o teste referente à compreensão e controle das funções básicas do aparelho pelos usuários, o objetivo é avaliar como eles utilizam as telas para analizar as informações apresentadas, especialmente os infográficos. Para exemplificar, todos os registros dos testes realizados estão disponíveis e podem ser acessados [aqui](https://docs.google.com/spreadsheets/d/10Do_zCtVZEwnvEgm9ixJJ6tTarIUF6n5UYYV89g_W4E/edit?usp=sharing).
 
 
 #### 3.4.6.2 Critérios de Sucesso
 
 O teste deve medir tanto aspectos quantitativos quanto qualitativos da experiência. Os critérios de sucesso envolvem:
 
-*Quantitativos*
+**Quantitativos**
 - Tempo (s): Onboarding: 10–15s ideal, até 30s aceitável;
-- Leitura de infográfico: 15–30s ideal, até 45s aceitável.
-- Taxa de erros (%): Esperado entre 5–10%
-- Taxa de sucesso (%): Esperado 90–100%
+- Leitura de infográfico: 15–30s ideal, até 45s aceitável;
+- Taxa de erros (%): Esperado entre 5–10%;
+- Taxa de sucesso (%): Esperado 90–100%.
 
 
-*Qualitativos*
-- Fluidez e segurança na execução
-- Necessidade (ou não) de ajuda
-- Dúvidas e hesitações
+**Qualitativos**
+- Fluidez e segurança na execução;
+- Necessidade (ou não) de ajuda;
+- Dúvidas e hesitações.
 
 
 #### 3.4.6.3 Estratégia de Condução
 Para que esses dados sejam coletados de forma adequada, o moderador conduzirá uma sequência mediada de atividades(atitudinal), incentivando a pessoa a verbalizar seus pensamentos sem, no entanto, direcionar ou ensinar como agir. Durante essa etapa, o moderador pode fazer perguntas parciais, como “o que você acha que deve fazer agora?” ou “o que você entendeu desta tela?”, apenas para compreender o raciocínio da pessoa usuária.
 
 Após as tarefas, entrevista final (discursiva):
-“O que foi mais fácil ou mais difícil?”
-“Em algum momento você ficou inseguro?”
-“O que você mudaria nesta etapa do processo?”
-“Você sentiu que o infográfico ajudou? Por quê?”
+- “O que foi mais fácil ou mais difícil?”
+- “Em algum momento você ficou inseguro?”
+- “O que você mudaria nesta etapa do processo?”
+- “Você sentiu que o infográfico ajudou? Por quê?”
 
 
 #### 3.4.6.4 Tarefas e Métricas 
