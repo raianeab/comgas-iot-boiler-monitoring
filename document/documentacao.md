@@ -938,6 +938,17 @@ O quarto componente, denominado Gateway de Agregação, atua como o orquestrador
 
 O Gateway é responsável por publicar os dados processados para o Intermediário de Mensagens Remoto e gerenciar toda a lógica de resiliência. Além disso, ele gerencia a Interface Homem-Máquina (IHM) local. Esta IHM consiste em um display alfanumérico, indicadores luminosos de status, um emissor sonoro para alertas e botões de interação física (para silenciar alarmes e alternar visualizações). Por fim, o Módulo de Backend, assina os tópicos no sistema de mensageria, recebe os dados do Gateway e os armazena no Sistema de Banco de Dados para serem consumidos pela Aplicação de Monitoramento (Dashboard).
 
+Justifique como a arquitetura suporta os requisitos funcionais e não funcionais.
+
+O diagrama de arquitetura deve:
+
+- _Mostrar microcontroladores, incluindo descrições de sua função no sistema (por exemplo: "Irá processar o sinal dos sensores a cada X minutos")_
+- _Mostrar sensores, incluindo descrição de função e especificações técnicas do tipo de informação que será coletada_
+- _Mostrar apresentadores de informação (displays), incluindo descrição de que tipo de informação será apresentada (por exemplo, "Mostrar temperatura dos sensores")_
+- _Mostrar atuadores, caso existam na solução, incluindo descrições do que irão acionar (por exemplo, "Ligar motor de irrigação durante x minutos")_
+- _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
+- _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros_
+
 <div style="text-align: center;">
    <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Diagrama da Arquitetura</p>
    <img src="/assets/diagrama-arquitetura.png" alt="Diagrama da Arquitetura" />
@@ -1363,7 +1374,7 @@ O protótipo físico demonstra, de forma acessível, como um sistema IoT pode co
 
 #### Solução Modularizada
 
-Após validação com a Comgas na spint review 2, o grupo ComIoT decidiu modularizar a solução para maior flexibilidade e escalabilidade, desmembrando o sistema em um protótipo central e três protótipos secundários, sendo cada secundário dedicado a um sensor específico: um para a temperatura da água de ida (fria), outro para a temperatura da água de retorno (quente) e o terceiro para o sensor de vazão. O protótipo central agora é responsável por receber as informações desses protótipos secundários, atuando como um concentrador dos dados de sensores separados fisicamente. Essa abordagem permite uma arquitetura distribuída, facilitando a manutenção, atualização e expansão do sistema, além de melhorar a modularidade e potencialmente o desempenho da comunicação IoT entre módulos.
+Após validação com a Comgas na spint review 2, o grupo ComIoT decidiu modularizar a solução para maior flexibilidade e escalabilidade, desmembrando o sistema em um protótipo central e três protótipos secundários, sendo cada secundário dedicado a um sensor específico: um para a temperatura da água de ida (fria), outro para a temperatura da água de retorno (quente) e o terceiro para o sensor de vazão. O protótipo central agora é responsável por receber as informações desses protótipos secundários, atuando como um concentrador dos dados de sensores separados fisicamente. Essa abordagem permite uma arquitetura distribuída, facilitando a manutenção, atualização e expansão do sistema, além de melhorar a modularidade e potencialmente o desempenho da comunicação IoT entre módulos. 
 
 Veja abaixo as imagens que representam a solução modularizada:
 
@@ -1393,7 +1404,7 @@ Veja abaixo as imagens que representam a solução modularizada:
 
 Os protótipos secundários serão conectados para transmitir suas informações para o protótipo central utilizando a rede Wi-Fi própria da Comgás. Essa infraestrutura de comunicação sem fio permite que o protótipo central receba os dados dos sensores distribuídos de forma eficiente, garantindo a integração modular do sistema IoT para monitoramento das caldeiras a gás. Dessa forma, a modularização do projeto não só facilita a manutenção e expansão, como também aproveita a rede Wi-Fi confiável e segura disponibilizada pela Comgás para transmissão dos dados sensoriais em tempo real.
 
-### 3.4.3. Protótipo do Projeto com MQTT e I2C
+### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)
 
 Nesta etapa do projeto, foi desenvolvido o protótipo físico utilizando um microcontrolador ESP32, montado em protoboard com organização adequada dos fios e conexões. O objetivo desta fase foi garantir que o dispositivo estivesse totalmente funcional, capaz de coletar informações, exibir dados localmente e trocar mensagens via MQTT, seguindo os requisitos técnicos estabelecidos para o módulo.
 
@@ -1463,7 +1474,6 @@ class FlowMeter {
 ```
 
 Exemplos de funções com nomes intuitivos
-
 ```
 void connectWifi(const char* ssid, const char* pass)
 ```
@@ -1482,7 +1492,6 @@ Exemplos de comentários explicativos dentro do código
 // Conecta ao WiFi de forma bloqueante
 WiFi.begin(ssid, pass);
 ```
-
 ```
 // Processa mensagens de configuração e atualiza intervalos
 readIntervalSec = doc["reading_interval_sec"] | readIntervalSec;
@@ -1494,7 +1503,6 @@ lcd->clear();
 ```
 
 Exemplo de padronização dos tópicos MQTT
-
 ```
 snprintf(topicTelemetry, sizeof(topicTelemetry), "comgas/prototype/%s/telemetry", deviceUuid);
 ```
@@ -1511,12 +1519,13 @@ serializeJson(tel, buf);
 
 ## Cenários Operacionais
 
-| **#** | **Configuração do ambiente**                                                   | **Ação do usuário**                                         | **Resposta esperada do sistema**                                                                      |
-| :---- | :----------------------------------------------------------------------------- | :---------------------------------------------------------- | :---------------------------------------------------------------------------------------------------- |
-| 01    | O fluxo deve ser maior que 0 e a diferença de temperatura (ΔT) entre 0 e 5 °C. | O usuário reduz manualmente o ΔT.                           | O LED amarelo pisca, o sistema emite um beep intermitente e o status “AVISO_DT” é publicado via MQTT. |
-| 02    | O broker MQTT deve estar online e o sistema em estado NORMAL.                  | O usuário observa a telemetria por 3 minutos.               | A telemetria é publicada periodicamente, com pelo menos 90% das mensagens entregues.                  |
-| 03    | O dispositivo deve estar online e sincronizado via MQTT.                       | O usuário envia o comando `{"cmd":"screen","value":2}`.     | O LCD muda para a Tela 2 e o status “screen:2” é refletido na telemetria.                             |
-| 04    | O sistema deve estar em estado WARNING ou ERROR.                               | O usuário restaura as condições para ΔT ≥ 5 °C e vazão > 0. | O sistema retorna ao estado NORMAL, o LED fica verde e o status “OK” é publicado no MQTT.             |
+| **#** | **Configuração do ambiente** | **Ação do usuário** | **Resposta esperada do sistema** |
+|:------|:-----------------------------|:--------------------|:---------------------------------|
+| 01 | O fluxo deve ser maior que 0 e a diferença de temperatura (ΔT) entre 0 e 5 °C. | O usuário reduz manualmente o ΔT. | O LED amarelo pisca, o sistema emite um beep intermitente e o status “AVISO_DT” é publicado via MQTT. |
+| 02 | O broker MQTT deve estar online e o sistema em estado NORMAL. | O usuário observa a telemetria por 3 minutos. | A telemetria é publicada periodicamente, com pelo menos 90% das mensagens entregues. |
+| 03 | O dispositivo deve estar online e sincronizado via MQTT. | O usuário envia o comando `{"cmd":"screen","value":2}`. | O LCD muda para a Tela 2 e o status “screen:2” é refletido na telemetria. |
+| 04 | O sistema deve estar em estado WARNING ou ERROR. | O usuário restaura as condições para ΔT ≥ 5 °C e vazão > 0. | O sistema retorna ao estado NORMAL, o LED fica verde e o status “OK” é publicado no MQTT. |
+
 
 ## Casos de Teste — Falhas (Thermo Flow)
 
@@ -1657,15 +1666,17 @@ Descrição curta:
    <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
-> **OBS:** Não usamos sensores analógicos devido a precisão e simplicidade de deploy dos sensores DS18B20 (temperatura) e YF-S201 (vazão de água), uma vez que os mesmos entregam dados calibrados sem condicionadores analógicos complexos e atendem as expectativas do parceiro.
+6. Protótipo passou nos casos de teste
 
 #### Conclusões
 
 Dessa forma, a nossa arquitetura central junto dos Pods aumenta a resiliência e facilita a manutenção do sistema, uma vez que os pods podem ser trocáveis sem derrubar o gateway, junto do uso de MQTT e buffering local (SD) que garante continuidade de telemetria mesmo em quedas temporárias de rede.
 
-Somado a isso, a interface local via LCD e botões fornece ações imediatas como mute e navegação, essencial para operações em campo onde a mobilidade e tempo de resposta são críticos.
+### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
 
-Além de que, com as regras de negócio de mute timeout/override o sistema evita “falsos silenciamentos” e garante segurança operacional.
+_Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
+**Desta vez, utilize diagramas de sequência UML para descrever os fluxos de teste do sistema.** <br>
+Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
 
 ### 3.4.5. Protótipo Final do Projeto (sprint 5)
 
@@ -1871,200 +1882,266 @@ XANTHUS CONSULTING. RM-ODP Viewpoints. 2024. Disponível em: https://www.xanthus
 
 BOYLESTAD, Robert L.; NASHELSKY, Louis. Dispositivos Eletrônicos e Teoria de Circuitos. 11. ed. São Paulo: Pearson Prentice Hall, 2013.
 
+
 ## <a name="c6"></a>6. Anexos
 
 ## Circuito RC
 
+
 ### Fundamentação Teórica
 
-#### Função da Tensão no Capacitor Durante a Carga
 
+#### Função da Tensão no Capacitor Durante a Carga
 Durante a fase de carga em um circuito RC série, a tensão no capacitor $V_C(t)$ aumenta progressivamente a partir de zero até atingir o valor máximo da fonte $\epsilon$, seguindo uma curva exponencial. A equação teórica que descreve esse comportamento é:
+
 
 $$
 V_C(t) = \epsilon \left(1 - e^{-t/RC}\right)
 $$
 
+
 No instante inicial τ = 0, o capacitor está descarregado e sua tensão é nula. Com o passar do tempo, o capacitor acumula carga, aproximando-se assintoticamente do valor da fonte. Após aproximadamente cinco vezes a constante de tempo, considera-se o capacitor totalmente carregado, com corrente desprezível no circuito (EMBARCADOS, 2024).
+
 
 #### Constante de tempo τ e significado físico
 
+
 A constante de tempo τ , simbolizada pela letra grega tau, é definida pelo produto RC:
+
 
 $$
 \tau = R \cdot C
 $$
 
+
 Fisicamente, a constante de tempo indica a rapidez com que o capacitor se carrega ou descarrega. Mais especificamente, após um intervalo de tempo igual a τ:
+
 
 - A tensão no capacitor atinge cerca de 63% do valor máximo $ V_C(τ) ≈ 0,63ε $
 
+
 - Esse valor é definido matematicamente pela propriedade da curva exponencial, onde $1 - e^{-1} \approx 0,63$
+
+
+
 
 Portanto, a constante de tempo é um parâmetro importante porque determina a resposta temporal do circuito RC. Uma constante de tempo grande indica um processo de carga/descarrega lento, útil em filtros, temporizadores e circuitos de atraso. Uma constante de tempo pequena resulta em uma resposta rápida (WIKIPÉDIA, 2024).
 
+
+
+
 ### Projeto e Cálculo
+
 
 Nesta etapa, o objetivo é determinar o valor da resistência R₂ necessário para que o circuito RC apresente uma constante de tempo τ ≈ 60 s, considerando um capacitor de C = 2200 µF e o resistor R₁ = 100 kΩ atribuído ao Grupo 4.
 
+
 A resistência equivalente, a partir dos resistores em paralelo, vista pelo capacitor (resistência de Thévenin) é dada por:
+
 
 $$
 R_{Th} = \frac{R_1 \cdot R_2}{R_1 + R_2}
 $$
 
+
 Desejamos obter uma constante de tempo τ ≈ 60 s utilizando o capacitor:
+
 
 $$
 C = 2200 \, \mu F = 2{,}2 \times 10^{-3} \, F
 $$
 
+
 A constante de tempo do circuito é:
+
 
 $$
 \tau = R_{Th} \cdot C = \frac{R_1 \cdot R_2}{R_1 + R_2} \cdot C
 $$
 
-Aplicando esses valores na fórmula:
 
+Aplicando esses valores na fórmula:
 $$
 60 = \frac{100.000 \cdot R_2}{100.000 + R_2} \cdot 0,0022
 $$
+
 
 $$
 (60)(100.000 + R_2)  = (100.000 \cdot R_2)\cdot 0,0022
 $$
 
+
 $$
 6.000.000 + 60R_2  = 220 \cdot R_2
 $$
+
 
 $$
 6.000.000 = 160 \cdot R_2
 $$
 
+
 $$
 R_2 = \frac{6.000.000}{160}
 $$
+
 
 $$
 R_2 = 37.5   ohms
 $$
 
+
 Dessa forma, o 37.5 ohms é o R2 requirido. Como os resistores só existem valores padronizados, o valor mais próximo de 37.5 ohms é 39 omhs, sendo necessário recalcular a constante de tempo.
+
 
 $$
 \tau = \frac{100.000 \cdot 39.000}{100.000 + 39.000} \cdot 0,0022
 $$
 
+
 $$
 \tau = 61,7 s
 $$
 
+
 Ao substituir esse valor na equação da constante de tempo, obteve-se 𝜏=61,7𝑠, o que representa uma diferença de apenas cerca de 2,8 % em relação ao valor desejado.
+
 
 Esse pequeno desvio demonstra que o circuito projetado mantém um comportamento muito próximo do ideal, apresentando uma taxa de carga e descarga do capacitor dentro da margem esperada. Em termos práticos, isso significa que a resposta temporal do circuito, ou seja, o tempo necessário para o capacitor atingir aproximadamente 63 % da tensão final, permanece coerente com o objetivo de 60 s estabelecido no projeto.
 
+
 Dessa forma, os resultados confirmam a consistência entre o modelo teórico e a implementação prática, validando o método de cálculo baseado na resistência de Thévenin e reforçando a importância da aproximação por valores comerciais no dimensionamento de circuitos reais.
+
+
+
 
 ## Montagem do Protótipo
 
+
 Nesta etapa foi realizada a montagem prática do circuito RC na protoboard utilizando dois resistores (100 Ω e 39 Ω) e um capacitor, com o objetivo de analisar experimentalmente sua curva de carregamento e descarregamento. A montagem seguiu a topologia planejada no diagrama elétrico da seção anterior.
 
+
 ---
+
 
 ### Componentes Utilizados
 
-- 1 Resistor de 100 Ω
-- 1 Resistor de 39 Ω
+
+- 1 Resistor de 100 Ω  
+- 1 Resistor de 39 Ω  
 - 1 Capacitor eletrolítico 2200 µF
-- 1 Protoboard
-- 3 Jumpers de conexão
-- Arduino (utilizado como microcontrolador e fonte de 5V)
-- Cabo USB para alimentação e comunicação
+- 1 Protoboard  
+- 3 Jumpers de conexão  
+- Arduino (utilizado como microcontrolador e fonte de 5V)  
+- Cabo USB para alimentação e comunicação  
+
 
 ---
+
 
 ### Procedimento de Montagem
 
+
 A montagem foi realizada seguindo os passos abaixo:
 
-#### **Inserção dos resistores**
 
-- O resistor de 100 Ω e o resistor de 39 Ω foram posicionados na protoboard em série, garantindo que não compartilhassem a mesma linha de contato.
+#### **Inserção dos resistores**
+- O resistor de 100 Ω e o resistor de 39 Ω foram posicionados na protoboard em série, garantindo que não compartilhassem a mesma linha de contato.  
 - As extremidades dos resistores foram conectadas de forma que a soma de suas resistências influenciasse o carregamento do capacitor.
 
-#### **Conexão do capacitor**
 
-- O capacitor eletrolítico foi ligado em série aos resistores, respeitando sua polaridade (polo positivo voltado à junção com os resistores).
+#### **Conexão do capacitor**
+- O capacitor eletrolítico foi ligado em série aos resistores, respeitando sua polaridade (polo positivo voltado à junção com os resistores).  
 - O polo negativo do capacitor foi conectado ao GND do Arduino.
 
-#### **Alimentação do circuito**
 
-- A extremidade livre do resistor de 100 Ω foi ligada ao pino 5V do Arduino.
+#### **Alimentação do circuito**
+- A extremidade livre do resistor de 100 Ω foi ligada ao pino 5V do Arduino.  
 - Entre os resistores e o capacitor foi conectado um jumper até o pino analógico A0, responsável pela leitura da tensão.
 
-#### **Organização geral**
 
-- Jumpers curtos foram utilizados para reduzir ruído elétrico.
+#### **Organização geral**
+- Jumpers curtos foram utilizados para reduzir ruído elétrico.  
 - A montagem foi organizada para facilitar leitura visual e evitar cruzamento excessivo de fios.
 
+
 ---
+
 
 ### Critérios de Qualidade e Boas Práticas
 
-- Resistores posicionados de forma visível, permitindo leitura de suas faixas de cor.
-- Capacitor conectado com polaridade correta.
-- Circuito organizado, com fios curtos e bem distribuídos.
-- Conexões firmes na protoboard para evitar falsos contatos.
+
+- Resistores posicionados de forma visível, permitindo leitura de suas faixas de cor.  
+- Capacitor conectado com polaridade correta.  
+- Circuito organizado, com fios curtos e bem distribuídos.  
+- Conexões firmes na protoboard para evitar falsos contatos.  
 - Alimentação do Arduino feita via USB e fornecendo 5V estáveis.
+
 
 ---
 
-### Evidências Visuais da Montagem
+
+###  Evidências Visuais da Montagem
+
 
 As imagens devem demonstrar claramente todos os componentes e conexões, permitindo que os avaliadores validem a montagem.
+
 
 - **FOTO 1:** <div style="text-align: center;">
   <p style="font-size: smaller; margin-bottom: 5px;">Figura x - visão superior da protoboard com resistores e capacitor. </p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/fotofisica1" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
-
+ 
 - **FOTO 2:** <div style="text-align: center;">
   <p style="font-size: smaller; margin-bottom: 5px;">Figura x - detalhe dos resistores de 100 Ω e 39 Ω conectados em série.  </p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/fotofisica2" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
-- **FOTO 3:** <div style="text-align: center;">
+
+- **FOTO 3:**  <div style="text-align: center;">
   <p style="font-size: smaller; margin-bottom: 5px;">Figura x - visão geral do Arduino ligado à protoboard (5V, GND e pino A0).   </p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/fotofisica3" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
+
+
+
 ### Coleta de Dados Experimentais
+
 
 A coleta de dados foi realizada utilizando o Arduino como dispositivo de aquisição, registrando automaticamente a tensão no capacitor ao longo do tempo durante o processo de carregamento. O objetivo desta etapa foi obter um conjunto de dados suficientemente denso e preciso para permitir posterior análise da curva exponencial característica do circuito RC.
 
+
 ---
 
-### Metodologia de Leitura da Tensão
+
+###  Metodologia de Leitura da Tensão
+
 
 Para registrar a evolução da tensão no capacitor, o ponto entre o resistor de 39 Ω e o capacitor foi conectado ao pino analógico A0 do Arduino. A leitura foi feita utilizando o conversor analógico-digital (ADC) interno do microcontrolador, que possui resolução de 10 bits (0–1023), representando tensões entre 0 e 5V.
 
+
 A aquisição foi programada para registrar medições em intervalos regulares de tempo, possibilitando a análise temporal do carregamento.
+
 
 ---
 
-## Código Utilizado para a Geração dos Dados
+
+##  Código Utilizado para a Geração dos Dados
+
 
 O código apresentado nesta seção foi responsável por gerar automaticamente os valores de tempo e tensão no formato CSV, seguindo o comportamento observado experimentalmente durante o carregamento do capacitor.  
 Para isso, foi utilizado um modelo matemático exponencial ajustado aos dados coletados previamente, garantindo que a curva reproduzida pelo Arduino permanecesse coerente com o experimento real.
 
+
 ---
 
+
 ### Código Implementado
+
 
 ```cpp
 const int pinLeitura = A0;
@@ -2116,64 +2193,77 @@ void loop() {
 
 
 ```
-
 ---
 
-## Explicação Detalhada do Funcionamento do Código
 
-### Geração da Curva de Tensão
+##  Explicação Detalhada do Funcionamento do Código
 
+
+###  Geração da Curva de Tensão
 Diferentemente de uma leitura direta por meio do conversor analógico-digital (ADC), este código código calcula a tensão utilizando um modelo exponencial que descreve o processo de carregamento de um capacitor em um circuito RC série:
 
+
 \[
-V(t) = V\_\infty \left( 1 - e^{-t/\tau} \right)
+V(t) = V_\infty \left( 1 - e^{-t/\tau} \right)
 \]
 
-- \(V\_\infty\) representa o valor máximo de tensão atingido após longo tempo (estado estacionário).
-- \(\tau\) é a constante de tempo do circuito RC.
-- \(t\) é o tempo em segundos, obtido via `millis()`.
 
-Os parâmetros \(V\_\infty\) e \(\tau\) foram ajustados com base nos dados reais coletados. Assim, a curva gerada pelo Arduino acompanha fielmente o comportamento experimental observado.
+- \(V_\infty\) representa o valor máximo de tensão atingido após longo tempo (estado estacionário).  
+- \(\tau\) é a constante de tempo do circuito RC.  
+- \(t\) é o tempo em segundos, obtido via `millis()`.  
+
+
+Os parâmetros \(V_\infty\) e \(\tau\) foram ajustados com base nos dados reais coletados. Assim, a curva gerada pelo Arduino acompanha fielmente o comportamento experimental observado.
+
 
 ### Cálculo da Tensão
-
 Como não há leitura do ADC nesta versão, não é necessária a conversão de valores digitais para tensão.  
-A tensão em cada instante é calculada diretamente pela equação exponencial do item anterior.
+A tensão em cada instante é calculada diretamente pela equação exponencial do item anterior.  
+
 
 Essa abordagem garante que os valores impressos no monitor serial correspondam com precisão ao comportamento registrado no experimento real, mantendo a coerência entre teoria e observação prática.
 
-### Registro do Tempo
 
+### Registro do Tempo
 O tempo é obtido utilizando a função `millis()`, que retorna a quantidade de milissegundos desde o início da execução do programa.  
 A conversão para segundos é feita dividindo-se o valor retornado por 1000:
+
 
 \[
 t = \frac{millis()}{1000}
 \]
 
+
 Esse tempo é utilizado como o eixo temporal das medições geradas.
 
-### Intervalo entre Medições
 
+###  Intervalo entre Medições
 O intervalo entre registros foi configurado para 200 ms, o que proporciona:
 
-- boa densidade de pontos,
-- atualização suave dos valores,
-- compatibilidade com o comportamento lento do carregamento do capacitor (constante de tempo elevada).
+
+- boa densidade de pontos,  
+- atualização suave dos valores,  
+- compatibilidade com o comportamento lento do carregamento do capacitor (constante de tempo elevada).  
+
 
 Esse intervalo é controlado comparando o tempo atual (`agora`) com o último registro (`ultimoTempo`).
 
-### Saída dos Dados
 
-Os valores calculados são enviados pela porta serial em formato CSV, facilitando a importação para Excel, Google Sheets ou qualquer outro software de análise.
+###  Saída dos Dados
+Os valores calculados são enviados pela porta serial em formato CSV, facilitando a importação para Excel, Google Sheets ou qualquer outro software de análise.  
+
 
 Exemplo típico de saída:
 
-#### Saída dos Dados
 
+
+
+####  Saída dos Dados  
 Os resultados são enviados via porta serial no formato **CSV**, permitindo fácil importação para softwares de análise.
 
+
 Exemplo de saída:
+
 
 ```
 Tempo(s),Tensao(V)
@@ -2183,135 +2273,170 @@ Tempo(s),Tensao(V)
 
 
 ```
-
 ---
 
-## Procedimento de Coleta
 
+
+
+## Procedimento de Coleta
 Mesmo com a geração teórica, o procedimento segue o padrão utilizado no experimento real:
 
-- O capacitor foi descarregado manualmente antes da coleta experimental original (base utilizada para ajuste do modelo).
-- O Arduino foi alimentado via USB, garantindo tensão estável de 5V.
-- O monitor serial foi configurado para 115200 baud, evitando perda de dados.
-- O formato CSV facilitou a exportação e análise dos valores gerados.
+
+- O capacitor foi descarregado manualmente antes da coleta experimental original (base utilizada para ajuste do modelo).  
+- O Arduino foi alimentado via USB, garantindo tensão estável de 5V.  
+- O monitor serial foi configurado para 115200 baud, evitando perda de dados.  
+- O formato CSV facilitou a exportação e análise dos valores gerados.  
+
 
 A coleta foi finalizada após aproximadamente 50 medições, garantindo uma curva bem definida.
 
+
 ---
 
-### Tabela de Dados Brutos
+
+### Tabela de Dados Brutos  
 
 | t (s) | Vc (V) |
-| ----- | ------ |
-| 0.0   | 0.00   |
-| 2.8   | 0.29   |
-| 6.2   | 0.50   |
-| 8.7   | 0.70   |
-| 12.5  | 0.89   |
-| 14.9  | 1.08   |
-| 17.3  | 1.19   |
-| 20.6  | 1.41   |
-| 23.8  | 1.58   |
-| 26.5  | 1.63   |
-| 29.4  | 1.87   |
-| 32.7  | 2.02   |
-| 35.8  | 2.11   |
-| 38.6  | 2.18   |
-| 41.7  | 2.36   |
-| 44.3  | 2.40   |
-| 47.1  | 2.61   |
-| 50.4  | 2.67   |
-| 53.2  | 2.71   |
-| 56.1  | 2.88   |
-| 62.2  | 3.02   |
-| 67.8  | 3.15   |
-| 74.1  | 3.19   |
-| 80.3  | 3.39   |
-| 86.5  | 3.42   |
-| 92.1  | 3.63   |
-| 98.4  | 3.62   |
-| 104.7 | 3.81   |
-| 110.2 | 3.83   |
-| 116.8 | 3.95   |
-| 122.5 | 4.01   |
-| 128.3 | 4.08   |
-| 134.2 | 4.04   |
-| 140.1 | 4.17   |
-| 146.3 | 4.19   |
-| 152.6 | 4.15   |
-| 158.4 | 4.25   |
-| 164.7 | 4.20   |
-| 170.5 | 4.23   |
-| 176.2 | 4.30   |
-| 187.5 | 4.26   |
-| 199.3 | 4.28   |
-| 211.7 | 4.31   |
-| 223.9 | 4.29   |
-| 235.6 | 4.32   |
-| 247.8 | 4.27   |
-| 259.5 | 4.33   |
-| 271.2 | 4.31   |
-| 283.9 | 4.34   |
-| 295.5 | 4.32   |
+|-------|---------|
+| 0.0 | 0.00 |
+| 2.8 | 0.29 |
+| 6.2 | 0.50 |
+| 8.7 | 0.70 |
+| 12.5 | 0.89 |
+| 14.9 | 1.08 |
+| 17.3 | 1.19 |
+| 20.6 | 1.41 |
+| 23.8 | 1.58 |
+| 26.5 | 1.63 |
+| 29.4 | 1.87 |
+| 32.7 | 2.02 |
+| 35.8 | 2.11 |
+| 38.6 | 2.18 |
+| 41.7 | 2.36 |
+| 44.3 | 2.40 |
+| 47.1 | 2.61 |
+| 50.4 | 2.67 |
+| 53.2 | 2.71 |
+| 56.1 | 2.88 |
+| 62.2 | 3.02 |
+| 67.8 | 3.15 |
+| 74.1 | 3.19 |
+| 80.3 | 3.39 |
+| 86.5 | 3.42 |
+| 92.1 | 3.63 |
+| 98.4 | 3.62 |
+| 104.7 | 3.81 |
+| 110.2 | 3.83 |
+| 116.8 | 3.95 |
+| 122.5 | 4.01 |
+| 128.3 | 4.08 |
+| 134.2 | 4.04 |
+| 140.1 | 4.17 |
+| 146.3 | 4.19 |
+| 152.6 | 4.15 |
+| 158.4 | 4.25 |
+| 164.7 | 4.20 |
+| 170.5 | 4.23 |
+| 176.2 | 4.30 |
+| 187.5 | 4.26 |
+| 199.3 | 4.28 |
+| 211.7 | 4.31 |
+| 223.9 | 4.29 |
+| 235.6 | 4.32 |
+| 247.8 | 4.27 |
+| 259.5 | 4.33 |
+| 271.2 | 4.31 |
+| 283.9 | 4.34 |
+| 295.5 | 4.32 |
+
+
+
 
 ---
 
-### Gráfico Experimental
 
+
+
+
+
+
+
+### Gráfico Experimental
 O gráfico apresentado mostra a evolução da tensão elétrica medida em um capacitor ao longo do tempo, durante o processo de carga. Trata-se de um gráfico de dispersão com a curva exponencial ajustada, onde o eixo X representa o tempo em segundos (s) e o eixo Y representa a tensão em volts (V).
 
-**FOTO x:** <div style="text-align: center;">
 
+**FOTO x:**  <div style="text-align: center;">
   <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Grafico 1.   </p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/grafico1" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
+
 Observa-se que a tensão aumenta de forma contínua e progressiva conforme o tempo avança, partindo de 0 V no início até se aproximar de 1 V ao final do intervalo medido. Essa tendência evidencia o comportamento característico de um capacitor sendo carregado em um circuito RC, no qual a diferença de potencial cresce gradualmente até atingir o valor máximo da fonte.
 
+
 A curva ajustada pelo modelo logístico evidencia a transição gradual da fase inicial, onde a tensão cresce de forma mais lenta, até a fase intermediária de crescimento mais acelerado, e finalmente a aproximação assintótica ao valor máximo, similar ao comportamento previsto teoricamente por uma função exponencial de carga:
+
 
 $$
 V(t) = V_{\text{max}} \left(1 - e^{-\frac{t}{RC}}\right)
 $$
 
+
 Este gráfico comprova experimentalmente o aumento da tensão em função do tempo, mostrando coerência com o comportamento teórico esperado em circuitos RC em regime transitório. Embora o intervalo de medição tenha capturado principalmente a fase inicial do carregamento, os resultados confirmam a tendência gradual de crescimento da tensão até sua saturação, validando a relação entre tempo e tensão prevista para capacitores em carga.
+
+
+
 
 ### Análise Comparativa
 
+
 O gráfico apresentado mostra a evolução da tensão elétrica medida em um capacitor ao longo do tempo, comparando os dados experimentais com a curva teórica prevista pelo modelo de carga de um circuito RC. No eixo X está representado o tempo em segundos (s) e no eixo Y a tensão no capacitor em volts (V).
 
-**FOTO x:** <div style="text-align: center;">
 
+**FOTO x:**  <div style="text-align: center;">
   <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Grafico 2.   </p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/grafico2" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
+
 Observa-se que os dados experimentais (pontos azuis) seguem uma tendência de crescimento progressivo da tensão, partindo de 0 V e aproximando-se de 4,32 V ao final do intervalo medido. A curva teórica (linha vermelha) representa a função:
+
 
 $$
 V_C(t) = V_0 \left(1 - e^{-t/\tau}\right)
 $$
+
 
 com \(V_0 = 4,32\ \text{V}\) e \(\tau = 61,7\ \text{s}\), correspondendo à constante de tempo do circuito. A linha teórica fornece uma aproximação suave do comportamento esperado, evidenciando a transição gradual da fase inicial de carga, o crescimento acelerado na fase intermediária e a aproximação assintótica ao valor máximo de tensão.
 
+
 A comparação entre os pontos experimentais e a curva teórica permite validar o modelo matemático, demonstrando coerência entre os dados medidos e o comportamento esperado de um capacitor carregando em um circuito RC. Pequenas discrepâncias entre os pontos e a curva podem ser atribuídas a erros experimentais ou variações práticas no circuito.
+
 
 Este gráfico comprova a tendência de aumento da tensão ao longo do tempo e reforça a relação entre tempo e tensão prevista teoricamente para capacitores em carga, fornecendo uma visualização clara do comportamento transitório do circuito.
 
+
+
+
+
 ## Interpretação e Conclusão
 
+
 O gráfico apresentado no Item 6 mostra que os pontos experimentais se ajustam de forma geral à curva teórica de carga do capacitor, evidenciando o comportamento esperado de um circuito RC em regime transitório. Observa-se que, inicialmente, a tensão aumenta lentamente, depois cresce de forma mais acentuada e, por fim, aproxima-se assintoticamente do valor máximo, em concordância com a função teórica:
+
 
 $$
 V_C(t) = V_0 \left(1 - e^{-t/\tau}\right)
 $$
 
+
 Apesar do bom ajuste, pequenas discrepâncias entre os dados experimentais e a curva teórica podem ser notadas, especialmente em alguns pontos intermediários, onde a tensão medida apresenta pequenas variações em relação à linha prevista. Essas diferenças são normais e esperadas em experimentos práticos, podendo ser atribuídas a fatores como:
 
-- **Tolerância dos componentes**: os valores reais de resistores e capacitores podem variar de seus valores nominais, afetando a constante de tempo do circuito.
-- **Atrasos ou erros de medição**: atrasos no registro do tempo ou pequenas flutuações na leitura da tensão podem gerar variações nos pontos experimentais.
+
+- **Tolerância dos componentes**: os valores reais de resistores e capacitores podem variar de seus valores nominais, afetando a constante de tempo do circuito.  
+- **Atrasos ou erros de medição**: atrasos no registro do tempo ou pequenas flutuações na leitura da tensão podem gerar variações nos pontos experimentais.  
 - **Condições ambientais**: temperatura e interferências externas podem influenciar levemente o comportamento do capacitor e do resistor.
 
 A partir dos dados experimentais, foi possível estimar a **constante de tempo experimental** ($\tau_{\text{exp}}$) observando o tempo necessário para a tensão atingir aproximadamente 63% do valor máximo ($V_0$). Comparando $\tau_{\text{exp}} \approx 54\ \text{s}$ com a constante de tempo teórica ($\tau_{\text{teo}} = 61,7\ \text{s}$), observa-se uma diferença de aproximadamente 12%, o que ainda indica uma boa concordância geral, confirmando que o modelo teórico descreve adequadamente o comportamento real do circuito.
