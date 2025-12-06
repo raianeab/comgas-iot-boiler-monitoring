@@ -42,7 +42,7 @@ export function ChatWindow({ onClose }: ChatWindowProps) {
       setIsSpeaking(true);
       const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
       
-      const response = await fetch(`${API_URL}/api/tts/generate-speech`, {
+      const response = await fetch(`${API_URL}/api/gemini-tts/generate-speech`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text }),

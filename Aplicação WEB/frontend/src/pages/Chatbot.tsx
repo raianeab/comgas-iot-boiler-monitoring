@@ -68,7 +68,7 @@ export default function Chatbot() {
   };
 
   return (
-    <div className="h-[calc(100vh-8rem)] flex flex-col">
+    <div className="min-h-[calc(100vh-8rem)] flex flex-col overflow-x-hidden">
       <Card className="flex-1 flex flex-col shadow-lg">
         {/* Header */}
         <CardHeader className="flex-shrink-0 border-b">

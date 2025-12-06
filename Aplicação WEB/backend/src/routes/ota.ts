@@ -1,7 +1,12 @@
 import { Router, Request, Response } from 'express';
+import { authenticateToken } from '../middleware/authMiddleware';
+import { requireAdminOrEngineer } from '../middleware/accessControlMiddleware';
+import { validateOrigin } from '../config/corsConfig';
+import { createResourceLimiter, exportLimiter } from '../middleware/rateLimitMiddleware';
+import { validateCsrfToken } from '../middleware/csrfMiddleware';
 import multer from 'multer';
-import path from 'path';
-import fs from 'fs';
+import path from 'node:path';
+import fs from 'node:fs';
 import mqtt from 'mqtt';
 
 const router = Router();
@@ -67,7 +72,7 @@ mqttClient.on('error', (error) => {
  * POST /api/ota/upload
  * Faz upload do firmware para servidor local
  */
-router.post('/upload', upload.single('firmware'), (req: Request, res: Response) => {
+router.post('/upload', authenticateToken, requireAdminOrEngineer, validateOrigin, createResourceLimiter, validateCsrfToken, upload.single('firmware'), (req: Request, res: Response) => {
   try {
     if (!req.file) {
       return res.status(400).json({ error: 'Nenhum arquivo enviado' });
@@ -81,7 +86,7 @@ router.post('/upload', upload.single('firmware'), (req: Request, res: Response) 
     let serverHost = host;
     
     if (host.includes('localhost') || host.includes('127.0.0.1')) {
-      const os = require('os');
+      const os = require('node:os');
       const networkInterfaces = os.networkInterfaces();
       
       for (const interfaceName in networkInterfaces) {
@@ -148,7 +153,7 @@ router.get('/firmware/:filename', (req: Request, res: Response) => {
  * POST /api/ota/deploy
  * Envia comando OTA para o dispositivo via MQTT
  */
-router.post('/deploy', (req: Request, res: Response) => {
+router.post('/deploy', authenticateToken, requireAdminOrEngineer, validateOrigin, createResourceLimiter, validateCsrfToken, (req: Request, res: Response) => {
   try {
     const { deviceUuid, firmwareUrl, version } = req.body;
 
@@ -209,7 +214,7 @@ router.post('/deploy', (req: Request, res: Response) => {
  * GET /api/ota/list
  * Lista todos os firmwares disponíveis
  */
-router.get('/list', (req: Request, res: Response) => {
+router.get('/list', authenticateToken, requireAdminOrEngineer, validateOrigin, (req: Request, res: Response) => {
   try {
     const uploadDir = path.join(__dirname, '../../uploads/firmware');
 
@@ -223,7 +228,7 @@ router.get('/list', (req: Request, res: Response) => {
     let serverHost = host;
     
     if (host.includes('localhost') || host.includes('127.0.0.1')) {
-      const os = require('os');
+      const os = require('node:os');
       const networkInterfaces = os.networkInterfaces();
       
       for (const interfaceName in networkInterfaces) {
@@ -265,7 +270,7 @@ router.get('/list', (req: Request, res: Response) => {
  * DELETE /api/ota/firmware/:filename
  * Remove um firmware
  */
-router.delete('/firmware/:filename', (req: Request, res: Response) => {
+router.delete('/firmware/:filename', authenticateToken, requireAdminOrEngineer, validateOrigin, exportLimiter, validateCsrfToken, (req: Request, res: Response) => {
   try {
     const filename = req.params.filename;
     const filePath = path.join(__dirname, '../../uploads/firmware', filename);

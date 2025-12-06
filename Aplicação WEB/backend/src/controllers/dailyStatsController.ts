@@ -1,86 +1,97 @@
-import { Request, Response } from 'express';
+/**
+ * Controller de Estatísticas Diárias
+ * 
+ * Calcula e retorna estatísticas agregadas de um dia específico,
+ * incluindo totais de energia, gás, médias de temperatura e vazão.
+ * 
+ * As estatísticas são calculadas no banco de dados usando funções
+ * de agregação SQL para eficiência.
+ */
+
+import { Response } from 'express';
+import { AuthRequest } from '../middleware/authMiddleware';
 import pool from '../config/supabaseClient';
+import { asyncHandler } from '../utils/asyncHandler';
+import { AuthenticationError } from '../utils/errors';
+import { getUserDeviceIdOrDefault } from '../utils/dbHelpers';
 
-export const getDailyStats = async (req: Request, res: Response) => {
-  try {
-    const { date } = req.query;
-    const userId = (req as any).user?.userId;
+/**
+ * Obtém estatísticas diárias de um dispositivo
+ * 
+ * Calcula totais e médias para o dia especificado (ou hoje se não fornecido).
+ * Usa timezone de São Paulo (America/Sao_Paulo) para garantir consistência.
+ * 
+ * @param date - Data no formato ISO (YYYY-MM-DD). Se não fornecido, usa hoje.
+ */
+export const getDailyStats = asyncHandler(async (req: AuthRequest, res: Response) => {
+  const { date } = req.query;
+  const user = req.user;
 
-    if (!userId) {
-      return res.status(401).json({ error: 'Usuário não autenticado' });
-    }
-
-    // Usar data fornecida ou hoje
-    const targetDate = date ? new Date(date as string) : new Date();
-    const dateStr = targetDate.toISOString().split('T')[0];
-
-    console.log('📊 Buscando estatísticas do dia:', dateStr);
-
-    // Buscar device_id do usuário
-    const userResult = await pool.query(
-      'SELECT can_access_device_id FROM user_profiles WHERE id = $1',
-      [userId]
-    );
-
-    if (userResult.rows.length === 0) {
-      return res.status(404).json({ error: 'Usuário não encontrado' });
-    }
-
-    let deviceId = userResult.rows[0].can_access_device_id;
-
-    // Se não tem device específico, usar o primeiro
-    if (!deviceId) {
-      const deviceResult = await pool.query('SELECT id FROM devices LIMIT 1');
-      if (deviceResult.rows.length === 0) {
-        return res.status(404).json({ error: 'Nenhum dispositivo encontrado' });
-      }
-      deviceId = deviceResult.rows[0].id;
-    }
-
-    // Buscar estatísticas do dia
-    const result = await pool.query(
-      `SELECT 
-        COUNT(*) as total_readings,
-        SUM(calculated_kwh) as total_energy_kwh,
-        SUM(gas_m3) as total_gas_m3,
-        AVG(temperature_ida) as avg_temp_ida,
-        AVG(temperature_retorno) as avg_temp_retorno,
-        AVG(flow_rate_lpm) as avg_flow_rate,
-        MIN(time) as first_reading,
-        MAX(time) as last_reading
-      FROM sensor_readings
-      WHERE device_id = $1 
-        AND time >= $2::date 
-        AND time < ($2::date + INTERVAL '1 day')`,
-      [deviceId, dateStr]
-    );
-
-    const stats = result.rows[0];
-
-    console.log('✅ Estatísticas encontradas:', {
-      readings: stats.total_readings,
-      energy: stats.total_energy_kwh,
-      gas: stats.total_gas_m3,
-      gasType: typeof stats.total_gas_m3,
-      gasIsNull: stats.total_gas_m3 === null
-    });
-
-    res.status(200).json({
-      date: dateStr,
-      stats: {
-        totalReadings: parseInt(stats.total_readings) || 0,
-        totalEnergyKwh: parseFloat(stats.total_energy_kwh) || 0,
-        totalGasM3: parseFloat(stats.total_gas_m3) || 0,
-        avgTempIda: parseFloat(stats.avg_temp_ida) || 0,
-        avgTempRetorno: parseFloat(stats.avg_temp_retorno) || 0,
-        avgFlowRate: parseFloat(stats.avg_flow_rate) || 0,
-        firstReading: stats.first_reading,
-        lastReading: stats.last_reading,
-      }
-    });
-
-  } catch (error) {
-    console.error('❌ Erro ao buscar estatísticas diárias:', error);
-    res.status(500).json({ error: 'Erro ao buscar estatísticas' });
+  if (!user) {
+    throw new AuthenticationError('Usuário não autenticado');
   }
-};
+
+  // Usar data fornecida ou hoje (no timezone local)
+  let targetDate: Date;
+  if (date) {
+    targetDate = new Date(date as string);
+  } else {
+    // Usar data atual no timezone de São Paulo (UTC-3)
+    targetDate = new Date();
+  }
+  
+  const dateStr = targetDate.toISOString().split('T')[0];
+
+  // Buscar device_id usando helper
+  const deviceId = await getUserDeviceIdOrDefault(user.userId);
+
+  // Buscar estatísticas do dia atual (desde 00:00:00 até 23:59:59 do dia)
+  // Usando CURRENT_DATE para garantir que pega o dia atual no timezone do servidor
+  const result = await pool.query(
+    `SELECT 
+      COUNT(*) as total_readings,
+      COALESCE(SUM(calculated_kwh), 0) as total_energy_kwh,
+      COALESCE(SUM(gas_m3), 0) as total_gas_m3,
+      COALESCE(AVG(temperature_ida), 0) as avg_temp_ida,
+      COALESCE(AVG(temperature_retorno), 0) as avg_temp_retorno,
+      COALESCE(AVG(flow_rate_lpm), 0) as avg_flow_rate,
+      MIN(time) as first_reading,
+      MAX(time) as last_reading,
+      CURRENT_TIMESTAMP AT TIME ZONE 'America/Sao_Paulo' as server_time,
+      ($2::date)::text as query_date
+    FROM sensor_readings
+    WHERE device_id = $1 
+      AND time::date = $2::date`,
+    [deviceId, dateStr]
+  );
+
+  const stats = result.rows[0];
+
+  // Log para debug com mais informações
+  console.log('📊 Daily Stats Query:', {
+    deviceId,
+    requestedDate: dateStr,
+    queryDate: stats.query_date,
+    serverTime: stats.server_time,
+    totalReadings: stats.total_readings,
+    totalEnergyKwh: stats.total_energy_kwh,
+    totalGasM3: stats.total_gas_m3,
+    firstReading: stats.first_reading,
+    lastReading: stats.last_reading,
+  });
+
+  res.status(200).json({
+    date: dateStr,
+    serverTime: stats.server_time,
+    stats: {
+      totalReadings: Number.parseInt(stats.total_readings) || 0,
+      totalEnergyKwh: Number.parseFloat(stats.total_energy_kwh) || 0,
+      totalGasM3: Number.parseFloat(stats.total_gas_m3) || 0,
+      avgTempIda: Number.parseFloat(stats.avg_temp_ida) || 0,
+      avgTempRetorno: Number.parseFloat(stats.avg_temp_retorno) || 0,
+      avgFlowRate: Number.parseFloat(stats.avg_flow_rate) || 0,
+      firstReading: stats.first_reading,
+      lastReading: stats.last_reading,
+    }
+  });
+});

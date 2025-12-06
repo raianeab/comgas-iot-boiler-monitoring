@@ -142,3 +142,30 @@ All colors MUST be HSL.
     will-change: transform;
   }
 }
+
+@media (max-width: 425px) {
+  :root { --touch-size: 48px; }
+  body { font-size: 0.95rem; line-height: 1.6; }
+  button, [role="button"], .touch-target { min-height: var(--touch-size); min-width: var(--touch-size); }
+  .mobile-grid { display: grid; grid-template-columns: 1fr; gap: 0.5rem; }
+  .mobile-pad { padding: 0.5rem; }
+}
+
+@media (max-width: 375px) {
+  body { font-size: 0.93rem; line-height: 1.6; }
+  .mobile-grid { gap: 0.4rem; }
+}
+
+@media (max-width: 320px) {
+  body { font-size: 0.9rem; line-height: 1.6; }
+  .mobile-grid { gap: 0.35rem; }
+}
+
+@media (orientation: landscape) and (max-width: 768px) {
+  .mobile-grid { grid-template-columns: 1fr 1fr; }
+}
+
+img, video { max-width: 100%; height: auto; }
+button:active, [role="button"]:active { transform: scale(0.98); }
+button, [role="button"] { transition: transform 120ms ease; }
+*:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }

@@ -6,26 +6,27 @@ interface StatusCardProps {
   status: "online" | "normal" | "warning" | "error" | "offline" | "unknown";
   lastUpdate: string;
   message?: string;
+  error_detail?: { code?: string; sensor_id?: string } | null;
 }
 
-export function StatusCard({ status, lastUpdate, message }: StatusCardProps) {
+export function StatusCard({ status, lastUpdate, message, error_detail }: StatusCardProps) {
   const statusConfig = {
     online: {
       label: "Online",
       variant: "default" as const,
-      className: "bg-green-500 text-white",
+      className: "bg-success text-success-foreground",
       description: "Sistema operando normalmente",
     },
     normal: {
       label: "Normal",
       variant: "default" as const,
-      className: "bg-green-500 text-white",
+      className: "bg-success text-success-foreground",
       description: "Sistema operando normalmente",
     },
     warning: {
       label: "Atenção",
       variant: "secondary" as const,
-      className: "bg-yellow-500 text-white",
+      className: "bg-warning text-warning-foreground",
       description: "Comunicação lenta",
     },
     error: {
@@ -37,19 +38,32 @@ export function StatusCard({ status, lastUpdate, message }: StatusCardProps) {
     offline: {
       label: "Offline",
       variant: "destructive" as const,
-      className: "bg-red-600 text-white",
+      className: "bg-destructive text-destructive-foreground",
       description: "Dispositivo sem comunicação",
     },
     unknown: {
-      label: "Desconhecido",
-      variant: "secondary" as const,
-      className: "bg-gray-500 text-white",
-      description: "Aguardando dados",
+      label: "Erro",
+      variant: "destructive" as const,
+      className: "bg-destructive text-destructive-foreground",
+      description: "Dispositivo sem dados",
     },
   };
 
   const config = statusConfig[status];
   const updateTime = new Date(lastUpdate).toLocaleTimeString("pt-BR");
+
+  const sensorName = (id?: string) => (
+    id?.endsWith('-sensorTempIda') ? 'Sensor de Temperatura de Ida' :
+    id?.endsWith('-sensorTempVolta') ? 'Sensor de Temperatura de Volta' :
+    id?.endsWith('-sensorVazao') ? 'Sensor de Vazão' : id
+  );
+
+  const friendlyError = (() => {
+    if (status !== 'error' || !error_detail) return null;
+    const name = sensorName(error_detail.sensor_id) || '';
+    const baseName = name.replace(/^Sensor\s+de\s+/i, '').replace(/^Sensor\s+/i, '');
+    return baseName ? `Falha no sensor ${baseName}` : 'Falha no sensor';
+  })();
 
   return (
     <Card>
@@ -66,7 +80,7 @@ export function StatusCard({ status, lastUpdate, message }: StatusCardProps) {
           </Badge>
           <div>
             <p className="text-sm text-muted-foreground">
-              {message || config.description}
+              {friendlyError || message || config.description}
             </p>
             <p className="text-xs text-muted-foreground mt-1">
               Última atualização: {updateTime}

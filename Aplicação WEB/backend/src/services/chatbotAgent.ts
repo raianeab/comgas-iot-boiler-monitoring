@@ -72,8 +72,8 @@ const INTENT_PATTERNS = {
     /troc(a|ar|ue)\s+(a\s+)?efici[eê]ncia/i,
     /modifique?\s+(a\s+)?efici[eê]ncia/i,
     // Padrões diretos com números
-    /efici[eê]ncia.*?\d+/i,
-    /\d+.*?efici[eê]ncia/i,
+    /efici[eê]ncia\s*\d+/i,
+    /\d+\s*efici[eê]ncia/i,
     /para\s+\d+[,.]?\d*\s*%?/i,
     // Intervalo
     /mud(e|ar|a)\s+(o\s+)?intervalo/i,
@@ -292,7 +292,7 @@ function extractParams(message: string, action: string): any {
     
     // 1. Tentar decimal primeiro (0,1 ou 0.1)
     const decimalPatterns = [
-      /(?:efici[eê]ncia|eficiencia).*?(\d+)[,.](\d+)/i,
+      /(?:efici[eê]ncia|eficiencia)[^0-9]{0,20}(\d+)[,.](\d+)/i,
       /(?:para|em|de)\s+(\d+)[,.](\d+)/i,
       /coloqu?e?\s+(?:a\s+efici[eê]ncia\s+)?(?:em|para)\s+(\d+)[,.](\d+)/i,
       /(?:seta?r?|definir|ajustar)\s+(?:a\s+)?(?:efici[eê]ncia\s+)?(?:em|para)\s+(\d+)[,.](\d+)/i,
@@ -311,7 +311,7 @@ function extractParams(message: string, action: string): any {
     // 2. Se não encontrou decimal, tentar porcentagem ou inteiro
     if (!effMatch) {
       const percentPatterns = [
-        /(?:efici[eê]ncia|eficiencia).*?(\d+)\s*%/i,
+        /(?:efici[eê]ncia|eficiencia)[^0-9]{0,20}(\d+)\s*%/i,
         /(?:para|em|de)\s+(\d+)\s*%/i,
         /coloqu?e?\s+(?:a\s+efici[eê]ncia\s+)?(?:em|para)\s+(\d+)\s*%?/i,
         /(?:seta?r?|definir|ajustar)\s+(?:a\s+)?(?:efici[eê]ncia\s+)?(?:em|para)\s+(\d+)\s*%?/i,
@@ -350,7 +350,7 @@ function extractParams(message: string, action: string): any {
     
     // VALOR CALORÍFICO
     const calorificPatterns = [
-      /calor[ií]fico.*?(\d+(?:[,.]?\d+)?)/i,
+      /calor[ií]fico[^0-9]{0,20}(\d+(?:[,.]?\d+)?)/i,
       /valor\s+calor[ií]fico\s+(?:de\s+)?(\d+(?:[,.]?\d+)?)/i,
     ];
     

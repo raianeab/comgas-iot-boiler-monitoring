@@ -5,7 +5,6 @@ import {
   Head,
   Heading,
   Html,
-  Img,
   Link,
   Preview,
   Section,
@@ -134,6 +133,12 @@ export const AlarmEmail = ({
           {/* Informações */}
           <Section style={infoSection}>
             <table style={infoTable}>
+              <thead>
+                <tr>
+                  <td style={infoLabel}>Informação</td>
+                  <td style={infoValue}>Valor</td>
+                </tr>
+              </thead>
               <tbody>
                 <tr>
                   <td style={infoLabel}>Dispositivo:</td>

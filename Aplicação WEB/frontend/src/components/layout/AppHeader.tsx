@@ -23,7 +23,7 @@ export function AppHeader() {
     <header className="h-14 md:h-16 border-b border-border bg-card flex items-center px-4 md:px-6 sticky top-0 z-10">
       {/* Logo/Nome no mobile, Sidebar trigger no desktop */}
       <div className="flex items-center gap-2 md:gap-4">
-        <SidebarTrigger className="hidden md:flex" />
+        <SidebarTrigger className="flex" />
         <div className="md:hidden">
           <img src="/name.png" alt="ThermoFlow" className="h-6" />
         </div>
