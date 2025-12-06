@@ -28,12 +28,7 @@ async function main() {
   
   if (!isConfigValid) {
     console.error('\n❌ Configuração de email inválida!');
-    console.log('\n📝 Verifique se você configurou no .env:');
-    console.log('   EMAIL_SERVICE=gmail');
-    console.log('   EMAIL_USER=seu-email@gmail.com');
-    console.log('   EMAIL_PASSWORD=sua-senha-de-app');
-    console.log('   EMAIL_FROM=seu-email@gmail.com');
-    console.log('   EMAIL_FROM_NAME=Sistema Comgas');
+    console.log('\n📝 Verifique se você configurou no .env as variáveis de email (SERVICE, USER, PASSWORD, FROM, FROM_NAME).');
     process.exit(1);
   }
 

@@ -926,17 +926,17 @@ Os requisitos não funcionais detalhados nesta seção são imprescindíveis par
 
 [Vídeo de explicação sobre a arquitetura da solução](https://www.youtube.com/watch?v=DObiben0wNE)
 
-A arquitetura técnica é o alicerce de qualquer projeto IoT (Internet of Things), pois organiza os componentes e processos necessários para o funcionamento do sistema. Uma arquitetura bem estruturada define como os dispositivos conectados, os sistemas de comunicação, o processamento de dados e as aplicações interagem, garantindo eficiência, escalabilidade, segurança e interoperabilidade.
+A arquitetura técnica é o alicerce deste projeto IoT, pois organiza os componentes e processos necessários para o funcionamento do sistema. Uma arquitetura bem estruturada define como os dispositivos conectados, os sistemas de comunicação, o processamento de dados e as aplicações interagem, garantindo eficiência, escalabilidade, segurança e interoperabilidade.
 
-Uma das principais funções da arquitetura técnica em IoT é definir os fluxos de dados. Ela organiza como os dados são coletados pelos sensores, transmitidos por protocolos de comunicação (como MQTT, HTTP ou CoAP), processados em servidores ou sistemas embarcados, armazenados em bancos de dados e apresentados em dashboards ou aplicações web. Além disso, é responsável por garantir a interoperabilidade, permitindo que dispositivos de diferentes fabricantes e tecnologias funcionem em conjunto, reduzindo o risco de incompatibilidades. Em suma, a arquitetura técnica não é apenas uma estrutura funcional de um projeto IoT; ela é a base que determina sua viabilidade e sucesso. Projetos bem-sucedidos dependem de uma arquitetura robusta que aborde suas necessidades específicas e seja flexível o suficiente para suportar inovações futuras.
+Uma das principais funções da arquitetura técnica é definir os fluxos de dados. Ela organiza como os dados são coletados pelos sensores, transmitidos por protocolos de comunicação padrão, processados em servidores ou sistemas embarcados, armazenados em bancos de dados e apresentados em interfaces de visualização. Além disso, é responsável por garantir a interoperabilidade, permitindo que dispositivos de diferentes tecnologias funcionem em conjunto, reduzindo o risco de incompatibilidades. Em suma, a arquitetura técnica é a base que determina a viabilidade e o sucesso do projeto. Projetos bem-sucedidos dependem de uma arquitetura robusta que aborde suas necessidades específicas e seja flexível o suficiente para suportar inovações futuras.
 
-A arquitetura técnica específica para esta solução é baseada em um modelo distribuído, modular e resiliente, composto por múltiplos microcontroladores (ESP32) que formam uma rede de sensores e um gateway central. Essa arquitetura foi escolhida para aumentar a confiabilidade, manutenibilidade e escalabilidade do sistema. A arquitetura se divide em uma rede principal com funções e protocolos específicos.
+A arquitetura técnica específica para esta solução é baseada em um modelo distribuído, modular e resiliente, composto por múltiplos Nós de Sensoriamento que formam uma rede de coleta e um Gateway de Agregação e Processamento. Essa arquitetura foi escolhida para aumentar a confiabilidade, manutenibilidade e escalabilidade do sistema. A arquitetura se divide em uma rede principal com funções e protocolos definidos.
 
-A rede utiliza Wi-Fi e MQTT com buffer local. O sistema usa três pods de sensores independentes, cada um composto por um microcontrolador ESP32 dedicado a uma única tarefa: um para o sensor de Temperatura de Ida (T_ida), um para o de Temperatura de Retorno (T_retorno) e um para o Sensor de Vazão. Cada pod de sensor é equipado com um módulo de cartão Micro SD para armazenamento interno, proporcionando capacidade de buffer. Em caso de perda de conexão com a rede Wi-Fi ou falha na comunicação com o Broker MQTT, o pod continuará suas leituras e as armazenará localmente no cartão SD. Quando a conexão for restabelecida, o pod iniciará um processo de sincronização para enviar os dados históricos armazenados ao Broker MQTT. A comunicação entre os pods e o broker é feita usando Wi-Fi conectado à rede local, com publicação direta via protocolo MQTT, garantindo confiabilidade na entrega de mensagens e controle de qualidade de serviço (QoS).
+A rede de comunicação utiliza tecnologia sem fio e mensageria assíncrona com mecanismo de buffer local. O sistema usa três nós de sensoriamento independentes, cada um composto por uma unidade de processamento local dedicada a uma única tarefa: um para a Temperatura de Ida (T_ida), um para a Temperatura de Retorno (T_retorno) e um para a Vazão. Cada nó é equipado com um módulo de armazenamento persistente, proporcionando capacidade de buffer. Em caso de perda de conexão com a rede sem fio ou falha na comunicação com o Intermediário de Mensagens, o nó continuará suas leituras e as armazenará localmente. Quando a conexão for restabelecida, o nó iniciará um processo de sincronização para enviar os dados históricos armazenados ao Intermediário. A comunicação entre os nós e o sistema central é feita via rede local, garantindo confiabilidade na entrega e controle de qualidade de serviço (QoS).
 
-O quarto microcontrolador, denominado ESP-Central (Gateway), atua como o cérebro do sistema e também se conecta à mesma rede Wi-Fi local. O ESP-Central assina os tópicos MQTT dos três pods de sensores, recebendo tanto os dados em tempo real quanto os dados sincronizados do Micro SD. Ele agrega essas três informações (Vazão, T_ida, T_retorno) e realiza o cálculo da energia térmica (kWh) localmente. O ESP-Central também é equipado com um módulo de cartão Micro SD próprio, que funciona como buffer de segurança para armazenar os dados processados caso ocorra perda de conexão Wi-Fi ou falha na comunicação com o Broker MQTT. Quando a conexão for restabelecida, o ESP-Central sincroniza automaticamente os dados armazenados localmente com a nuvem.
+O quarto componente, denominado Gateway de Agregação, atua como o orquestrador do sistema e conecta-se à mesma rede local. O Gateway consome os tópicos de mensagens dos três nós de sensoriamento, recebendo tanto os dados em tempo real quanto os dados sincronizados do buffer. Ele agrega essas três informações (Vazão, T_ida, T_retorno) e realiza o cálculo da energia térmica (kWh) localmente. O Gateway também é equipado com seu próprio módulo de armazenamento persistente, que funciona como buffer de segurança para armazenar os dados processados caso ocorra perda de conexão ou falha na comunicação com o servidor remoto. Quando a conexão for restabelecida, o Gateway sincroniza automaticamente os dados armazenados localmente com a nuvem.
 
-O ESP-Central é responsável por publicar os dados processados para o Broker MQTT na nuvem e gerenciar toda a lógica de resiliência e recuperação de dados. Além disso, o ESP-Central também gerencia a Interface Homem-Máquina (HMI) local. Esta HMI consiste em um display LCD 16x2, três LEDs de status individuais (Verde, Amarelo, Vermelho), um Buzzer para alertas e dois botões de interação (um para silenciar o alarme e outro para alternar as informações do LCD). Por fim, o Backend, desenvolvido em Node.js, assina os tópicos no Broker MQTT, recebe os dados do ESP-Central e os armazena no Banco de Dados (Supabase/PostgreSQL) para serem consumidos pela Aplicação Web (Dashboard).
+O Gateway é responsável por publicar os dados processados para o Intermediário de Mensagens Remoto e gerenciar toda a lógica de resiliência. Além disso, ele gerencia a Interface Homem-Máquina (IHM) local. Esta IHM consiste em um display alfanumérico, indicadores luminosos de status, um emissor sonoro para alertas e botões de interação física (para silenciar alarmes e alternar visualizações). Por fim, o Módulo de Backend, assina os tópicos no sistema de mensageria, recebe os dados do Gateway e os armazena no Sistema de Banco de Dados para serem consumidos pela Aplicação de Monitoramento (Dashboard).
 
 Justifique como a arquitetura suporta os requisitos funcionais e não funcionais.
 
@@ -951,53 +951,298 @@ O diagrama de arquitetura deve:
 
 <div style="text-align: center;">
    <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Diagrama da Arquitetura</p>
-   <img src="https://res.cloudinary.com/dx1sljffq/image/upload/v1762973504/diagrama-arquitetura_ykzprk.png" alt="Diagrama da Arquitetura" />
+   <img src="/assets/diagrama-arquitetura.png" alt="Diagrama da Arquitetura" />
    <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
-### 3.3.4. Arquitetura do Protótipo(sprint 4)
-### Ligação da Arquitetura com os Requisitos
+#### Ligação da Arquitetura com os Requisitos
 
-A tabela a seguir demonstra como cada componente da arquitetura técnica distribuída (Pods + Gateway) atende diretamente aos requisitos funcionais (RFs) e não funcionais (RNFs) definidos:
+A tabela a seguir demonstra como cada componente da arquitetura técnica distribuída (Nós de Sensoriamento + Gateway) atende diretamente aos requisitos funcionais (RFs) e não funcionais (RNFs) definidos:
+
 
 | **Componente da Arquitetura** | **Requisitos Atendidos e Justificativa** |
-|-------------------------------|-------------------------------------------|
-| **3x Pods de Sensores (ESP32)** | **RF01 (Leitura Periódica):** Atendido ao dedicar um microcontrolador para cada sensor, garantindo leituras precisas e frequentes. |
-| **3x Módulos Micro SD (Nos Pods)** | **RNF03 (Confiabilidade - Buffer Local):** Atendido ao fornecer armazenamento nos pods para os dados brutos (RF01) em caso de falha de comunicação Wi-Fi/MQTT, garantindo que nenhuma medição seja perdida. |
-| **ESP-Central (Gateway)** | **RF02 (Cálculo de Energia):** Atendido ao centralizar as três leituras dos pods (via MQTT) e realizar o cálculo local da energia térmica (kWh).<br>**RF03 (Envio MQTT):** Atendido por agregar os dados dos sensores e publicá-los no broker MQTT na nuvem.<br>**RF05 (Identificação Segura):** Atendido ao gerenciar a autenticação e comunicação segura com a nuvem. |
-| **1x Módulo Micro SD (No Gateway)** | **RNF03 (Confiabilidade - Buffer de Gateway):** Atende à exigência de buffer de 60 minutos, armazenando dados processados (kWh) caso a conexão Wi-Fi/MQTT falhe, garantindo a integridade dos dados enviados (RF03). |
-| **HMI Local (LCD, 3 LEDs, Buzzer, 2 Botões)** | **RF07 (Interface Visual - Local):** Atendido pelo display LCD 16x2, que exibe os dados processados pelo Gateway.<br>**RF08 (Status Visual):** Atendido pelos 3 LEDs (Verde, Azul, Vermelho).<br>**RF09 (Alerta Sonoro):** Atendido pelo Buzzer.<br>**RF10 (Silenciar Alarme):** Atendido pelo "Botão 1".<br>**RNF07 (Usabilidade Local):** Atendido pelo conjunto da HMI (incluindo o "Botão 2" para alternar o LCD), permitindo diagnóstico rápido pelo Zelador/Técnico. |
-| **Comunicação (Wi-Fi/MQTT)** | **RNF01 (Criptografia):** Atendido ao usar MQTTS (TLS) na conexão Wi-Fi de todos os dispositivos ESP32.<br>**RNF04 (Performance - Latência):** Atendido pela arquitetura que envia dados agregados do Gateway (RF03) para a nuvem, permitindo atualizações no dashboard em intervalos regulares (ex: 60s). |
-| **Backend (Node.js/Supabase)** | **RF04 (Estimativa de Gás):** Atendido ao receber os dados de kWh (RF02) e aplicar a fórmula de estimativa usando os parâmetros de eficiência configurados.<br>**RF06 (Armazenamento Histórico):** Atendido pelo banco de dados (Supabase/PostgreSQL) que armazena toda a telemetria recebida.<br>**RF13 (Detecção de Anomalias):** Atendido pelo "Módulo de Análise" no backend, que processa os dados armazenados (RF06) para gerar alertas.<br>**RNF05 (Performance - Consultas):** Atendido pela escolha de um banco de dados otimizado (ex: TimescaleDB ou particionamento nativo), garantindo consultas rápidas (< 5s) para o frontend. |
-| **Frontend (Aplicação Web)** | **RF07 (Interface Visual - Dashboard):** Atende ao exibir os dados do backend em gráficos e dashboards.<br>**RF11 (Níveis de Acesso):** Atendido pela lógica de login e controle de acesso baseado em perfis (Síndico, Zelador, Engenheiro).<br>**RF12 (Exportação de Dados):** Atendido pela funcionalidade de exportação de dados (CSV/Excel).<br>**RNF02 (Autenticação de Usuários):** Atendido pela implementação de HTTPS e login seguro.<br>**RNF08 (Usabilidade Web):** Atendido pela escolha de um framework moderno que permite design responsivo (desktop/mobile). |
-| **Arquitetura Geral (Modular)** | **RNF06 (Manutenibilidade - OTA):** Atendido ao centralizar a lógica complexa (cálculo, comunicação, HMI) no ESP-Central (Gateway). Isso torna o Gateway o principal (ou único) alvo para atualizações OTA, simplificando o gerenciamento do firmware em campo. |
+| :--- | :--- |
+| **3x Nós de Sensoriamento Independentes** | **RF01 (Leitura Periódica):** Atendido ao dedicar uma unidade de processamento para cada sensor, garantindo leituras precisas e frequentes sem sobrecarga. |
+| **3x Módulos de Armazenamento Local (Nos Nós)** | **RNF03 (Confiabilidade - Buffer Local):** Atendido ao fornecer armazenamento persistente nos nós para os dados brutos (RF01) em caso de falha de comunicação na rede, garantindo que nenhuma medição seja perdida. |
+| **Gateway de Agregação e Processamento** | **RF02 (Cálculo de Energia):** Atendido ao centralizar as leituras dos nós (via rede local) e realizar o cálculo da energia térmica localmente.<br>**RF03 (Envio de Dados):** Atendido por agregar os dados dos sensores e publicá-los no intermediário de mensagens remoto.<br>**RF05 (Identificação Segura):** Atendido ao gerenciar a autenticação e comunicação segura com o servidor remoto. |
+| **1x Módulo de Armazenamento de Segurança (No Gateway)** | **RNF03 (Confiabilidade - Buffer de Gateway):** Atende à exigência de buffer de segurança, armazenando dados processados caso a conexão externa falhe, garantindo a integridade dos dados a serem enviados (RF03). |
+| **Interface Homem-Máquina (IHM) Local** | **RF07 (Interface Visual - Local):** Atendido pelo display de visualização, que exibe os dados processados pelo Gateway.<br>**RF08 (Status Visual):** Atendido pelos indicadores luminosos de status.<br>**RF09 (Alerta Sonoro):** Atendido pelo emissor sonoro de alertas.<br>**RF10 (Silenciar Alarme):** Atendido pelo botão físico de controle de alertas.<br>**RNF07 (Usabilidade Local):** Atendido pelo conjunto da IHM (incluindo botões de navegação), permitindo diagnóstico rápido pelo operador local. |
+| **Infraestrutura de Comunicação** | **RNF01 (Criptografia):** Atendido ao usar protocolos de transporte seguros (Criptografia/TLS) na conexão de todos os dispositivos.<br>**RNF04 (Performance - Latência):** Atendido pela arquitetura que envia dados já agregados do Gateway (RF03) para o servidor remoto, permitindo atualizações na aplicação de visualização em intervalos regulares. |
+| **Camada de Backend e Dados** | **RF04 (Estimativa de Gás):** Atendido pelo módulo de lógica de negócios que recebe os dados de consumo e aplica a fórmula de estimativa usando os parâmetros de eficiência configurados.<br>**RF06 (Armazenamento Histórico):** Atendido pelo Sistema de Banco de Dados que armazena toda a telemetria recebida.<br>**RF13 (Detecção de Anomalias):** Atendido pelo módulo de análise no backend, que processa os dados armazenados (RF06) para gerar alertas.<br>**RNF05 (Performance - Consultas):** Atendido pela escolha de um banco de dados otimizado para séries temporais, garantindo consultas rápidas para a interface. |
+| **Camada de Apresentação (Aplicação Web)** | **RF07 (Interface Visual - Dashboard):** Atende ao exibir os dados do backend em gráficos e painéis de controle.<br>**RF11 (Níveis de Acesso):** Atendido pela lógica de autenticação e controle de acesso baseado em perfis.<br>**RF12 (Exportação de Dados):** Atendido pela funcionalidade de exportação de dados em formatos padrão.<br>**RNF02 (Autenticação de Usuários):** Atendido pela implementação de protocolos seguros de transferência e login.<br>**RNF08 (Usabilidade Web):** Atendido pela escolha de tecnologias que permitem design responsivo e adaptável. |
+| **Arquitetura Geral (Modular)** | **RNF06 (Manutenibilidade - Atualização Remota):** Atendido ao centralizar a lógica complexa (cálculo, comunicação, IHM) no Gateway. Isso torna o Gateway o principal alvo para atualizações de firmware remotas, simplificando o gerenciamento do sistema em campo. |
 
-Em síntese, a arquitetura técnica modular apresentada — composta por pods de sensores independentes e um gateway central — constitui a base que possibilita ao sistema atender plenamente aos requisitos funcionais e não funcionais definidos.  
-O uso de um modelo distribuído garante alta confiabilidade na coleta de dados, graças ao mecanismo de armazenamento redundante (Micro SD tanto nos pods quanto no gateway), atendendo diretamente ao **RNF03 (Confiabilidade)**.
+Em síntese, a arquitetura técnica modular apresentada — composta por nós de sensores independentes e um gateway central — constitui a base que possibilita ao sistema atender plenamente aos requisitos funcionais e não funcionais definidos. O uso de um modelo distribuído garante alta confiabilidade na coleta de dados, graças ao mecanismo de armazenamento redundante (presente tanto nos nós de sensoriamento quanto no gateway), atendendo diretamente ao **RNF03 (Confiabilidade)**.
 
-Além disso, o projeto fortalece a segurança ao utilizar comunicação criptografada (**TLS/MQTT**) em todos os dispositivos conectados à rede Wi-Fi, em conformidade com o **RNF01 (Criptografia)** e o **RF05 (Autenticação)**.  
-Dessa forma, a arquitetura não apenas satisfaz as demandas imediatas de monitoramento, processamento e interface homem-máquina (**RF01–RF13**), como também estabelece uma estrutura escalável e de fácil manutenção, preparada para atualizações remotas (**OTA**) e alinhada com a visão de longo prazo do parceiro, garantindo flexibilidade para futuras inovações.
+Além disso, o projeto fortalece a segurança ao utilizar comunicação criptografada em todos os dispositivos conectados à rede, em conformidade com o **RNF01 (Criptografia)** e o **RF05 (Autenticação)**. Dessa forma, a arquitetura não apenas satisfaz as demandas imediatas de monitoramento, processamento e interface homem-máquina (**RF01–RF13**), como também estabelece uma estrutura escalável e de fácil manutenção, preparada para atualizações remotas e alinhada com a visão de longo prazo, garantindo flexibilidade para futuras inovações tecnológicas.
 
-### 3.3.4. Arquitetura do Protótipo(sprint 4)	
+### 3.3.4. Arquitetura do Protótipo Físico (sprint 4)
 
-_Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui o link do vídeo)_
+[Vídeo de explicação sobre a arquitetura do protótipo físico](https://www.youtube.com/watch?v=DObiben0wNE)
 
-\_Descreva as tecnologias utilizadas de forma detalhada (visão de tecnologia).
+A arquitetura do protótipo físico representa a materialização dos conceitos apresentados na arquitetura da solução, traduzindo a visão lógica e funcional em componentes de hardware concretos e suas interconexões. Enquanto a arquitetura da solução (seção 3.3.3) descreveu a organização modular do sistema em pods de sensores e gateway central, esta seção detalha as **tecnologias específicas** utilizadas, as **especificações técnicas** de cada componente e as **conexões físicas** (com fio ou sem fio) que viabilizam a operação do sistema.
 
-Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, porém especificando as tecnologias utilizadas. O diagrama de arquitetura deve:\_
+O protótipo foi projetado seguindo os princípios de modularidade, resiliência e facilidade de manutenção. A escolha dos componentes baseou-se em critérios de confiabilidade industrial, disponibilidade no mercado, compatibilidade com o ecossistema ESP32 e custo-benefício adequado para implantação em escala. A arquitetura física está dividida em três camadas principais:
 
-- _Mostrar microcontroladores, incluindo descrições de sua função no sistema (por exemplo: "Irá processar o sinal dos sensores a cada X minutos")_
-- _Mostrar sensores, incluindo descrição de função e especificações técnicas do tipo de informação que será coletada_
-- _Mostrar apresentadores de informação (displays), incluindo descrição de que tipo de informação será apresentada (por exemplo, "Mostrar temperatura dos sensores")_
-- _Mostrar atuadores, caso existam na solução, incluindo descrições do que irão acionar (por exemplo, "Ligar motor de irrigação durante x minutos")_
-- _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
-- _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros._
-  _Faça uma tabela dos possíveis componentes utilizados. Todos os componentes devem estar presentes na arquitetura._
+1. **Camada de Sensoriamento (Pods)**: Composta por três unidades independentes dedicadas à coleta de dados de temperatura e vazão, cada uma equipada com seu próprio microcontrolador ESP32 e módulo de armazenamento local.
 
-| **Componente**             | **Descrição**                                                                                                                                                               | **Tipo**              |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| E.g. ESP32 WROOM 32 Devkit | E.g. Trata-se de um microcontrolador amplamente usado na indústria e em projetos educacionais, que possui interfaces mais amigáveis para conexão de componentes diversos... | E.g. Microcontrolador |
-| E.g. sensor XPTO           | E.g. Este sensor mede o sinal de XYZ em unidades q/s, e possui tolerância de abcd...                                                                                        | E.g. Sensor           |
+2. **Camada de Processamento e Interface (Gateway Central)**: Responsável pela agregação de dados, cálculo de energia térmica, gerenciamento da interface homem-máquina (HMI) local e comunicação com a nuvem.
+
+3. **Camada de Conectividade e Armazenamento (Backend/Nuvem)**: Broker MQTT, banco de dados e aplicação web para visualização e análise dos dados.
+
+A seguir, apresentamos a visualização modular da arquitetura, começando pela **Parte Física** (microcontroladores e sensores), que demonstra como os componentes de hardware se conectam e interagem para viabilizar a coleta de dados do mundo real.
+
+#### Parte Física: Pods de Sensores - Rede Local WiFi
+
+<div align="center" style="margin-bottom: 1em;">
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura x</strong> - Arquitetura do Protótipo: Parte Física (Microcontroladores e Sensores)</p>
+<img src="https://res.cloudinary.com/ddroasinb/image/upload/v1764328503/ParteFisica.png" alt="Arquitetura do Protótipo - Parte Física"><br />
+<p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
+   Fonte: Grupo 4, Faculdade Inteli 2025.
+</p>
+</div>
+
+A figura acima ilustra a **camada de sensoriamento** do sistema, composta por três pods independentes conectados via rede WiFi local. Cada pod é responsável por uma medição específica:
+
+- **Sensor de Temperatura de Ida (T_ida)**: Mede a temperatura do fluido na linha de ida da caldeira, fornecendo dados essenciais para o cálculo da energia térmica transferida.
+  
+- **Sensor de Vazão de Água**: Registra a quantidade de fluido circulante, essencial para determinar o volume de água aquecida e calcular o consumo energético (kWh).
+
+- **Sensor de Temperatura de Retorno (T_retorno)**: Mede a temperatura do fluido na linha de retorno, permitindo calcular a diferença térmica (ΔT) entre ida e volta, indicador direto da eficiência da caldeira.
+
+Cada pod é equipado com um **microcontrolador ESP32 dedicado**, que realiza as leituras periódicas, armazena os dados localmente em um **módulo Micro SD** (garantindo resiliência em caso de perda de conectividade) e publica as medições via protocolo **MQTT** através da rede **WiFi local**. Esta arquitetura distribuída aumenta a confiabilidade do sistema, pois a falha de um pod não compromete a operação dos demais, e permite manutenção individualizada de cada unidade sensora. Os dados coletados pelos três pods são transmitidos via **WiFi** para o **Gateway Central (ESP-Central)**, que será detalhado a seguir.
+
+#### Gateway Central (ESP-Central): Agregação de Dados e Interface Local
+
+<div align="center" style="margin-bottom: 1em;">
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura x</strong> - Gateway Central (ESP-Central): Componentes de Interface HMI</p>
+<img src="https://res.cloudinary.com/ddroasinb/image/upload/v1764329667/Dispositivos.png" alt="Gateway Central - ESP-Central"><br />
+<p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
+   Fonte: Grupo 4, Faculdade Inteli 2025.
+</p>
+</div>
+
+O **ESP-Central** atua como o **gateway central** do sistema, sendo responsável por receber os dados publicados pelos três pods de sensores via **protocolo MQTT** através da rede **WiFi local**. Ele agrega as três medições independentes (Temperatura de Ida, Temperatura de Retorno e Vazão), realiza o cálculo da **energia térmica (kWh)** localmente e gerencia toda a **Interface Homem-Máquina (HMI)** local do sistema.
+
+A figura acima ilustra os componentes físicos que compõem o **ESP-Central**, que incluem:
+
+**1. Microcontrolador ESP32 WROOM-32 DevKit**
+
+O ESP-Central utiliza o mesmo modelo de microcontrolador dos pods (ESP32 WROOM-32), garantindo uniformidade de firmware e facilidade de manutenção. Suas principais responsabilidades incluem:
+
+- **Subscrição MQTT**: Assina os tópicos MQTT publicados pelos três pods de sensores
+- **Agregação de Dados**: Consolida as três medições (T_ida, T_retorno, Vazão) em tempo real
+- **Cálculo de Energia Térmica**: Processa localmente a fórmula `kWh = (Vazão × ΔT × 4.184) / 3600`
+- **Gerenciamento HMI**: Controla todos os componentes da interface local (LCD, LEDs, Buzzer, Botões)
+- **Buffer Local**: Armazena dados processados no módulo Micro SD em caso de perda de conectividade
+- **Publicação para Nuvem**: Envia dados agregados e processados ao Broker MQTT na nuvem
+
+**2. Display LCD 16x2 com Módulo I2C**
+
+O display LCD 16x2 fornece feedback visual local dos dados processados, exibindo informações como:
+
+- Temperatura de Ida e Retorno em tempo real
+- Vazão atual do sistema
+- Energia térmica calculada (kWh)
+- Status operacional do sistema
+
+O módulo I2C simplifica a conexão ao ESP32, utilizando apenas dois pinos (SDA e SCL) para comunicação serial, reduzindo a complexidade da fiação.
+
+**3. LEDs de Status (Verde, Amarelo, Vermelho)**
+
+Três LEDs independentes fornecem indicação visual imediata do estado operacional do sistema:
+
+- **LED Verde**: Sistema operando normalmente (ΔT ≥ 5°C)
+- **LED Amarelo**: Atenção - baixa eficiência detectada (0°C < ΔT < 5°C), LED pisca em modo intermitente
+- **LED Vermelho**: Erro crítico - falha de sensor ou operação anômala (ΔT ≤ 0°C)
+
+Esta sinalização visual permite que o Zelador ou Técnico identifique rapidamente o status do sistema sem necessidade de consultar o display.
+
+**4. Buzzer Passivo (Alarme Sonoro)**
+
+O buzzer emite alertas sonoros para condições que requerem atenção:
+
+- **Estado de Atenção**: Beeps intermitentes a cada 2 segundos
+- **Estado de Erro**: Tom contínuo indicando condição crítica
+- **Modo Normal**: Silencioso
+
+O alarme sonoro garante que falhas sejam notificadas mesmo quando o equipamento não está sob visualização direta.
+
+**5. Botão 1 - Silenciar Alarme**
+
+Permite que o usuário local (Zelador/Técnico) silencie o buzzer após tomar conhecimento do alerta, sem afetar a sinalização visual (LEDs e LCD). Esta função melhora a usabilidade durante investigação de problemas.
+
+**6. Botão 2 - Alternar Informações do LCD**
+
+Permite alternar entre diferentes telas de informação no display LCD 16x2, possibilitando visualizar:
+
+- Tela 1: Temperaturas (T_ida e T_retorno)
+- Tela 2: Vazão e Energia Térmica (kWh)
+- Tela 3: Status e diagnósticos do sistema
+
+**7. Módulo Micro SD**
+
+Garante resiliência do sistema através de armazenamento local dos dados processados em caso de perda de conectividade WiFi ou falha na comunicação MQTT. Quando a conexão é restabelecida, o ESP-Central sincroniza automaticamente os dados armazenados com a nuvem.
+
+**8. Antena WiFi (Integrada ao ESP32)**
+
+Possibilita a comunicação sem fio via protocolo **802.11 b/g/n** na banda de 2.4 GHz, permitindo:
+
+- Subscrição aos tópicos MQTT dos pods de sensores
+- Publicação de dados processados ao Broker MQTT na nuvem
+- Reconexão automática em caso de perda de sinal
+
+#### Especificação Detalhada dos Componentes do Protótipo
+
+A tabela a seguir apresenta a especificação técnica completa de **todos os componentes de hardware** utilizados no protótipo físico, incluindo tanto os componentes dos **Pods de Sensores** quanto do **Gateway Central (ESP-Central)**:
+
+| **Componente** | **Descrição** | **Tipo/Especificação Técnica** |
+|----------------|---------------|--------------------------------|
+| **ESP32 (Pods de Sensores - 3x unidades)** | Microcontrolador dedicado para cada sensor (T_ida, T_retorno, Vazão). Realiza leitura periódica, armazenamento local (Micro SD) e publicação MQTT via WiFi. | Microcontrolador ESP32 WROOM-32 DevKit - Dual-core 240MHz, WiFi 802.11 b/g/n, Bluetooth 4.2, 34 GPIOs, 520KB SRAM |
+| **ESP32 (Gateway Central - 1x unidade)** | Microcontrolador central responsável por agregar dados dos pods via MQTT, calcular energia térmica (kWh), gerenciar HMI local e publicar dados processados à nuvem. | Microcontrolador ESP32 WROOM-32 DevKit - Dual-core 240MHz, WiFi 802.11 b/g/n, Bluetooth 4.2, 34 GPIOs, 520KB SRAM |
+| **Sensor de Temperatura DS18B20 (2x unidades)** | Sensor digital de temperatura para medição em T_ida e T_retorno. Protocolo 1-Wire, comunicação digital direta com ESP32. | Termômetro Digital DS18B20 (Dallas/Maxim) - Faixa: -55°C a +125°C, Precisão: ±0.5°C, Resolução: 9-12 bits, Protocolo: 1-Wire, Alimentação: 3.0V-5.5V |
+| **Sensor de Vazão YF-S201 (1x unidade)** | Sensor de fluxo de água baseado em efeito Hall. Gera pulsos digitais proporcionais à vazão, lidos por interrupção externa no ESP32. | Sensor de Fluxo YF-S201 (Hall Effect) - Faixa: 1-30 L/min, Precisão: ±10%, Saída: Pulsos digitais (~450 pulsos/litro), Alimentação: 5V DC, Conexão: Rosca 1/2" BSP |
+| **Módulo Micro SD (4x unidades)** | Armazenamento local de dados brutos (3x nos pods) e dados processados (1x no gateway) para buffer em caso de perda de conectividade WiFi/MQTT. | Módulo Leitor de Cartão Micro SD - Interface SPI, Suporta cartões até 32GB (FAT32), Alimentação: 3.3V-5V, Pinos: CS, SCK, MOSI, MISO, VCC, GND |
+| **Display LCD 16x2** | Exibe informações locais processadas pelo Gateway Central: temperaturas, vazão, energia térmica (kWh) e status operacional. | Display LCD 16x2 Serial com Módulo I2C - 2 linhas × 16 caracteres, Backlight LED, Interface: I2C (SDA/SCL), Alimentação: 5V, Endereço I2C: 0x27 ou 0x3F |
+| **LED Verde (1x unidade)** | Indicador visual de status operacional normal (ΔT ≥ 5°C). Localizado no Gateway Central. | LED 5mm Verde - Tensão Forward: 2.0-2.2V, Corrente: 20mA, Ângulo: 120°, Resistor de limitação: 220Ω-330Ω |
+| **LED Amarelo (1x unidade)** | Indicador visual de estado de atenção (0°C < ΔT < 5°C). Pisca em modo intermitente. Localizado no Gateway Central. | LED 5mm Amarelo - Tensão Forward: 2.0-2.2V, Corrente: 20mA, Ângulo: 120°, Resistor de limitação: 220Ω-330Ω |
+| **LED Vermelho (1x unidade)** | Indicador visual de erro crítico (ΔT ≤ 0°C ou falha de sensor). Localizado no Gateway Central. | LED 5mm Vermelho - Tensão Forward: 1.8-2.0V, Corrente: 20mA, Ângulo: 120°, Resistor de limitação: 220Ω-330Ω |
+| **Buzzer Passivo (1x unidade)** | Emite alertas sonoros para condições de atenção (beeps intermitentes) e erro (tom contínuo). Localizado no Gateway Central. | Buzzer Passivo Piezoelétrico 5V - Frequência: 2-4 kHz, Tensão: 3-5V, Corrente: 20-30mA, SPL: 85dBA @ 10cm |
+| **Botão 1 - Silenciar Alarme (1x unidade)** | Permite silenciar o buzzer após reconhecimento do alerta pelo usuário local. Localizado no Gateway Central. | Botão Push Button Momentâneo - Tipo: SPST (Normalmente Aberto), Tensão: até 12V, Corrente: até 50mA, Resistor pull-up interno habilitado no ESP32 |
+| **Botão 2 - Alternar LCD (1x unidade)** | Alterna entre diferentes telas de informação no display LCD 16x2. Localizado no Gateway Central. | Botão Push Button Momentâneo - Tipo: SPST (Normalmente Aberto), Tensão: até 12V, Corrente: até 50mA, Resistor pull-up interno habilitado no ESP32 |
+| **Antena WiFi (Integrada - 4x unidades)** | Antena PCB integrada ao ESP32 WROOM-32 para comunicação sem fio. Presente nos 3 pods e no gateway central. | Antena PCB 2.4 GHz integrada ao módulo ESP32 - Protocolo: 802.11 b/g/n, Banda: 2.4 GHz, Ganho: ~2dBi, Alcance típico: 50-100m (ambiente interno) |
+
+Esta especificação detalhada documenta todos os componentes de hardware utilizados no protótipo, fornecendo as informações técnicas necessárias para replicação, manutenção e futuras melhorias do sistema.
+
+#### Arquitetura da Aplicação Web (Visão de Software)
+
+[Vídeo de explicação sobre a arquitetura da aplicação web](https://drive.google.com/file/d/1YyVZeyohnuJW2q1q6fnJk13_hWnd5TdI/view?usp=sharing)
+
+A arquitetura da aplicação web representa a camada de software responsável pelo processamento, armazenamento e visualização dos dados coletados pelos dispositivos IoT (ESP32). Esta camada foi projetada seguindo os princípios de arquitetura em três camadas (Backend, Database, Frontend), garantindo separação de responsabilidades, escalabilidade e manutenibilidade do sistema.
+
+Esta seção complementa a **Arquitetura do Protótipo Físico** (descrita anteriormente), fornecendo a visão de software da solução completa. Enquanto a arquitetura física detalha os componentes de hardware (ESP32, sensores, displays), esta seção documenta as tecnologias de software utilizadas para processar, armazenar e visualizar os dados coletados.
+
+<div align="center" style="margin-bottom: 1em;">
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura x</strong> - Arquitetura da Aplicação Web</p>
+<img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/arch_web" alt="Arquitetura da Aplicação Web"><br />
+<p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
+   Fonte: Grupo 4, Faculdade Inteli 2025.
+</p>
+</div>
+
+A arquitetura da aplicação web está organizada em três camadas principais, cada uma com responsabilidades bem definidas e tecnologias específicas:
+
+**1. Backend (Node.js/TypeScript)**
+
+A camada de backend é responsável por receber, processar e distribuir os dados de telemetria. Construída com **Node.js** e **TypeScript**, utiliza o framework **Express.js** para criar uma API REST robusta e escalável.
+
+O backend está dividido em dois módulos principais:
+
+- **API/Servidor (mqttService.ts)**: Módulo responsável pela comunicação com o Broker MQTT. Este serviço:
+  - Faz a assinatura dos dados vindos do Broker MQTT (HiveMQ Cloud ou EMQX Cloud)
+  - Processa a telemetria recebida dos dispositivos ESP32
+  - Armazena os dados no PostgreSQL através de queries SQL
+  - Dispara alertas quando detecta anomalias ou condições críticas
+
+- **Camada de Rotas (Controllers/Routes)**: Módulo responsável por expor endpoints REST para o frontend:
+  - **authRoutes**: Gerencia login e autenticação JWT dos usuários
+  - **deviceRoutes**: Fornece dados de telemetria dos dispositivos
+  - **alertsRoutes**: Gerencia alertas e notificações
+  - **chatbotRoutes**: Integração com Gemini AI para assistência inteligente
+  - **exportRoutes**: Permite exportação de dados em formatos CSV/Excel
+  - **dashboardRoutes**: Fornece dados consolidados para os gráficos do dashboard
+
+O backend também implementa middleware de segurança:
+- **authMiddleware**: Validação de tokens JWT para proteger rotas autenticadas
+- **CORS**: Controle de acesso cross-origin para segurança
+
+A comunicação do backend ocorre através de dois protocolos principais:
+- **MQTTS** (porta 8883): Recebe telemetria dos dispositivos IoT via Broker MQTT
+- **HTTPS** (porta 443): Expõe API REST para o frontend e recebe requisições HTTP
+
+**2. Database (PostgreSQL/Supabase)**
+
+A camada de banco de dados utiliza **PostgreSQL 15** hospedado no **Supabase**, uma plataforma Backend-as-a-Service que fornece funcionalidades avançadas de segurança e escalabilidade.
+
+Características principais:
+- **Armazenamento histórico** de dados de fluxo e temperaturas usando extensão **TimescaleDB** para otimização de séries temporais
+- **Registro de anomalias** disparadas pelo sistema de detecção
+- **Queries para relatórios** de consumo por período
+- **Row Level Security (RLS)** para proteção de dados sensíveis e isolamento entre condomínios
+
+A comunicação com o banco de dados ocorre através do **protocolo nativo PostgreSQL** (porta 5432), utilizando o driver **pg** do Node.js para executar queries SQL de forma segura e eficiente.
+
+**3. Frontend (React/TypeScript)**
+
+A camada de frontend é uma Single Page Application (SPA) construída com **React 18** e **TypeScript**, utilizando **Vite** como build tool para desenvolvimento rápido e otimizado.
+
+Tecnologias e bibliotecas principais:
+
+**Hospedagem e Build:**
+- **Render**: Plataforma de deploy para hospedagem do frontend estático
+- **Vite**: Build tool moderno para desenvolvimento com Hot Module Replacement (HMR)
+
+**Desenvolvimento:**
+- **HTML5, JavaScript, CSS3**: Stack base de desenvolvimento web
+- **React Router DOM**: Navegação entre páginas da aplicação
+- **TanStack Query (React Query)**: Gerenciamento de cache e sincronização assíncrona de dados
+
+**Interface e Componentes:**
+- **Tailwind CSS**: Framework de estilização utility-first
+- **Radix UI + shadcn/ui**: Componentes acessíveis e customizáveis
+- **Lucide React**: Biblioteca de ícones
+
+**Visualização de Dados:**
+- **Chart.js** e **react-chartjs-2**: Gráficos de linha para temperatura e vazão
+- **Recharts**: Gráficos responsivos para energia térmica e consumo
+
+**Formulários e Validação:**
+- **React Hook Form**: Gerenciamento eficiente de formulários
+- **Zod**: Validação de schemas e tipos TypeScript
+
+O frontend se comunica com o backend exclusivamente através de **HTTPS/WebSocket**, consumindo a API REST para obter dados de telemetria, autenticação, alertas e exportação de relatórios.
+
+#### Fluxo de Dados Completo
+
+O fluxo de dados na arquitetura completa segue o caminho:
+
+1. **ESP32 → Broker MQTT**: Dispositivos IoT publicam telemetria (temperatura, vazão) via protocolo MQTTS
+2. **Broker MQTT → Backend**: mqttService.ts subscreve tópicos e recebe dados em tempo real
+3. **Backend → PostgreSQL**: Dados processados são armazenados via comandos SQL INSERT
+4. **PostgreSQL → Backend**: Queries SELECT retornam dados históricos e em tempo real
+5. **Backend → Frontend**: API REST envia respostas JSON via HTTPS
+6. **Frontend → Usuários**: Interface React renderiza dashboards, gráficos e relatórios
+
+#### Tabela de Componentes da Aplicação Web
+
+| **Componente** | **Tecnologia** | **Função** | **Protocolo** | **Especificações** |
+|----------------|---------------|-----------|---------------|-------------------|
+| **Broker MQTT** | HiveMQ Cloud / EMQX Cloud | Intermediário de mensagens IoT | MQTTS (porta 8883) | QoS 1, TLS 1.2+, Retain messages |
+| **mqttService.ts** | Node.js + mqtt.js 5.14.1 | Cliente MQTT no backend | MQTTS | Subscribe em tópicos device/+/telemetry |
+| **API REST** | Express.js 5.1.0 | Servidor HTTP/API | HTTPS (porta 443) | JSON responses, JWT auth, CORS enabled |
+| **Controllers** | TypeScript | Lógica de rotas e negócio | - | authRoutes, deviceRoutes, alertsRoutes, chatbotRoutes, exportRoutes, dashboardRoutes |
+| **Middleware** | Express middleware | Autenticação e validação | - | authMiddleware (JWT validation), CORS policy |
+| **PostgreSQL** | Supabase (PostgreSQL 15) | Banco de dados relacional | SQL (porta 5432) | TimescaleDB extension, RLS enabled, connection pooling |
+| **Frontend (React)** | React 18.3.1 + TypeScript | Interface do usuário (SPA) | HTTPS | Vite build, React Router, design responsivo |
+| **TanStack Query** | @tanstack/react-query 5.83.0 | Gerenciamento de estado assíncrono | - | Cache automático, refetch em background, invalidação inteligente |
+| **Chart.js** | chart.js 4.5.1 + react-chartjs-2 | Visualização de dados | - | Gráficos de linha (temperatura/vazão), atualização em tempo real |
+| **Recharts** | recharts 2.15.4 | Gráficos responsivos | - | Gráficos de área, barra e compostos para energia térmica |
+| **Tailwind CSS** | tailwindcss 3.x | Framework de estilização | - | Utility-first CSS, design system customizado |
+| **shadcn/ui** | Radix UI + Tailwind | Componentes UI acessíveis | - | Buttons, Forms, Dialogs, Modals, Dropdowns |
+| **React Hook Form** | react-hook-form 7.x | Gerenciamento de formulários | - | Validação performática, baixo re-render |
+| **Zod** | zod 3.x | Validação de schemas | - | Type-safe validation, integração TypeScript |
+| **Hosting (Backend)** | Render | Deploy de aplicação Node.js | HTTPS | Auto-deploy via Git, environment variables, logs centralizados |
+| **Hosting (Frontend)** | Render | Deploy de SPA estática | HTTPS | CDN global, SSL automático, cache otimizado |
+
+Esta arquitetura de três camadas garante que todos os requisitos funcionais e não funcionais sejam atendidos, especialmente:
+- **RF03 (Envio MQTT)**: mqttService.ts subscreve e processa telemetria
+- **RF06 (Armazenamento Histórico)**: PostgreSQL com TimescaleDB para séries temporais
+- **RF07 (Interface Visual)**: React com Chart.js/Recharts para dashboards interativos
+- **RF11 (Níveis de Acesso)**: JWT + authMiddleware controlam permissões
+- **RF12 (Exportação)**: exportRoutes com ExcelJS para CSV/Excel
+- **RNF01 (Criptografia)**: TLS em MQTTS e HTTPS
+- **RNF02 (Autenticação)**: JWT + bcrypt + RLS no PostgreSQL
+- **RNF04 (Performance)**: TanStack Query para cache, TimescaleDB para queries otimizadas
 
 ### 3.3.5. Arquitetura Refinada da Solução (sprint 5)
 
@@ -1295,11 +1540,137 @@ serializeJson(tel, buf);
 | CT07 | Acesso negado              | Usuário sem permissão     | Tentar acessar dados restritos | Acesso bloqueado e log gerado                       |
 | CT08 | Dados corrompidos          | Arquivo de dados inválido | Visualizar painel              | Aviso de inconsistência exibido                     |
 
-
-
 6. Protótipo passou nos casos de teste
 
 O protótipo passou por todos os casos de teste possiveis até a presente etapa de configuração do projeto, validando telemetria, alertas e controle visual conforme esperado. Nos cenários operacionais, o sistema reagiu corretamente: gerou avisos de ΔT com LED verde piscante e beep, publicou telemetria contínua, recebeu comandos MQTT e atualizou o LCD, além de retornar ao estado NORMAL quando as condições foram restabelecidas. Nos testes de falha, o código demonstrou robustez, sensores desconectados retornaram valores nulos tratados, mensagens inválidas foram descartadas. A publicação MQTT e os logs confirmaram cada resposta, demonstrando que o protótipo se comportou de forma consistente com os requisitos definidos.
+
+### 3.4.4. Protótipo Físico do Projeto (online)
+
+Os diagramas de sequência UML são uma ferramenta visual utilizada para representar, passo a passo, como diferentes componentes de um sistema interagem ao longo do tempo.
+
+Eles mostram a ordem das mensagens, quem inicia cada ação e como os módulos reagem entre si, facilitando na hora de visualizar o fluxo completo de eventos, desde a ação do usuário até o comportamento interno do sistema.
+
+Pensando nisso iremos aplicar essa ferramenta no projeto da Comgás a fim de garantir clareza desse ecossistema de troca de mensagens que envolve Pods, Broker e Módulo Central.
+
+Dessa forma, definimos com clareza os papéis dos usuários (zelador e síndico) ao interagirem com botões, dashboards e notificações, listando os principais fluxos de sucesso e casos de falha operacional. Em resumo, iremos descrever o comportamento dele em casos de erros, decisões humanas e condições reais de operação.
+
+Antes de ir para o diagrama, é importante entender algumas convenções usadas nos diagramas:
+![Legenda](/assets/legenda.jpg)
+
+- **Actor:** Síndico e Zelador;
+- **PodSensor:** Módulos sensores;
+- **Gateway:** Módulo central com processamento e IHM (interface humano máquina);
+- **MQTT Broker:** Broker da rede Comgás;
+- **Backend e Dashboard:** Servidor Node.js e banco Supabase respectivamente;
+
+#### Cenário 1 — Fluxo de Alerta (sucesso)
+
+Descrição curta:
+
+1. Um pod detecta uma medida acima do limite configurado o Gateway;
+2. O Dashboard recebe o alerta;
+3. O zelador silencia o buzzer localmente (hold 3s);
+4. O LED vermelho permanece até condição normalizar.
+
+![Cenario 1)](/assets/cenario1.jpg)
+
+- **Pré-condição:** Limite de temperatura configurado, rede/MQTT conectados e Pod gerando leitura acima do limite.
+  <br>
+- **Procedimento:**
+  1. Pod publica telemetria contendo valor acima do limite.
+  2. Gateway recebe (assinatura), processa e publica alerta.
+  3. Dashboard (backend) mostra pop-up e envia e-mail.
+  4. Zelador vai até a IHM e segura botão de mute por 3s.
+     <br>
+- **Pós-condição:** Buzzer silenciado (mute flag true), LED vermelho continua aceso e Dashboard registra evento de mute.
+  <br>
+- **Resultado esperado:** Buzzer para ao detectar hold > 3s, LED vermelho fica aceso até o alerta cessar, mensagem MQTT de mute publicada e e-mail enviado ao contato configurado.
+
+#### Cenário 2 — Análise de Dados (sucesso)
+
+Descrição curta:
+
+1. Síndico acessa o dashboard;
+2. Visualiza gráficos de energia térmica;
+3. Gera relatório em PDF.
+
+![Cenario 2)](/assets/cenario2.jpg)
+
+- **Pré-condição:** Dashboard com dados históricos (pelo menos 7 dias). Usuário autenticado.
+  <br>
+- **Procedimento:**
+  1. Síndico acessa seção de relatórios;
+  2. Escolhe intervalo;
+  3. Clica em gerar PDF.
+     <br>
+- **Pós-condição:** PDF gerado e disponível para download.
+  <br>
+- **Resultado esperado:** Relatório contém gráfico de energia térmica, resumo de consumo de gás e eventos de alerta, timestamp correto e download concluído sem erro.
+
+#### Cenário 3 — Falha operacional - fator humano (robustez)
+
+Descrição curta:
+
+1. Zelador silencia buzzer sem resolver a causa;
+2. Após timeout definido o sistema reativa o buzzer se a condição de alerta persistir.
+
+![Cenario 3)](/assets/cenario3.jpg)
+
+- **Pré-condição:** Alerta crítico ativo e buzzer previamente silenciado pelo botão de físico.
+
+<br>
+
+- **Procedimento:**
+
+  1. Zelador aciona o botão de mute por 3s, silenciando o buzzer temporariamente.
+  2. O gateway inicia um timer com valor definido via configuração MQTT;
+  3. O zelador deixa o local sem realizar qualquer ação corretiva, permitindo que a condição crítica permaneça ativa.
+     <br>
+
+- **Pós-condição:** Ao término do timeout, caso a condição de alerta ainda esteja ativa, o sistema automaticamente reativa o buzzer e publica um evento de override indicando tentativa de silenciamento indevido.
+  <br>
+
+- **Resultado esperado:** Se o alerta persistir, o buzzer volta a tocar e o Dashboard registra o override. Se a condição crítica tiver sido resolvida dentro do período, o sistema permanece silencioso e retorna ao estado normal.
+
+---
+
+**Algumas evidências do nosso Dashboard e Protótipo:**
+
+<div style="text-align: center;">
+   <p style="font-size: smaller; margin-bottom: 5px;"> Vista geral do protótipo (esp32 central, pods, cabos organizados).</p>
+   <img src="/assets/photo_overview.png" alt="Protótipo inscrito em ao menos um tópico MQTT " />
+   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
+</div>
+
+<div style="text-align: center;">
+   <p style="font-size: smaller; margin-bottom: 5px;"> LCD 16×2 exibindo tela de status.</p>
+   <img src="/assets/lcd-status.jpeg" alt="Protótipo inscrito em ao menos um tópico MQTT " />
+   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
+</div>
+
+<div style="text-align: center;">
+   <p style="font-size: smaller; margin-bottom: 5px;"> LEDs e botões com código de cores e posições.</p>
+   <img src="/assets/leds.jpeg" alt="Protótipo inscrito em ao menos um tópico MQTT " />
+   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
+</div>
+
+<div style="text-align: center;">
+   <p style="font-size: smaller; margin-bottom: 5px;"> Print do dashboard com gráfico de energia térmica.</p>
+   <img src="/assets/dashboard-graph.png" alt="Protótipo inscrito em ao menos um tópico MQTT " />
+   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
+</div>
+
+<div style="text-align: center;">
+   <p style="font-size: smaller; margin-bottom: 5px;"> Print do histórico de consumo</p>
+   <img src="/assets/history.png" alt="Protótipo inscrito em ao menos um tópico MQTT " />
+   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
+</div>
+
+6. Protótipo passou nos casos de teste
+
+#### Conclusões
+
+Dessa forma, a nossa arquitetura central junto dos Pods aumenta a resiliência e facilita a manutenção do sistema, uma vez que os pods podem ser trocáveis sem derrubar o gateway, junto do uso de MQTT e buffering local (SD) que garante continuidade de telemetria mesmo em quedas temporárias de rede.
 
 ### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
 
@@ -1311,6 +1682,84 @@ Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esq
 
 _Registre as situações de uso do sistema revisadas utilizando a modelagem UML para descrever os fluxos de teste. <br>
 Também inclua figuras da versão final do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
+
+### 3.4.6 Testes de Usabilidade
+Os testes de usabilidade foram realizados no dia 2 de dezembro de 2025, no Inteli (Instituto de Tecnologia e Liderança), nas dependências da própria faculdade. O público-alvo foi composto por estudantes do primeiro ano, selecionados para representar usuários com pouca familiaridade prévia com a solução.
+
+As atividades avaliadas incluíram:
+- Verificar o estado inicial do sistema, identificando se o IoT estava funcionando corretamente.
+- Interagir com o dispositivo IoT, percebendo alertas, erros e feedbacks do sistema.
+- Encontrar e interpretar informações no dashboard, avaliando clareza e organização dos dados apresentados.
+
+Como a solução foi projetada para três personas distintas (síndico, zelador e engenheiro) foram conduzidos testes individualizados para cada perfil, assegurando que a experiência e as interfaces fossem adequadas às necessidades e responsabilidades específicas de cada usuário.
+
+O **objetivo** é realizar esses testes referente à compreensão e controle das funções básicas do aparelho pelo usuário, o objetivo é avaliar como ele utiliza o onboarding inicial e interpretar as informações apresentadas, especialmente no infográfico.
+
+O teste consiste em passar pelo onboarding do dispositivo ou aplicativo. A pessoa usuária deve iniciar a solução e navegar pelas telas iniciais até concluir o processo. O teste mediu principalmente aspectos qualitativos da experiência, analisando a fluidez e segurança do usuário na execução, necessidade ou não de ajuda, dúvisa/hesitações e demora para o entendimento e leitura das informações.
+
+Para que esses dados sejam coletados de forma adequada, o moderador conduzirá uma sequência mediada de atividades(atitudinal), incentivando a pessoa a verbalizar seus pensamentos sem, no entanto, direcionar ou ensinar como agir. Durante essa etapa, o moderador pode fazer perguntas parciais, como “o que você acha que deve fazer agora?” ou “o que você entendeu desta tela?”, apenas para compreender o raciocínio da pessoa usuária.
+
+Todos os registros dos testes realizados estão disponíveis e podem ser acessados nesse [link](https://docs.google.com/spreadsheets/d/10Do_zCtVZEwnvEgm9ixJJ6tTarIUF6n5UYYV89g_W4E/edit?usp=sharing).
+
+#### 3.4.6.5 Testes de Usuário da Interface do Zelador 
+
+O teste teve como objetivo avaliar a compreensão e o controle das funções básicas do dispositivo e do dashboard pelo zelador, observando como os participantes interpretavam informações essenciais durante o onboarding. O roteiro buscou identificar aspectos qualitativos, como sensação de segurança, clareza dos dados e fluidez das ações.
+
+De forma geral, todos concluíram com sucesso as tarefas principais como verificar LEDs, interpretar o LCD, confirmar o estado do módulo e visualizar temperatura, vazão e variação térmica. As tarefas foram rápidas, variando entre 4 e 8 segundos, demonstrando eficiência e um fluxo coerente.
+
+As maiores dificuldades envolveram:
+- Compreensão de termos técnicos, especialmente “Energia térmica”, “Limiares”, “Temperatura de ida”.
+- Interpretação do gráfico em tempo real, devido a excesso de informações visuais e dificuldade para distinguir temperaturas de ida e de retorno.
+- Rotulagem pouco clara, que aumentou o tempo de entendimento em algumas telas.
+
+Apesar disso, todos conseguiram navegar pelo dashboard sem erros, utilizar o chatbot e selecionar métricas, mostrando adaptação rápida ao sistema.
+
+Como conclusão, o sistema atende aos critérios de sucesso definidos para o onboarding, com tempos excelentes, fluidez e boa interpretação geral. Contudo, permanecem oportunidades importantes de melhoria: simplificação de termos técnicos, rotulagem clara de temperaturas e métricas, reforço visual de informações prioritárias e otimização da usabilidade da aba de “Métricas”. O desempenho global demonstra que o fluxo está estruturado e intuitivo, sendo necessário apenas ajustar elementos de interpretação para reduzir fricções pontuais observadas em alguns participantes. O teste, como um todo, atingiu o objetivo e oferece insumos sólidos para aprimorar a etapa de onboarding e a clareza das informações do sistema.
+
+#### 3.4.6.6 Testes de Usuário da Interface do Síndico
+
+O teste avaliou a capacidade do síndico de interpretar informações estratégicas no dashboard, incluindo filtros, análise de custos, histórico de consumo, alertas e exportação de relatórios. Tarefas operacionais foram concluídas com fluidez, mas tarefas analíticas apresentaram maior tempo e hesitação, principalmente por causa da densidade visual, termos técnicos e dificuldade em localizar filtros. A análise integrada dos quatro participantes mostrou que o sistema funciona tecnicamente, mas exige esforço cognitivo desnecessário e utiliza linguagem e visualizações complexas demais para o perfil da persona, evidenciando a necessidade de simplificação e reorganização da interface.
+
+A partir das análises individuais presentes nos registros, é possível compreender as dificuldades principais:
+- Termos técnicos pouco compreensíveis, usuários verbalizaram necessidade de uma linguagem mais “mastigada” e orientada ao negócio.
+- Ausência de explicações rápidas (tooltips), gerando insegurança na leitura dos dados.
+- Filtros de data pequenos, pouco visíveis e mal posicionados, participantes não perceberam filtros superiores essenciais para concluir análises (caso do Gabriel).
+- Dificuldade em manipular filtros de tempo nas telas de Análise de Custos e Histórico.
+- Excesso de gráficos e opções de visualização (quatro views na análise de custos), gerando confusão cognitiva.
+- Telas muito carregadas, tirando o foco do que é essencial para tomada de decisão e falta de hierarquia visual para destacar o que é prioritário.
+- Dificuldade em entender gráficos complexos e suas comparações.
+- Insegurança ao interpretar origens dos dados de média e variáveis, e falha em distinguir e relacionar dados relevantes (temperaturas, consumo, variações).
+- Tempo maior que o esperado em tarefas que envolvem cruzamento de dados.
+- Necessidade de simplificação para reduzir esforço mental.
+- A persona busca resumos diretos para apresentar em assembleias.
+- O sistema entrega dados “puros” e ferramentas analíticas complexas.
+- Dois participantes não conseguiram concluir a tarefa de Análise de Custos.
+
+O sistema cumpre sua função principal, permitindo que o síndico monitore dados e execute tarefas operacionais com facilidade. No entanto, as etapas de análise, especialmente a Análise de Custos e o Histórico, apresentaram maior dificuldade devido à densidade de informações, termos técnicos e baixa visibilidade dos filtros. Assim, apesar da base sólida, é essencial simplificar a interface, reduzir a carga cognitiva e tornar as informações mais acessíveis para garantir uma experiência mais fluida e alinhada às necessidades da persona.
+
+#### 3.4.6.7 Testes de Usuário da Interface do Engenheiro 
+
+Os testes realizados com o perfil de Engenheiro tiveram como objetivo avaliar a clareza das informações técnicas apresentadas, a capacidade do usuário em navegar por métricas avançadas e a eficiência geral da interface para apoiar diagnósticos do sistema de aquecimento. Diferente das outras personas avaliadas, o Engenheiro opera em uma camada mais analítica do sistema, utilizando dados históricos, alarmes, configurações operacionais e funcionalidades de exportação para tomada de decisão. Assim, o teste buscou compreender não apenas a execução das tarefas, mas também o nível de fluidez, compreensão e autonomia oferecidos pela interface.
+
+De forma geral, os três participantes — Aira, Livia e Anna — concluíram com sucesso todas as tarefas propostas, demonstrando que a interface é acessível mesmo para usuários em sua primeira interação com o sistema. O fluxo inicial de acesso foi executado sem dificuldades: todos conseguiram realizar login, identificar rapidamente as principais métricas do dashboard e compreender a visão geral de funcionamento do sistema. A familiarização com a tela inicial ocorreu de maneira intuitiva, reforçando que o layout base atende satisfatoriamente às expectativas de um profissional técnico.
+
+Na verificação do status do sistema, todos os participantes identificaram com facilidade que o dispositivo estava offline e encontraram rapidamente as medições de gás e energia do dia. Embora nenhum alerta ativo estivesse disponível no teste, os engenheiros compreenderam o espaço destinado aos avisos e relacionaram sua ausência ao possível motivo das reclamações recebidas. Esse comportamento mostra que a interface possibilita uma leitura clara da saúde operacional do sistema, permitindo ao engenheiro responder prontamente a demandas urgentes.
+
+A análise histórica também apresentou resultados positivos. Todos os participantes localizaram sem dificuldade a seção de histórico e visualizaram os dados dos últimos 7 dias. Embora não tenha sido registrado formalmente se encontraram anomalias ou padrões específicos, o comportamento observado foi de navegação fluida e compreensão satisfatória das séries históricas apresentadas. Esse ponto indica que a estrutura de visualização de consumo é adequada, mas ainda pode ser enriquecida futuramente para favorecer análises mais profundas, caso desejado.
+
+A tarefa de criação de alarmes revelou pequenas divergências entre os participantes. Aira conseguiu acessar a área de gerenciamento de alertas, criou a regra desejada, mas relatou dificuldade ao editar o alarme após sua criação. Livia e Anna, por outro lado, apresentaram mais fluidez no processo, embora algumas ações tenham demandado mais tentativas. No geral, todos conseguiram completar a tarefa, mas os comentários sugerem oportunidades de melhoria no fluxo de edição, tornando-o mais evidente e direto.
+
+O uso do chatbot foi um dos pontos mais consistentes. Os três participantes encontraram o chatbot com facilidade e conseguiram realizar a pergunta sobre o consumo médio da última semana de forma natural. Embora o teste tenha foco na navegação, e não na qualidade da resposta da IA, os participantes relataram que a interação foi simples e o retorno fornecido pelo sistema foi claro e útil. Esse resultado indica boa integração da funcionalidade de assistência dentro da interface do Engenheiro, reduzindo a necessidade de navegação extensa para obter informações específicas.
+
+A seção de Análise de Custos apresentou desempenho positivo, mesmo com pequenas dificuldades pontuais. Todos os participantes encontraram a área corretamente, visualizaram a comparação entre meses e identificaram a porcentagem de variação de consumo. Aira foi a única que mencionou certa dificuldade para interpretar a informação inicialmente, enquanto Livia e Anna executaram a tarefa com mais naturalidade. A tarefa evidenciou que, embora compreensível, essa seção pode se beneficiar de aprimoramentos visuais ou textuais para facilitar a interpretação da variação.
+
+A exportação de relatórios foi concluída com sucesso por todos os participantes. Aira, Livia e Anna localizaram a área de exportação, configuraram corretamente o filtro de últimos 30 dias e geraram o arquivo CSV sem qualquer problema. A fluidez dessa tarefa reflete positivamente na estruturação do módulo de exportação, demonstrando que ele está bem instruído e alinhado à expectativa desse perfil de usuário.
+
+Por fim, a etapa de ajustes de configuração também foi realizada com êxito. Todos os participantes acessaram a área correta, alteraram o parâmetro de eficiência de 85% para 87% e salvaram a modificação adequadamente. Livia e Anna notaram que os cálculos foram atualizados após a alteração, evidenciando que o sistema fornece retorno claro ao usuário e reforça a confiança na ação realizada.
+
+A análise consolidada dos testes mostra que a interface do Engenheiro atendeu de forma consistente às necessidades propostas, permitindo ao usuário navegar entre métricas, históricos, alarmes, chatbot, exportações e configurações sem entraves significativos. As principais oportunidades de melhoria concentram-se na edição de alarmes e na visualização da análise comparativa de custos, que podem ser refinadas para garantir maior clareza e reduzir incertezas em usuários menos experientes. No geral, a ferramenta se mostrou intuitiva, completa e alinhada às demandas técnicas do perfil, oferecendo suporte adequado para monitoramento, diagnóstico e gestão operacional do sistema.
+
+
 
 ## <a name="c4"></a>4. Conclusões e Recomendações
 
@@ -1990,11 +2439,8 @@ Apesar do bom ajuste, pequenas discrepâncias entre os dados experimentais e a c
 - **Atrasos ou erros de medição**: atrasos no registro do tempo ou pequenas flutuações na leitura da tensão podem gerar variações nos pontos experimentais.  
 - **Condições ambientais**: temperatura e interferências externas podem influenciar levemente o comportamento do capacitor e do resistor.
 
+A partir dos dados experimentais, foi possível estimar a **constante de tempo experimental** ($\tau_{\text{exp}}$) observando o tempo necessário para a tensão atingir aproximadamente 63% do valor máximo ($V_0$). Comparando $\tau_{\text{exp}} \approx 54\ \text{s}$ com a constante de tempo teórica ($\tau_{\text{teo}} = 61,7\ \text{s}$), observa-se uma diferença de aproximadamente 12%, o que ainda indica uma boa concordância geral, confirmando que o modelo teórico descreve adequadamente o comportamento real do circuito.
 
-A partir dos dados experimentais, foi possível estimar a **constante de tempo experimental** (\(\tau_{\text{exp}}\)) observando o tempo necessário para a tensão atingir aproximadamente 63% do valor máximo (\(V_0\)). Comparando \(\tau_{\text{exp}}\) com a constante de tempo teórica (\(\tau = 61,7\ \text{s}\)), nota-se uma boa concordância, confirmando que o modelo teórico é consistente com o comportamento real do circuito.
 
 
 Em conclusão, o experimento validou a relação entre tempo e tensão para um capacitor em carga, demonstrando que a função exponencial descreve adequadamente o processo de carregamento. Pequenas divergências entre teoria e prática foram identificadas e compreendidas, reforçando a importância de considerar tolerâncias de componentes e limitações experimentais ao analisar resultados em circuitos elétricos.
-
-
-

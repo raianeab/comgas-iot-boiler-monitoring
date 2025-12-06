@@ -1,12 +1,31 @@
+/**
+ * Serviço de Email
+ * 
+ * Gerencia envio de emails de notificação de alarmes usando Nodemailer.
+ * Utiliza React Email para templates HTML responsivos e profissionais.
+ * 
+ * Configuração necessária no .env:
+ * - EMAIL_SERVICE: Serviço de email (gmail, outlook, etc)
+ * - EMAIL_USER: Email remetente
+ * - EMAIL_PASSWORD: Senha ou app password
+ * - TEST_EMAIL: Email destinatário para testes
+ */
+
 import nodemailer from 'nodemailer';
 import dotenv from 'dotenv';
 import { render } from '@react-email/components';
 import AlarmEmail from '../emails/AlarmEmail';
 
-// Carregar variáveis de ambiente
 dotenv.config();
 
-// Função para criar transporter (lazy loading)
+/**
+ * Cria transporter do Nodemailer (lazy loading)
+ * 
+ * O transporter é criado sob demanda para evitar inicialização
+ * desnecessária se o serviço de email não estiver configurado.
+ * 
+ * @returns Transporter configurado do Nodemailer
+ */
 function getTransporter() {
   return nodemailer.createTransport({
     service: process.env.EMAIL_SERVICE || 'gmail',
@@ -32,7 +51,16 @@ export interface AlarmData {
   timestamp: Date;
 }
 
-// Função para enviar email de alarme usando React Email
+/**
+ * Envia email de notificação de alarme
+ * 
+ * Gera email HTML usando template React Email e envia via SMTP.
+ * O email inclui informações detalhadas sobre o alarme e link para o dashboard.
+ * 
+ * @param recipientEmail - Email do destinatário
+ * @param alarmData - Dados do alarme a ser notificado
+ * @returns true se email foi enviado com sucesso, false caso contrário
+ */
 export async function sendAlarmEmail(
   recipientEmail: string,
   alarmData: AlarmData
@@ -53,6 +81,7 @@ export async function sendAlarmEmail(
     });
 
     // Renderizar template React para HTML
+    const dashboardUrl = process.env.DASHBOARD_URL || '';
     const htmlContent = await render(
       AlarmEmail({
         alarmName: alarmData.name,
@@ -63,7 +92,7 @@ export async function sendAlarmEmail(
         currentValue: alarmData.currentValue,
         severity: alarmData.severity,
         timestamp: timestampFormatted,
-        dashboardUrl: 'http://localhost:5173/dashboard',
+        dashboardUrl,
       })
     );
 
@@ -97,7 +126,7 @@ DETALHES:
 AÇÃO NECESSÁRIA:
 Acesse o dashboard para mais informações e tome as medidas necessárias.
 
-Dashboard: http://localhost:5173/dashboard
+Dashboard: ${dashboardUrl || 'ACESSE O DASHBOARD EM SUA URL CONFIGURADA'}
 
 ---
 Este é um email automático do Sistema de Monitoramento ThermoFlow.

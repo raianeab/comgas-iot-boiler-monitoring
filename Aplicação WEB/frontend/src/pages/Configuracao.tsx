@@ -81,7 +81,7 @@ function OTASection({ deviceUuid }: { deviceUuid: string }) {
 
       if (response.ok && data.success) {
         setUploadedFirmwareUrl(data.firmwareUrl);
-        toast.success(`✅ Firmware enviado com sucesso!`);
+        toast.success(`Firmware enviado com sucesso!`);
         console.log('Firmware URL:', data.firmwareUrl);
         loadFirmwares();
       } else {
@@ -133,7 +133,7 @@ function OTASection({ deviceUuid }: { deviceUuid: string }) {
       console.log('Response data:', data);
 
       if (data.success) {
-        toast.success(`✅ Comando OTA enviado ao dispositivo!`);
+        toast.success(`Comando OTA enviado ao dispositivo!`);
         console.log('✅ Deploy bem-sucedido');
       } else {
         throw new Error(data.error || 'Erro no deploy');
@@ -351,6 +351,10 @@ export default function Configuracao() {
     sending_interval_sec: 300
   });
 
+  const [priceConfig, setPriceConfig] = useState({
+    gasPricePerM3: 5.0,
+  });
+
   useEffect(() => {
     if (configData?.config) {
       setParameters({
@@ -361,6 +365,29 @@ export default function Configuracao() {
       });
     }
   }, [configData]);
+
+  // Buscar configuração de preços
+  const { data: priceConfigData, refetch: refetchPriceConfig } = useQuery({
+    queryKey: ['priceConfig'],
+    queryFn: async () => {
+      const token = localStorage.getItem('token');
+      const response = await fetch(`${API_URL}/api/price-config`, {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+        },
+      });
+      if (!response.ok) throw new Error('Erro ao buscar configuração de preços');
+      return response.json();
+    },
+  });
+
+  useEffect(() => {
+    if (priceConfigData) {
+      setPriceConfig({
+        gasPricePerM3: priceConfigData.gasPricePerM3 || 5.0,
+      });
+    }
+  }, [priceConfigData]);
 
   const handleSaveParameters = async () => {
     if (!firstDevice) {
@@ -463,17 +490,18 @@ export default function Configuracao() {
                 variant={
                   deviceStatus?.status === 'online' ? 'default' :
                   deviceStatus?.status === 'warning' ? 'secondary' :
-                  deviceStatus?.status === 'offline' ? 'destructive' : 'secondary'
+                  deviceStatus?.status === 'offline' || deviceStatus?.status === 'error' || deviceStatus?.status === 'unknown' ? 'destructive' : 'secondary'
                 }
                 className={
-                  deviceStatus?.status === 'online' ? 'bg-green-500 text-white' :
-                  deviceStatus?.status === 'warning' ? 'bg-yellow-500 text-white' :
-                  deviceStatus?.status === 'offline' ? 'bg-red-600 text-white' : 'bg-gray-500 text-white'
+                  deviceStatus?.status === 'online' ? 'bg-success text-success-foreground' :
+                  deviceStatus?.status === 'warning' ? 'bg-warning text-warning-foreground' :
+                  deviceStatus?.status === 'offline' || deviceStatus?.status === 'error' || deviceStatus?.status === 'unknown' ? 'bg-destructive text-destructive-foreground' : 'bg-muted text-foreground'
                 }
               >
                 {deviceStatus?.status === 'online' ? 'Online' :
                  deviceStatus?.status === 'warning' ? 'Atenção' :
-                 deviceStatus?.status === 'offline' ? 'Offline' : 'Desconhecido'}
+                 deviceStatus?.status === 'offline' ? 'Offline' :
+                 deviceStatus?.status === 'error' ? 'Erro' : 'Erro'}
               </Badge>
               {deviceStatus?.message && (
                 <p className="text-xs text-muted-foreground mt-1">
@@ -541,6 +569,57 @@ export default function Configuracao() {
               >
                 <Save className="h-4 w-4 mr-2" />
                 {updateConfig.isPending ? 'Salvando...' : 'Salvar Configurações'}
+              </Button>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Configuração de Preço do Gás</CardTitle>
+              <CardDescription>
+                Configure o preço do gás (R$/m³) para cálculos de custo mensal.
+                O custo é calculado como: consumo de gás × preço do gás.
+                A energia (kWh) é apenas uma métrica derivada que mostra quanta energia térmica foi gerada.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="space-y-2 max-w-md">
+                <Label htmlFor="gasPrice">Preço do Gás (R$/m³)</Label>
+                <Input
+                  id="gasPrice"
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  value={priceConfig.gasPricePerM3}
+                  onChange={(e) => setPriceConfig({ gasPricePerM3: parseFloat(e.target.value) || 0 })}
+                />
+                <p className="text-xs text-muted-foreground">
+                  Preço por metro cúbico de gás. Este valor será usado para calcular o custo mensal.
+                </p>
+              </div>
+              <Button
+                onClick={async () => {
+                  try {
+                    const token = localStorage.getItem('token');
+                    const response = await fetch(`${API_URL}/api/price-config`, {
+                      method: 'PUT',
+                      headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json',
+                      },
+                      body: JSON.stringify(priceConfig),
+                    });
+                    if (!response.ok) throw new Error('Erro ao salvar configuração');
+                    await refetchPriceConfig();
+                    toast.success('Preço do gás salvo com sucesso!');
+                  } catch (error: any) {
+                    toast.error(error.message || 'Erro ao salvar configuração de preço');
+                  }
+                }}
+                className="w-full md:w-auto"
+              >
+                <Save className="h-4 w-4 mr-2" />
+                Salvar Preço do Gás
               </Button>
             </CardContent>
           </Card>
