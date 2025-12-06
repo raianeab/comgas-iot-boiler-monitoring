@@ -944,8 +944,7 @@ O Gateway é responsável por publicar os dados processados para o Intermediári
    <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
-
-### Ligação da Arquitetura com os Requisitos
+#### Ligação da Arquitetura com os Requisitos
 
 A tabela a seguir demonstra como cada componente da arquitetura técnica distribuída (Nós de Sensoriamento + Gateway) atende diretamente aos requisitos funcionais (RFs) e não funcionais (RNFs) definidos:
 
@@ -966,27 +965,273 @@ Em síntese, a arquitetura técnica modular apresentada — composta por nós de
 
 Além disso, o projeto fortalece a segurança ao utilizar comunicação criptografada em todos os dispositivos conectados à rede, em conformidade com o **RNF01 (Criptografia)** e o **RF05 (Autenticação)**. Dessa forma, a arquitetura não apenas satisfaz as demandas imediatas de monitoramento, processamento e interface homem-máquina (**RF01–RF13**), como também estabelece uma estrutura escalável e de fácil manutenção, preparada para atualizações remotas e alinhada com a visão de longo prazo, garantindo flexibilidade para futuras inovações tecnológicas.
 
+### 3.3.4. Arquitetura do Protótipo Físico (sprint 4)
 
-### 3.3.4. Arquitetura do Protótipo(sprint 4)
+[Vídeo de explicação sobre a arquitetura do protótipo físico](https://www.youtube.com/watch?v=DObiben0wNE)
 
-_Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui o link do vídeo)_
+A arquitetura do protótipo físico representa a materialização dos conceitos apresentados na arquitetura da solução, traduzindo a visão lógica e funcional em componentes de hardware concretos e suas interconexões. Enquanto a arquitetura da solução (seção 3.3.3) descreveu a organização modular do sistema em pods de sensores e gateway central, esta seção detalha as **tecnologias específicas** utilizadas, as **especificações técnicas** de cada componente e as **conexões físicas** (com fio ou sem fio) que viabilizam a operação do sistema.
 
-\_Descreva as tecnologias utilizadas de forma detalhada (visão de tecnologia).
+O protótipo foi projetado seguindo os princípios de modularidade, resiliência e facilidade de manutenção. A escolha dos componentes baseou-se em critérios de confiabilidade industrial, disponibilidade no mercado, compatibilidade com o ecossistema ESP32 e custo-benefício adequado para implantação em escala. A arquitetura física está dividida em três camadas principais:
 
-Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, porém especificando as tecnologias utilizadas. O diagrama de arquitetura deve:\_
+1. **Camada de Sensoriamento (Pods)**: Composta por três unidades independentes dedicadas à coleta de dados de temperatura e vazão, cada uma equipada com seu próprio microcontrolador ESP32 e módulo de armazenamento local.
 
-- _Mostrar microcontroladores, incluindo descrições de sua função no sistema (por exemplo: "Irá processar o sinal dos sensores a cada X minutos")_
-- _Mostrar sensores, incluindo descrição de função e especificações técnicas do tipo de informação que será coletada_
-- _Mostrar apresentadores de informação (displays), incluindo descrição de que tipo de informação será apresentada (por exemplo, "Mostrar temperatura dos sensores")_
-- _Mostrar atuadores, caso existam na solução, incluindo descrições do que irão acionar (por exemplo, "Ligar motor de irrigação durante x minutos")_
-- _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
-- _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros._
-  _Faça uma tabela dos possíveis componentes utilizados. Todos os componentes devem estar presentes na arquitetura._
+2. **Camada de Processamento e Interface (Gateway Central)**: Responsável pela agregação de dados, cálculo de energia térmica, gerenciamento da interface homem-máquina (HMI) local e comunicação com a nuvem.
 
-| **Componente**             | **Descrição**                                                                                                                                                               | **Tipo**              |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| E.g. ESP32 WROOM 32 Devkit | E.g. Trata-se de um microcontrolador amplamente usado na indústria e em projetos educacionais, que possui interfaces mais amigáveis para conexão de componentes diversos... | E.g. Microcontrolador |
-| E.g. sensor XPTO           | E.g. Este sensor mede o sinal de XYZ em unidades q/s, e possui tolerância de abcd...                                                                                        | E.g. Sensor           |
+3. **Camada de Conectividade e Armazenamento (Backend/Nuvem)**: Broker MQTT, banco de dados e aplicação web para visualização e análise dos dados.
+
+A seguir, apresentamos a visualização modular da arquitetura, começando pela **Parte Física** (microcontroladores e sensores), que demonstra como os componentes de hardware se conectam e interagem para viabilizar a coleta de dados do mundo real.
+
+#### Parte Física: Pods de Sensores - Rede Local WiFi
+
+<div align="center" style="margin-bottom: 1em;">
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura x</strong> - Arquitetura do Protótipo: Parte Física (Microcontroladores e Sensores)</p>
+<img src="https://res.cloudinary.com/ddroasinb/image/upload/v1764328503/ParteFisica.png" alt="Arquitetura do Protótipo - Parte Física"><br />
+<p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
+   Fonte: Grupo 4, Faculdade Inteli 2025.
+</p>
+</div>
+
+A figura acima ilustra a **camada de sensoriamento** do sistema, composta por três pods independentes conectados via rede WiFi local. Cada pod é responsável por uma medição específica:
+
+- **Sensor de Temperatura de Ida (T_ida)**: Mede a temperatura do fluido na linha de ida da caldeira, fornecendo dados essenciais para o cálculo da energia térmica transferida.
+  
+- **Sensor de Vazão de Água**: Registra a quantidade de fluido circulante, essencial para determinar o volume de água aquecida e calcular o consumo energético (kWh).
+
+- **Sensor de Temperatura de Retorno (T_retorno)**: Mede a temperatura do fluido na linha de retorno, permitindo calcular a diferença térmica (ΔT) entre ida e volta, indicador direto da eficiência da caldeira.
+
+Cada pod é equipado com um **microcontrolador ESP32 dedicado**, que realiza as leituras periódicas, armazena os dados localmente em um **módulo Micro SD** (garantindo resiliência em caso de perda de conectividade) e publica as medições via protocolo **MQTT** através da rede **WiFi local**. Esta arquitetura distribuída aumenta a confiabilidade do sistema, pois a falha de um pod não compromete a operação dos demais, e permite manutenção individualizada de cada unidade sensora. Os dados coletados pelos três pods são transmitidos via **WiFi** para o **Gateway Central (ESP-Central)**, que será detalhado a seguir.
+
+#### Gateway Central (ESP-Central): Agregação de Dados e Interface Local
+
+<div align="center" style="margin-bottom: 1em;">
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura x</strong> - Gateway Central (ESP-Central): Componentes de Interface HMI</p>
+<img src="https://res.cloudinary.com/ddroasinb/image/upload/v1764329667/Dispositivos.png" alt="Gateway Central - ESP-Central"><br />
+<p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
+   Fonte: Grupo 4, Faculdade Inteli 2025.
+</p>
+</div>
+
+O **ESP-Central** atua como o **gateway central** do sistema, sendo responsável por receber os dados publicados pelos três pods de sensores via **protocolo MQTT** através da rede **WiFi local**. Ele agrega as três medições independentes (Temperatura de Ida, Temperatura de Retorno e Vazão), realiza o cálculo da **energia térmica (kWh)** localmente e gerencia toda a **Interface Homem-Máquina (HMI)** local do sistema.
+
+A figura acima ilustra os componentes físicos que compõem o **ESP-Central**, que incluem:
+
+**1. Microcontrolador ESP32 WROOM-32 DevKit**
+
+O ESP-Central utiliza o mesmo modelo de microcontrolador dos pods (ESP32 WROOM-32), garantindo uniformidade de firmware e facilidade de manutenção. Suas principais responsabilidades incluem:
+
+- **Subscrição MQTT**: Assina os tópicos MQTT publicados pelos três pods de sensores
+- **Agregação de Dados**: Consolida as três medições (T_ida, T_retorno, Vazão) em tempo real
+- **Cálculo de Energia Térmica**: Processa localmente a fórmula `kWh = (Vazão × ΔT × 4.184) / 3600`
+- **Gerenciamento HMI**: Controla todos os componentes da interface local (LCD, LEDs, Buzzer, Botões)
+- **Buffer Local**: Armazena dados processados no módulo Micro SD em caso de perda de conectividade
+- **Publicação para Nuvem**: Envia dados agregados e processados ao Broker MQTT na nuvem
+
+**2. Display LCD 16x2 com Módulo I2C**
+
+O display LCD 16x2 fornece feedback visual local dos dados processados, exibindo informações como:
+
+- Temperatura de Ida e Retorno em tempo real
+- Vazão atual do sistema
+- Energia térmica calculada (kWh)
+- Status operacional do sistema
+
+O módulo I2C simplifica a conexão ao ESP32, utilizando apenas dois pinos (SDA e SCL) para comunicação serial, reduzindo a complexidade da fiação.
+
+**3. LEDs de Status (Verde, Amarelo, Vermelho)**
+
+Três LEDs independentes fornecem indicação visual imediata do estado operacional do sistema:
+
+- **LED Verde**: Sistema operando normalmente (ΔT ≥ 5°C)
+- **LED Amarelo**: Atenção - baixa eficiência detectada (0°C < ΔT < 5°C), LED pisca em modo intermitente
+- **LED Vermelho**: Erro crítico - falha de sensor ou operação anômala (ΔT ≤ 0°C)
+
+Esta sinalização visual permite que o Zelador ou Técnico identifique rapidamente o status do sistema sem necessidade de consultar o display.
+
+**4. Buzzer Passivo (Alarme Sonoro)**
+
+O buzzer emite alertas sonoros para condições que requerem atenção:
+
+- **Estado de Atenção**: Beeps intermitentes a cada 2 segundos
+- **Estado de Erro**: Tom contínuo indicando condição crítica
+- **Modo Normal**: Silencioso
+
+O alarme sonoro garante que falhas sejam notificadas mesmo quando o equipamento não está sob visualização direta.
+
+**5. Botão 1 - Silenciar Alarme**
+
+Permite que o usuário local (Zelador/Técnico) silencie o buzzer após tomar conhecimento do alerta, sem afetar a sinalização visual (LEDs e LCD). Esta função melhora a usabilidade durante investigação de problemas.
+
+**6. Botão 2 - Alternar Informações do LCD**
+
+Permite alternar entre diferentes telas de informação no display LCD 16x2, possibilitando visualizar:
+
+- Tela 1: Temperaturas (T_ida e T_retorno)
+- Tela 2: Vazão e Energia Térmica (kWh)
+- Tela 3: Status e diagnósticos do sistema
+
+**7. Módulo Micro SD**
+
+Garante resiliência do sistema através de armazenamento local dos dados processados em caso de perda de conectividade WiFi ou falha na comunicação MQTT. Quando a conexão é restabelecida, o ESP-Central sincroniza automaticamente os dados armazenados com a nuvem.
+
+**8. Antena WiFi (Integrada ao ESP32)**
+
+Possibilita a comunicação sem fio via protocolo **802.11 b/g/n** na banda de 2.4 GHz, permitindo:
+
+- Subscrição aos tópicos MQTT dos pods de sensores
+- Publicação de dados processados ao Broker MQTT na nuvem
+- Reconexão automática em caso de perda de sinal
+
+#### Especificação Detalhada dos Componentes do Protótipo
+
+A tabela a seguir apresenta a especificação técnica completa de **todos os componentes de hardware** utilizados no protótipo físico, incluindo tanto os componentes dos **Pods de Sensores** quanto do **Gateway Central (ESP-Central)**:
+
+| **Componente** | **Descrição** | **Tipo/Especificação Técnica** |
+|----------------|---------------|--------------------------------|
+| **ESP32 (Pods de Sensores - 3x unidades)** | Microcontrolador dedicado para cada sensor (T_ida, T_retorno, Vazão). Realiza leitura periódica, armazenamento local (Micro SD) e publicação MQTT via WiFi. | Microcontrolador ESP32 WROOM-32 DevKit - Dual-core 240MHz, WiFi 802.11 b/g/n, Bluetooth 4.2, 34 GPIOs, 520KB SRAM |
+| **ESP32 (Gateway Central - 1x unidade)** | Microcontrolador central responsável por agregar dados dos pods via MQTT, calcular energia térmica (kWh), gerenciar HMI local e publicar dados processados à nuvem. | Microcontrolador ESP32 WROOM-32 DevKit - Dual-core 240MHz, WiFi 802.11 b/g/n, Bluetooth 4.2, 34 GPIOs, 520KB SRAM |
+| **Sensor de Temperatura DS18B20 (2x unidades)** | Sensor digital de temperatura para medição em T_ida e T_retorno. Protocolo 1-Wire, comunicação digital direta com ESP32. | Termômetro Digital DS18B20 (Dallas/Maxim) - Faixa: -55°C a +125°C, Precisão: ±0.5°C, Resolução: 9-12 bits, Protocolo: 1-Wire, Alimentação: 3.0V-5.5V |
+| **Sensor de Vazão YF-S201 (1x unidade)** | Sensor de fluxo de água baseado em efeito Hall. Gera pulsos digitais proporcionais à vazão, lidos por interrupção externa no ESP32. | Sensor de Fluxo YF-S201 (Hall Effect) - Faixa: 1-30 L/min, Precisão: ±10%, Saída: Pulsos digitais (~450 pulsos/litro), Alimentação: 5V DC, Conexão: Rosca 1/2" BSP |
+| **Módulo Micro SD (4x unidades)** | Armazenamento local de dados brutos (3x nos pods) e dados processados (1x no gateway) para buffer em caso de perda de conectividade WiFi/MQTT. | Módulo Leitor de Cartão Micro SD - Interface SPI, Suporta cartões até 32GB (FAT32), Alimentação: 3.3V-5V, Pinos: CS, SCK, MOSI, MISO, VCC, GND |
+| **Display LCD 16x2** | Exibe informações locais processadas pelo Gateway Central: temperaturas, vazão, energia térmica (kWh) e status operacional. | Display LCD 16x2 Serial com Módulo I2C - 2 linhas × 16 caracteres, Backlight LED, Interface: I2C (SDA/SCL), Alimentação: 5V, Endereço I2C: 0x27 ou 0x3F |
+| **LED Verde (1x unidade)** | Indicador visual de status operacional normal (ΔT ≥ 5°C). Localizado no Gateway Central. | LED 5mm Verde - Tensão Forward: 2.0-2.2V, Corrente: 20mA, Ângulo: 120°, Resistor de limitação: 220Ω-330Ω |
+| **LED Amarelo (1x unidade)** | Indicador visual de estado de atenção (0°C < ΔT < 5°C). Pisca em modo intermitente. Localizado no Gateway Central. | LED 5mm Amarelo - Tensão Forward: 2.0-2.2V, Corrente: 20mA, Ângulo: 120°, Resistor de limitação: 220Ω-330Ω |
+| **LED Vermelho (1x unidade)** | Indicador visual de erro crítico (ΔT ≤ 0°C ou falha de sensor). Localizado no Gateway Central. | LED 5mm Vermelho - Tensão Forward: 1.8-2.0V, Corrente: 20mA, Ângulo: 120°, Resistor de limitação: 220Ω-330Ω |
+| **Buzzer Passivo (1x unidade)** | Emite alertas sonoros para condições de atenção (beeps intermitentes) e erro (tom contínuo). Localizado no Gateway Central. | Buzzer Passivo Piezoelétrico 5V - Frequência: 2-4 kHz, Tensão: 3-5V, Corrente: 20-30mA, SPL: 85dBA @ 10cm |
+| **Botão 1 - Silenciar Alarme (1x unidade)** | Permite silenciar o buzzer após reconhecimento do alerta pelo usuário local. Localizado no Gateway Central. | Botão Push Button Momentâneo - Tipo: SPST (Normalmente Aberto), Tensão: até 12V, Corrente: até 50mA, Resistor pull-up interno habilitado no ESP32 |
+| **Botão 2 - Alternar LCD (1x unidade)** | Alterna entre diferentes telas de informação no display LCD 16x2. Localizado no Gateway Central. | Botão Push Button Momentâneo - Tipo: SPST (Normalmente Aberto), Tensão: até 12V, Corrente: até 50mA, Resistor pull-up interno habilitado no ESP32 |
+| **Antena WiFi (Integrada - 4x unidades)** | Antena PCB integrada ao ESP32 WROOM-32 para comunicação sem fio. Presente nos 3 pods e no gateway central. | Antena PCB 2.4 GHz integrada ao módulo ESP32 - Protocolo: 802.11 b/g/n, Banda: 2.4 GHz, Ganho: ~2dBi, Alcance típico: 50-100m (ambiente interno) |
+
+Esta especificação detalhada documenta todos os componentes de hardware utilizados no protótipo, fornecendo as informações técnicas necessárias para replicação, manutenção e futuras melhorias do sistema.
+
+#### Arquitetura da Aplicação Web (Visão de Software)
+
+[Vídeo de explicação sobre a arquitetura da aplicação web](https://drive.google.com/file/d/1YyVZeyohnuJW2q1q6fnJk13_hWnd5TdI/view?usp=sharing)
+
+A arquitetura da aplicação web representa a camada de software responsável pelo processamento, armazenamento e visualização dos dados coletados pelos dispositivos IoT (ESP32). Esta camada foi projetada seguindo os princípios de arquitetura em três camadas (Backend, Database, Frontend), garantindo separação de responsabilidades, escalabilidade e manutenibilidade do sistema.
+
+Esta seção complementa a **Arquitetura do Protótipo Físico** (descrita anteriormente), fornecendo a visão de software da solução completa. Enquanto a arquitetura física detalha os componentes de hardware (ESP32, sensores, displays), esta seção documenta as tecnologias de software utilizadas para processar, armazenar e visualizar os dados coletados.
+
+<div align="center" style="margin-bottom: 1em;">
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura x</strong> - Arquitetura da Aplicação Web</p>
+<img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/arch_web" alt="Arquitetura da Aplicação Web"><br />
+<p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
+   Fonte: Grupo 4, Faculdade Inteli 2025.
+</p>
+</div>
+
+A arquitetura da aplicação web está organizada em três camadas principais, cada uma com responsabilidades bem definidas e tecnologias específicas:
+
+**1. Backend (Node.js/TypeScript)**
+
+A camada de backend é responsável por receber, processar e distribuir os dados de telemetria. Construída com **Node.js** e **TypeScript**, utiliza o framework **Express.js** para criar uma API REST robusta e escalável.
+
+O backend está dividido em dois módulos principais:
+
+- **API/Servidor (mqttService.ts)**: Módulo responsável pela comunicação com o Broker MQTT. Este serviço:
+  - Faz a assinatura dos dados vindos do Broker MQTT (HiveMQ Cloud ou EMQX Cloud)
+  - Processa a telemetria recebida dos dispositivos ESP32
+  - Armazena os dados no PostgreSQL através de queries SQL
+  - Dispara alertas quando detecta anomalias ou condições críticas
+
+- **Camada de Rotas (Controllers/Routes)**: Módulo responsável por expor endpoints REST para o frontend:
+  - **authRoutes**: Gerencia login e autenticação JWT dos usuários
+  - **deviceRoutes**: Fornece dados de telemetria dos dispositivos
+  - **alertsRoutes**: Gerencia alertas e notificações
+  - **chatbotRoutes**: Integração com Gemini AI para assistência inteligente
+  - **exportRoutes**: Permite exportação de dados em formatos CSV/Excel
+  - **dashboardRoutes**: Fornece dados consolidados para os gráficos do dashboard
+
+O backend também implementa middleware de segurança:
+- **authMiddleware**: Validação de tokens JWT para proteger rotas autenticadas
+- **CORS**: Controle de acesso cross-origin para segurança
+
+A comunicação do backend ocorre através de dois protocolos principais:
+- **MQTTS** (porta 8883): Recebe telemetria dos dispositivos IoT via Broker MQTT
+- **HTTPS** (porta 443): Expõe API REST para o frontend e recebe requisições HTTP
+
+**2. Database (PostgreSQL/Supabase)**
+
+A camada de banco de dados utiliza **PostgreSQL 15** hospedado no **Supabase**, uma plataforma Backend-as-a-Service que fornece funcionalidades avançadas de segurança e escalabilidade.
+
+Características principais:
+- **Armazenamento histórico** de dados de fluxo e temperaturas usando extensão **TimescaleDB** para otimização de séries temporais
+- **Registro de anomalias** disparadas pelo sistema de detecção
+- **Queries para relatórios** de consumo por período
+- **Row Level Security (RLS)** para proteção de dados sensíveis e isolamento entre condomínios
+
+A comunicação com o banco de dados ocorre através do **protocolo nativo PostgreSQL** (porta 5432), utilizando o driver **pg** do Node.js para executar queries SQL de forma segura e eficiente.
+
+**3. Frontend (React/TypeScript)**
+
+A camada de frontend é uma Single Page Application (SPA) construída com **React 18** e **TypeScript**, utilizando **Vite** como build tool para desenvolvimento rápido e otimizado.
+
+Tecnologias e bibliotecas principais:
+
+**Hospedagem e Build:**
+- **Render**: Plataforma de deploy para hospedagem do frontend estático
+- **Vite**: Build tool moderno para desenvolvimento com Hot Module Replacement (HMR)
+
+**Desenvolvimento:**
+- **HTML5, JavaScript, CSS3**: Stack base de desenvolvimento web
+- **React Router DOM**: Navegação entre páginas da aplicação
+- **TanStack Query (React Query)**: Gerenciamento de cache e sincronização assíncrona de dados
+
+**Interface e Componentes:**
+- **Tailwind CSS**: Framework de estilização utility-first
+- **Radix UI + shadcn/ui**: Componentes acessíveis e customizáveis
+- **Lucide React**: Biblioteca de ícones
+
+**Visualização de Dados:**
+- **Chart.js** e **react-chartjs-2**: Gráficos de linha para temperatura e vazão
+- **Recharts**: Gráficos responsivos para energia térmica e consumo
+
+**Formulários e Validação:**
+- **React Hook Form**: Gerenciamento eficiente de formulários
+- **Zod**: Validação de schemas e tipos TypeScript
+
+O frontend se comunica com o backend exclusivamente através de **HTTPS/WebSocket**, consumindo a API REST para obter dados de telemetria, autenticação, alertas e exportação de relatórios.
+
+#### Fluxo de Dados Completo
+
+O fluxo de dados na arquitetura completa segue o caminho:
+
+1. **ESP32 → Broker MQTT**: Dispositivos IoT publicam telemetria (temperatura, vazão) via protocolo MQTTS
+2. **Broker MQTT → Backend**: mqttService.ts subscreve tópicos e recebe dados em tempo real
+3. **Backend → PostgreSQL**: Dados processados são armazenados via comandos SQL INSERT
+4. **PostgreSQL → Backend**: Queries SELECT retornam dados históricos e em tempo real
+5. **Backend → Frontend**: API REST envia respostas JSON via HTTPS
+6. **Frontend → Usuários**: Interface React renderiza dashboards, gráficos e relatórios
+
+#### Tabela de Componentes da Aplicação Web
+
+| **Componente** | **Tecnologia** | **Função** | **Protocolo** | **Especificações** |
+|----------------|---------------|-----------|---------------|-------------------|
+| **Broker MQTT** | HiveMQ Cloud / EMQX Cloud | Intermediário de mensagens IoT | MQTTS (porta 8883) | QoS 1, TLS 1.2+, Retain messages |
+| **mqttService.ts** | Node.js + mqtt.js 5.14.1 | Cliente MQTT no backend | MQTTS | Subscribe em tópicos device/+/telemetry |
+| **API REST** | Express.js 5.1.0 | Servidor HTTP/API | HTTPS (porta 443) | JSON responses, JWT auth, CORS enabled |
+| **Controllers** | TypeScript | Lógica de rotas e negócio | - | authRoutes, deviceRoutes, alertsRoutes, chatbotRoutes, exportRoutes, dashboardRoutes |
+| **Middleware** | Express middleware | Autenticação e validação | - | authMiddleware (JWT validation), CORS policy |
+| **PostgreSQL** | Supabase (PostgreSQL 15) | Banco de dados relacional | SQL (porta 5432) | TimescaleDB extension, RLS enabled, connection pooling |
+| **Frontend (React)** | React 18.3.1 + TypeScript | Interface do usuário (SPA) | HTTPS | Vite build, React Router, design responsivo |
+| **TanStack Query** | @tanstack/react-query 5.83.0 | Gerenciamento de estado assíncrono | - | Cache automático, refetch em background, invalidação inteligente |
+| **Chart.js** | chart.js 4.5.1 + react-chartjs-2 | Visualização de dados | - | Gráficos de linha (temperatura/vazão), atualização em tempo real |
+| **Recharts** | recharts 2.15.4 | Gráficos responsivos | - | Gráficos de área, barra e compostos para energia térmica |
+| **Tailwind CSS** | tailwindcss 3.x | Framework de estilização | - | Utility-first CSS, design system customizado |
+| **shadcn/ui** | Radix UI + Tailwind | Componentes UI acessíveis | - | Buttons, Forms, Dialogs, Modals, Dropdowns |
+| **React Hook Form** | react-hook-form 7.x | Gerenciamento de formulários | - | Validação performática, baixo re-render |
+| **Zod** | zod 3.x | Validação de schemas | - | Type-safe validation, integração TypeScript |
+| **Hosting (Backend)** | Render | Deploy de aplicação Node.js | HTTPS | Auto-deploy via Git, environment variables, logs centralizados |
+| **Hosting (Frontend)** | Render | Deploy de SPA estática | HTTPS | CDN global, SSL automático, cache otimizado |
+
+Esta arquitetura de três camadas garante que todos os requisitos funcionais e não funcionais sejam atendidos, especialmente:
+- **RF03 (Envio MQTT)**: mqttService.ts subscreve e processa telemetria
+- **RF06 (Armazenamento Histórico)**: PostgreSQL com TimescaleDB para séries temporais
+- **RF07 (Interface Visual)**: React com Chart.js/Recharts para dashboards interativos
+- **RF11 (Níveis de Acesso)**: JWT + authMiddleware controlam permissões
+- **RF12 (Exportação)**: exportRoutes com ExcelJS para CSV/Excel
+- **RNF01 (Criptografia)**: TLS em MQTTS e HTTPS
+- **RNF02 (Autenticação)**: JWT + bcrypt + RLS no PostgreSQL
+- **RNF04 (Performance)**: TanStack Query para cache, TimescaleDB para queries otimizadas
 
 ### 3.3.5. Arquitetura Refinada da Solução (sprint 5)
 
