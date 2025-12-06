@@ -1428,83 +1428,58 @@ _Registre as situações de uso do sistema revisadas utilizando a modelagem UML 
 Também inclua figuras da versão final do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
 
 ### 3.4.6 Testes de Usabilidade
+Os testes de usabilidade foram realizados no dia 2 de dezembro de 2025, no Inteli (Instituto de Tecnologia e Liderança), nas dependências da própria faculdade. O público-alvo foi composto por estudantes do primeiro ano, selecionados para representar usuários com pouca familiaridade prévia com a solução.
 
-#### 3.4.6.1 Objetivos
-Realizar o teste referente à compreensão e controle das funções básicas do aparelho pelos usuários, o objetivo é avaliar como eles utilizam as telas para analizar as informações apresentadas, especialmente os infográficos. Para exemplificar, todos os registros dos testes realizados estão disponíveis e podem ser acessados [aqui](https://docs.google.com/spreadsheets/d/10Do_zCtVZEwnvEgm9ixJJ6tTarIUF6n5UYYV89g_W4E/edit?usp=sharing).
+As atividades avaliadas incluíram:
+- Verificar o estado inicial do sistema, identificando se o IoT estava funcionando corretamente.
+- Interagir com o dispositivo IoT, percebendo alertas, erros e feedbacks do sistema.
+- Encontrar e interpretar informações no dashboard, avaliando clareza e organização dos dados apresentados.
 
+Como a solução foi projetada para três personas distintas (síndico, zelador e engenheiro) foram conduzidos testes individualizados para cada perfil, assegurando que a experiência e as interfaces fossem adequadas às necessidades e responsabilidades específicas de cada usuário.
 
-#### 3.4.6.2 Critérios de Sucesso
+O **objetivo** é realizar esses testes referente à compreensão e controle das funções básicas do aparelho pelo usuário, o objetivo é avaliar como ele utiliza o onboarding inicial e interpretar as informações apresentadas, especialmente no infográfico.
 
-O teste deve medir tanto aspectos quantitativos quanto qualitativos da experiência. Os critérios de sucesso envolvem:
+O teste consiste em passar pelo onboarding do dispositivo ou aplicativo. A pessoa usuária deve iniciar a solução e navegar pelas telas iniciais até concluir o processo. O teste mediu principalmente aspectos qualitativos da experiência, analisando a fluidez e segurança do usuário na execução, necessidade ou não de ajuda, dúvisa/hesitações e demora para o entendimento e leitura das informações.
 
-**Quantitativos**
-- Tempo (s): Onboarding: 10–15s ideal, até 30s aceitável;
-- Leitura de infográfico: 15–30s ideal, até 45s aceitável;
-- Taxa de erros (%): Esperado entre 5–10%;
-- Taxa de sucesso (%): Esperado 90–100%.
-
-
-**Qualitativos**
-- Fluidez e segurança na execução;
-- Necessidade (ou não) de ajuda;
-- Dúvidas e hesitações.
-
-
-#### 3.4.6.3 Estratégia de Condução
 Para que esses dados sejam coletados de forma adequada, o moderador conduzirá uma sequência mediada de atividades(atitudinal), incentivando a pessoa a verbalizar seus pensamentos sem, no entanto, direcionar ou ensinar como agir. Durante essa etapa, o moderador pode fazer perguntas parciais, como “o que você acha que deve fazer agora?” ou “o que você entendeu desta tela?”, apenas para compreender o raciocínio da pessoa usuária.
 
-Após as tarefas, entrevista final (discursiva):
-- “O que foi mais fácil ou mais difícil?”
-- “Em algum momento você ficou inseguro?”
-- “O que você mudaria nesta etapa do processo?”
-- “Você sentiu que o infográfico ajudou? Por quê?”
-
-
-#### 3.4.6.4 Tarefas e Métricas 
-
-O teste consiste em passar pelo onboarding do dispositivo ou aplicativo. A pessoa usuária deve iniciar a solução e navegar pelas telas iniciais até concluir o processo. O moderador observa se ela compreende as instruções, se executa as ações de maneira intuitiva, se apresenta hesitação, se tenta voltar às etapas ou se comete cliques errados.
-
-Ao final das tarefas, é realizada uma breve entrevista discursiva para aprofundar a experiência vivida pela pessoa usuária. Pergunta-se o que foi mais fácil ou mais difícil, se houve momentos de insegurança, se algo foi confuso, e o que ela mudaria no processo de onboarding ou no infográfico. A entrevista também permite compreender se houve pontos de fricção que não foram totalmente claros durante a execução das tarefas.
+Todos os registros dos testes realizados estão disponíveis e podem ser acessados nesse [link](https://docs.google.com/spreadsheets/d/10Do_zCtVZEwnvEgm9ixJJ6tTarIUF6n5UYYV89g_W4E/edit?usp=sharing).
 
 #### 3.4.6.5 Testes de Usuário da Interface do Zelador 
 
-O teste teve como principal objetivo avaliar a compreensão e o controle das funções básicas do dispositivo e do dashboard por parte do zelador, observando como ele interpreta informações essenciais durante o onboarding inicial. Seguindo o roteiro, buscou-se entender não apenas o desempenho quantitativo (tempo, erros, taxa de sucesso), mas também os aspectos qualitativos, como segurança percebida, clareza na leitura dos dados e fluidez na execução. Toda a condução foi atendida. Os participantes foram incentivados a verbalizar seu raciocínio enquanto completavam tarefas rápidas, que, somadas, duraram aproximadamente de 3 a 4 minutos.
+O teste teve como objetivo avaliar a compreensão e o controle das funções básicas do dispositivo e do dashboard pelo zelador, observando como os participantes interpretavam informações essenciais durante o onboarding. O roteiro buscou identificar aspectos qualitativos, como sensação de segurança, clareza dos dados e fluidez das ações.
 
-Os critérios quantitativos definidos previam tempos ideais entre 10 e 15 segundos, com máximo aceitável de 30 segundos para cada etapa, taxa de erros entre 5% e 10%, e taxa de sucesso prevista entre 90% e 100%. Coerentemente com essa métrica, cada tarefa registrada na planilha durou apenas alguns segundos, refletindo navegação intuitiva e direta nas etapas do onboarding, como identificação de LEDs, leitura do LCD, reconhecimento de alertas e interpretação de cards no dashboard.
+De forma geral, todos concluíram com sucesso as tarefas principais como verificar LEDs, interpretar o LCD, confirmar o estado do módulo e visualizar temperatura, vazão e variação térmica. As tarefas foram rápidas, variando entre 4 e 8 segundos, demonstrando eficiência e um fluxo coerente.
 
-A partir das análises individuais presentes nos documentos fornecidos, é possível compreender de forma integrada como os quatro participantes — Mariana, Isabela, Sara e Eduardo — interagiram com o sistema. De modo geral, todos concluíram com sucesso tarefas essenciais, como verificar LEDs, interpretar o LCD, confirmar o estado do módulo, visualizar temperatura, vazão e variação térmica. Essas tarefas, extremamente rápidas, levaram entre 4 e 8 segundos cada, demonstrando fluidez e um fluxo global dentro do tempo esperado. Mesmo em tarefas consideradas mais interpretativas, como identificar inconsistências de temperatura, ouvir e reconhecer o buzzer ou navegar pelo dashboard, os participantes mantiveram tempos semelhantes, sem ultrapassar os limites previstos.
+As maiores dificuldades envolveram:
+- Compreensão de termos técnicos, especialmente “Energia térmica”, “Limiares”, “Temperatura de ida”.
+- Interpretação do gráfico em tempo real, devido a excesso de informações visuais e dificuldade para distinguir temperaturas de ida e de retorno.
+- Rotulagem pouco clara, que aumentou o tempo de entendimento em algumas telas.
 
-Na análise integrada, observa-se que Mariana teve um desempenho consistente, mas apresentou dificuldades pontuais. Ela compreendeu bem as funcionalidades iniciais, porém não conseguiu interpretar corretamente o valor de Energia Térmica do Dia e também não conseguiu identificar o Gás Estimado Hoje. Além disso, teve dificuldades na personalização das métricas do gráfico em tempo real. Essas etapas, que costumam levar cerca de 10–15 segundos, estenderam-se para o limite superior do aceitável devido a hesitações, o que não chegou a comprometer o teste, mas evidenciou oportunidades de melhoria na rotulagem e clareza dos elementos visuais.
+Apesar disso, todos conseguiram navegar pelo dashboard sem erros, utilizar o chatbot e selecionar métricas, mostrando adaptação rápida ao sistema.
 
-Isabela, por sua vez, apresentou um comportamento marcado por atenção visual intensa. Ela passou alguns segundos adicionais analisando o gráfico antes de interpretar os valores — ainda dentro do limite esperado, algo em torno de 12–18 segundos, mas demonstrando maior esforço cognitivo inicialmente. Teve dificuldades com termos técnicos como “energia térmica”, “limiares” e “temperatura de ida”, embora tenha concluído praticamente todas as tarefas com sucesso. Em “Energia Térmica Hoje”, conseguiu o resultado, porém com dificuldade, consumindo quase o tempo máximo aceitável. Em contrapartida, navegou pelo dashboard, localizou menus, utilizou o chatbot e selecionou métricas no gráfico sem erros, reforçando sua adaptação progressiva ao sistema.
-
-Sara foi consistente na execução geral, mas apresentou dificuldades específicas na identificação das temperaturas de ida e retorno quando analisou o gráfico em tempo real. Essa etapa, que normalmente leva entre 8 e 12 segundos, levou mais tempo para ela depois que não conseguiu identificar uma das linhas. Ainda assim, manteve bom desempenho na maioria das tarefas, demonstrando boa compreensão operacional, mas evidenciando a importância de melhorar o destaque visual das curvas e rotulagens no gráfico.
-
-Por fim, Eduardo teve o desempenho mais seguro e rápido entre todos. Ele inclusive sinalizou que tem muita experiência com ferramentas semelhantes. Ele identificou imediatamente energia térmica, temperatura de ida e retorno, vazão, gás estimado e todos os elementos exibidos no dashboard, concluindo cada etapa em 5–10 segundos, permanecendo sempre dentro, e frequentemente abaixo, dos tempos ideais esperados. Navegou com fluidez, interpretou métricas, acessou abas e utilizou o chatbot sem dúvidas ou hesitações. Sua execução 100% correta confirma que o sistema é extremamente claro para usuários com mínima familiaridade com interfaces técnicas.
-
-A análise cruzada com a planilha reforça que as tarefas estruturais: identificar LED e LCD, identificação de inconsistência, mutar buzzer, leitura do status do sistema, navegação entre abas, tiveram 100% de sucesso e execução tipicamente inferior a 10 segundos por etapa. As principais quedas de desempenho ocorreram unicamente em tarefas envolvendo interpretação numérica ou entendimento técnico mais profundo, especialmente “Energia Térmica Hoje”, “Gás Estimado Hoje” e identificação precisa de curvas no gráfico. Esses pontos são coerentes com as percepções qualitativas observadas: participantes relataram dificuldade em entender terminologia e conceitos técnicos, além de momentos de insegurança ao validar números.
-
-A entrevista final reforça o diagnóstico: os participantes consideraram o fluxo simples e rápido, não relataram inseguranças significativas no uso geral, mas destacaram que termos técnicos, como “energia térmica”, “temperatura de ida/retorno”, “estimativa de gás” e “vazão”, poderiam estar melhor explicados. Também apontaram que o infográfico ajudou, mas que a compreensão seria ainda mais eficiente com uma linguagem mais acessível e elementos visuais mais evidentes. Sugestões recorrentes incluíram melhorar a marcação visual das métricas prioritárias, reforçar o glosário e facilitar o processo de personalização de métricas no gráfico.
-
-Assim, a análise integrada conclui que o sistema atende aos critérios de sucesso definidos para o onboarding, com tempos excelentes, fluidez e boa interpretação geral. Contudo, permanecem oportunidades importantes de melhoria: simplificação de termos técnicos, rotulagem clara de temperaturas e métricas, reforço visual de informações prioritárias e otimização da usabilidade da aba de “Métricas”. O desempenho global demonstra que o fluxo está estruturado e intuitivo, sendo necessário apenas ajustar elementos de interpretação para reduzir fricções pontuais observadas em alguns participantes. O teste, como um todo, atingiu o objetivo e oferece insumos sólidos para aprimorar a etapa de onboarding e a clareza das informações do sistema.
+Como conclusão, o sistema atende aos critérios de sucesso definidos para o onboarding, com tempos excelentes, fluidez e boa interpretação geral. Contudo, permanecem oportunidades importantes de melhoria: simplificação de termos técnicos, rotulagem clara de temperaturas e métricas, reforço visual de informações prioritárias e otimização da usabilidade da aba de “Métricas”. O desempenho global demonstra que o fluxo está estruturado e intuitivo, sendo necessário apenas ajustar elementos de interpretação para reduzir fricções pontuais observadas em alguns participantes. O teste, como um todo, atingiu o objetivo e oferece insumos sólidos para aprimorar a etapa de onboarding e a clareza das informações do sistema.
 
 #### 3.4.6.6 Testes de Usuário da Interface do Síndico
 
-O teste teve como principal objetivo avaliar a compreensão e o visualização de dados estratégicos no dashboard por parte do síndico, observando como ele interpreta informações essenciais de consumo e monitoramento. Buscou entender não apenas o desempenho na execução, mas também os aspectos qualitativos, como a facilidade na localização de filtros, a clareza da terminologia técnica e a fluidez na tomada de decisão. Os participantes foram incentivados a verbalizar seu raciocínio enquanto completavam tarefas de consulta, análise de custos, gestão de alertas e exportação de relatórios.
+O teste avaliou a capacidade do síndico de interpretar informações estratégicas no dashboard, incluindo filtros, análise de custos, histórico de consumo, alertas e exportação de relatórios. Tarefas operacionais foram concluídas com fluidez, mas tarefas analíticas apresentaram maior tempo e hesitação, principalmente por causa da densidade visual, termos técnicos e dificuldade em localizar filtros. A análise integrada dos quatro participantes mostrou que o sistema funciona tecnicamente, mas exige esforço cognitivo desnecessário e utiliza linguagem e visualizações complexas demais para o perfil da persona, evidenciando a necessidade de simplificação e reorganização da interface.
 
-Os critérios de sucesso previam que tarefas operacionais fossem concluídas com fluidez, enquanto tarefas analíticas poderiam demandar maior tempo de interpretação. Coerentemente com essa métrica, tarefas lineares como a exportação de dados e criação de alertas fluíram de maneira intuitiva. No entanto, em tarefas que exigiam cruzamento de dados e manipulação de filtros de tempo (Análise de Custos e Histórico), os participantes apresentaram hesitações que estenderam o tempo de execução, evidenciando gargalos na arquitetura de informação e densidade visual da tela.
+A partir das análises individuais presentes nos registros, é possível compreender as dificuldades principais:
+- Termos técnicos pouco compreensíveis, usuários verbalizaram necessidade de uma linguagem mais “mastigada” e orientada ao negócio.
+- Ausência de explicações rápidas (tooltips), gerando insegurança na leitura dos dados.
+- Filtros de data pequenos, pouco visíveis e mal posicionados, participantes não perceberam filtros superiores essenciais para concluir análises (caso do Gabriel).
+- Dificuldade em manipular filtros de tempo nas telas de Análise de Custos e Histórico.
+- Excesso de gráficos e opções de visualização (quatro views na análise de custos), gerando confusão cognitiva.
+- Telas muito carregadas, tirando o foco do que é essencial para tomada de decisão e falta de hierarquia visual para destacar o que é prioritário.
+- Dificuldade em entender gráficos complexos e suas comparações.
+- Insegurança ao interpretar origens dos dados de média e variáveis, e falha em distinguir e relacionar dados relevantes (temperaturas, consumo, variações).
+- Tempo maior que o esperado em tarefas que envolvem cruzamento de dados.
+- Necessidade de simplificação para reduzir esforço mental.
+- A persona busca resumos diretos para apresentar em assembleias.
+- O sistema entrega dados “puros” e ferramentas analíticas complexas.
+- Dois participantes não conseguiram concluir a tarefa de Análise de Custos.
 
-A partir das análises individuais presentes nos registros, é possível compreender de forma integrada como os quatro participantes, Gabriel Leon, Messias, Matheus e Aira, interagiram com o sistema. Na análise integrada, observamos que Gabriel Leon teve um desempenho inicial bom na tela principal, acessando-a sem complicações. Contudo, apresentou dificuldades significativas na etapa de "Análise de Custos", onde não conseguiu concluir a tarefa satisfatoriamente. Ele navegou pelos botões, mas não identificou os filtros superiores para selecionar as variáveis, perdendo-se entre as abas e o gráfico de barras. Além disso, questionou a origem dos dados de média, indicando que a interface não comunica claramente a base comparativa, o que gerou insegurança na leitura.
-
-Messias, por sua vez, apresentou um comportamento marcado por críticas construtivas à densidade de informações. Embora tenha obtido sucesso na maioria das tarefas, destacou que o excesso de visualizações (quatro opções de views na análise de custos) gera confusão cognitiva. Ele apontou dificuldades visuais importantes: considerou os filtros de data “pequenos e mal posicionados” e sugeriu o uso de tooltips para explicar termos técnicos. Sua interação reforçou que, embora funcional, a interface exige um esforço mental desnecessário para localizar elementos básicos de filtragem.
-
-Matheus manteve uma execução consistente, conseguindo realizar as tarefas, ainda que com dificuldades pontuais. Ele reforçou a necessidade de simplificação, sugerindo que o uso de Cards (cartões de resumo) seria muito mais efetivo do que gráficos complexos para uma leitura rápida. Em sua navegação pela análise de custos, corroborou a percepção geral, afirmando que “muita informação desvia o foco” e que a data era “pouco chamativa”. Sua performance demonstrou que o sistema é operável, mas carece de hierarquia visual para destacar o que é prioritário para a gestão.
-
-Por fim, Aira teve o desempenho que trouxe o insight mais valioso sobre a persona. Ela não conseguiu concluir a tarefa de análise de custos devido ao excesso de informação e dificuldade com a terminologia técnica (nomes de sensores confusos). Durante a exportação de dados, apesar de ter tido sucesso técnico, verbalizou que “o síndico tem que ter dados mastigados, não dados puros”. Essa observação resume sua interação: ela buscou respostas prontas para apresentar em assembleias, enquanto o sistema lhe oferecia ferramentas analíticas complexas, gerando atrito na experiência.
-
-A análise cruzada com a planilha reforça que as tarefas estruturais de Exportação de Relatório e Gerenciamento de Alarmes tiveram altas taxas de sucesso e foram consideradas "tranquilas" pela maioria. As principais quedas de desempenho ocorreram unicamente nas tarefas de Análise de Custos e Histórico de Consumo, onde a localização de filtros e a interpretação de gráficos geraram bloqueios (dois participantes não conseguiram concluir a análise de custos). Esses pontos são coerentes com as percepções qualitativas: os participantes relataram confusão com “nomes difíceis”, botões de filtro pouco visíveis e excesso de opções de visualização.
-
-Assim, a análise integrada conclui que o sistema atende aos requisitos funcionais, permitindo que o síndico monitore e exporte dados com sucesso técnico. Contudo, permanecem oportunidades críticas de melhoria: a simplificação radical da tela de Análise de Custos (reduzindo o número de views), o aumento e reposicionamento dos filtros de data, e a tradução de termos técnicos para uma linguagem de negócio mais acessível. O desempenho global demonstra que a base da solução é sólida, sendo necessário agora "limpar" a interface para reduzir a carga cognitiva e entregar a informação "mastigada" que a persona necessita para tomadas de decisão rápidas.
+O sistema cumpre sua função principal, permitindo que o síndico monitore dados e execute tarefas operacionais com facilidade. No entanto, as etapas de análise, especialmente a Análise de Custos e o Histórico, apresentaram maior dificuldade devido à densidade de informações, termos técnicos e baixa visibilidade dos filtros. Assim, apesar da base sólida, é essencial simplificar a interface, reduzir a carga cognitiva e tornar as informações mais acessíveis para garantir uma experiência mais fluida e alinhada às necessidades da persona.
 
 #### 3.4.6.7 Testes de Usuário da Interface do Engenheiro 
 
