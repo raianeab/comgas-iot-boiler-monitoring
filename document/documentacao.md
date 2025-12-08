@@ -1555,7 +1555,7 @@ Pensando nisso iremos aplicar essa ferramenta no projeto da Comgás a fim de gar
 Dessa forma, definimos com clareza os papéis dos usuários (zelador e síndico) ao interagirem com botões, dashboards e notificações, listando os principais fluxos de sucesso e casos de falha operacional. Em resumo, iremos descrever o comportamento dele em casos de erros, decisões humanas e condições reais de operação.
 
 Antes de ir para o diagrama, é importante entender algumas convenções usadas nos diagramas:
-![Legenda](/assets/legenda.jpg)
+![Legenda](https://res.cloudinary.com/ddroasinb/image/upload/v1765199220/legenda.jpg)
 
 - **Actor:** Síndico e Zelador;
 - **PodSensor:** Módulos sensores;
@@ -1572,7 +1572,7 @@ Descrição curta:
 3. O zelador silencia o buzzer localmente (hold 3s);
 4. O LED vermelho permanece até condição normalizar.
 
-![Cenario 1)](/assets/cenario1.jpg)
+![Cenario 1)](https://res.cloudinary.com/ddroasinb/image/upload/v1765198920/cenario1.jpg)
 
 - **Pré-condição:** Limite de temperatura configurado, rede/MQTT conectados e Pod gerando leitura acima do limite.
   <br>
@@ -1594,7 +1594,7 @@ Descrição curta:
 2. Visualiza gráficos de energia térmica;
 3. Gera relatório em PDF.
 
-![Cenario 2)](/assets/cenario2.jpg)
+![Cenario 2)](https://res.cloudinary.com/ddroasinb/image/upload/v1765199122/cenario2.jpg)
 
 - **Pré-condição:** Dashboard com dados históricos (pelo menos 7 dias). Usuário autenticado.
   <br>
@@ -1614,7 +1614,7 @@ Descrição curta:
 1. Zelador silencia buzzer sem resolver a causa;
 2. Após timeout definido o sistema reativa o buzzer se a condição de alerta persistir.
 
-![Cenario 3)](/assets/cenario3.jpg)
+![Cenario 3)](https://res.cloudinary.com/ddroasinb/image/upload/v1765199182/cenario3.jpg)
 
 - **Pré-condição:** Alerta crítico ativo e buzzer previamente silenciado pelo botão de físico.
 
