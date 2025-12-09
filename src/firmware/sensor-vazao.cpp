@@ -12,7 +12,7 @@ const char* DEVICE_UUID = "550e8400-e29b-41d4-a716-446655440000-sensorVazao";
 const char* BASE_UUID = "550e8400-e29b-41d4-a716-446655440000";
 
 // Constantes de configuracao
-const int FLOW_PIN = 19;
+const int FLOW_PIN = 16;
 const unsigned long WIFI_TIMEOUT_MS = 30000;        // 30 segundos para conectar WiFi
 const unsigned long MQTT_TIMEOUT_MS = 30000;        // 30 segundos para conectar MQTT
 const unsigned long RECONNECT_DELAY_MS = 5000;      // 5 segundos entre tentativas
