@@ -1682,10 +1682,185 @@ _Aqui você deve registrar diversas situações de uso de seu sistema como um to
 **Desta vez, utilize diagramas de sequência UML para descrever os fluxos de teste do sistema.** <br>
 Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
 
-### 3.4.5. Protótipo Final do Projeto (sprint 5)
+### 3.4.5. Protótipo Final do Projeto 
 
-_Registre as situações de uso do sistema revisadas utilizando a modelagem UML para descrever os fluxos de teste. <br>
-Também inclua figuras da versão final do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
+##  Introdução
+
+Esta seção apresenta a versão final do protótipo do sistema **ThermoFlow**, desenvolvido para o monitoramento de caldeiras a gás. O protótipo foi aprimorado ao longo das sprints, incorporando feedbacks e validações técnicas. Aqui, são documentadas as situações de uso revisadas, fluxos de teste, o protótipo físico final, dashboards e os resultados dos testes realizados.
+
+---
+
+## Situações de Uso Revisadas (UML)
+
+### Atores do Sistema
+
+* **Síndico/Gestor**: Responsável por monitorar o desempenho das caldeiras e tomar decisões baseadas em dados.
+* **Zelador/Técnico**: Responsável pela manutenção e verificação física das caldeiras.
+* **Sistema de Caldeira**: Representa a caldeira e seus sensores integrados.
+* **Plataforma de Monitoramento**: Interface web para visualização de dados em tempo real.
+
+### Casos de Uso
+
+#### UC01 — Monitorar Temperatura e Vazão
+
+* **Objetivo**: Monitorar em tempo real a temperatura e a vazão da água na caldeira.
+* **Ator Principal**: Síndico/Gestor.
+
+**Pré-condições:**
+
+* O sistema está ligado e conectado à rede Wi‑Fi.
+* Sensores devidamente calibrados.
+
+**Fluxo Principal:**
+
+1. O sistema coleta dados dos sensores de temperatura e vazão.
+2. Os dados são processados e exibidos no display local e na plataforma web.
+
+**Fluxos Alternativos:**
+
+* Falha na conexão Wi‑Fi: os dados são armazenados localmente e sincronizados após a reconexão.
+
+**Pós-condições:**
+
+* Dados registrados e disponibilizados para análise.
+
+---
+
+#### UC02 — Gerar Alertas de Anomalias
+
+* **Objetivo**: Notificar o usuário sobre condições anormais de operação.
+* **Ator Principal**: Zelador/Técnico.
+
+**Pré-condições:**
+
+* O sistema está em operação.
+* Limites de temperatura e vazão configurados.
+
+**Fluxo Principal:**
+
+1. O sistema detecta uma leitura fora dos parâmetros definidos.
+2. Um alerta é exibido no display local e uma notificação é enviada via MQTT.
+
+**Fluxos Alternativos:**
+
+* Alerta ignorado: o sistema continua monitorando e atualiza o status.
+
+**Pós-condições:**
+
+* O usuário é notificado e pode tomar as devidas ações.
+
+---
+
+##  Fluxos de Teste Associados aos Casos de Uso
+
+### Teste UC01 — Monitoramento de Temperatura e Vazão
+
+* **Funcionalidade Testada**: Leitura e exibição de dados dos sensores.
+* **Cenário de Teste**: Simulação de variações de temperatura e vazão.
+* **Resultado Esperado**: Dados exibidos corretamente no display e na plataforma web.
+* **Resultado Obtido**: Dados exibidos conforme esperado, com atualização em tempo real.
+
+---
+
+### Teste UC02 — Geração de Alertas
+
+* **Funcionalidade Testada**: Detecção e notificação de anomalias.
+* **Cenário de Teste**: Simulação de temperatura acima do limite configurado.
+* **Resultado Esperado**: Alerta exibido no display e notificação enviada.
+* **Resultado Obtido**: O sistema emitiu o alerta conforme configurado.
+
+---
+
+## Protótipo Físico — Versão Final
+
+O protótipo físico final foi desenvolvido com foco em robustez e usabilidade, incorporando os seguintes componentes principais:
+
+### Visão Geral do Conjunto
+
+* **Imagem 1**: *[Inserir foto do protótipo montado]*
+  **Descrição**: Visão geral mostrando todos os componentes integrados na caixa de proteção, com disposição organizada dos módulos e saída para os cabos dos sensores.
+
+### Interface do Usuário
+
+* **Imagem 2**: *[Inserir foto do display em funcionamento]*
+  **Descrição**: Interface do display TFT mostrando leituras em tempo real de temperatura e vazão, com indicadores de status do sistema.
+
+### Detalhes dos Sensores
+
+* **Imagem 3**: *[Inserir foto dos sensores instalados]*
+  **Descrição**: Instalação dos sensores **DS18B20** (temperatura) e **YF‑S201** (vazão), evidenciando a conexão com a tubulação.
+
+### Estrutura Interna
+
+* **Imagem 4**: *[Inserir foto do interior do gabinete]*
+  **Descrição**: Organização interna do gabinete com ESP32, módulo de energia e conexões.
+
+### Conexões Externas
+
+* **Imagem 5**: *[Inserir foto das conexões externas]*
+  **Descrição**: Conectores de alimentação e interfaces de comunicação integradas à infraestrutura existente.
+
+### Especificações Técnicas
+
+* **Dimensões**: *[Inserir medidas]*
+* **Alimentação**: *[Inserir especificações de energia]*
+* **Grau de Proteção**: *[Ex.: IP65]*
+
+### Melhorias Implementadas
+
+* *[vou Listar melhorias em relação às versões anteriores]*
+* *[vou Mencionar aspectos de usabilidade]*
+* *[vou Destacar inovações implementadas]*
+
+
+### Notas de Manutenção
+
+* *[Informações sobre manutenção preventiva]*
+* *[Frequência recomendada de calibração]*
+* *[Procedimentos de solução de problemas]*
+---
+
+## Dashboards — Versão Final
+
+O dashboard da plataforma web foi desenvolvido para fornecer uma visão abrangente do sistema:
+
+* **Gráficos de Temperatura e Vazão**: Dados em tempo real.
+
+* **Status do Sistema**: Indicação de operação normal ou alertas.
+
+* **Histórico de Dados**: Análise de tendências ao longo do tempo.
+
+* **Imagem**: *Dashboard de Monitoramento*
+  **Descrição**: Interface web com gráficos de temperatura e vazão e status do sistema.
+  **Funcionalidade**: Auxilia no monitoramento do desempenho da caldeira e identificação de problemas.
+
+---
+
+
+
+## Tipos de Testes Realizados
+
+#### Testes Funcionais
+
+* **Ambiente**: Agua quente simulando caldeira em escala reduzida.
+* **Procedimentos**: Verificação da leitura dos sensores, exibição de dados e geração de alertas.
+* **Resultados**: Funcionalidades validadas com sucesso.
+
+#### Testes de Integração
+
+* **Ambiente**: Rede local com acesso à internet.
+* **Procedimentos**: Comunicação entre ESP32, sensores e plataforma web.
+* **Resultados**: Comunicação estável e sincronização adequada dos dados.
+
+### Limitações
+
+* Dependência de conexão Wi‑Fi estável para transmissão em tempo real.
+* Necessidade de calibração periódica dos sensores para maior precisão.
+
+---
+ Conclusão
+
+O protótipo final do **ThermoFlow** atendeu aos requisitos definidos, demonstrando eficácia no monitoramento de caldeiras a gás. Os testes validaram a coleta, processamento e exibição de dados em tempo real. O projeto está pronto para uso e pode ser aprimorado com novos recursos, como integração com automação predial e análises preditivas. 
 
 ### 3.4.6 Testes de Usabilidade
 Os testes de usabilidade foram realizados no dia 2 de dezembro de 2025, no Inteli (Instituto de Tecnologia e Liderança), nas dependências da própria faculdade. O público-alvo foi composto por estudantes do primeiro ano, selecionados para representar usuários com pouca familiaridade prévia com a solução.
