@@ -995,7 +995,7 @@ A seguir, apresentamos a visualização modular da arquitetura, começando pela 
 #### Parte Física: Pods de Sensores - Rede Local WiFi
 
 <div align="center" style="margin-bottom: 1em;">
-<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura x</strong> - Arquitetura do Protótipo: Parte Física (Microcontroladores e Sensores)</p>
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura 6</strong> - Arquitetura do Protótipo: Parte Física (Microcontroladores e Sensores)</p>
 <img src="https://res.cloudinary.com/ddroasinb/image/upload/v1764328503/ParteFisica.png" alt="Arquitetura do Protótipo - Parte Física"><br />
 <p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
    Fonte: Grupo 4, Faculdade Inteli 2025.
@@ -1015,7 +1015,7 @@ Cada pod é equipado com um **microcontrolador ESP32 dedicado**, que realiza as 
 #### Gateway Central (ESP-Central): Agregação de Dados e Interface Local
 
 <div align="center" style="margin-bottom: 1em;">
-<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura x</strong> - Gateway Central (ESP-Central): Componentes de Interface HMI</p>
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura 7</strong> - Gateway Central (ESP-Central): Componentes de Interface HMI</p>
 <img src="https://res.cloudinary.com/ddroasinb/image/upload/v1764329667/Dispositivos.png" alt="Gateway Central - ESP-Central"><br />
 <p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
    Fonte: Grupo 4, Faculdade Inteli 2025.
@@ -1123,7 +1123,7 @@ A arquitetura da aplicação web representa a camada de software responsável pe
 Esta seção complementa a **Arquitetura do Protótipo Físico** (descrita anteriormente), fornecendo a visão de software da solução completa. Enquanto a arquitetura física detalha os componentes de hardware (ESP32, sensores, displays), esta seção documenta as tecnologias de software utilizadas para processar, armazenar e visualizar os dados coletados.
 
 <div align="center" style="margin-bottom: 1em;">
-<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura x</strong> - Arquitetura da Aplicação Web</p>
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura 8</strong> - Arquitetura da Aplicação Web</p>
 <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/arch_web" alt="Arquitetura da Aplicação Web"><br />
 <p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
    Fonte: Grupo 4, Faculdade Inteli 2025.
@@ -1280,7 +1280,7 @@ A figura apresentada ilustra toda a configuração da simulação na plataforma 
 
 Esta **“Bancada Virtual”** demonstra efetivamente todos os conceitos e funcionalidades que serão implementados no dispositivo físico final.
 
-_FIGURA 6 - Protótipo no Simulador Wokwi_  
+_FIGURA 9 - Protótipo no Simulador Wokwi_  
 ![Protótipo Wokwi](https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/prototipo-wokwi_iqowdc)  
 <sub>Fonte: autoria própria (grupo: ComIoT), 2025</sub>
 
@@ -1345,7 +1345,7 @@ Por último, para alertas sonoros em situações que requerem atenção do opera
 #### Na imagem abaixo temos um registro de todo o hardware:
 
 <div style="text-align: center;">
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura 7 - Protótipo Físico</p>
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura 10 - Protótipo Físico</p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/fotoprototipo" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
@@ -1379,25 +1379,25 @@ Após validação com a Comgas na spint review 2, o grupo ComIoT decidiu modular
 Veja abaixo as imagens que representam a solução modularizada:
 
 <div style="text-align: center;">
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura 8 - Protótipo Central</p>
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura 11 - Protótipo Central</p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/central" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (ComIoT, 2025)</em></p>
 </div>
 
 <div style="text-align: center;">
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura 9 - Temperatura Ida (Protótipo Secundário)</p>
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura 12 - Temperatura Ida (Protótipo Secundário)</p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/ida" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (ComIoT, 2025)</em></p>
 </div>
 
 <div style="text-align: center;">
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura 10 - Temperatura Volta (Protótipo Secundário)</p>
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura 13 - Temperatura Volta (Protótipo Secundário)</p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/volta" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (ComIoT, 2025)</em></p>
 </div>
 
 <div style="text-align: center;">
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura 11 - Vazão (Protótipo Secundário)</p>
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura 14 - Vazão (Protótipo Secundário)</p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/vazao" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (ComIoT, 2025)</em></p>
 </div>
@@ -2088,19 +2088,19 @@ As imagens devem demonstrar claramente todos os componentes e conexões, permiti
 
 
 - **FOTO 1:** <div style="text-align: center;">
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura 12 - visão superior da protoboard com resistores e capacitor. </p>
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura 15 - visão superior da protoboard com resistores e capacitor. </p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/fotofisica1" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
  
 - **FOTO 2:** <div style="text-align: center;">
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura 13 - detalhe dos resistores de 100 Ω e 39 Ω conectados em série.  </p>
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura 16 - detalhe dos resistores de 100 Ω e 39 Ω conectados em série.  </p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/fotofisica2" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
 - **FOTO 3:** <div style="text-align: center;">
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - visão geral do Arduino ligado à protoboard (5V, GND e pino A0).   </p>
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura 17 - visão geral do Arduino ligado à protoboard (5V, GND e pino A0).   </p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/fotofisica3" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
@@ -2364,7 +2364,7 @@ A coleta foi finalizada após aproximadamente 50 medições, garantindo uma curv
 O gráfico apresentado mostra a evolução da tensão elétrica medida em um capacitor ao longo do tempo, durante o processo de carga. Trata-se de um gráfico de dispersão com a curva exponencial ajustada, onde o eixo X representa o tempo em segundos (s) e o eixo Y representa a tensão em volts (V).
 
 
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Grafico 1.   </p>
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura 18 - Grafico 1.   </p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/grafico1" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
@@ -2392,7 +2392,7 @@ Este gráfico comprova experimentalmente o aumento da tensão em função do tem
 O gráfico apresentado mostra a evolução da tensão elétrica medida em um capacitor ao longo do tempo, comparando os dados experimentais com a curva teórica prevista pelo modelo de carga de um circuito RC. No eixo X está representado o tempo em segundos (s) e no eixo Y a tensão no capacitor em volts (V).
 
 
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Grafico 2.   </p>
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura 19 - Grafico 2.   </p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/grafico2" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
