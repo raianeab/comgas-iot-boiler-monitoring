@@ -1,34 +1,41 @@
-import { Request, Response } from 'express';
-import pool from '../config/supabaseClient';
+/**
+ * Controllers de Alertas
+ * 
+ * Gerencia operações relacionadas a alertas do sistema, incluindo:
+ * - Consulta de alertas recentes
+ * - Reconhecimento (acknowledgment) de alertas
+ * 
+ * Alertas são gerados automaticamente quando regras de alarme são violadas.
+ */
 
-export const getAlerts = async (req: Request, res: Response) => {
+import { Response } from 'express';
+import { AuthRequest } from '../middleware/authMiddleware';
+import pool from '../config/supabaseClient';
+import { asyncHandler } from '../utils/asyncHandler';
+import { AuthenticationError } from '../utils/errors';
+import { getUserDeviceIdOrDefault } from '../utils/dbHelpers';
+
+/**
+ * Obtém alertas recentes de um dispositivo
+ * 
+ * Retorna alertas ordenados por data (mais recentes primeiro).
+ * Usuários só veem alertas de seus próprios dispositivos.
+ * 
+ * @param limit - Número máximo de alertas a retornar (padrão: 10)
+ */
+export const getAlerts = asyncHandler(async (req: AuthRequest, res: Response) => {
   const client = await pool.connect();
   
   try {
-    const userId = (req as any).user?.userId;
-    const limit = parseInt(req.query.limit as string) || 10;
-    
-    // Buscar device_id do usuário
-    const userResult = await pool.query(
-      'SELECT can_access_device_id FROM user_profiles WHERE id = $1',
-      [userId]
-    );
-
-    if (userResult.rows.length === 0) {
-      return res.status(404).json({ error: 'Usuário não encontrado' });
+    const user = req.user;
+    if (!user) {
+      throw new AuthenticationError('Usuário não autenticado');
     }
 
-    const deviceId = userResult.rows[0].can_access_device_id;
+    const limit = Number.parseInt(req.query.limit as string) || 10;
     
-    // Se o usuário não tem device_id específico (NULL), buscar o primeiro dispositivo
-    let finalDeviceId = deviceId;
-    if (!finalDeviceId) {
-      const deviceResult = await pool.query('SELECT id FROM devices LIMIT 1');
-      if (deviceResult.rows.length === 0) {
-        return res.status(404).json({ error: 'Nenhum dispositivo encontrado no sistema' });
-      }
-      finalDeviceId = deviceResult.rows[0].id;
-    }
+    // Buscar device_id usando helper
+    const finalDeviceId = await getUserDeviceIdOrDefault(user.userId);
 
     // Buscar alertas recentes
     const result = await client.query(
@@ -44,15 +51,20 @@ export const getAlerts = async (req: Request, res: Response) => {
       alerts: result.rows,
       total: result.rows.length
     });
-  } catch (error) {
-    console.error('Erro ao buscar alertas:', error);
-    res.status(500).json({ error: 'Erro ao buscar alertas' });
   } finally {
     client.release();
   }
-};
+});
 
-export const acknowledgeAlert = async (req: Request, res: Response) => {
+/**
+ * Reconhece um alerta
+ * 
+ * Marca um alerta como reconhecido (acknowledged). Isso permite que
+ * operadores indiquem que estão cientes do problema e estão tomando ação.
+ * 
+ * @param id - ID do alerta a ser reconhecido
+ */
+export const acknowledgeAlert = asyncHandler(async (req: AuthRequest, res: Response) => {
   const client = await pool.connect();
   
   try {
@@ -64,10 +76,7 @@ export const acknowledgeAlert = async (req: Request, res: Response) => {
     );
 
     res.status(200).json({ message: 'Alerta reconhecido com sucesso' });
-  } catch (error) {
-    console.error('Erro ao reconhecer alerta:', error);
-    res.status(500).json({ error: 'Erro ao reconhecer alerta' });
   } finally {
     client.release();
   }
-};
+});

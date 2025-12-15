@@ -1,4 +1,17 @@
-import { useState, useMemo } from "react";
+/**
+ * Página do Dashboard Principal
+ * 
+ * Exibe visão geral do sistema com:
+ * - Status dos dispositivos (online/offline)
+ * - Métricas do dia (energia, gás)
+ * - Gráficos de consumo em tempo real
+ * - Alertas recentes (apenas para admin/engenheiro)
+ * 
+ * Dados são atualizados automaticamente usando React Query com
+ * refetch interval configurável para cada tipo de dado.
+ */
+
+import { useState, useMemo, useEffect } from "react";
 import { StatusCard } from "@/components/dashboard/StatusCard";
 import { MetricCard } from "@/components/dashboard/MetricCard";
 import { ConsumptionChart } from "@/components/charts/ConsumptionChart";
@@ -12,10 +25,23 @@ import { useDeviceData } from "@/hooks/useDevices";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useQuery } from "@tanstack/react-query";
+
+import FinancialDashboard from "./FinancialDashboard";
+
 export default function Dashboard() {
   const { user } = useAuth();
-  
+  // Síndico (admin) usa dashboard financeiro; demais (engenheiro e zelador) usam o dashboard técnico
+  if (user?.role === "admin") {
+    return <FinancialDashboard />;
+  }
+
   const { data: apiData, isLoading, error } = useDeviceData();
+  /**
+   * Query para status do dispositivo
+   * 
+   * Atualiza a cada 5 segundos para mostrar status online/offline
+   * em tempo real. Usa React Query para cache e refetch automático.
+   */
   const { data: deviceStatus } = useQuery({
     queryKey: ['deviceStatus'],
     queryFn: async () => {
@@ -32,12 +58,17 @@ export default function Dashboard() {
       if (!response.ok) throw new Error('Erro ao buscar status');
       return response.json();
     },
-    refetchInterval: 5000, // Atualizar a cada 5 segundos
+    refetchInterval: 5000, // Atualizar a cada 5 segundos para status em tempo real
   });
 
-  const showAlerts = user?.role === "admin" || user?.role === "engenheiro";
+  const showAlerts = user?.role === "admin";
 
-  // Buscar estatísticas do dia
+  /**
+   * Query para estatísticas diárias
+   * 
+   * Busca totais de energia e gás do dia atual.
+   * Atualiza a cada 30 segundos (estatísticas mudam menos frequentemente).
+   */
   const { data: dailyStatsData } = useQuery({
     queryKey: ['dailyStats'],
     queryFn: async () => {
@@ -56,7 +87,43 @@ export default function Dashboard() {
     refetchInterval: 30000, // Atualizar a cada 30 segundos
   });
 
-  // Buscar alertas recentes
+  const { data: alertsAllData } = useQuery({
+    queryKey: ['alertsAll'],
+    queryFn: async () => {
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+      const token = localStorage.getItem('token');
+      const response = await fetch(`${API_URL}/api/alerts?limit=100`, {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+        },
+      });
+      if (!response.ok) throw new Error('Erro ao buscar alertas');
+      return response.json();
+    },
+    refetchInterval: 10000,
+  });
+
+  const { data: statusErrorsHistoryData } = useQuery({
+    queryKey: ['statusErrorsHistoryDashboard'],
+    queryFn: async () => {
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+      const token = localStorage.getItem('token');
+      const response = await fetch(`${API_URL}/api/alerts/status-errors/history`, {
+        headers: { 'Authorization': `Bearer ${token}` },
+      });
+      if (!response.ok) return { errors: [] };
+      return response.json();
+    },
+    refetchInterval: 5000,
+  });
+
+  /**
+   * Query para alertas recentes
+   * 
+   * Busca últimos 5 alertas. Apenas executada se usuário tiver permissão
+   * (admin ou engenheiro). Atualiza a cada 10 segundos para mostrar
+   * novos alertas rapidamente.
+   */
   const { data: alertsData } = useQuery({
     queryKey: ['recentAlerts'],
     queryFn: async () => {
@@ -72,11 +139,27 @@ export default function Dashboard() {
       if (!response.ok) throw new Error('Erro ao buscar alertas');
       return response.json();
     },
-    enabled: showAlerts,
+    enabled: showAlerts, // Só executa se usuário tiver permissão
     refetchInterval: 10000, // Atualizar a cada 10 segundos
   });
 
   const recentAlerts = alertsData?.alerts || [];
+  const alertsAll = alertsAllData?.alerts || [];
+  const statusErrors = statusErrorsHistoryData?.errors || [];
+  const statusErrorsNormalized = statusErrors.map((e: any) => ({
+    id: `status-${e.id}`,
+    severity: e.severity === 'high' ? 'critical' : e.severity === 'medium' ? 'medium' : 'low',
+    message:
+      e.code === 'timeout_sensor' ? 'Timeout de sensor'
+      : e.code === 'temp_return_gt_supply' ? 'Temperatura de volta maior que a de ida'
+      : e.code === 'sensor_temp_ida_failed' ? 'Falha no sensor de temperatura de ida'
+      : e.code === 'sensor_temp_volta_failed' ? 'Falha no sensor de temperatura de volta'
+      : e.code === 'sensor_vazao_failed' ? 'Falha no sensor de vazão'
+      : `Erro: ${e.code}`,
+    timestamp: e.timestamp,
+    acknowledged: false,
+  }));
+  const alertsCombinedIdentified = [...statusErrorsNormalized, ...alertsAll];
 
   // Processar dados da API
   const readings = apiData?.data || [];
@@ -85,7 +168,14 @@ export default function Dashboard() {
   const todayKwh = dailyStatsData?.stats?.totalEnergyKwh || 0;
   const todayM3 = dailyStatsData?.stats?.totalGasM3 || 0;
 
-  // Preparar dados para o gráfico (últimas 100 leituras)
+  /**
+   * Preparar dados para gráficos
+   * 
+   * Processa leituras de telemetria para formato esperado pelos gráficos.
+   * Limita a últimas 100 leituras para performance e legibilidade.
+   * 
+   * useMemo previne recálculo desnecessário quando dados não mudam.
+   */
   const chartData = useMemo(() => {
     if (readings.length === 0) return [];
 
@@ -117,6 +207,7 @@ export default function Dashboard() {
   const lastUpdate = deviceStatus?.last_seen || readings[0]?.time || new Date().toISOString();
   const statusMessage = deviceStatus?.message;
 
+
   if (error) {
     return (
       <div className="space-y-6">
@@ -147,6 +238,57 @@ export default function Dashboard() {
         </p>
       </div>
 
+      <Card>
+        <CardHeader>
+          <CardTitle>Alertas Identificados</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {alertsCombinedIdentified.length === 0 ? (
+            <div className="text-center py-8">
+              <AlertCircle className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
+              <p className="text-muted-foreground">Nenhum alerta no momento. Sistema funcionando normalmente.</p>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {alertsCombinedIdentified.map((alert: any) => (
+                <div
+                  key={alert.id}
+                  className="flex items-start gap-4 p-4 rounded-lg border border-border hover:bg-muted/50 transition-colors"
+                >
+                  <div className="flex-shrink-0 pt-1">
+                    <Badge 
+                      variant={
+                        alert.severity === 'critical' || alert.severity === 'high' 
+                          ? 'destructive' 
+                          : 'secondary'
+                      }
+                      className={
+                        alert.severity === 'medium' 
+                          ? 'bg-yellow-500 text-white hover:bg-yellow-600' 
+                          : ''
+                      }
+                    >
+                      {alert.severity === 'critical' ? 'Crítico' :
+                       alert.severity === 'high' ? 'Crítico' :
+                       alert.severity === 'medium' ? 'Atenção' : 'Info'}
+                    </Badge>
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm text-foreground font-medium">{alert.message}</p>
+                    <p className="text-xs text-muted-foreground mt-1">
+                      {new Date(alert.timestamp).toLocaleString('pt-BR', { dateStyle: 'medium', timeStyle: 'short' })}
+                    </p>
+                  </div>
+                  {!alert.acknowledged && (
+                    <Badge variant="outline" className="flex-shrink-0">Novo</Badge>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {isLoading ? (
           <>
@@ -160,6 +302,7 @@ export default function Dashboard() {
               status={status}
               lastUpdate={lastUpdate}
               message={statusMessage}
+              error_detail={deviceStatus?.error_detail}
             />
             <MetricCard
               title="Energia Térmica Hoje"

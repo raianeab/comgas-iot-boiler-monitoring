@@ -8,7 +8,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { AlertCircle, Bell } from "lucide-react";
+import { AlertCircle, Bell, Trash } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Alert as AlertUI, AlertDescription } from "@/components/ui/alert";
 import { useQuery } from "@tanstack/react-query";
@@ -38,8 +38,66 @@ export default function Alertas() {
   });
 
   const alerts = alertsData?.alerts || [];
+  const { data: statusErrorsHistoryData, refetch: refetchStatusHistory } = useQuery({
+    queryKey: ["statusErrorsHistory"],
+    queryFn: async () => {
+      const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+      const token = localStorage.getItem("token");
+      const response = await fetch(`${API_URL}/api/alerts/status-errors/history`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (!response.ok) return { errors: [] };
+      return response.json();
+    },
+    refetchInterval: 5000,
+  });
+  const statusErrors = statusErrorsHistoryData?.errors || [];
+  const statusErrorsNormalized = statusErrors.map((e: any) => {
+    const sensorName = (id?: string) => (
+      id?.endsWith('-sensorTempIda') ? 'Sensor de Temperatura de Ida' :
+      id?.endsWith('-sensorTempVolta') ? 'Sensor de Temperatura de Volta' :
+      id?.endsWith('-sensorVazao') ? 'Sensor de Vazão' : id
+    );
+    const name = sensorName(e.sensor_id);
+    let desc = '';
+    let tip = '';
+    switch (e.code) {
+      case 'timeout_sensor':
+        desc = 'Sem resposta do sensor';
+        tip = 'Verifique cabos/conexões e alimentação; confirme o intervalo de leitura.';
+        break;
+      case 'temp_return_gt_supply':
+        desc = 'Retorno mais quente que a ida';
+        tip = 'Cheque inversão de sondas, fluxo hidráulico e parâmetros de calibração.';
+        break;
+      case 'sensor_temp_ida_failed':
+        desc = 'Falha no sensor de temperatura de ida';
+        tip = 'Inspecione o sensor e cabeamento; substitua se necessário.';
+        break;
+      case 'sensor_temp_volta_failed':
+        desc = 'Falha no sensor de temperatura de volta';
+        tip = 'Inspecione o sensor e cabeamento; substitua se necessário.';
+        break;
+      case 'sensor_vazao_failed':
+        desc = 'Falha no sensor de vazão';
+        tip = 'Verifique obstruções/pulsos; recalibre e confira o circuito.';
+        break;
+      default:
+        desc = `Erro: ${e.code}`;
+        tip = 'Verifique o dispositivo e conexões físicas.';
+    }
+    return {
+      id: `status-${e.id}`,
+      severity: e.severity === 'high' ? 'critical' : e.severity === 'medium' ? 'medium' : 'low',
+      message: `${name ? name + ': ' : ''}${desc}. ${tip}`,
+      timestamp: e.timestamp,
+      acknowledged: false,
+      _rawId: e.id,
+    };
+  });
+  const alertsCombined = [...statusErrorsNormalized, ...alerts];
 
-  const filteredAlerts = alerts.filter((alert: any) => {
+  const filteredAlerts = alertsCombined.filter((alert: any) => {
     if (filter === "all") return true;
     if (filter === "critical") return alert.severity === "critical" || alert.severity === "high";
     if (filter === "medium") return alert.severity === "medium";
@@ -80,11 +138,11 @@ export default function Alertas() {
 
   // Calcular estatísticas
   const stats = {
-    total: alerts.length,
-    critical: alerts.filter((a: any) => a.severity === 'critical' || a.severity === 'high').length,
-    medium: alerts.filter((a: any) => a.severity === 'medium').length,
-    low: alerts.filter((a: any) => a.severity === 'low').length,
-    new: alerts.filter((a: any) => !a.acknowledged).length,
+    total: alertsCombined.length,
+    critical: alertsCombined.filter((a: any) => a.severity === 'critical' || a.severity === 'high').length,
+    medium: alertsCombined.filter((a: any) => a.severity === 'medium').length,
+    low: alertsCombined.filter((a: any) => a.severity === 'low').length,
+    new: alertsCombined.filter((a: any) => !a.acknowledged).length,
   };
 
   return (
@@ -173,7 +231,7 @@ export default function Alertas() {
           <CardContent>
             {filteredAlerts.length > 0 ? (
               <div className="space-y-3">
-                {filteredAlerts.map((alert) => (
+                {filteredAlerts.map((alert: any) => (
                   <div
                     key={alert.id}
                     className="flex items-start gap-4 p-4 rounded-lg border border-border hover:bg-muted/50 transition-colors"
@@ -192,11 +250,33 @@ export default function Alertas() {
                         })}
                       </p>
                     </div>
-                    {!alert.acknowledged && (
-                      <Badge variant="outline" className="flex-shrink-0">
-                        Novo
-                      </Badge>
-                    )}
+                    <div className="flex items-center gap-2">
+                      {!alert.acknowledged && (
+                        <Badge variant="outline" className="flex-shrink-0">Novo</Badge>
+                      )}
+                      <button
+                        aria-label="Excluir alerta"
+                        className="text-muted-foreground hover:text-destructive"
+                        onClick={async () => {
+                          const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+                          const token = localStorage.getItem("token");
+                          if (alert._rawId) {
+                            await fetch(`${API_URL}/api/alerts/status-errors/${alert._rawId}`, {
+                              method: 'DELETE',
+                              headers: { Authorization: `Bearer ${token}` },
+                            });
+                            refetchStatusHistory();
+                          } else {
+                            await fetch(`${API_URL}/api/alerts/${alert.id}/acknowledge`, {
+                              method: 'PATCH',
+                              headers: { Authorization: `Bearer ${token}` },
+                            });
+                          }
+                        }}
+                      >
+                        <Trash className="h-4 w-4" />
+                      </button>
+                    </div>
                   </div>
                 ))}
               </div>

@@ -996,6 +996,7 @@ A seguir, apresentamos a visualização modular da arquitetura, começando pela 
 
 <div align="center" style="margin-bottom: 1em;">
 <p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura 6</strong> - Arquitetura do Protótipo: Parte Física (Microcontroladores e Sensores)</p>
+
 <img src="https://res.cloudinary.com/ddroasinb/image/upload/v1764328503/ParteFisica.png" alt="Arquitetura do Protótipo - Parte Física"><br />
 <p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
    Fonte: Grupo 4, Faculdade Inteli 2025.
@@ -1016,6 +1017,8 @@ Cada pod é equipado com um **microcontrolador ESP32 dedicado**, que realiza as 
 
 <div align="center" style="margin-bottom: 1em;">
 <p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura 7</strong> - Gateway Central (ESP-Central): Componentes de Interface HMI</p>
+
+
 <img src="https://res.cloudinary.com/ddroasinb/image/upload/v1764329667/Dispositivos.png" alt="Gateway Central - ESP-Central"><br />
 <p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
    Fonte: Grupo 4, Faculdade Inteli 2025.
@@ -1124,6 +1127,7 @@ Esta seção complementa a **Arquitetura do Protótipo Físico** (descrita anter
 
 <div align="center" style="margin-bottom: 1em;">
 <p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura 8</strong> - Arquitetura da Aplicação Web</p>
+
 <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/arch_web" alt="Arquitetura da Aplicação Web"><br />
 <p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
    Fonte: Grupo 4, Faculdade Inteli 2025.
@@ -2101,6 +2105,7 @@ As imagens devem demonstrar claramente todos os componentes e conexões, permiti
 
 - **FOTO 3:** <div style="text-align: center;">
   <p style="font-size: smaller; margin-bottom: 5px;">Figura 17 - visão geral do Arduino ligado à protoboard (5V, GND e pino A0).   </p>
+
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/fotofisica3" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
@@ -2365,6 +2370,7 @@ O gráfico apresentado mostra a evolução da tensão elétrica medida em um cap
 
 
   <p style="font-size: smaller; margin-bottom: 5px;">Figura 18 - Grafico 1.   </p>
+
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/grafico1" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
@@ -2393,6 +2399,7 @@ O gráfico apresentado mostra a evolução da tensão elétrica medida em um cap
 
 
   <p style="font-size: smaller; margin-bottom: 5px;">Figura 19 - Grafico 2.   </p>
+
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/grafico2" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>

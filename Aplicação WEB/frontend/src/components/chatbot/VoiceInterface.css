@@ -1,33 +1,84 @@
-/* Animações personalizadas para o VoiceInterface */
+/* Animações personalizadas para o VoiceInterface - Aprimoradas */
 
+/* Pulso com brilho para estado de escuta - mais suave */
 @keyframes pulse-glow {
   0%, 100% {
     opacity: 1;
     transform: scale(1);
+    filter: brightness(1);
   }
   50% {
-    opacity: 0.7;
-    transform: scale(1.05);
+    opacity: 0.9;
+    transform: scale(1.02);
+    filter: brightness(1.1);
   }
 }
 
+/* Pulso mais intenso para processamento - mais suave */
+@keyframes pulse-glow-strong {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.04);
+    filter: brightness(1.15);
+  }
+}
+
+/* Pulso suave para fala - mais suave */
+@keyframes pulse-glow-soft {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.02);
+    filter: brightness(1.08);
+  }
+}
+
+/* Onda expansiva - mais fluida e dinâmica */
 @keyframes wave-expand {
   0% {
     transform: scale(1);
     opacity: 0.8;
   }
+  50% {
+    opacity: 0.4;
+  }
   100% {
-    transform: scale(1.5);
+    transform: scale(1.8);
     opacity: 0;
   }
 }
 
-@keyframes rotate-gradient {
+/* Onda expansiva rápida para áudio em tempo real */
+@keyframes wave-expand-fast {
   0% {
-    filter: hue-rotate(0deg);
+    transform: scale(1);
+    opacity: 0.7;
   }
   100% {
-    filter: hue-rotate(360deg);
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* Rotação de gradiente para processamento */
+@keyframes rotate-gradient {
+  0% {
+    filter: hue-rotate(0deg) brightness(1);
+  }
+  50% {
+    filter: hue-rotate(15deg) brightness(1.1);
+  }
+  100% {
+    filter: hue-rotate(0deg) brightness(1);
   }
 }
 
@@ -47,29 +98,96 @@
 @keyframes audio-bar {
   0%, 100% {
     height: 4px;
+    opacity: 0.3;
   }
   50% {
-    height: 24px;
+    height: 32px;
+    opacity: 1;
   }
 }
 
-/* Classes utilitárias */
+/* Animação de brilho pulsante - mais suave */
+@keyframes shine {
+  0% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(59, 130, 246, 0.5), 0 0 25px rgba(59, 130, 246, 0.4);
+  }
+  100% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+  }
+}
+
+/* Animação de brilho laranja para processamento - mais suave */
+@keyframes shine-orange {
+  0% {
+    box-shadow: 0 0 25px rgba(249, 115, 22, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 45px rgba(249, 115, 22, 0.6), 0 0 30px rgba(249, 115, 22, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 25px rgba(249, 115, 22, 0.4);
+  }
+}
+
+/* Animação de brilho verde para fala - mais suave */
+@keyframes shine-green {
+  0% {
+    box-shadow: 0 0 25px rgba(34, 197, 94, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 45px rgba(34, 197, 94, 0.6), 0 0 30px rgba(34, 197, 94, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 25px rgba(34, 197, 94, 0.4);
+  }
+}
+
+/* Classes utilitárias - Aprimoradas */
+.voice-circle {
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, box-shadow, background;
+}
+
 .voice-circle-listening {
-  animation: pulse-glow 2s ease-in-out infinite;
+  animation: pulse-glow 4s ease-in-out infinite, shine 5s ease-in-out infinite;
 }
 
 .voice-circle-processing {
-  animation: pulse-glow 1.5s ease-in-out infinite, rotate-gradient 3s linear infinite;
+  animation: pulse-glow-strong 3s ease-in-out infinite, 
+             rotate-gradient 6s linear infinite,
+             shine-orange 4s ease-in-out infinite;
+}
+
+.voice-circle-speaking {
+  animation: pulse-glow-soft 3.5s ease-in-out infinite,
+             shine-green 4.5s ease-in-out infinite;
 }
 
 .voice-wave {
-  animation: wave-expand 1.5s ease-out infinite;
+  animation: wave-expand 2.5s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+.voice-wave-fast {
+  animation: wave-expand-fast 0.8s ease-out infinite;
+  will-change: transform, opacity;
 }
 
 .processing-message {
-  animation: fade-slide-up 0.3s ease-out;
+  animation: fade-slide-up 0.4s ease-out;
 }
 
 .audio-bar {
-  animation: audio-bar 0.3s ease-in-out;
+  animation: audio-bar 0.5s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Transições suaves para mudanças de estado */
+.voice-status-transition {
+  transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }

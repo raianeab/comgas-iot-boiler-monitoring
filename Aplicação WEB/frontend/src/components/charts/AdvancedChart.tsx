@@ -30,6 +30,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { useChartInteraction } from "@/hooks/useChartInteraction";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface ChartDataPoint {
   time: string;
@@ -63,6 +64,7 @@ export function AdvancedChart({
 }: AdvancedChartProps) {
   // Hook para pan e zoom interativo
   const { containerRef, visibleRange, zoomLevel, isInteracting, resetView } = useChartInteraction(data.length);
+  const isMobile = useIsMobile();
   
   // Carregar métricas selecionadas do localStorage
   const [selectedMetrics, setSelectedMetrics] = useState<MetricConfig[]>(() => {
@@ -355,19 +357,45 @@ export function AdvancedChart({
   }, [dataWithMA, previousData, showPreviousPeriod, selectedMetrics]);
 
   // Aplicar range visível para pan e zoom
-  // Usar ref para armazenar o último range e só atualizar se mudou significativamente
+  // Throttle agressivo: só atualizar quando mudança for significativa (mais de 3 índices)
   const lastRangeRef = useRef(visibleRange);
-  const visibleData = useMemo(() => {
-    const rangeChanged = 
-      lastRangeRef.current.start !== visibleRange.start || 
-      lastRangeRef.current.end !== visibleRange.end;
-    
-    if (rangeChanged) {
+  const [throttledVisibleRange, setThrottledVisibleRange] = useState(visibleRange);
+  
+  // Throttle do visibleRange para evitar re-renders excessivos durante scroll
+  useEffect(() => {
+    if (!isInteracting) {
+      // Se não está interagindo, atualizar imediatamente
+      setThrottledVisibleRange(visibleRange);
       lastRangeRef.current = visibleRange;
+      return;
     }
     
-    return combinedData.slice(visibleRange.start, visibleRange.end);
-  }, [combinedData, visibleRange.start, visibleRange.end]);
+    // Durante interação, só atualizar se mudança for significativa
+    const startDiff = Math.abs(visibleRange.start - lastRangeRef.current.start);
+    const endDiff = Math.abs(visibleRange.end - lastRangeRef.current.end);
+    const threshold = 5; // Só atualizar se mudou mais de 5 índices (reduz re-renders)
+    
+    if (startDiff > threshold || endDiff > threshold) {
+      setThrottledVisibleRange(visibleRange);
+      lastRangeRef.current = visibleRange;
+    }
+  }, [visibleRange, isInteracting]);
+  
+  // Quando parar de interagir, sincronizar imediatamente
+  useEffect(() => {
+    if (!isInteracting && (
+      throttledVisibleRange.start !== visibleRange.start || 
+      throttledVisibleRange.end !== visibleRange.end
+    )) {
+      setThrottledVisibleRange(visibleRange);
+      lastRangeRef.current = visibleRange;
+    }
+  }, [isInteracting, visibleRange, throttledVisibleRange]);
+  
+  // Usar o range throttled para o useMemo (reduz re-renders do Recharts)
+  const visibleData = useMemo(() => {
+    return combinedData.slice(throttledVisibleRange.start, throttledVisibleRange.end);
+  }, [combinedData, throttledVisibleRange.start, throttledVisibleRange.end]);
 
   // Mapear alertas para posições no gráfico
   const alertMarkers = useMemo(() => {
@@ -642,7 +670,7 @@ export function AdvancedChart({
                               // Permitir vazio, números e ponto decimal
                               if (
                                 value === "" ||
-                                /^[0-9]*\.?[0-9]*$/.test(value)
+                                /^\d*(?:\.\d*)?$/.test(value)
                               ) {
                                 updateThresholdInput(metric.key, value);
                               }
@@ -807,7 +835,7 @@ export function AdvancedChart({
                                 const value = e.target.value;
                                 if (
                                   value === "" ||
-                                  /^[0-9]*\.?[0-9]*$/.test(value)
+                                  /^\d*(?:\.\d*)?$/.test(value)
                                 ) {
                                   setBaselines((prev) => ({
                                     ...prev,
@@ -864,43 +892,46 @@ export function AdvancedChart({
       </CardHeader>
 
       <CardContent>
+        {/* Barra de ferramentas acima do gráfico */}
+        <div className="flex items-center justify-between mb-3 pb-3 border-b">
+          {/* Instruções de interação */}
+        <div className="flex items-center gap-4 text-xs text-muted-foreground">
+            {!isMobile && (
+              <div className="flex items-center gap-3">
+                <span className="flex items-center gap-1">
+                  ⌨️ <kbd className="px-1.5 py-0.5 bg-muted rounded text-[10px] font-mono">Shift</kbd>
+                  <span>+ Scroll = Pan</span>
+                </span>
+                <span className="flex items-center gap-1">
+                  ⌨️ <kbd className="px-1.5 py-0.5 bg-muted rounded text-[10px] font-mono">Ctrl</kbd>
+                  <span>+ Scroll = Zoom</span>
+                </span>
+              </div>
+            )}
+          </div>
+
+          {/* Controles à direita */}
+          <div className="flex items-center gap-3">
+            {!isMobile && zoomLevel !== 1 && (
+              <div className="px-2 py-1 bg-muted/50 rounded text-xs font-medium">
+                Zoom: {zoomLevel.toFixed(1)}x
+              </div>
+            )}
+            {!isMobile && (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={resetView}
+                className="h-8"
+              >
+                <RotateCcw className="h-3.5 w-3.5 mr-1.5" />
+                Resetar Zoom
+              </Button>
+            )}
+          </div>
+        </div>
+
         <div className="relative">
-          {/* Instruções de interação - Desktop vs Mobile */}
-          <div className="absolute top-2 left-2 z-10 bg-background/80 backdrop-blur-sm rounded-md px-3 py-2 text-xs text-muted-foreground">
-            <div className="flex flex-col gap-1">
-              {typeof window !== 'undefined' && window.innerWidth < 768 ? (
-                <>
-                  <span>👆 Arraste para navegar</span>
-                  <span className="text-primary">📊 Zoom 3x ativo</span>
-                </>
-              ) : (
-                <>
-                  <span>⌨️ <kbd className="px-1 py-0.5 bg-muted rounded">Shift</kbd> + Scroll = Pan horizontal</span>
-                  <span>⌨️ <kbd className="px-1 py-0.5 bg-muted rounded">Ctrl</kbd> + Scroll = Zoom</span>
-                </>
-              )}
-            </div>
-          </div>
-
-          {/* Indicador de zoom */}
-          {zoomLevel !== 1 && (
-            <div className="absolute bottom-2 left-2 z-10 bg-background/80 backdrop-blur-sm rounded-md px-3 py-1 text-xs">
-              Zoom: {zoomLevel.toFixed(1)}x
-            </div>
-          )}
-
-          {/* Botão de reset */}
-          <div className="absolute top-2 right-2 z-10">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={resetView}
-              className="bg-background/80 backdrop-blur-sm"
-            >
-              <RotateCcw className="h-4 w-4 mr-1" />
-              {typeof window !== 'undefined' && window.innerWidth < 768 ? 'Reset' : 'Resetar Zoom'}
-            </Button>
-          </div>
 
           <div 
             ref={containerRef} 
@@ -975,7 +1006,7 @@ export function AdvancedChart({
                   dot={false}
                   name={metric.label}
                   isAnimationActive={!isInteracting}
-                  animationDuration={isInteracting ? 0 : 500}
+                  animationDuration={isInteracting ? 0 : 1500}
                   animationEasing="ease-in-out"
                 />
               ))}
@@ -1015,7 +1046,7 @@ export function AdvancedChart({
                   dot={false}
                   name="Delta T (ΔT)"
                   isAnimationActive={!isInteracting}
-                  animationDuration={isInteracting ? 0 : 500}
+                  animationDuration={isInteracting ? 0 : 1500}
                   animationEasing="ease-in-out"
                 />
               )}
@@ -1034,7 +1065,8 @@ export function AdvancedChart({
                     name={`${metric.label} (MA${movingAverageWindow})`}
                     opacity={0.8}
                     isAnimationActive={!isInteracting}
-                    animationDuration={500}
+                    animationDuration={isInteracting ? 0 : 1500}
+                    animationEasing="ease-in-out"
                   />
                 ))}
 
@@ -1050,7 +1082,8 @@ export function AdvancedChart({
                   name={`Delta T (MA${movingAverageWindow})`}
                   opacity={0.8}
                   isAnimationActive={!isInteracting}
-                  animationDuration={500}
+                  animationDuration={isInteracting ? 0 : 1500}
+                  animationEasing="ease-in-out"
                 />
               )}
 
@@ -1068,15 +1101,14 @@ export function AdvancedChart({
                     name={`${metric.label} (anterior)`}
                     opacity={0.5}
                     isAnimationActive={!isInteracting}
-                    animationDuration={500}
+                    animationDuration={isInteracting ? 0 : 1500}
+                    animationEasing="ease-in-out"
                   />
                 ))}
             </LineChart>
           </ResponsiveContainer>
           </div>
         </div>
-
-
       </CardContent>
     </Card>
   );

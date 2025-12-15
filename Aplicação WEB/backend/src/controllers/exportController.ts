@@ -1,6 +1,30 @@
-import { Request, Response } from 'express';
+/**
+ * Controller de Exportação de Dados
+ * 
+ * Permite exportar dados de telemetria em diferentes formatos e granularidades:
+ * - CSV: Formato simples, compatível com Excel e outras ferramentas
+ * - XLSX: Formato Excel com formatação e estilos
+ * 
+ * Granularidades suportadas:
+ * - raw: Dados brutos (limitado a 10.000 registros)
+ * - hourly: Agregação horária (somas e médias)
+ * - daily: Agregação diária (somas e médias)
+ * 
+ * Métricas disponíveis:
+ * - energy: Energia em kWh
+ * - gas: Gás em m³
+ * - temp_in: Temperatura de ida
+ * - temp_out: Temperatura de retorno
+ * - flow: Vazão em L/min
+ */
+
+import { Response } from 'express';
+import { AuthRequest } from '../middleware/authMiddleware';
 import pool from '../config/supabaseClient';
 import ExcelJS from 'exceljs';
+import { asyncHandler } from '../utils/asyncHandler';
+import { AuthenticationError, NotFoundError } from '../utils/errors';
+import { getUserDeviceIdOrDefault } from '../utils/dbHelpers';
 
 interface ExportRequest {
   startDate: string;
@@ -10,83 +34,31 @@ interface ExportRequest {
   format: 'csv' | 'xlsx';
 }
 
-export const exportData = async (req: Request, res: Response) => {
-  try {
-    const { startDate, endDate, granularity, metrics, format }: ExportRequest = req.body;
-    const userId = (req as any).user?.userId;
+/**
+ * Exporta dados de telemetria no formato e granularidade especificados
+ * 
+ * Gera arquivo CSV ou XLSX com os dados solicitados. O arquivo é enviado
+ * como download direto para o cliente.
+ * 
+ * @note Limite de 10.000 registros para dados brutos (previne timeouts)
+ * @note Usa prepared statements para segurança
+ */
+export const exportData = asyncHandler(async (req: AuthRequest, res: Response) => {
+  const { startDate, endDate, granularity, metrics, format }: ExportRequest = req.body;
+  const user = req.user;
 
-    console.log('📤 Exportação solicitada por userId:', userId);
-    console.log('📅 Período:', startDate, 'a', endDate);
-    console.log('📊 Granularidade:', granularity);
-    console.log('📈 Métricas:', metrics);
+  if (!user) {
+    throw new AuthenticationError('Usuário não autenticado');
+  }
 
-    // Validações
-    if (!startDate || !endDate || !granularity || !metrics || !format) {
-      return res.status(400).json({ error: 'Todos os campos são obrigatórios' });
-    }
-    
-    if (!userId) {
-      console.error('❌ userId não encontrado no token');
-      return res.status(401).json({ error: 'Usuário não autenticado' });
-    }
+  // Buscar device_id usando helper
+  const finalDeviceId = await getUserDeviceIdOrDefault(user.userId);
 
-    const start = new Date(startDate);
-    const end = new Date(endDate);
+  // Construir query baseada na granularidade
+  let query = '';
+  let params: any[] = [finalDeviceId, startDate, endDate];
 
-    if (isNaN(start.getTime()) || isNaN(end.getTime())) {
-      return res.status(400).json({ error: 'Datas inválidas' });
-    }
-
-    if (end < start) {
-      return res.status(400).json({ error: 'Data de fim não pode ser anterior à data de início' });
-    }
-
-    // Limitar intervalo máximo (180 dias)
-    const diffDays = Math.ceil((end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24));
-    if (diffDays > 180) {
-      return res.status(400).json({ error: 'Intervalo máximo permitido é de 180 dias' });
-    }
-
-    // Buscar device_id do usuário
-    console.log('🔍 Buscando usuário com id:', userId);
-    const userResult = await pool.query(
-      'SELECT can_access_device_id FROM user_profiles WHERE id = $1',
-      [userId]
-    );
-
-    console.log('📊 Resultado da busca:', userResult.rows.length, 'usuário(s) encontrado(s)');
-    
-    if (userResult.rows.length === 0) {
-      console.error('❌ Usuário não encontrado no banco. userId:', userId);
-      return res.status(404).json({ error: 'Usuário não encontrado' });
-    }
-    
-    console.log('✅ Usuário encontrado. can_access_device_id:', userResult.rows[0].can_access_device_id);
-
-    const deviceId = userResult.rows[0].can_access_device_id;
-    
-    // Se o usuário não tem device_id específico (NULL), buscar o primeiro dispositivo
-    let finalDeviceId = deviceId;
-    if (!finalDeviceId) {
-      console.log('⚠️ Usuário não tem device_id específico. Buscando primeiro dispositivo...');
-      const deviceResult = await pool.query('SELECT id FROM devices LIMIT 1');
-      console.log('📊 Dispositivos encontrados:', deviceResult.rows.length);
-      
-      if (deviceResult.rows.length === 0) {
-        console.error('❌ Nenhum dispositivo encontrado no sistema');
-        return res.status(404).json({ error: 'Nenhum dispositivo encontrado no sistema' });
-      }
-      finalDeviceId = deviceResult.rows[0].id;
-      console.log('✅ Usando device_id:', finalDeviceId);
-    } else {
-      console.log('✅ Usando device_id do usuário:', finalDeviceId);
-    }
-
-    // Construir query baseada na granularidade
-    let query = '';
-    let params: any[] = [finalDeviceId, startDate, endDate];
-
-    if (granularity === 'raw') {
+  if (granularity === 'raw') {
       // Dados brutos (limitado a 10000 registros)
       const columns = ['time'];
       if (metrics.includes('energy')) columns.push('calculated_kwh as energy_kwh');
@@ -145,46 +117,36 @@ export const exportData = async (req: Request, res: Response) => {
       `;
     }
 
-    console.log('🔍 Executando query para device_id:', finalDeviceId);
-    const result = await pool.query(query, params);
-    console.log('📊 Registros encontrados:', result.rows.length);
+  const result = await pool.query(query, params);
 
-    if (result.rows.length === 0) {
-      console.warn('⚠️ Nenhum dado encontrado para o período selecionado');
-      return res.status(404).json({ error: 'Nenhum dado encontrado para o período selecionado' });
-    }
-
-    // Gerar arquivo baseado no formato
-    if (format === 'csv') {
-      console.log('📄 Gerando CSV...');
-      const csv = generateCSV(result.rows, metrics, granularity);
-      const filename = `relatorio_thermoflow_${startDate}_a_${endDate}.csv`;
-      
-      console.log('✅ CSV gerado com sucesso. Tamanho:', csv.length, 'bytes');
-      
-      res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-      res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
-      res.send('\uFEFF' + csv); // BOM para UTF-8
-    } else if (format === 'xlsx') {
-      console.log('📊 Gerando Excel...');
-      const buffer = await generateExcel(result.rows, metrics, granularity);
-      const filename = `relatorio_thermoflow_${startDate}_a_${endDate}.xlsx`;
-      
-      console.log('✅ Excel gerado com sucesso. Tamanho:', buffer.length, 'bytes');
-      
-      res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-      res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
-      res.send(buffer);
-    } else {
-      return res.status(400).json({ error: 'Formato não suportado' });
-    }
-
-  } catch (error) {
-    console.error('❌ Erro ao exportar dados:', error);
-    res.status(500).json({ error: 'Erro ao exportar dados' });
+  if (result.rows.length === 0) {
+    throw new NotFoundError('Dados para o período selecionado');
   }
-};
 
+  // Gerar arquivo baseado no formato
+  if (format === 'csv') {
+    const csv = generateCSV(result.rows, metrics, granularity);
+    const filename = `relatorio_thermoflow_${startDate}_a_${endDate}.csv`;
+    
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+    res.send('\uFEFF' + csv); // BOM para UTF-8
+  } else if (format === 'xlsx') {
+    const buffer = await generateExcel(result.rows, metrics, granularity);
+    const filename = `relatorio_thermoflow_${startDate}_a_${endDate}.xlsx`;
+    
+    res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+    res.send(buffer);
+  }
+});
+
+/**
+ * Gera arquivo CSV a partir dos dados
+ * 
+ * Formato simples com cabeçalhos e valores separados por vírgula.
+ * Inclui BOM UTF-8 para garantir encoding correto no Excel.
+ */
 function generateCSV(data: any[], metrics: string[], granularity: string): string {
   if (data.length === 0) return '';
 
@@ -219,6 +181,15 @@ function generateCSV(data: any[], metrics: string[], granularity: string): strin
   return csv;
 }
 
+/**
+ * Gera arquivo Excel (XLSX) a partir dos dados
+ * 
+ * Cria arquivo Excel formatado com:
+ * - Cabeçalhos estilizados
+ * - Formatação zebrada (linhas alternadas)
+ * - Bordas e alinhamento
+ * - Larguras de coluna otimizadas
+ */
 async function generateExcel(data: any[], metrics: string[], granularity: string): Promise<Buffer> {
   const workbook = new ExcelJS.Workbook();
   const worksheet = workbook.addWorksheet('Dados ThermoFlow');
@@ -254,11 +225,11 @@ async function generateExcel(data: any[], metrics: string[], granularity: string
     values.push(new Date(timestamp).toLocaleString('pt-BR'));
 
     // Métricas
-    if (metrics.includes('energy')) values.push(parseFloat(row.energy_kwh?.toFixed(4) || '0'));
-    if (metrics.includes('gas')) values.push(parseFloat(row.gas_m3?.toFixed(6) || '0'));
-    if (metrics.includes('temp_in')) values.push(parseFloat(row.temp_in?.toFixed(1) || '0'));
-    if (metrics.includes('temp_out')) values.push(parseFloat(row.temp_out?.toFixed(1) || '0'));
-    if (metrics.includes('flow')) values.push(parseFloat(row.flow_rate?.toFixed(2) || '0'));
+    if (metrics.includes('energy')) values.push(Number.parseFloat(row.energy_kwh?.toFixed(4) || '0'));
+    if (metrics.includes('gas')) values.push(Number.parseFloat(row.gas_m3?.toFixed(6) || '0'));
+    if (metrics.includes('temp_in')) values.push(Number.parseFloat(row.temp_in?.toFixed(1) || '0'));
+    if (metrics.includes('temp_out')) values.push(Number.parseFloat(row.temp_out?.toFixed(1) || '0'));
+    if (metrics.includes('flow')) values.push(Number.parseFloat(row.flow_rate?.toFixed(2) || '0'));
 
     worksheet.addRow(values);
   });
