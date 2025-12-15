@@ -2,7 +2,7 @@
 
 <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/inteli_kumw99">
 
-## Thermo FLow
+## Thermo F
 
 #### Nomes dos integrantes do grupo
 
@@ -192,7 +192,7 @@ Com a abertura do mercado livre, houve uma alteração significativa nas dinâmi
 Considerando esse contexto de mercado dinâmico, é fundamental examinar as pressões competitivas na indústria por meio da análise estruturada das Cinco Forças de Porter, que esclarece os desafios e oportunidades para a Comgás no atual cenário brasileiro.
 
 <div style="text-align: center;">
-   <p style="font-size: smaller; margin-bottom: 5px;">Figura x - 5 Forças de Porter</p>
+   <p style="font-size: smaller; margin-bottom: 5px;">Figura 1 - 5 Forças de Porter</p>
    <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/5-forcas-porter_q6x297" alt="Descrição da imagem" />
    <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
@@ -245,7 +245,7 @@ A **eletrificação** e a expansão de **renováveis** (solar/eólica + armazena
 
 <div align="center">
 
-_FIGURA X - Template Análise SWOT_
+_FIGURA 2 - Template Análise SWOT_
 ![Análise SWOT](https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/swot_k7frmz)  
 <sub>Fonte: autoria própria, 2025</sub>
 
@@ -344,7 +344,7 @@ No contexto da Comgás, essa metodologia conecta necessidades operacionais de mo
 
 <div align="center">
 
-_FIGURA X - Canvas Proposta de Valor_  
+_FIGURA 3 - Canvas Proposta de Valor_  
 ![Canvas Proposta de Valor](https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/canvas-proposta-valor_ut638d)  
 <sub>Fonte: autoria própria (grupo: ComIoT), 2025</sub>
 
@@ -362,7 +362,7 @@ De acordo com o Guia PMBOK (PMI, 2013), sua aplicação orienta a alocação efi
 
 Tudo isso contribui para a efetividade na entrega do projeto que está sendo realizado para a Comgás.
 
-_FIGURA X - Matriz de Risco_  
+_FIGURA 4 - Matriz de Risco_  
 ![Matriz de Risco](https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/matriz-de-risco_a2vlpb)
 <sub>Fonte: autoria própria (grupo: ComIoT), 2025</sub>
 
@@ -950,7 +950,7 @@ O diagrama de arquitetura deve:
 - _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros_
 
 <div style="text-align: center;">
-   <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Diagrama da Arquitetura</p>
+   <p style="font-size: smaller; margin-bottom: 5px;">Figura 5 - Diagrama da Arquitetura</p>
    <img src="/assets/diagrama-arquitetura.png" alt="Diagrama da Arquitetura" />
    <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
@@ -995,7 +995,8 @@ A seguir, apresentamos a visualização modular da arquitetura, começando pela 
 #### Parte Física: Pods de Sensores - Rede Local WiFi
 
 <div align="center" style="margin-bottom: 1em;">
-<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura x</strong> - Arquitetura do Protótipo: Parte Física (Microcontroladores e Sensores)</p>
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura 6</strong> - Arquitetura do Protótipo: Parte Física (Microcontroladores e Sensores)</p>
+
 <img src="https://res.cloudinary.com/ddroasinb/image/upload/v1764328503/ParteFisica.png" alt="Arquitetura do Protótipo - Parte Física"><br />
 <p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
    Fonte: Grupo 4, Faculdade Inteli 2025.
@@ -1015,7 +1016,9 @@ Cada pod é equipado com um **microcontrolador ESP32 dedicado**, que realiza as 
 #### Gateway Central (ESP-Central): Agregação de Dados e Interface Local
 
 <div align="center" style="margin-bottom: 1em;">
-<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura x</strong> - Gateway Central (ESP-Central): Componentes de Interface HMI</p>
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura 7</strong> - Gateway Central (ESP-Central): Componentes de Interface HMI</p>
+
+
 <img src="https://res.cloudinary.com/ddroasinb/image/upload/v1764329667/Dispositivos.png" alt="Gateway Central - ESP-Central"><br />
 <p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
    Fonte: Grupo 4, Faculdade Inteli 2025.
@@ -1123,7 +1126,8 @@ A arquitetura da aplicação web representa a camada de software responsável pe
 Esta seção complementa a **Arquitetura do Protótipo Físico** (descrita anteriormente), fornecendo a visão de software da solução completa. Enquanto a arquitetura física detalha os componentes de hardware (ESP32, sensores, displays), esta seção documenta as tecnologias de software utilizadas para processar, armazenar e visualizar os dados coletados.
 
 <div align="center" style="margin-bottom: 1em;">
-<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura x</strong> - Arquitetura da Aplicação Web</p>
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura 8</strong> - Arquitetura da Aplicação Web</p>
+
 <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/arch_web" alt="Arquitetura da Aplicação Web"><br />
 <p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
    Fonte: Grupo 4, Faculdade Inteli 2025.
@@ -1280,7 +1284,7 @@ A figura apresentada ilustra toda a configuração da simulação na plataforma 
 
 Esta **“Bancada Virtual”** demonstra efetivamente todos os conceitos e funcionalidades que serão implementados no dispositivo físico final.
 
-_FIGURA X - Protótipo no Simulador Wokwi_  
+_FIGURA 9 - Protótipo no Simulador Wokwi_  
 ![Protótipo Wokwi](https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/prototipo-wokwi_iqowdc)  
 <sub>Fonte: autoria própria (grupo: ComIoT), 2025</sub>
 
@@ -1345,7 +1349,7 @@ Por último, para alertas sonoros em situações que requerem atenção do opera
 #### Na imagem abaixo temos um registro de todo o hardware:
 
 <div style="text-align: center;">
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Protótipo Físico</p>
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura 10 - Protótipo Físico</p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/fotoprototipo" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
@@ -1379,25 +1383,25 @@ Após validação com a Comgas na spint review 2, o grupo ComIoT decidiu modular
 Veja abaixo as imagens que representam a solução modularizada:
 
 <div style="text-align: center;">
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Protótipo Central</p>
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura 11 - Protótipo Central</p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/central" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (ComIoT, 2025)</em></p>
 </div>
 
 <div style="text-align: center;">
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Temperatura Ida (Protótipo Secundário)</p>
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura 12 - Temperatura Ida (Protótipo Secundário)</p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/ida" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (ComIoT, 2025)</em></p>
 </div>
 
 <div style="text-align: center;">
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Temperatura Volta (Protótipo Secundário)</p>
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura 13 - Temperatura Volta (Protótipo Secundário)</p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/volta" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (ComIoT, 2025)</em></p>
 </div>
 
 <div style="text-align: center;">
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Vazão (Protótipo Secundário)</p>
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura 14 - Vazão (Protótipo Secundário)</p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/vazao" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (ComIoT, 2025)</em></p>
 </div>
@@ -2088,20 +2092,20 @@ As imagens devem demonstrar claramente todos os componentes e conexões, permiti
 
 
 - **FOTO 1:** <div style="text-align: center;">
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - visão superior da protoboard com resistores e capacitor. </p>
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura 15 - visão superior da protoboard com resistores e capacitor. </p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/fotofisica1" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
  
 - **FOTO 2:** <div style="text-align: center;">
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - detalhe dos resistores de 100 Ω e 39 Ω conectados em série.  </p>
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura 16 - detalhe dos resistores de 100 Ω e 39 Ω conectados em série.  </p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/fotofisica2" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
+- **FOTO 3:** <div style="text-align: center;">
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura 17 - visão geral do Arduino ligado à protoboard (5V, GND e pino A0).   </p>
 
-- **FOTO 3:**  <div style="text-align: center;">
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - visão geral do Arduino ligado à protoboard (5V, GND e pino A0).   </p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/fotofisica3" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
@@ -2365,8 +2369,8 @@ A coleta foi finalizada após aproximadamente 50 medições, garantindo uma curv
 O gráfico apresentado mostra a evolução da tensão elétrica medida em um capacitor ao longo do tempo, durante o processo de carga. Trata-se de um gráfico de dispersão com a curva exponencial ajustada, onde o eixo X representa o tempo em segundos (s) e o eixo Y representa a tensão em volts (V).
 
 
-**FOTO x:**  <div style="text-align: center;">
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Grafico 1.   </p>
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura 18 - Grafico 1.   </p>
+
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/grafico1" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
@@ -2394,8 +2398,8 @@ Este gráfico comprova experimentalmente o aumento da tensão em função do tem
 O gráfico apresentado mostra a evolução da tensão elétrica medida em um capacitor ao longo do tempo, comparando os dados experimentais com a curva teórica prevista pelo modelo de carga de um circuito RC. No eixo X está representado o tempo em segundos (s) e no eixo Y a tensão no capacitor em volts (V).
 
 
-**FOTO x:**  <div style="text-align: center;">
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Grafico 2.   </p>
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura 19 - Grafico 2.   </p>
+
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/grafico2" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
