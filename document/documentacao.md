@@ -2,7 +2,7 @@
 
 <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/inteli_kumw99">
 
-## Thermo FLow
+## Thermo F
 
 #### Nomes dos integrantes do grupo
 
@@ -938,14 +938,24 @@ O quarto componente, denominado Gateway de Agregação, atua como o orquestrador
 
 O Gateway é responsável por publicar os dados processados para o Intermediário de Mensagens Remoto e gerenciar toda a lógica de resiliência. Além disso, ele gerencia a Interface Homem-Máquina (IHM) local. Esta IHM consiste em um display alfanumérico, indicadores luminosos de status, um emissor sonoro para alertas e botões de interação física (para silenciar alarmes e alternar visualizações). Por fim, o Módulo de Backend, assina os tópicos no sistema de mensageria, recebe os dados do Gateway e os armazena no Sistema de Banco de Dados para serem consumidos pela Aplicação de Monitoramento (Dashboard).
 
+Justifique como a arquitetura suporta os requisitos funcionais e não funcionais.
+
+O diagrama de arquitetura deve:
+
+- _Mostrar microcontroladores, incluindo descrições de sua função no sistema (por exemplo: "Irá processar o sinal dos sensores a cada X minutos")_
+- _Mostrar sensores, incluindo descrição de função e especificações técnicas do tipo de informação que será coletada_
+- _Mostrar apresentadores de informação (displays), incluindo descrição de que tipo de informação será apresentada (por exemplo, "Mostrar temperatura dos sensores")_
+- _Mostrar atuadores, caso existam na solução, incluindo descrições do que irão acionar (por exemplo, "Ligar motor de irrigação durante x minutos")_
+- _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
+- _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros_
+
 <div style="text-align: center;">
    <p style="font-size: smaller; margin-bottom: 5px;">Figura 5 - Diagrama da Arquitetura</p>
    <img src="/assets/diagrama-arquitetura.png" alt="Diagrama da Arquitetura" />
    <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
-
-### Ligação da Arquitetura com os Requisitos
+#### Ligação da Arquitetura com os Requisitos
 
 A tabela a seguir demonstra como cada componente da arquitetura técnica distribuída (Nós de Sensoriamento + Gateway) atende diretamente aos requisitos funcionais (RFs) e não funcionais (RNFs) definidos:
 
@@ -966,27 +976,273 @@ Em síntese, a arquitetura técnica modular apresentada — composta por nós de
 
 Além disso, o projeto fortalece a segurança ao utilizar comunicação criptografada em todos os dispositivos conectados à rede, em conformidade com o **RNF01 (Criptografia)** e o **RF05 (Autenticação)**. Dessa forma, a arquitetura não apenas satisfaz as demandas imediatas de monitoramento, processamento e interface homem-máquina (**RF01–RF13**), como também estabelece uma estrutura escalável e de fácil manutenção, preparada para atualizações remotas e alinhada com a visão de longo prazo, garantindo flexibilidade para futuras inovações tecnológicas.
 
+### 3.3.4. Arquitetura do Protótipo Físico (sprint 4)
 
-### 3.3.4. Arquitetura do Protótipo(sprint 4)
+[Vídeo de explicação sobre a arquitetura do protótipo físico](https://www.youtube.com/watch?v=DObiben0wNE)
 
-_Vídeo de explicação sobre a arquitetura do protótipo físico: (coloque aqui o link do vídeo)_
+A arquitetura do protótipo físico representa a materialização dos conceitos apresentados na arquitetura da solução, traduzindo a visão lógica e funcional em componentes de hardware concretos e suas interconexões. Enquanto a arquitetura da solução (seção 3.3.3) descreveu a organização modular do sistema em pods de sensores e gateway central, esta seção detalha as **tecnologias específicas** utilizadas, as **especificações técnicas** de cada componente e as **conexões físicas** (com fio ou sem fio) que viabilizam a operação do sistema.
 
-\_Descreva as tecnologias utilizadas de forma detalhada (visão de tecnologia).
+O protótipo foi projetado seguindo os princípios de modularidade, resiliência e facilidade de manutenção. A escolha dos componentes baseou-se em critérios de confiabilidade industrial, disponibilidade no mercado, compatibilidade com o ecossistema ESP32 e custo-benefício adequado para implantação em escala. A arquitetura física está dividida em três camadas principais:
 
-Descreva a arquitetura usando um diagrama de blocos similar à visão anterior, porém especificando as tecnologias utilizadas. O diagrama de arquitetura deve:\_
+1. **Camada de Sensoriamento (Pods)**: Composta por três unidades independentes dedicadas à coleta de dados de temperatura e vazão, cada uma equipada com seu próprio microcontrolador ESP32 e módulo de armazenamento local.
 
-- _Mostrar microcontroladores, incluindo descrições de sua função no sistema (por exemplo: "Irá processar o sinal dos sensores a cada X minutos")_
-- _Mostrar sensores, incluindo descrição de função e especificações técnicas do tipo de informação que será coletada_
-- _Mostrar apresentadores de informação (displays), incluindo descrição de que tipo de informação será apresentada (por exemplo, "Mostrar temperatura dos sensores")_
-- _Mostrar atuadores, caso existam na solução, incluindo descrições do que irão acionar (por exemplo, "Ligar motor de irrigação durante x minutos")_
-- _Mostrar o broker MQTT e o dashboard que é a interface do usuário_
-- _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros._
-  _Faça uma tabela dos possíveis componentes utilizados. Todos os componentes devem estar presentes na arquitetura._
+2. **Camada de Processamento e Interface (Gateway Central)**: Responsável pela agregação de dados, cálculo de energia térmica, gerenciamento da interface homem-máquina (HMI) local e comunicação com a nuvem.
 
-| **Componente**             | **Descrição**                                                                                                                                                               | **Tipo**              |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| E.g. ESP32 WROOM 32 Devkit | E.g. Trata-se de um microcontrolador amplamente usado na indústria e em projetos educacionais, que possui interfaces mais amigáveis para conexão de componentes diversos... | E.g. Microcontrolador |
-| E.g. sensor XPTO           | E.g. Este sensor mede o sinal de XYZ em unidades q/s, e possui tolerância de abcd...                                                                                        | E.g. Sensor           |
+3. **Camada de Conectividade e Armazenamento (Backend/Nuvem)**: Broker MQTT, banco de dados e aplicação web para visualização e análise dos dados.
+
+A seguir, apresentamos a visualização modular da arquitetura, começando pela **Parte Física** (microcontroladores e sensores), que demonstra como os componentes de hardware se conectam e interagem para viabilizar a coleta de dados do mundo real.
+
+#### Parte Física: Pods de Sensores - Rede Local WiFi
+
+<div align="center" style="margin-bottom: 1em;">
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura x</strong> - Arquitetura do Protótipo: Parte Física (Microcontroladores e Sensores)</p>
+<img src="https://res.cloudinary.com/ddroasinb/image/upload/v1764328503/ParteFisica.png" alt="Arquitetura do Protótipo - Parte Física"><br />
+<p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
+   Fonte: Grupo 4, Faculdade Inteli 2025.
+</p>
+</div>
+
+A figura acima ilustra a **camada de sensoriamento** do sistema, composta por três pods independentes conectados via rede WiFi local. Cada pod é responsável por uma medição específica:
+
+- **Sensor de Temperatura de Ida (T_ida)**: Mede a temperatura do fluido na linha de ida da caldeira, fornecendo dados essenciais para o cálculo da energia térmica transferida.
+  
+- **Sensor de Vazão de Água**: Registra a quantidade de fluido circulante, essencial para determinar o volume de água aquecida e calcular o consumo energético (kWh).
+
+- **Sensor de Temperatura de Retorno (T_retorno)**: Mede a temperatura do fluido na linha de retorno, permitindo calcular a diferença térmica (ΔT) entre ida e volta, indicador direto da eficiência da caldeira.
+
+Cada pod é equipado com um **microcontrolador ESP32 dedicado**, que realiza as leituras periódicas, armazena os dados localmente em um **módulo Micro SD** (garantindo resiliência em caso de perda de conectividade) e publica as medições via protocolo **MQTT** através da rede **WiFi local**. Esta arquitetura distribuída aumenta a confiabilidade do sistema, pois a falha de um pod não compromete a operação dos demais, e permite manutenção individualizada de cada unidade sensora. Os dados coletados pelos três pods são transmitidos via **WiFi** para o **Gateway Central (ESP-Central)**, que será detalhado a seguir.
+
+#### Gateway Central (ESP-Central): Agregação de Dados e Interface Local
+
+<div align="center" style="margin-bottom: 1em;">
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura x</strong> - Gateway Central (ESP-Central): Componentes de Interface HMI</p>
+<img src="https://res.cloudinary.com/ddroasinb/image/upload/v1764329667/Dispositivos.png" alt="Gateway Central - ESP-Central"><br />
+<p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
+   Fonte: Grupo 4, Faculdade Inteli 2025.
+</p>
+</div>
+
+O **ESP-Central** atua como o **gateway central** do sistema, sendo responsável por receber os dados publicados pelos três pods de sensores via **protocolo MQTT** através da rede **WiFi local**. Ele agrega as três medições independentes (Temperatura de Ida, Temperatura de Retorno e Vazão), realiza o cálculo da **energia térmica (kWh)** localmente e gerencia toda a **Interface Homem-Máquina (HMI)** local do sistema.
+
+A figura acima ilustra os componentes físicos que compõem o **ESP-Central**, que incluem:
+
+**1. Microcontrolador ESP32 WROOM-32 DevKit**
+
+O ESP-Central utiliza o mesmo modelo de microcontrolador dos pods (ESP32 WROOM-32), garantindo uniformidade de firmware e facilidade de manutenção. Suas principais responsabilidades incluem:
+
+- **Subscrição MQTT**: Assina os tópicos MQTT publicados pelos três pods de sensores
+- **Agregação de Dados**: Consolida as três medições (T_ida, T_retorno, Vazão) em tempo real
+- **Cálculo de Energia Térmica**: Processa localmente a fórmula `kWh = (Vazão × ΔT × 4.184) / 3600`
+- **Gerenciamento HMI**: Controla todos os componentes da interface local (LCD, LEDs, Buzzer, Botões)
+- **Buffer Local**: Armazena dados processados no módulo Micro SD em caso de perda de conectividade
+- **Publicação para Nuvem**: Envia dados agregados e processados ao Broker MQTT na nuvem
+
+**2. Display LCD 16x2 com Módulo I2C**
+
+O display LCD 16x2 fornece feedback visual local dos dados processados, exibindo informações como:
+
+- Temperatura de Ida e Retorno em tempo real
+- Vazão atual do sistema
+- Energia térmica calculada (kWh)
+- Status operacional do sistema
+
+O módulo I2C simplifica a conexão ao ESP32, utilizando apenas dois pinos (SDA e SCL) para comunicação serial, reduzindo a complexidade da fiação.
+
+**3. LEDs de Status (Verde, Amarelo, Vermelho)**
+
+Três LEDs independentes fornecem indicação visual imediata do estado operacional do sistema:
+
+- **LED Verde**: Sistema operando normalmente (ΔT ≥ 5°C)
+- **LED Amarelo**: Atenção - baixa eficiência detectada (0°C < ΔT < 5°C), LED pisca em modo intermitente
+- **LED Vermelho**: Erro crítico - falha de sensor ou operação anômala (ΔT ≤ 0°C)
+
+Esta sinalização visual permite que o Zelador ou Técnico identifique rapidamente o status do sistema sem necessidade de consultar o display.
+
+**4. Buzzer Passivo (Alarme Sonoro)**
+
+O buzzer emite alertas sonoros para condições que requerem atenção:
+
+- **Estado de Atenção**: Beeps intermitentes a cada 2 segundos
+- **Estado de Erro**: Tom contínuo indicando condição crítica
+- **Modo Normal**: Silencioso
+
+O alarme sonoro garante que falhas sejam notificadas mesmo quando o equipamento não está sob visualização direta.
+
+**5. Botão 1 - Silenciar Alarme**
+
+Permite que o usuário local (Zelador/Técnico) silencie o buzzer após tomar conhecimento do alerta, sem afetar a sinalização visual (LEDs e LCD). Esta função melhora a usabilidade durante investigação de problemas.
+
+**6. Botão 2 - Alternar Informações do LCD**
+
+Permite alternar entre diferentes telas de informação no display LCD 16x2, possibilitando visualizar:
+
+- Tela 1: Temperaturas (T_ida e T_retorno)
+- Tela 2: Vazão e Energia Térmica (kWh)
+- Tela 3: Status e diagnósticos do sistema
+
+**7. Módulo Micro SD**
+
+Garante resiliência do sistema através de armazenamento local dos dados processados em caso de perda de conectividade WiFi ou falha na comunicação MQTT. Quando a conexão é restabelecida, o ESP-Central sincroniza automaticamente os dados armazenados com a nuvem.
+
+**8. Antena WiFi (Integrada ao ESP32)**
+
+Possibilita a comunicação sem fio via protocolo **802.11 b/g/n** na banda de 2.4 GHz, permitindo:
+
+- Subscrição aos tópicos MQTT dos pods de sensores
+- Publicação de dados processados ao Broker MQTT na nuvem
+- Reconexão automática em caso de perda de sinal
+
+#### Especificação Detalhada dos Componentes do Protótipo
+
+A tabela a seguir apresenta a especificação técnica completa de **todos os componentes de hardware** utilizados no protótipo físico, incluindo tanto os componentes dos **Pods de Sensores** quanto do **Gateway Central (ESP-Central)**:
+
+| **Componente** | **Descrição** | **Tipo/Especificação Técnica** |
+|----------------|---------------|--------------------------------|
+| **ESP32 (Pods de Sensores - 3x unidades)** | Microcontrolador dedicado para cada sensor (T_ida, T_retorno, Vazão). Realiza leitura periódica, armazenamento local (Micro SD) e publicação MQTT via WiFi. | Microcontrolador ESP32 WROOM-32 DevKit - Dual-core 240MHz, WiFi 802.11 b/g/n, Bluetooth 4.2, 34 GPIOs, 520KB SRAM |
+| **ESP32 (Gateway Central - 1x unidade)** | Microcontrolador central responsável por agregar dados dos pods via MQTT, calcular energia térmica (kWh), gerenciar HMI local e publicar dados processados à nuvem. | Microcontrolador ESP32 WROOM-32 DevKit - Dual-core 240MHz, WiFi 802.11 b/g/n, Bluetooth 4.2, 34 GPIOs, 520KB SRAM |
+| **Sensor de Temperatura DS18B20 (2x unidades)** | Sensor digital de temperatura para medição em T_ida e T_retorno. Protocolo 1-Wire, comunicação digital direta com ESP32. | Termômetro Digital DS18B20 (Dallas/Maxim) - Faixa: -55°C a +125°C, Precisão: ±0.5°C, Resolução: 9-12 bits, Protocolo: 1-Wire, Alimentação: 3.0V-5.5V |
+| **Sensor de Vazão YF-S201 (1x unidade)** | Sensor de fluxo de água baseado em efeito Hall. Gera pulsos digitais proporcionais à vazão, lidos por interrupção externa no ESP32. | Sensor de Fluxo YF-S201 (Hall Effect) - Faixa: 1-30 L/min, Precisão: ±10%, Saída: Pulsos digitais (~450 pulsos/litro), Alimentação: 5V DC, Conexão: Rosca 1/2" BSP |
+| **Módulo Micro SD (4x unidades)** | Armazenamento local de dados brutos (3x nos pods) e dados processados (1x no gateway) para buffer em caso de perda de conectividade WiFi/MQTT. | Módulo Leitor de Cartão Micro SD - Interface SPI, Suporta cartões até 32GB (FAT32), Alimentação: 3.3V-5V, Pinos: CS, SCK, MOSI, MISO, VCC, GND |
+| **Display LCD 16x2** | Exibe informações locais processadas pelo Gateway Central: temperaturas, vazão, energia térmica (kWh) e status operacional. | Display LCD 16x2 Serial com Módulo I2C - 2 linhas × 16 caracteres, Backlight LED, Interface: I2C (SDA/SCL), Alimentação: 5V, Endereço I2C: 0x27 ou 0x3F |
+| **LED Verde (1x unidade)** | Indicador visual de status operacional normal (ΔT ≥ 5°C). Localizado no Gateway Central. | LED 5mm Verde - Tensão Forward: 2.0-2.2V, Corrente: 20mA, Ângulo: 120°, Resistor de limitação: 220Ω-330Ω |
+| **LED Amarelo (1x unidade)** | Indicador visual de estado de atenção (0°C < ΔT < 5°C). Pisca em modo intermitente. Localizado no Gateway Central. | LED 5mm Amarelo - Tensão Forward: 2.0-2.2V, Corrente: 20mA, Ângulo: 120°, Resistor de limitação: 220Ω-330Ω |
+| **LED Vermelho (1x unidade)** | Indicador visual de erro crítico (ΔT ≤ 0°C ou falha de sensor). Localizado no Gateway Central. | LED 5mm Vermelho - Tensão Forward: 1.8-2.0V, Corrente: 20mA, Ângulo: 120°, Resistor de limitação: 220Ω-330Ω |
+| **Buzzer Passivo (1x unidade)** | Emite alertas sonoros para condições de atenção (beeps intermitentes) e erro (tom contínuo). Localizado no Gateway Central. | Buzzer Passivo Piezoelétrico 5V - Frequência: 2-4 kHz, Tensão: 3-5V, Corrente: 20-30mA, SPL: 85dBA @ 10cm |
+| **Botão 1 - Silenciar Alarme (1x unidade)** | Permite silenciar o buzzer após reconhecimento do alerta pelo usuário local. Localizado no Gateway Central. | Botão Push Button Momentâneo - Tipo: SPST (Normalmente Aberto), Tensão: até 12V, Corrente: até 50mA, Resistor pull-up interno habilitado no ESP32 |
+| **Botão 2 - Alternar LCD (1x unidade)** | Alterna entre diferentes telas de informação no display LCD 16x2. Localizado no Gateway Central. | Botão Push Button Momentâneo - Tipo: SPST (Normalmente Aberto), Tensão: até 12V, Corrente: até 50mA, Resistor pull-up interno habilitado no ESP32 |
+| **Antena WiFi (Integrada - 4x unidades)** | Antena PCB integrada ao ESP32 WROOM-32 para comunicação sem fio. Presente nos 3 pods e no gateway central. | Antena PCB 2.4 GHz integrada ao módulo ESP32 - Protocolo: 802.11 b/g/n, Banda: 2.4 GHz, Ganho: ~2dBi, Alcance típico: 50-100m (ambiente interno) |
+
+Esta especificação detalhada documenta todos os componentes de hardware utilizados no protótipo, fornecendo as informações técnicas necessárias para replicação, manutenção e futuras melhorias do sistema.
+
+#### Arquitetura da Aplicação Web (Visão de Software)
+
+[Vídeo de explicação sobre a arquitetura da aplicação web](https://drive.google.com/file/d/1YyVZeyohnuJW2q1q6fnJk13_hWnd5TdI/view?usp=sharing)
+
+A arquitetura da aplicação web representa a camada de software responsável pelo processamento, armazenamento e visualização dos dados coletados pelos dispositivos IoT (ESP32). Esta camada foi projetada seguindo os princípios de arquitetura em três camadas (Backend, Database, Frontend), garantindo separação de responsabilidades, escalabilidade e manutenibilidade do sistema.
+
+Esta seção complementa a **Arquitetura do Protótipo Físico** (descrita anteriormente), fornecendo a visão de software da solução completa. Enquanto a arquitetura física detalha os componentes de hardware (ESP32, sensores, displays), esta seção documenta as tecnologias de software utilizadas para processar, armazenar e visualizar os dados coletados.
+
+<div align="center" style="margin-bottom: 1em;">
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura x</strong> - Arquitetura da Aplicação Web</p>
+<img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/arch_web" alt="Arquitetura da Aplicação Web"><br />
+<p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
+   Fonte: Grupo 4, Faculdade Inteli 2025.
+</p>
+</div>
+
+A arquitetura da aplicação web está organizada em três camadas principais, cada uma com responsabilidades bem definidas e tecnologias específicas:
+
+**1. Backend (Node.js/TypeScript)**
+
+A camada de backend é responsável por receber, processar e distribuir os dados de telemetria. Construída com **Node.js** e **TypeScript**, utiliza o framework **Express.js** para criar uma API REST robusta e escalável.
+
+O backend está dividido em dois módulos principais:
+
+- **API/Servidor (mqttService.ts)**: Módulo responsável pela comunicação com o Broker MQTT. Este serviço:
+  - Faz a assinatura dos dados vindos do Broker MQTT (HiveMQ Cloud ou EMQX Cloud)
+  - Processa a telemetria recebida dos dispositivos ESP32
+  - Armazena os dados no PostgreSQL através de queries SQL
+  - Dispara alertas quando detecta anomalias ou condições críticas
+
+- **Camada de Rotas (Controllers/Routes)**: Módulo responsável por expor endpoints REST para o frontend:
+  - **authRoutes**: Gerencia login e autenticação JWT dos usuários
+  - **deviceRoutes**: Fornece dados de telemetria dos dispositivos
+  - **alertsRoutes**: Gerencia alertas e notificações
+  - **chatbotRoutes**: Integração com Gemini AI para assistência inteligente
+  - **exportRoutes**: Permite exportação de dados em formatos CSV/Excel
+  - **dashboardRoutes**: Fornece dados consolidados para os gráficos do dashboard
+
+O backend também implementa middleware de segurança:
+- **authMiddleware**: Validação de tokens JWT para proteger rotas autenticadas
+- **CORS**: Controle de acesso cross-origin para segurança
+
+A comunicação do backend ocorre através de dois protocolos principais:
+- **MQTTS** (porta 8883): Recebe telemetria dos dispositivos IoT via Broker MQTT
+- **HTTPS** (porta 443): Expõe API REST para o frontend e recebe requisições HTTP
+
+**2. Database (PostgreSQL/Supabase)**
+
+A camada de banco de dados utiliza **PostgreSQL 15** hospedado no **Supabase**, uma plataforma Backend-as-a-Service que fornece funcionalidades avançadas de segurança e escalabilidade.
+
+Características principais:
+- **Armazenamento histórico** de dados de fluxo e temperaturas usando extensão **TimescaleDB** para otimização de séries temporais
+- **Registro de anomalias** disparadas pelo sistema de detecção
+- **Queries para relatórios** de consumo por período
+- **Row Level Security (RLS)** para proteção de dados sensíveis e isolamento entre condomínios
+
+A comunicação com o banco de dados ocorre através do **protocolo nativo PostgreSQL** (porta 5432), utilizando o driver **pg** do Node.js para executar queries SQL de forma segura e eficiente.
+
+**3. Frontend (React/TypeScript)**
+
+A camada de frontend é uma Single Page Application (SPA) construída com **React 18** e **TypeScript**, utilizando **Vite** como build tool para desenvolvimento rápido e otimizado.
+
+Tecnologias e bibliotecas principais:
+
+**Hospedagem e Build:**
+- **Render**: Plataforma de deploy para hospedagem do frontend estático
+- **Vite**: Build tool moderno para desenvolvimento com Hot Module Replacement (HMR)
+
+**Desenvolvimento:**
+- **HTML5, JavaScript, CSS3**: Stack base de desenvolvimento web
+- **React Router DOM**: Navegação entre páginas da aplicação
+- **TanStack Query (React Query)**: Gerenciamento de cache e sincronização assíncrona de dados
+
+**Interface e Componentes:**
+- **Tailwind CSS**: Framework de estilização utility-first
+- **Radix UI + shadcn/ui**: Componentes acessíveis e customizáveis
+- **Lucide React**: Biblioteca de ícones
+
+**Visualização de Dados:**
+- **Chart.js** e **react-chartjs-2**: Gráficos de linha para temperatura e vazão
+- **Recharts**: Gráficos responsivos para energia térmica e consumo
+
+**Formulários e Validação:**
+- **React Hook Form**: Gerenciamento eficiente de formulários
+- **Zod**: Validação de schemas e tipos TypeScript
+
+O frontend se comunica com o backend exclusivamente através de **HTTPS/WebSocket**, consumindo a API REST para obter dados de telemetria, autenticação, alertas e exportação de relatórios.
+
+#### Fluxo de Dados Completo
+
+O fluxo de dados na arquitetura completa segue o caminho:
+
+1. **ESP32 → Broker MQTT**: Dispositivos IoT publicam telemetria (temperatura, vazão) via protocolo MQTTS
+2. **Broker MQTT → Backend**: mqttService.ts subscreve tópicos e recebe dados em tempo real
+3. **Backend → PostgreSQL**: Dados processados são armazenados via comandos SQL INSERT
+4. **PostgreSQL → Backend**: Queries SELECT retornam dados históricos e em tempo real
+5. **Backend → Frontend**: API REST envia respostas JSON via HTTPS
+6. **Frontend → Usuários**: Interface React renderiza dashboards, gráficos e relatórios
+
+#### Tabela de Componentes da Aplicação Web
+
+| **Componente** | **Tecnologia** | **Função** | **Protocolo** | **Especificações** |
+|----------------|---------------|-----------|---------------|-------------------|
+| **Broker MQTT** | HiveMQ Cloud / EMQX Cloud | Intermediário de mensagens IoT | MQTTS (porta 8883) | QoS 1, TLS 1.2+, Retain messages |
+| **mqttService.ts** | Node.js + mqtt.js 5.14.1 | Cliente MQTT no backend | MQTTS | Subscribe em tópicos device/+/telemetry |
+| **API REST** | Express.js 5.1.0 | Servidor HTTP/API | HTTPS (porta 443) | JSON responses, JWT auth, CORS enabled |
+| **Controllers** | TypeScript | Lógica de rotas e negócio | - | authRoutes, deviceRoutes, alertsRoutes, chatbotRoutes, exportRoutes, dashboardRoutes |
+| **Middleware** | Express middleware | Autenticação e validação | - | authMiddleware (JWT validation), CORS policy |
+| **PostgreSQL** | Supabase (PostgreSQL 15) | Banco de dados relacional | SQL (porta 5432) | TimescaleDB extension, RLS enabled, connection pooling |
+| **Frontend (React)** | React 18.3.1 + TypeScript | Interface do usuário (SPA) | HTTPS | Vite build, React Router, design responsivo |
+| **TanStack Query** | @tanstack/react-query 5.83.0 | Gerenciamento de estado assíncrono | - | Cache automático, refetch em background, invalidação inteligente |
+| **Chart.js** | chart.js 4.5.1 + react-chartjs-2 | Visualização de dados | - | Gráficos de linha (temperatura/vazão), atualização em tempo real |
+| **Recharts** | recharts 2.15.4 | Gráficos responsivos | - | Gráficos de área, barra e compostos para energia térmica |
+| **Tailwind CSS** | tailwindcss 3.x | Framework de estilização | - | Utility-first CSS, design system customizado |
+| **shadcn/ui** | Radix UI + Tailwind | Componentes UI acessíveis | - | Buttons, Forms, Dialogs, Modals, Dropdowns |
+| **React Hook Form** | react-hook-form 7.x | Gerenciamento de formulários | - | Validação performática, baixo re-render |
+| **Zod** | zod 3.x | Validação de schemas | - | Type-safe validation, integração TypeScript |
+| **Hosting (Backend)** | Render | Deploy de aplicação Node.js | HTTPS | Auto-deploy via Git, environment variables, logs centralizados |
+| **Hosting (Frontend)** | Render | Deploy de SPA estática | HTTPS | CDN global, SSL automático, cache otimizado |
+
+Esta arquitetura de três camadas garante que todos os requisitos funcionais e não funcionais sejam atendidos, especialmente:
+- **RF03 (Envio MQTT)**: mqttService.ts subscreve e processa telemetria
+- **RF06 (Armazenamento Histórico)**: PostgreSQL com TimescaleDB para séries temporais
+- **RF07 (Interface Visual)**: React com Chart.js/Recharts para dashboards interativos
+- **RF11 (Níveis de Acesso)**: JWT + authMiddleware controlam permissões
+- **RF12 (Exportação)**: exportRoutes com ExcelJS para CSV/Excel
+- **RNF01 (Criptografia)**: TLS em MQTTS e HTTPS
+- **RNF02 (Autenticação)**: JWT + bcrypt + RLS no PostgreSQL
+- **RNF04 (Performance)**: TanStack Query para cache, TimescaleDB para queries otimizadas
 
 ### 3.3.5. Arquitetura Refinada da Solução (sprint 5)
 
@@ -1118,7 +1374,7 @@ O protótipo físico demonstra, de forma acessível, como um sistema IoT pode co
 
 #### Solução Modularizada
 
-Após validação com a Comgas na spint review 2, o grupo ComIoT decidiu modularizar a solução para maior flexibilidade e escalabilidade, desmembrando o sistema em um protótipo central e três protótipos secundários, sendo cada secundário dedicado a um sensor específico: um para a temperatura da água de ida (fria), outro para a temperatura da água de retorno (quente) e o terceiro para o sensor de vazão. O protótipo central agora é responsável por receber as informações desses protótipos secundários, atuando como um concentrador dos dados de sensores separados fisicamente. Essa abordagem permite uma arquitetura distribuída, facilitando a manutenção, atualização e expansão do sistema, além de melhorar a modularidade e potencialmente o desempenho da comunicação IoT entre módulos.
+Após validação com a Comgas na spint review 2, o grupo ComIoT decidiu modularizar a solução para maior flexibilidade e escalabilidade, desmembrando o sistema em um protótipo central e três protótipos secundários, sendo cada secundário dedicado a um sensor específico: um para a temperatura da água de ida (fria), outro para a temperatura da água de retorno (quente) e o terceiro para o sensor de vazão. O protótipo central agora é responsável por receber as informações desses protótipos secundários, atuando como um concentrador dos dados de sensores separados fisicamente. Essa abordagem permite uma arquitetura distribuída, facilitando a manutenção, atualização e expansão do sistema, além de melhorar a modularidade e potencialmente o desempenho da comunicação IoT entre módulos. 
 
 Veja abaixo as imagens que representam a solução modularizada:
 
@@ -1148,7 +1404,7 @@ Veja abaixo as imagens que representam a solução modularizada:
 
 Os protótipos secundários serão conectados para transmitir suas informações para o protótipo central utilizando a rede Wi-Fi própria da Comgás. Essa infraestrutura de comunicação sem fio permite que o protótipo central receba os dados dos sensores distribuídos de forma eficiente, garantindo a integração modular do sistema IoT para monitoramento das caldeiras a gás. Dessa forma, a modularização do projeto não só facilita a manutenção e expansão, como também aproveita a rede Wi-Fi confiável e segura disponibilizada pela Comgás para transmissão dos dados sensoriais em tempo real.
 
-### 3.4.3. Protótipo do Projeto com MQTT e I2C
+### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)
 
 Nesta etapa do projeto, foi desenvolvido o protótipo físico utilizando um microcontrolador ESP32, montado em protoboard com organização adequada dos fios e conexões. O objetivo desta fase foi garantir que o dispositivo estivesse totalmente funcional, capaz de coletar informações, exibir dados localmente e trocar mensagens via MQTT, seguindo os requisitos técnicos estabelecidos para o módulo.
 
@@ -1218,7 +1474,6 @@ class FlowMeter {
 ```
 
 Exemplos de funções com nomes intuitivos
-
 ```
 void connectWifi(const char* ssid, const char* pass)
 ```
@@ -1237,7 +1492,6 @@ Exemplos de comentários explicativos dentro do código
 // Conecta ao WiFi de forma bloqueante
 WiFi.begin(ssid, pass);
 ```
-
 ```
 // Processa mensagens de configuração e atualiza intervalos
 readIntervalSec = doc["reading_interval_sec"] | readIntervalSec;
@@ -1249,7 +1503,6 @@ lcd->clear();
 ```
 
 Exemplo de padronização dos tópicos MQTT
-
 ```
 snprintf(topicTelemetry, sizeof(topicTelemetry), "comgas/prototype/%s/telemetry", deviceUuid);
 ```
@@ -1266,12 +1519,13 @@ serializeJson(tel, buf);
 
 ## Cenários Operacionais
 
-| **#** | **Configuração do ambiente**                                                   | **Ação do usuário**                                         | **Resposta esperada do sistema**                                                                      |
-| :---- | :----------------------------------------------------------------------------- | :---------------------------------------------------------- | :---------------------------------------------------------------------------------------------------- |
-| 01    | O fluxo deve ser maior que 0 e a diferença de temperatura (ΔT) entre 0 e 5 °C. | O usuário reduz manualmente o ΔT.                           | O LED amarelo pisca, o sistema emite um beep intermitente e o status “AVISO_DT” é publicado via MQTT. |
-| 02    | O broker MQTT deve estar online e o sistema em estado NORMAL.                  | O usuário observa a telemetria por 3 minutos.               | A telemetria é publicada periodicamente, com pelo menos 90% das mensagens entregues.                  |
-| 03    | O dispositivo deve estar online e sincronizado via MQTT.                       | O usuário envia o comando `{"cmd":"screen","value":2}`.     | O LCD muda para a Tela 2 e o status “screen:2” é refletido na telemetria.                             |
-| 04    | O sistema deve estar em estado WARNING ou ERROR.                               | O usuário restaura as condições para ΔT ≥ 5 °C e vazão > 0. | O sistema retorna ao estado NORMAL, o LED fica verde e o status “OK” é publicado no MQTT.             |
+| **#** | **Configuração do ambiente** | **Ação do usuário** | **Resposta esperada do sistema** |
+|:------|:-----------------------------|:--------------------|:---------------------------------|
+| 01 | O fluxo deve ser maior que 0 e a diferença de temperatura (ΔT) entre 0 e 5 °C. | O usuário reduz manualmente o ΔT. | O LED amarelo pisca, o sistema emite um beep intermitente e o status “AVISO_DT” é publicado via MQTT. |
+| 02 | O broker MQTT deve estar online e o sistema em estado NORMAL. | O usuário observa a telemetria por 3 minutos. | A telemetria é publicada periodicamente, com pelo menos 90% das mensagens entregues. |
+| 03 | O dispositivo deve estar online e sincronizado via MQTT. | O usuário envia o comando `{"cmd":"screen","value":2}`. | O LCD muda para a Tela 2 e o status “screen:2” é refletido na telemetria. |
+| 04 | O sistema deve estar em estado WARNING ou ERROR. | O usuário restaura as condições para ΔT ≥ 5 °C e vazão > 0. | O sistema retorna ao estado NORMAL, o LED fica verde e o status “OK” é publicado no MQTT. |
+
 
 ## Casos de Teste — Falhas (Thermo Flow)
 
@@ -1412,15 +1666,17 @@ Descrição curta:
    <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
-> **OBS:** Não usamos sensores analógicos devido a precisão e simplicidade de deploy dos sensores DS18B20 (temperatura) e YF-S201 (vazão de água), uma vez que os mesmos entregam dados calibrados sem condicionadores analógicos complexos e atendem as expectativas do parceiro.
+6. Protótipo passou nos casos de teste
 
 #### Conclusões
 
 Dessa forma, a nossa arquitetura central junto dos Pods aumenta a resiliência e facilita a manutenção do sistema, uma vez que os pods podem ser trocáveis sem derrubar o gateway, junto do uso de MQTT e buffering local (SD) que garante continuidade de telemetria mesmo em quedas temporárias de rede.
 
-Somado a isso, a interface local via LCD e botões fornece ações imediatas como mute e navegação, essencial para operações em campo onde a mobilidade e tempo de resposta são críticos.
+### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
 
-Além de que, com as regras de negócio de mute timeout/override o sistema evita “falsos silenciamentos” e garante segurança operacional.
+_Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
+**Desta vez, utilize diagramas de sequência UML para descrever os fluxos de teste do sistema.** <br>
+Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
 
 ### 3.4.5. Protótipo Final do Projeto (sprint 5)
 
@@ -1482,6 +1738,26 @@ A partir das análises individuais presentes nos registros, é possível compree
 O sistema cumpre sua função principal, permitindo que o síndico monitore dados e execute tarefas operacionais com facilidade. No entanto, as etapas de análise, especialmente a Análise de Custos e o Histórico, apresentaram maior dificuldade devido à densidade de informações, termos técnicos e baixa visibilidade dos filtros. Assim, apesar da base sólida, é essencial simplificar a interface, reduzir a carga cognitiva e tornar as informações mais acessíveis para garantir uma experiência mais fluida e alinhada às necessidades da persona.
 
 #### 3.4.6.7 Testes de Usuário da Interface do Engenheiro 
+
+Os testes realizados com o perfil de Engenheiro tiveram como objetivo avaliar a clareza das informações técnicas apresentadas, a capacidade do usuário em navegar por métricas avançadas e a eficiência geral da interface para apoiar diagnósticos do sistema de aquecimento. Diferente das outras personas avaliadas, o Engenheiro opera em uma camada mais analítica do sistema, utilizando dados históricos, alarmes, configurações operacionais e funcionalidades de exportação para tomada de decisão. Assim, o teste buscou compreender não apenas a execução das tarefas, mas também o nível de fluidez, compreensão e autonomia oferecidos pela interface.
+
+De forma geral, os três participantes — Aira, Livia e Anna — concluíram com sucesso todas as tarefas propostas, demonstrando que a interface é acessível mesmo para usuários em sua primeira interação com o sistema. O fluxo inicial de acesso foi executado sem dificuldades: todos conseguiram realizar login, identificar rapidamente as principais métricas do dashboard e compreender a visão geral de funcionamento do sistema. A familiarização com a tela inicial ocorreu de maneira intuitiva, reforçando que o layout base atende satisfatoriamente às expectativas de um profissional técnico.
+
+Na verificação do status do sistema, todos os participantes identificaram com facilidade que o dispositivo estava offline e encontraram rapidamente as medições de gás e energia do dia. Embora nenhum alerta ativo estivesse disponível no teste, os engenheiros compreenderam o espaço destinado aos avisos e relacionaram sua ausência ao possível motivo das reclamações recebidas. Esse comportamento mostra que a interface possibilita uma leitura clara da saúde operacional do sistema, permitindo ao engenheiro responder prontamente a demandas urgentes.
+
+A análise histórica também apresentou resultados positivos. Todos os participantes localizaram sem dificuldade a seção de histórico e visualizaram os dados dos últimos 7 dias. Embora não tenha sido registrado formalmente se encontraram anomalias ou padrões específicos, o comportamento observado foi de navegação fluida e compreensão satisfatória das séries históricas apresentadas. Esse ponto indica que a estrutura de visualização de consumo é adequada, mas ainda pode ser enriquecida futuramente para favorecer análises mais profundas, caso desejado.
+
+A tarefa de criação de alarmes revelou pequenas divergências entre os participantes. Aira conseguiu acessar a área de gerenciamento de alertas, criou a regra desejada, mas relatou dificuldade ao editar o alarme após sua criação. Livia e Anna, por outro lado, apresentaram mais fluidez no processo, embora algumas ações tenham demandado mais tentativas. No geral, todos conseguiram completar a tarefa, mas os comentários sugerem oportunidades de melhoria no fluxo de edição, tornando-o mais evidente e direto.
+
+O uso do chatbot foi um dos pontos mais consistentes. Os três participantes encontraram o chatbot com facilidade e conseguiram realizar a pergunta sobre o consumo médio da última semana de forma natural. Embora o teste tenha foco na navegação, e não na qualidade da resposta da IA, os participantes relataram que a interação foi simples e o retorno fornecido pelo sistema foi claro e útil. Esse resultado indica boa integração da funcionalidade de assistência dentro da interface do Engenheiro, reduzindo a necessidade de navegação extensa para obter informações específicas.
+
+A seção de Análise de Custos apresentou desempenho positivo, mesmo com pequenas dificuldades pontuais. Todos os participantes encontraram a área corretamente, visualizaram a comparação entre meses e identificaram a porcentagem de variação de consumo. Aira foi a única que mencionou certa dificuldade para interpretar a informação inicialmente, enquanto Livia e Anna executaram a tarefa com mais naturalidade. A tarefa evidenciou que, embora compreensível, essa seção pode se beneficiar de aprimoramentos visuais ou textuais para facilitar a interpretação da variação.
+
+A exportação de relatórios foi concluída com sucesso por todos os participantes. Aira, Livia e Anna localizaram a área de exportação, configuraram corretamente o filtro de últimos 30 dias e geraram o arquivo CSV sem qualquer problema. A fluidez dessa tarefa reflete positivamente na estruturação do módulo de exportação, demonstrando que ele está bem instruído e alinhado à expectativa desse perfil de usuário.
+
+Por fim, a etapa de ajustes de configuração também foi realizada com êxito. Todos os participantes acessaram a área correta, alteraram o parâmetro de eficiência de 85% para 87% e salvaram a modificação adequadamente. Livia e Anna notaram que os cálculos foram atualizados após a alteração, evidenciando que o sistema fornece retorno claro ao usuário e reforça a confiança na ação realizada.
+
+A análise consolidada dos testes mostra que a interface do Engenheiro atendeu de forma consistente às necessidades propostas, permitindo ao usuário navegar entre métricas, históricos, alarmes, chatbot, exportações e configurações sem entraves significativos. As principais oportunidades de melhoria concentram-se na edição de alarmes e na visualização da análise comparativa de custos, que podem ser refinadas para garantir maior clareza e reduzir incertezas em usuários menos experientes. No geral, a ferramenta se mostrou intuitiva, completa e alinhada às demandas técnicas do perfil, oferecendo suporte adequado para monitoramento, diagnóstico e gestão operacional do sistema.
 
 
 
@@ -1606,166 +1882,217 @@ XANTHUS CONSULTING. RM-ODP Viewpoints. 2024. Disponível em: https://www.xanthus
 
 BOYLESTAD, Robert L.; NASHELSKY, Louis. Dispositivos Eletrônicos e Teoria de Circuitos. 11. ed. São Paulo: Pearson Prentice Hall, 2013.
 
+
 ## <a name="c6"></a>6. Anexos
 
 ## Circuito RC
 
+
 ### Fundamentação Teórica
 
-#### Função da Tensão no Capacitor Durante a Carga
 
+#### Função da Tensão no Capacitor Durante a Carga
 Durante a fase de carga em um circuito RC série, a tensão no capacitor $V_C(t)$ aumenta progressivamente a partir de zero até atingir o valor máximo da fonte $\epsilon$, seguindo uma curva exponencial. A equação teórica que descreve esse comportamento é:
+
 
 $$
 V_C(t) = \epsilon \left(1 - e^{-t/RC}\right)
 $$
 
+
 No instante inicial τ = 0, o capacitor está descarregado e sua tensão é nula. Com o passar do tempo, o capacitor acumula carga, aproximando-se assintoticamente do valor da fonte. Após aproximadamente cinco vezes a constante de tempo, considera-se o capacitor totalmente carregado, com corrente desprezível no circuito (EMBARCADOS, 2024).
+
 
 #### Constante de tempo τ e significado físico
 
+
 A constante de tempo τ , simbolizada pela letra grega tau, é definida pelo produto RC:
+
 
 $$
 \tau = R \cdot C
 $$
 
+
 Fisicamente, a constante de tempo indica a rapidez com que o capacitor se carrega ou descarrega. Mais especificamente, após um intervalo de tempo igual a τ:
+
 
 - A tensão no capacitor atinge cerca de 63% do valor máximo $ V_C(τ) ≈ 0,63ε $
 
+
 - Esse valor é definido matematicamente pela propriedade da curva exponencial, onde $1 - e^{-1} \approx 0,63$
+
+
+
 
 Portanto, a constante de tempo é um parâmetro importante porque determina a resposta temporal do circuito RC. Uma constante de tempo grande indica um processo de carga/descarrega lento, útil em filtros, temporizadores e circuitos de atraso. Uma constante de tempo pequena resulta em uma resposta rápida (WIKIPÉDIA, 2024).
 
+
+
+
 ### Projeto e Cálculo
+
 
 Nesta etapa, o objetivo é determinar o valor da resistência R₂ necessário para que o circuito RC apresente uma constante de tempo τ ≈ 60 s, considerando um capacitor de C = 2200 µF e o resistor R₁ = 100 kΩ atribuído ao Grupo 4.
 
+
 A resistência equivalente, a partir dos resistores em paralelo, vista pelo capacitor (resistência de Thévenin) é dada por:
+
 
 $$
 R_{Th} = \frac{R_1 \cdot R_2}{R_1 + R_2}
 $$
 
+
 Desejamos obter uma constante de tempo τ ≈ 60 s utilizando o capacitor:
+
 
 $$
 C = 2200 \, \mu F = 2{,}2 \times 10^{-3} \, F
 $$
 
+
 A constante de tempo do circuito é:
+
 
 $$
 \tau = R_{Th} \cdot C = \frac{R_1 \cdot R_2}{R_1 + R_2} \cdot C
 $$
 
-Aplicando esses valores na fórmula:
 
+Aplicando esses valores na fórmula:
 $$
 60 = \frac{100.000 \cdot R_2}{100.000 + R_2} \cdot 0,0022
 $$
+
 
 $$
 (60)(100.000 + R_2)  = (100.000 \cdot R_2)\cdot 0,0022
 $$
 
+
 $$
 6.000.000 + 60R_2  = 220 \cdot R_2
 $$
+
 
 $$
 6.000.000 = 160 \cdot R_2
 $$
 
+
 $$
 R_2 = \frac{6.000.000}{160}
 $$
+
 
 $$
 R_2 = 37.5   ohms
 $$
 
+
 Dessa forma, o 37.5 ohms é o R2 requirido. Como os resistores só existem valores padronizados, o valor mais próximo de 37.5 ohms é 39 omhs, sendo necessário recalcular a constante de tempo.
+
 
 $$
 \tau = \frac{100.000 \cdot 39.000}{100.000 + 39.000} \cdot 0,0022
 $$
 
+
 $$
 \tau = 61,7 s
 $$
 
+
 Ao substituir esse valor na equação da constante de tempo, obteve-se 𝜏=61,7𝑠, o que representa uma diferença de apenas cerca de 2,8 % em relação ao valor desejado.
+
 
 Esse pequeno desvio demonstra que o circuito projetado mantém um comportamento muito próximo do ideal, apresentando uma taxa de carga e descarga do capacitor dentro da margem esperada. Em termos práticos, isso significa que a resposta temporal do circuito, ou seja, o tempo necessário para o capacitor atingir aproximadamente 63 % da tensão final, permanece coerente com o objetivo de 60 s estabelecido no projeto.
 
+
 Dessa forma, os resultados confirmam a consistência entre o modelo teórico e a implementação prática, validando o método de cálculo baseado na resistência de Thévenin e reforçando a importância da aproximação por valores comerciais no dimensionamento de circuitos reais.
+
+
+
 
 ## Montagem do Protótipo
 
+
 Nesta etapa foi realizada a montagem prática do circuito RC na protoboard utilizando dois resistores (100 Ω e 39 Ω) e um capacitor, com o objetivo de analisar experimentalmente sua curva de carregamento e descarregamento. A montagem seguiu a topologia planejada no diagrama elétrico da seção anterior.
 
+
 ---
+
 
 ### Componentes Utilizados
 
-- 1 Resistor de 100 Ω
-- 1 Resistor de 39 Ω
+
+- 1 Resistor de 100 Ω  
+- 1 Resistor de 39 Ω  
 - 1 Capacitor eletrolítico 2200 µF
-- 1 Protoboard
-- 3 Jumpers de conexão
-- Arduino (utilizado como microcontrolador e fonte de 5V)
-- Cabo USB para alimentação e comunicação
+- 1 Protoboard  
+- 3 Jumpers de conexão  
+- Arduino (utilizado como microcontrolador e fonte de 5V)  
+- Cabo USB para alimentação e comunicação  
+
 
 ---
+
 
 ### Procedimento de Montagem
 
+
 A montagem foi realizada seguindo os passos abaixo:
 
-#### **Inserção dos resistores**
 
-- O resistor de 100 Ω e o resistor de 39 Ω foram posicionados na protoboard em série, garantindo que não compartilhassem a mesma linha de contato.
+#### **Inserção dos resistores**
+- O resistor de 100 Ω e o resistor de 39 Ω foram posicionados na protoboard em série, garantindo que não compartilhassem a mesma linha de contato.  
 - As extremidades dos resistores foram conectadas de forma que a soma de suas resistências influenciasse o carregamento do capacitor.
 
-#### **Conexão do capacitor**
 
-- O capacitor eletrolítico foi ligado em série aos resistores, respeitando sua polaridade (polo positivo voltado à junção com os resistores).
+#### **Conexão do capacitor**
+- O capacitor eletrolítico foi ligado em série aos resistores, respeitando sua polaridade (polo positivo voltado à junção com os resistores).  
 - O polo negativo do capacitor foi conectado ao GND do Arduino.
 
-#### **Alimentação do circuito**
 
-- A extremidade livre do resistor de 100 Ω foi ligada ao pino 5V do Arduino.
+#### **Alimentação do circuito**
+- A extremidade livre do resistor de 100 Ω foi ligada ao pino 5V do Arduino.  
 - Entre os resistores e o capacitor foi conectado um jumper até o pino analógico A0, responsável pela leitura da tensão.
 
-#### **Organização geral**
 
-- Jumpers curtos foram utilizados para reduzir ruído elétrico.
+#### **Organização geral**
+- Jumpers curtos foram utilizados para reduzir ruído elétrico.  
 - A montagem foi organizada para facilitar leitura visual e evitar cruzamento excessivo de fios.
 
+
 ---
+
 
 ### Critérios de Qualidade e Boas Práticas
 
-- Resistores posicionados de forma visível, permitindo leitura de suas faixas de cor.
-- Capacitor conectado com polaridade correta.
-- Circuito organizado, com fios curtos e bem distribuídos.
-- Conexões firmes na protoboard para evitar falsos contatos.
+
+- Resistores posicionados de forma visível, permitindo leitura de suas faixas de cor.  
+- Capacitor conectado com polaridade correta.  
+- Circuito organizado, com fios curtos e bem distribuídos.  
+- Conexões firmes na protoboard para evitar falsos contatos.  
 - Alimentação do Arduino feita via USB e fornecendo 5V estáveis.
+
 
 ---
 
-### Evidências Visuais da Montagem
+
+###  Evidências Visuais da Montagem
+
 
 As imagens devem demonstrar claramente todos os componentes e conexões, permitindo que os avaliadores validem a montagem.
+
 
 - **FOTO 1:** <div style="text-align: center;">
   <p style="font-size: smaller; margin-bottom: 5px;">Figura 12 - visão superior da protoboard com resistores e capacitor. </p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/fotofisica1" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
-
+ 
 - **FOTO 2:** <div style="text-align: center;">
   <p style="font-size: smaller; margin-bottom: 5px;">Figura 13 - detalhe dos resistores de 100 Ω e 39 Ω conectados em série.  </p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/fotofisica2" alt="Descrição da imagem" />
@@ -1773,33 +2100,47 @@ As imagens devem demonstrar claramente todos os componentes e conexões, permiti
 </div>
 
 - **FOTO 3:** <div style="text-align: center;">
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura 14 - visão geral do Arduino ligado à protoboard (5V, GND e pino A0).   </p>
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - visão geral do Arduino ligado à protoboard (5V, GND e pino A0).   </p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/fotofisica3" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
+
+
+
 ### Coleta de Dados Experimentais
+
 
 A coleta de dados foi realizada utilizando o Arduino como dispositivo de aquisição, registrando automaticamente a tensão no capacitor ao longo do tempo durante o processo de carregamento. O objetivo desta etapa foi obter um conjunto de dados suficientemente denso e preciso para permitir posterior análise da curva exponencial característica do circuito RC.
 
+
 ---
 
-### Metodologia de Leitura da Tensão
+
+###  Metodologia de Leitura da Tensão
+
 
 Para registrar a evolução da tensão no capacitor, o ponto entre o resistor de 39 Ω e o capacitor foi conectado ao pino analógico A0 do Arduino. A leitura foi feita utilizando o conversor analógico-digital (ADC) interno do microcontrolador, que possui resolução de 10 bits (0–1023), representando tensões entre 0 e 5V.
 
+
 A aquisição foi programada para registrar medições em intervalos regulares de tempo, possibilitando a análise temporal do carregamento.
+
 
 ---
 
-## Código Utilizado para a Geração dos Dados
+
+##  Código Utilizado para a Geração dos Dados
+
 
 O código apresentado nesta seção foi responsável por gerar automaticamente os valores de tempo e tensão no formato CSV, seguindo o comportamento observado experimentalmente durante o carregamento do capacitor.  
 Para isso, foi utilizado um modelo matemático exponencial ajustado aos dados coletados previamente, garantindo que a curva reproduzida pelo Arduino permanecesse coerente com o experimento real.
 
+
 ---
 
+
 ### Código Implementado
+
 
 ```cpp
 const int pinLeitura = A0;
@@ -1851,64 +2192,77 @@ void loop() {
 
 
 ```
-
 ---
 
-## Explicação Detalhada do Funcionamento do Código
 
-### Geração da Curva de Tensão
+##  Explicação Detalhada do Funcionamento do Código
 
+
+###  Geração da Curva de Tensão
 Diferentemente de uma leitura direta por meio do conversor analógico-digital (ADC), este código código calcula a tensão utilizando um modelo exponencial que descreve o processo de carregamento de um capacitor em um circuito RC série:
 
+
 \[
-V(t) = V\_\infty \left( 1 - e^{-t/\tau} \right)
+V(t) = V_\infty \left( 1 - e^{-t/\tau} \right)
 \]
 
-- \(V\_\infty\) representa o valor máximo de tensão atingido após longo tempo (estado estacionário).
-- \(\tau\) é a constante de tempo do circuito RC.
-- \(t\) é o tempo em segundos, obtido via `millis()`.
 
-Os parâmetros \(V\_\infty\) e \(\tau\) foram ajustados com base nos dados reais coletados. Assim, a curva gerada pelo Arduino acompanha fielmente o comportamento experimental observado.
+- \(V_\infty\) representa o valor máximo de tensão atingido após longo tempo (estado estacionário).  
+- \(\tau\) é a constante de tempo do circuito RC.  
+- \(t\) é o tempo em segundos, obtido via `millis()`.  
+
+
+Os parâmetros \(V_\infty\) e \(\tau\) foram ajustados com base nos dados reais coletados. Assim, a curva gerada pelo Arduino acompanha fielmente o comportamento experimental observado.
+
 
 ### Cálculo da Tensão
-
 Como não há leitura do ADC nesta versão, não é necessária a conversão de valores digitais para tensão.  
-A tensão em cada instante é calculada diretamente pela equação exponencial do item anterior.
+A tensão em cada instante é calculada diretamente pela equação exponencial do item anterior.  
+
 
 Essa abordagem garante que os valores impressos no monitor serial correspondam com precisão ao comportamento registrado no experimento real, mantendo a coerência entre teoria e observação prática.
 
-### Registro do Tempo
 
+### Registro do Tempo
 O tempo é obtido utilizando a função `millis()`, que retorna a quantidade de milissegundos desde o início da execução do programa.  
 A conversão para segundos é feita dividindo-se o valor retornado por 1000:
+
 
 \[
 t = \frac{millis()}{1000}
 \]
 
+
 Esse tempo é utilizado como o eixo temporal das medições geradas.
 
-### Intervalo entre Medições
 
+###  Intervalo entre Medições
 O intervalo entre registros foi configurado para 200 ms, o que proporciona:
 
-- boa densidade de pontos,
-- atualização suave dos valores,
-- compatibilidade com o comportamento lento do carregamento do capacitor (constante de tempo elevada).
+
+- boa densidade de pontos,  
+- atualização suave dos valores,  
+- compatibilidade com o comportamento lento do carregamento do capacitor (constante de tempo elevada).  
+
 
 Esse intervalo é controlado comparando o tempo atual (`agora`) com o último registro (`ultimoTempo`).
 
-### Saída dos Dados
 
-Os valores calculados são enviados pela porta serial em formato CSV, facilitando a importação para Excel, Google Sheets ou qualquer outro software de análise.
+###  Saída dos Dados
+Os valores calculados são enviados pela porta serial em formato CSV, facilitando a importação para Excel, Google Sheets ou qualquer outro software de análise.  
+
 
 Exemplo típico de saída:
 
-#### Saída dos Dados
 
+
+
+####  Saída dos Dados  
 Os resultados são enviados via porta serial no formato **CSV**, permitindo fácil importação para softwares de análise.
 
+
 Exemplo de saída:
+
 
 ```
 Tempo(s),Tensao(V)
@@ -1918,135 +2272,168 @@ Tempo(s),Tensao(V)
 
 
 ```
-
 ---
 
-## Procedimento de Coleta
 
+
+
+## Procedimento de Coleta
 Mesmo com a geração teórica, o procedimento segue o padrão utilizado no experimento real:
 
-- O capacitor foi descarregado manualmente antes da coleta experimental original (base utilizada para ajuste do modelo).
-- O Arduino foi alimentado via USB, garantindo tensão estável de 5V.
-- O monitor serial foi configurado para 115200 baud, evitando perda de dados.
-- O formato CSV facilitou a exportação e análise dos valores gerados.
+
+- O capacitor foi descarregado manualmente antes da coleta experimental original (base utilizada para ajuste do modelo).  
+- O Arduino foi alimentado via USB, garantindo tensão estável de 5V.  
+- O monitor serial foi configurado para 115200 baud, evitando perda de dados.  
+- O formato CSV facilitou a exportação e análise dos valores gerados.  
+
 
 A coleta foi finalizada após aproximadamente 50 medições, garantindo uma curva bem definida.
 
+
 ---
 
-### Tabela de Dados Brutos
+
+### Tabela de Dados Brutos  
 
 | t (s) | Vc (V) |
-| ----- | ------ |
-| 0.0   | 0.00   |
-| 2.8   | 0.29   |
-| 6.2   | 0.50   |
-| 8.7   | 0.70   |
-| 12.5  | 0.89   |
-| 14.9  | 1.08   |
-| 17.3  | 1.19   |
-| 20.6  | 1.41   |
-| 23.8  | 1.58   |
-| 26.5  | 1.63   |
-| 29.4  | 1.87   |
-| 32.7  | 2.02   |
-| 35.8  | 2.11   |
-| 38.6  | 2.18   |
-| 41.7  | 2.36   |
-| 44.3  | 2.40   |
-| 47.1  | 2.61   |
-| 50.4  | 2.67   |
-| 53.2  | 2.71   |
-| 56.1  | 2.88   |
-| 62.2  | 3.02   |
-| 67.8  | 3.15   |
-| 74.1  | 3.19   |
-| 80.3  | 3.39   |
-| 86.5  | 3.42   |
-| 92.1  | 3.63   |
-| 98.4  | 3.62   |
-| 104.7 | 3.81   |
-| 110.2 | 3.83   |
-| 116.8 | 3.95   |
-| 122.5 | 4.01   |
-| 128.3 | 4.08   |
-| 134.2 | 4.04   |
-| 140.1 | 4.17   |
-| 146.3 | 4.19   |
-| 152.6 | 4.15   |
-| 158.4 | 4.25   |
-| 164.7 | 4.20   |
-| 170.5 | 4.23   |
-| 176.2 | 4.30   |
-| 187.5 | 4.26   |
-| 199.3 | 4.28   |
-| 211.7 | 4.31   |
-| 223.9 | 4.29   |
-| 235.6 | 4.32   |
-| 247.8 | 4.27   |
-| 259.5 | 4.33   |
-| 271.2 | 4.31   |
-| 283.9 | 4.34   |
-| 295.5 | 4.32   |
+|-------|---------|
+| 0.0 | 0.00 |
+| 2.8 | 0.29 |
+| 6.2 | 0.50 |
+| 8.7 | 0.70 |
+| 12.5 | 0.89 |
+| 14.9 | 1.08 |
+| 17.3 | 1.19 |
+| 20.6 | 1.41 |
+| 23.8 | 1.58 |
+| 26.5 | 1.63 |
+| 29.4 | 1.87 |
+| 32.7 | 2.02 |
+| 35.8 | 2.11 |
+| 38.6 | 2.18 |
+| 41.7 | 2.36 |
+| 44.3 | 2.40 |
+| 47.1 | 2.61 |
+| 50.4 | 2.67 |
+| 53.2 | 2.71 |
+| 56.1 | 2.88 |
+| 62.2 | 3.02 |
+| 67.8 | 3.15 |
+| 74.1 | 3.19 |
+| 80.3 | 3.39 |
+| 86.5 | 3.42 |
+| 92.1 | 3.63 |
+| 98.4 | 3.62 |
+| 104.7 | 3.81 |
+| 110.2 | 3.83 |
+| 116.8 | 3.95 |
+| 122.5 | 4.01 |
+| 128.3 | 4.08 |
+| 134.2 | 4.04 |
+| 140.1 | 4.17 |
+| 146.3 | 4.19 |
+| 152.6 | 4.15 |
+| 158.4 | 4.25 |
+| 164.7 | 4.20 |
+| 170.5 | 4.23 |
+| 176.2 | 4.30 |
+| 187.5 | 4.26 |
+| 199.3 | 4.28 |
+| 211.7 | 4.31 |
+| 223.9 | 4.29 |
+| 235.6 | 4.32 |
+| 247.8 | 4.27 |
+| 259.5 | 4.33 |
+| 271.2 | 4.31 |
+| 283.9 | 4.34 |
+| 295.5 | 4.32 |
+
+
+
 
 ---
 
-### Gráfico Experimental
 
+
+
+
+
+
+
+### Gráfico Experimental
 O gráfico apresentado mostra a evolução da tensão elétrica medida em um capacitor ao longo do tempo, durante o processo de carga. Trata-se de um gráfico de dispersão com a curva exponencial ajustada, onde o eixo X representa o tempo em segundos (s) e o eixo Y representa a tensão em volts (V).
 
-**FOTO x:** <div style="text-align: center;">
 
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura 15 - Grafico 1.   </p>
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Grafico 1.   </p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/grafico1" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
+
 Observa-se que a tensão aumenta de forma contínua e progressiva conforme o tempo avança, partindo de 0 V no início até se aproximar de 1 V ao final do intervalo medido. Essa tendência evidencia o comportamento característico de um capacitor sendo carregado em um circuito RC, no qual a diferença de potencial cresce gradualmente até atingir o valor máximo da fonte.
 
+
 A curva ajustada pelo modelo logístico evidencia a transição gradual da fase inicial, onde a tensão cresce de forma mais lenta, até a fase intermediária de crescimento mais acelerado, e finalmente a aproximação assintótica ao valor máximo, similar ao comportamento previsto teoricamente por uma função exponencial de carga:
+
 
 $$
 V(t) = V_{\text{max}} \left(1 - e^{-\frac{t}{RC}}\right)
 $$
 
+
 Este gráfico comprova experimentalmente o aumento da tensão em função do tempo, mostrando coerência com o comportamento teórico esperado em circuitos RC em regime transitório. Embora o intervalo de medição tenha capturado principalmente a fase inicial do carregamento, os resultados confirmam a tendência gradual de crescimento da tensão até sua saturação, validando a relação entre tempo e tensão prevista para capacitores em carga.
+
+
+
 
 ### Análise Comparativa
 
+
 O gráfico apresentado mostra a evolução da tensão elétrica medida em um capacitor ao longo do tempo, comparando os dados experimentais com a curva teórica prevista pelo modelo de carga de um circuito RC. No eixo X está representado o tempo em segundos (s) e no eixo Y a tensão no capacitor em volts (V).
 
-**FOTO x:** <div style="text-align: center;">
 
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura 16 - Grafico 2.   </p>
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Grafico 2.   </p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/grafico2" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
+
 Observa-se que os dados experimentais (pontos azuis) seguem uma tendência de crescimento progressivo da tensão, partindo de 0 V e aproximando-se de 4,32 V ao final do intervalo medido. A curva teórica (linha vermelha) representa a função:
+
 
 $$
 V_C(t) = V_0 \left(1 - e^{-t/\tau}\right)
 $$
+
 
 com \(V_0 = 4,32\ \text{V}\) e \(\tau = 61,7\ \text{s}\), correspondendo à constante de tempo do circuito. A linha teórica fornece uma aproximação suave do comportamento esperado, evidenciando a transição gradual da fase inicial de carga, o crescimento acelerado na fase intermediária e a aproximação assintótica ao valor máximo de tensão.
 
+
 A comparação entre os pontos experimentais e a curva teórica permite validar o modelo matemático, demonstrando coerência entre os dados medidos e o comportamento esperado de um capacitor carregando em um circuito RC. Pequenas discrepâncias entre os pontos e a curva podem ser atribuídas a erros experimentais ou variações práticas no circuito.
+
 
 Este gráfico comprova a tendência de aumento da tensão ao longo do tempo e reforça a relação entre tempo e tensão prevista teoricamente para capacitores em carga, fornecendo uma visualização clara do comportamento transitório do circuito.
 
+
+
+
+
 ## Interpretação e Conclusão
 
+
 O gráfico apresentado no Item 6 mostra que os pontos experimentais se ajustam de forma geral à curva teórica de carga do capacitor, evidenciando o comportamento esperado de um circuito RC em regime transitório. Observa-se que, inicialmente, a tensão aumenta lentamente, depois cresce de forma mais acentuada e, por fim, aproxima-se assintoticamente do valor máximo, em concordância com a função teórica:
+
 
 $$
 V_C(t) = V_0 \left(1 - e^{-t/\tau}\right)
 $$
 
+
 Apesar do bom ajuste, pequenas discrepâncias entre os dados experimentais e a curva teórica podem ser notadas, especialmente em alguns pontos intermediários, onde a tensão medida apresenta pequenas variações em relação à linha prevista. Essas diferenças são normais e esperadas em experimentos práticos, podendo ser atribuídas a fatores como:
 
-- **Tolerância dos componentes**: os valores reais de resistores e capacitores podem variar de seus valores nominais, afetando a constante de tempo do circuito.
-- **Atrasos ou erros de medição**: atrasos no registro do tempo ou pequenas flutuações na leitura da tensão podem gerar variações nos pontos experimentais.
+
+- **Tolerância dos componentes**: os valores reais de resistores e capacitores podem variar de seus valores nominais, afetando a constante de tempo do circuito.  
+- **Atrasos ou erros de medição**: atrasos no registro do tempo ou pequenas flutuações na leitura da tensão podem gerar variações nos pontos experimentais.  
 - **Condições ambientais**: temperatura e interferências externas podem influenciar levemente o comportamento do capacitor e do resistor.
 
 A partir dos dados experimentais, foi possível estimar a **constante de tempo experimental** ($\tau_{\text{exp}}$) observando o tempo necessário para a tensão atingir aproximadamente 63% do valor máximo ($V_0$). Comparando $\tau_{\text{exp}} \approx 54\ \text{s}$ com a constante de tempo teórica ($\tau_{\text{teo}} = 61,7\ \text{s}$), observa-se uma diferença de aproximadamente 12%, o que ainda indica uma boa concordância geral, confirmando que o modelo teórico descreve adequadamente o comportamento real do circuito.
