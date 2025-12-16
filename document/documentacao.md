@@ -1254,7 +1254,14 @@ A arquitetura refinada da solução unifica as visões de hardware e software em
 
 A solução está estruturada em quatro colunas principais, conforme ilustrado no diagrama unificado abaixo:
 
-![Diagrama Unificado da Arquitetura](https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/ArquiteturaRefinida)
+<div align="center" style="margin-bottom: 1em;">
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura 7</strong> - Arquitetura do Protótipo Refinada</p>
+
+<img src="https://res.cloudinary.com/ddroasinb/image/upload/v1764328503/ArquiteturaRefinada" alt="Arquitetura do Protótipo - Parte Física"><br />
+<p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
+   Fonte: Grupo 4, Faculdade Inteli 2025.
+</p>
+</div>
 
 #### 1. Camada de Sensoriamento (Physical Layer)
 Esta é a fronteira física do sistema, onde ocorre a interação direta com o ambiente industrial.
