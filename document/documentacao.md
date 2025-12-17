@@ -2,7 +2,7 @@
 
 <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/inteli_kumw99">
 
-## Thermo F
+## Thermo Flow
 
 #### Nomes dos integrantes do grupo
 
@@ -384,7 +384,6 @@ Essas relações permitem compreender como determinados riscos podem se transfor
 | `10` | Alto custo de implementação e manutenção                                         | Maior qualidade, durabilidade e menor manutenção futura         |
 | `11` | Leituras imprecisas em ambiente real devido a limitações dos sensores            | Expansão da gama de testes e simulações de ambientes reais      |
 
----
 
 #### Conformidade e Segurança
 
@@ -394,7 +393,7 @@ Embora a não conformidade possa representar riscos operacionais e legais, na co
 
 Da mesma forma, a adoção de **protocolos de segurança e criptografia de dados** são aspectos essenciais em soluções IoT conectadas à nuvem.
 
----
+
 
 #### Confiabilidade Operacional e Integridade dos Dados
 
@@ -404,7 +403,6 @@ Nesse sentido, a adoção de **estruturas de dados robustas**, **realocação de
 
 Além disso, o risco de leituras imprecisas serve de estímulo para a **ampliação dos cenários de teste** e o **refinamento dos algoritmos de cálculo térmico**, assegurando maior precisão e eficiência energética.
 
----
 
 #### Sustentabilidade e Eficiência Técnica
 
@@ -414,7 +412,7 @@ Porém, esses fatores também impulsionam melhorias contínuas como o desenvolvi
 
 Essas ações resultam não apenas em um produto mais confiável, mas também em ganhos de **eficiência energética**, **redução de desperdícios** e **melhoria da sustentabilidade operacional**.
 
----
+
 
 #### Mercado e Estratégia
 
@@ -422,7 +420,6 @@ Por fim, riscos relacionados à **concorrência de mercado** representam uma opo
 
 A pressão competitiva estimula o desenvolvimento de uma **plataforma modular, adaptável e voltada às necessidades específicas da Comgás**, criando valor estratégico e fortalecendo a posição da empresa frente a soluções semelhantes já disponíveis no mercado.
 
----
 
 #### Conclusão
 
@@ -611,7 +608,6 @@ De acordo com Alan Cooper (1999), criador do conceito, personas permitem que equ
 
 **As personas completas podem ser acessadas neste link:** [Link para o documento ou protótipo de personas](https://www.canva.com/design/DAG2iTNgHFc/lF--HefvWf7WDTctiKr1Zw/edit?utm_content=DAG2iTNgHFc&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
 
----
 
 <div align="center" style="margin-bottom: 1em;">
 <p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - Persona 1 - Comgás</p>
@@ -666,7 +662,6 @@ Médio – familiarizado com planilhas e aplicativos de gestão, mas prefere int
 
 “Preciso de informações confiáveis e fáceis de entender para tomar decisões rápidas e mostrar transparência aos moradores.”
 
----
 
 <div align="center" style="margin-bottom: 1em;">
 <p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - Persona 2 - Comgás</p>
@@ -721,7 +716,6 @@ Baixo a médio – sabe usar smartphone e aplicativos simples, mas tem dificulda
 
 “Quero saber quando algo dá problema antes que o morador venha reclamar que ficou sem água quente.”
 
----
 
 <div align="center" style="margin-bottom: 1em;">
 <p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - Persona 3 - Comgás</p>
@@ -770,7 +764,6 @@ Carlos atua na Comgás há mais de 10 anos e é responsável por supervisionar a
 
 ### Cenários de interação:
 
----
 
 Carlos utiliza o sistema da Comgás tanto no notebook quanto no celular durante inspeções. Ele acompanha alertas de consumo anormal, consulta o histórico de falhas e entra em contato com o síndico (George) ou o zelador (Juvenal) quando identifica irregularidades. Também usa relatórios automáticos para orientar equipes de manutenção e apresentar resultados à gerência.
 
@@ -782,9 +775,7 @@ Alto – domina softwares de monitoramento e análise de dados, utiliza dashboar
 
 > “Segurança e eficiência andam juntas — o desafio é garantir que o cliente entenda isso com clareza e confie nas soluções que oferecemos.”
 
----
 
----
 
 ### **Síntese final das personas**
 
@@ -799,7 +790,6 @@ Essas diferenças reforçam a importância de um **sistema flexível e colaborat
 
 Em conjunto, as personas revelam um ecossistema interdependente, onde **comunicação eficiente e acesso à informação** são fatores essenciais para o sucesso da solução. Essa compreensão orienta o design do produto e as próximas etapas do projeto, como o mapeamento da jornada do usuário e a definição de requisitos funcionais.
 
----
 
 ### 3.2.2. Jornada do Usuário
 
@@ -1258,8 +1248,6 @@ A revisão deverá incluir comentários sobre cada ponto levantado, mostrando co
 
 ## 3.4. Resultados
 
-_Nesta seção, detalhe os resultados obtidos com a implementação, de acordo com o disposto nas subseções._
-
 ### 3.4.1. Protótipo Inicial do Projeto usando o Simulador Wokwi
 
 O desenvolvimento do protótipo de simulação ocorreu inteiramente na plataforma Wokwi, acessível através do link https://wokwi.com/projects/445534909201200129. Para facilitar o trabalho colaborativo entre os membros do grupo, foi criada uma conta compartilhada no Gmail (grupo4modulo4inteli@gmail.com), permitindo que todos pudessem contribuir simultaneamente no desenvolvimento do projeto.
@@ -1636,7 +1624,6 @@ Descrição curta:
 
 - **Resultado esperado:** Se o alerta persistir, o buzzer volta a tocar e o Dashboard registra o override. Se a condição crítica tiver sido resolvida dentro do período, o sistema permanece silencioso e retorna ao estado normal.
 
----
 
 **Algumas evidências do nosso Dashboard e Protótipo:**
 
@@ -1676,11 +1663,6 @@ Descrição curta:
 
 Dessa forma, a nossa arquitetura central junto dos Pods aumenta a resiliência e facilita a manutenção do sistema, uma vez que os pods podem ser trocáveis sem derrubar o gateway, junto do uso de MQTT e buffering local (SD) que garante continuidade de telemetria mesmo em quedas temporárias de rede.
 
-### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
-
-_Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
-**Desta vez, utilize diagramas de sequência UML para descrever os fluxos de teste do sistema.** <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
 
 ### 3.4.5. Protótipo Final do Projeto (sprint 5)
 
