@@ -57,23 +57,26 @@ Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
 
 Para executar este projeto, você precisará de:
 
-- **Dispositivos IoT**: 
-- **Conexão de rede**: 
-- **Plataforma de dados**: 
-- **Servidor**: 
-- **Ferramentas de desenvolvimento**: 
+- **Dispositivos IoT**: Módulos sensores e controlador central (conforme especificado no manual)
+- **Conexão de rede**: Rede Wi-Fi 2.4 GHz com sinal estável
+- **Plataforma de dados**: Conta no Supabase para armazenamento
+- **Servidor**: VPS na nuvem para hospedagem do sistema
+- **Ferramentas de desenvolvimento**: Arduino IDE e Node.js para configuração inicial
 
 ## Instalação Básica
 
 A instalação completa envolve três etapas principais:
 
-1. **Configuração dos dispositivos**:
-2. **Configuração do servidor**: 
-3. **Configuração da interface**:
+1. **Configuração dos dispositivos**: Programar os módulos IoT com as credenciais da rede
+2. **Configuração do servidor**: Instalar e configurar o backend e banco de dados
+3. **Configuração da interface**: Preparar o dashboard web para visualização dos dados
 
 ## Manual de Instruções Completo
 
-[Manual de Instruções Completo](link)
+Para instruções detalhadas sobre cada etapa da instalação, incluindo procedimentos de segurança, configurações técnicas e solução de problemas, consulte o **[Manual de Instruções Completo](https://github.com/Inteli-College/2025-2B-T16-IN04-G04/blob/main/document/ThermoFlow%20-%20Manual%20de%20Instru%C3%A7%C3%B5es.docx.pdf)**.
+
+Para mais detalhamento, o manual contém todas as informações necessárias para instalação física, configuração de software e manutenção do sistema.
+
 
 ## 🗃 Histórico de lançamentos
 
