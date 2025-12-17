@@ -1549,13 +1549,17 @@ Dessa forma, definimos com clareza os papéis dos usuários (zelador e síndico)
 Antes de ir para o diagrama, é importante entender algumas convenções usadas nos diagramas:
 ![Legenda](/assets/legenda.jpg)
 
-- **Actor:** Síndico e Zelador;
-- **PodSensor:** Módulos sensores;
-- **Gateway:** Módulo central com processamento e IHM (interface humano máquina);
-- **MQTT Broker:** Broker da rede Comgás;
-- **Backend e Dashboard:** Servidor Node.js e banco Supabase respectivamente;
+**Actor:** Síndico e Zelador;
+ <br>
+**PodSensor:** Módulos sensores;
+ <br>
+**Gateway:** Módulo central com processamento e IHM (interface humano máquina);
+ <br>
+**MQTT Broker:** Broker da rede Comgás;
+ <br>
+**Backend e Dashboard:** Servidor Node.js e banco Supabase respectivamente;
 
-#### Cenário 1 — Fluxo de Alerta (sucesso)
+### Cenário 1: Fluxo de Alerta (sucesso)
 
 Descrição curta:
 
@@ -1566,19 +1570,19 @@ Descrição curta:
 
 ![Cenario 1)](/assets/cenario1.jpg)
 
-- **Pré-condição:** Limite de temperatura configurado, rede/MQTT conectados e Pod gerando leitura acima do limite.
+**Pré-condição:** Limite de temperatura configurado, rede/MQTT conectados e Pod gerando leitura acima do limite.
   <br>
-- **Procedimento:**
+**Procedimento:**
   1. Pod publica telemetria contendo valor acima do limite.
   2. Gateway recebe (assinatura), processa e publica alerta.
   3. Dashboard (backend) mostra pop-up e envia e-mail.
   4. Zelador vai até a IHM e segura botão de mute por 3s.
      <br>
-- **Pós-condição:** Buzzer silenciado (mute flag true), LED vermelho continua aceso e Dashboard registra evento de mute.
+**Pós-condição:** Buzzer silenciado (mute flag true), LED vermelho continua aceso e Dashboard registra evento de mute.
   <br>
-- **Resultado esperado:** Buzzer para ao detectar hold > 3s, LED vermelho fica aceso até o alerta cessar, mensagem MQTT de mute publicada e e-mail enviado ao contato configurado.
+**Resultado esperado:** Buzzer para ao detectar hold > 3s, LED vermelho fica aceso até o alerta cessar, mensagem MQTT de mute publicada e e-mail enviado ao contato configurado.
 
-#### Cenário 2 — Análise de Dados (sucesso)
+### Cenário 2:  Análise de Dados (sucesso)
 
 Descrição curta:
 
@@ -1588,18 +1592,18 @@ Descrição curta:
 
 ![Cenario 2)](/assets/cenario2.jpg)
 
-- **Pré-condição:** Dashboard com dados históricos (pelo menos 7 dias). Usuário autenticado.
+**Pré-condição:** Dashboard com dados históricos (pelo menos 7 dias). Usuário autenticado.
   <br>
-- **Procedimento:**
+**Procedimento:**
   1. Síndico acessa seção de relatórios;
   2. Escolhe intervalo;
   3. Clica em gerar PDF.
      <br>
-- **Pós-condição:** PDF gerado e disponível para download.
+**Pós-condição:** PDF gerado e disponível para download.
   <br>
-- **Resultado esperado:** Relatório contém gráfico de energia térmica, resumo de consumo de gás e eventos de alerta, timestamp correto e download concluído sem erro.
+**Resultado esperado:** Relatório contém gráfico de energia térmica, resumo de consumo de gás e eventos de alerta, timestamp correto e download concluído sem erro.
 
-#### Cenário 3 — Falha operacional - fator humano (robustez)
+### Cenário 3: Falha operacional - fator humano (robustez)
 
 Descrição curta:
 
@@ -1608,21 +1612,21 @@ Descrição curta:
 
 ![Cenario 3)](/assets/cenario3.jpg)
 
-- **Pré-condição:** Alerta crítico ativo e buzzer previamente silenciado pelo botão de físico.
+**Pré-condição:** Alerta crítico ativo e buzzer previamente silenciado pelo botão de físico.
 
 <br>
 
-- **Procedimento:**
+**Procedimento:**
 
   1. Zelador aciona o botão de mute por 3s, silenciando o buzzer temporariamente.
   2. O gateway inicia um timer com valor definido via configuração MQTT;
   3. O zelador deixa o local sem realizar qualquer ação corretiva, permitindo que a condição crítica permaneça ativa.
      <br>
 
-- **Pós-condição:** Ao término do timeout, caso a condição de alerta ainda esteja ativa, o sistema automaticamente reativa o buzzer e publica um evento de override indicando tentativa de silenciamento indevido.
+**Pós-condição:** Ao término do timeout, caso a condição de alerta ainda esteja ativa, o sistema automaticamente reativa o buzzer e publica um evento de override indicando tentativa de silenciamento indevido.
   <br>
 
-- **Resultado esperado:** Se o alerta persistir, o buzzer volta a tocar e o Dashboard registra o override. Se a condição crítica tiver sido resolvida dentro do período, o sistema permanece silencioso e retorna ao estado normal.
+**Resultado esperado:** Se o alerta persistir, o buzzer volta a tocar e o Dashboard registra o override. Se a condição crítica tiver sido resolvida dentro do período, o sistema permanece silencioso e retorna ao estado normal.
 
 
 **Algumas evidências do nosso Dashboard e Protótipo:**
