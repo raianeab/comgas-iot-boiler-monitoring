@@ -53,10 +53,27 @@ Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
 
 ## 🔧 Instalação
 
-Acrescentar as informações necessárias sobre pré-requisitos (IDEs, serviços etc.) e instalação básica do projeto, descrevendo as versões utilizadas.
+## Pré-requisitos
 
-Posicione aqui um link para o Manual de Instruções. (Link do Template: https://docs.google.com/document/d/1HqNJ_Ex2HnDIw98rVrJIXhpvu9lmujeO/edit) (Sprint 4)
+Para executar este projeto, você precisará de:
 
+- **Dispositivos IoT**: 
+- **Conexão de rede**: 
+- **Plataforma de dados**: 
+- **Servidor**: 
+- **Ferramentas de desenvolvimento**: 
+
+## Instalação Básica
+
+A instalação completa envolve três etapas principais:
+
+1. **Configuração dos dispositivos**:
+2. **Configuração do servidor**: 
+3. **Configuração da interface**:
+
+## Manual de Instruções Completo
+
+[Manual de Instruções Completo](link)
 
 ## 🗃 Histórico de lançamentos
 
