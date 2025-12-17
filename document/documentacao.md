@@ -1250,9 +1250,55 @@ Esta arquitetura de três camadas garante que todos os requisitos funcionais e n
 
 ### 3.3.5. Arquitetura Refinada da Solução (sprint 5)
 
-\_Descreva a revisão da arquitetura técnica da solução de forma detalhada (visão de arquitetura). <br>
+A arquitetura refinada da solução unifica as visões de hardware e software em um fluxo contínuo de dados, desde a coleta física até a visualização pelo usuário final. Esta abordagem integrada, baseada no modelo RM-ODP (Reference Model of Open Distributed Processing), elimina a separação artificial entre "IoT" e "Web", tratando o sistema como um pipeline único de processamento de informações.
 
-Justifique como a arquitetura suporta os requisitos funcionais e não funcionais. <br>
+A solução está estruturada em quatro colunas principais, conforme ilustrado no diagrama unificado abaixo:
+
+<div align="center" style="margin-bottom: 1em;">
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura 7</strong> - Arquitetura do Protótipo Refinada</p>
+
+<img src="https://res.cloudinary.com/ddroasinb/image/upload/v1764328503/ArquiteturaRefinada" alt="Arquitetura do Protótipo - Parte Física"><br />
+<p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
+   Fonte: Grupo 4, Faculdade Inteli 2025.
+</p>
+</div>
+
+#### 1. Camada de Sensoriamento (Physical Layer)
+Esta é a fronteira física do sistema, onde ocorre a interação direta com o ambiente industrial.
+- **Componentes**: Sensores DS18B20 (Temperatura) e YF-S201 (Vazão).
+- **Protocolo**: 1-Wire (para temperatura) e Pulsos Digitais (para vazão).
+- **Função**: Coleta de dados brutos em tempo real diretamente nas tubulações. A escolha do protocolo 1-Wire permite múltiplos sensores em um único barramento, simplificando o cabeamento físico.
+
+#### 2. Camada de Borda e Gateway (Edge Layer)
+Responsável pela digitalização e transmissão inicial dos dados.
+- **Componentes**:
+    - **Pods de Sensores (ESP32 Slave)**: Microcontroladores que leem os sensores e formatam os pacotes de dados.
+    - **Central Gateway (ESP32 Master)**: Atua como concentrador, recebendo dados dos Pods via ESP-NOW (protocolo leve e de baixa latência) e encaminhando para a nuvem.
+- **Protocolo de Saída**: MQTT sobre Wi-Fi.
+- **Função**: Realiza o pré-processamento (edge computing), agregação de dados e garante a conectividade segura com a internet. A separação entre Pods e Gateway aumenta a modularidade e facilita a manutenção.
+
+#### 3. Camada de Backend e Persistência (Cloud Layer)
+O núcleo lógico do sistema, hospedado na nuvem (Render).
+- **Componentes**:
+    - **Broker MQTT (HiveMQ)**: Recebe as mensagens dos dispositivos.
+    - **API Server (Node.js/Express)**: Processa regras de negócio, gerencia alertas e autenticação.
+    - **Banco de Dados (PostgreSQL + Supabase)**: Armazena histórico de telemetria, usuários e configurações.
+- **Protocolo**: MQTTS (seguro) para ingestão e HTTPS para API.
+- **Função**: Garante a integridade dos dados, executa a lógica de alertas críticos e fornece endpoints seguros para o frontend. A utilização de um banco relacional robusto assegura a consistência das transações.
+
+#### 4. Camada de Aplicação (User Layer)
+A interface de interação com os operadores e gestores.
+- **Componentes**: Aplicação Web (React + Vite + Tailwind).
+- **Funcionalidades**: Dashboards em tempo real, gestão de usuários, configuração de alarmes e relatórios históricos.
+- **Protocolo**: HTTPS e WebSocket (para atualizações em tempo real).
+- **Função**: Transforma dados técnicos em informações acionáveis para tomada de decisão, com foco em usabilidade e responsividade.
+
+#### Justificativa de Suporte aos Requisitos
+Esta arquitetura unificada atende diretamente aos requisitos críticos:
+- **Escalabilidade**: A separação em camadas permite escalar o backend independentemente dos dispositivos físicos.
+- **Segurança**: Criptografia ponta a ponta (TLS) desde o Gateway até o Browser.
+- **Interoperabilidade**: Uso de padrões abertos (MQTT, JSON, REST) facilita integrações futuras.
+- **Manutenibilidade**: A estrutura modular permite atualizar o firmware dos dispositivos ou o código do servidor sem interromper todo o sistema.
 
 A revisão deverá incluir comentários sobre cada ponto levantado, mostrando como os ajustes foram realizados, além da descrição da arquitetura revisada.\_
 
