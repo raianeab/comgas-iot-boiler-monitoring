@@ -65,11 +65,45 @@ Para executar este projeto, você precisará de:
 
 ## Instalação Básica
 
-A instalação completa envolve três etapas principais:
+### 1. Configurar os dispositivos IoT
 
-1. **Configuração dos dispositivos**: Programar os módulos IoT com as credenciais da rede
-2. **Configuração do servidor**: Instalar e configurar o backend e banco de dados
-3. **Configuração da interface**: Preparar o dashboard web para visualização dos dados
+- Abra os arquivos de firmware na pasta `src/firmware/` e substitua os valores de `WIFI_SSID`, `WIFI_PASSWORD`, `MQTT_BROKER`, `MQTT_PORT`, `MQTT_USER`, `MQTT_PASS` e `CA_CERT` pelas informações da sua rede e servidor MQTT:
+```cpp
+WIFI_SSID = "sua_rede_wifi"
+WIFI_PASSWORD = "sua_senha_wifi"
+MQTT_BROKER = "IP_do_servidor_MQTT"
+MQTT_PORT = 8883
+MQTT_USER = "thermoflow"
+MQTT_PASS = "ThermoFlow@2024!"
+CA_CERT = "certificado_CA"
+```
+
+### 2. Configurar o servidor backend
+
+- Instale as dependências e configure o arquivo `.env`:
+```bash
+cd backend/
+npm install
+```
+
+- Crie o arquivo `.env` com as seguintes variáveis:
+```env
+PORT=3000
+SUPABASE_URL=sua_url_supabase
+SUPABASE_KEY=sua_chave_supabase
+MQTT_BROKER_URL=mqtt://localhost:1883
+```
+
+- Execute as migrações e inicie o servidor:
+```bash
+npm run migrate
+npm run build
+npm start
+```
+
+### 3. Configurar a interface web
+
+- Preparar o dashboard web para visualização dos dados.
 
 ## Manual de Instruções Completo
 
