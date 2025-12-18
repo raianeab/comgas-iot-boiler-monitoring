@@ -26,6 +26,9 @@
   // Canal LEDC para buzzer
   const int BUZZER_CHANNEL = 1;
 
+  // Enum de status do dispositivo (declarado antes de ser usado)
+  enum DeviceStatus { STATUS_OK, STATUS_TIMEOUT, STATUS_INCONSISTENCY, STATUS_OFFLINE };
+
   // Timeout de sensores e flag offline
   const unsigned long TIMEOUT_MS = 10000;
   bool offlineFlag = false;
@@ -167,7 +170,7 @@
     }
   }
 
-  enum DeviceStatus { STATUS_OK, STATUS_TIMEOUT, STATUS_INCONSISTENCY, STATUS_OFFLINE };
+  // Variáveis de status (enum já declarado acima)
   DeviceStatus currentStatus = STATUS_OFFLINE;
   DeviceStatus lastStatus = STATUS_OFFLINE;
 

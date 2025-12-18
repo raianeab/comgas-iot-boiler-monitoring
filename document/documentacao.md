@@ -2,7 +2,7 @@
 
 <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/inteli_kumw99">
 
-## Thermo FLow
+## Thermo Flow
 
 #### Nomes dos integrantes do grupo
 
@@ -192,7 +192,7 @@ Com a abertura do mercado livre, houve uma alteração significativa nas dinâmi
 Considerando esse contexto de mercado dinâmico, é fundamental examinar as pressões competitivas na indústria por meio da análise estruturada das Cinco Forças de Porter, que esclarece os desafios e oportunidades para a Comgás no atual cenário brasileiro.
 
 <div style="text-align: center;">
-   <p style="font-size: smaller; margin-bottom: 5px;">Figura x - 5 Forças de Porter</p>
+   <p style="font-size: smaller; margin-bottom: 5px;">Figura 1 - 5 Forças de Porter</p>
    <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/5-forcas-porter_q6x297" alt="Descrição da imagem" />
    <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
@@ -245,7 +245,7 @@ A **eletrificação** e a expansão de **renováveis** (solar/eólica + armazena
 
 <div align="center">
 
-_FIGURA X - Template Análise SWOT_
+_FIGURA 2 - Template Análise SWOT_
 ![Análise SWOT](https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/swot_k7frmz)  
 <sub>Fonte: autoria própria, 2025</sub>
 
@@ -344,7 +344,7 @@ No contexto da Comgás, essa metodologia conecta necessidades operacionais de mo
 
 <div align="center">
 
-_FIGURA X - Canvas Proposta de Valor_  
+_FIGURA 3 - Canvas Proposta de Valor_  
 ![Canvas Proposta de Valor](https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/canvas-proposta-valor_ut638d)  
 <sub>Fonte: autoria própria (grupo: ComIoT), 2025</sub>
 
@@ -362,7 +362,7 @@ De acordo com o Guia PMBOK (PMI, 2013), sua aplicação orienta a alocação efi
 
 Tudo isso contribui para a efetividade na entrega do projeto que está sendo realizado para a Comgás.
 
-_FIGURA X - Matriz de Risco_  
+_FIGURA 4 - Matriz de Risco_  
 ![Matriz de Risco](https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/matriz-de-risco_a2vlpb)
 <sub>Fonte: autoria própria (grupo: ComIoT), 2025</sub>
 
@@ -384,7 +384,6 @@ Essas relações permitem compreender como determinados riscos podem se transfor
 | `10` | Alto custo de implementação e manutenção                                         | Maior qualidade, durabilidade e menor manutenção futura         |
 | `11` | Leituras imprecisas em ambiente real devido a limitações dos sensores            | Expansão da gama de testes e simulações de ambientes reais      |
 
----
 
 #### Conformidade e Segurança
 
@@ -394,7 +393,7 @@ Embora a não conformidade possa representar riscos operacionais e legais, na co
 
 Da mesma forma, a adoção de **protocolos de segurança e criptografia de dados** são aspectos essenciais em soluções IoT conectadas à nuvem.
 
----
+
 
 #### Confiabilidade Operacional e Integridade dos Dados
 
@@ -404,7 +403,6 @@ Nesse sentido, a adoção de **estruturas de dados robustas**, **realocação de
 
 Além disso, o risco de leituras imprecisas serve de estímulo para a **ampliação dos cenários de teste** e o **refinamento dos algoritmos de cálculo térmico**, assegurando maior precisão e eficiência energética.
 
----
 
 #### Sustentabilidade e Eficiência Técnica
 
@@ -414,7 +412,7 @@ Porém, esses fatores também impulsionam melhorias contínuas como o desenvolvi
 
 Essas ações resultam não apenas em um produto mais confiável, mas também em ganhos de **eficiência energética**, **redução de desperdícios** e **melhoria da sustentabilidade operacional**.
 
----
+
 
 #### Mercado e Estratégia
 
@@ -422,7 +420,6 @@ Por fim, riscos relacionados à **concorrência de mercado** representam uma opo
 
 A pressão competitiva estimula o desenvolvimento de uma **plataforma modular, adaptável e voltada às necessidades específicas da Comgás**, criando valor estratégico e fortalecendo a posição da empresa frente a soluções semelhantes já disponíveis no mercado.
 
----
 
 #### Conclusão
 
@@ -611,7 +608,6 @@ De acordo com Alan Cooper (1999), criador do conceito, personas permitem que equ
 
 **As personas completas podem ser acessadas neste link:** [Link para o documento ou protótipo de personas](https://www.canva.com/design/DAG2iTNgHFc/lF--HefvWf7WDTctiKr1Zw/edit?utm_content=DAG2iTNgHFc&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
 
----
 
 <div align="center" style="margin-bottom: 1em;">
 <p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - Persona 1 - Comgás</p>
@@ -666,7 +662,6 @@ Médio – familiarizado com planilhas e aplicativos de gestão, mas prefere int
 
 “Preciso de informações confiáveis e fáceis de entender para tomar decisões rápidas e mostrar transparência aos moradores.”
 
----
 
 <div align="center" style="margin-bottom: 1em;">
 <p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - Persona 2 - Comgás</p>
@@ -721,7 +716,6 @@ Baixo a médio – sabe usar smartphone e aplicativos simples, mas tem dificulda
 
 “Quero saber quando algo dá problema antes que o morador venha reclamar que ficou sem água quente.”
 
----
 
 <div align="center" style="margin-bottom: 1em;">
 <p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figure x</strong> - Persona 3 - Comgás</p>
@@ -770,7 +764,6 @@ Carlos atua na Comgás há mais de 10 anos e é responsável por supervisionar a
 
 ### Cenários de interação:
 
----
 
 Carlos utiliza o sistema da Comgás tanto no notebook quanto no celular durante inspeções. Ele acompanha alertas de consumo anormal, consulta o histórico de falhas e entra em contato com o síndico (George) ou o zelador (Juvenal) quando identifica irregularidades. Também usa relatórios automáticos para orientar equipes de manutenção e apresentar resultados à gerência.
 
@@ -782,9 +775,7 @@ Alto – domina softwares de monitoramento e análise de dados, utiliza dashboar
 
 > “Segurança e eficiência andam juntas — o desafio é garantir que o cliente entenda isso com clareza e confie nas soluções que oferecemos.”
 
----
 
----
 
 ### **Síntese final das personas**
 
@@ -799,7 +790,6 @@ Essas diferenças reforçam a importância de um **sistema flexível e colaborat
 
 Em conjunto, as personas revelam um ecossistema interdependente, onde **comunicação eficiente e acesso à informação** são fatores essenciais para o sucesso da solução. Essa compreensão orienta o design do produto e as próximas etapas do projeto, como o mapeamento da jornada do usuário e a definição de requisitos funcionais.
 
----
 
 ### 3.2.2. Jornada do Usuário
 
@@ -950,7 +940,7 @@ O diagrama de arquitetura deve:
 - _Mostrar ligações entre os elementos (com fio ou sem fio) – incluindo conexões com sensores e atuadores, conexão com WiFi, entre outros_
 
 <div style="text-align: center;">
-   <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Diagrama da Arquitetura</p>
+   <p style="font-size: smaller; margin-bottom: 5px;">Figura 5 - Diagrama da Arquitetura</p>
    <img src="/assets/diagrama-arquitetura.png" alt="Diagrama da Arquitetura" />
    <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
@@ -995,7 +985,8 @@ A seguir, apresentamos a visualização modular da arquitetura, começando pela 
 #### Parte Física: Pods de Sensores - Rede Local WiFi
 
 <div align="center" style="margin-bottom: 1em;">
-<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura x</strong> - Arquitetura do Protótipo: Parte Física (Microcontroladores e Sensores)</p>
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura 6</strong> - Arquitetura do Protótipo: Parte Física (Microcontroladores e Sensores)</p>
+
 <img src="https://res.cloudinary.com/ddroasinb/image/upload/v1764328503/ParteFisica.png" alt="Arquitetura do Protótipo - Parte Física"><br />
 <p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
    Fonte: Grupo 4, Faculdade Inteli 2025.
@@ -1015,7 +1006,9 @@ Cada pod é equipado com um **microcontrolador ESP32 dedicado**, que realiza as 
 #### Gateway Central (ESP-Central): Agregação de Dados e Interface Local
 
 <div align="center" style="margin-bottom: 1em;">
-<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura x</strong> - Gateway Central (ESP-Central): Componentes de Interface HMI</p>
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura 7</strong> - Gateway Central (ESP-Central): Componentes de Interface HMI</p>
+
+
 <img src="https://res.cloudinary.com/ddroasinb/image/upload/v1764329667/Dispositivos.png" alt="Gateway Central - ESP-Central"><br />
 <p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
    Fonte: Grupo 4, Faculdade Inteli 2025.
@@ -1123,7 +1116,8 @@ A arquitetura da aplicação web representa a camada de software responsável pe
 Esta seção complementa a **Arquitetura do Protótipo Físico** (descrita anteriormente), fornecendo a visão de software da solução completa. Enquanto a arquitetura física detalha os componentes de hardware (ESP32, sensores, displays), esta seção documenta as tecnologias de software utilizadas para processar, armazenar e visualizar os dados coletados.
 
 <div align="center" style="margin-bottom: 1em;">
-<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura x</strong> - Arquitetura da Aplicação Web</p>
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura 8</strong> - Arquitetura da Aplicação Web</p>
+
 <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/arch_web" alt="Arquitetura da Aplicação Web"><br />
 <p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
    Fonte: Grupo 4, Faculdade Inteli 2025.
@@ -1246,15 +1240,59 @@ Esta arquitetura de três camadas garante que todos os requisitos funcionais e n
 
 ### 3.3.5. Arquitetura Refinada da Solução (sprint 5)
 
-\_Descreva a revisão da arquitetura técnica da solução de forma detalhada (visão de arquitetura). <br>
+A arquitetura refinada da solução unifica as visões de hardware e software em um fluxo contínuo de dados, desde a coleta física até a visualização pelo usuário final. Esta abordagem integrada, baseada no modelo RM-ODP (Reference Model of Open Distributed Processing), elimina a separação artificial entre "IoT" e "Web", tratando o sistema como um pipeline único de processamento de informações.
 
-Justifique como a arquitetura suporta os requisitos funcionais e não funcionais. <br>
+A solução está estruturada em quatro colunas principais, conforme ilustrado no diagrama unificado abaixo:
+
+<div align="center" style="margin-bottom: 1em;">
+<p style="margin-bottom: 0.3em; font-style: italic;"><strong>Figura 7</strong> - Arquitetura do Protótipo Refinada</p>
+
+<img src="https://res.cloudinary.com/ddroasinb/image/upload/v1764328503/ArquiteturaRefinada" alt="Arquitetura do Protótipo - Parte Física"><br />
+<p style="margin-top: 0.3em; font-size: 0.9em; font-style: italic;">
+   Fonte: Grupo 4, Faculdade Inteli 2025.
+</p>
+</div>
+
+#### 1. Camada de Sensoriamento (Physical Layer)
+Esta é a fronteira física do sistema, onde ocorre a interação direta com o ambiente industrial.
+- **Componentes**: Sensores DS18B20 (Temperatura) e YF-S201 (Vazão).
+- **Protocolo**: 1-Wire (para temperatura) e Pulsos Digitais (para vazão).
+- **Função**: Coleta de dados brutos em tempo real diretamente nas tubulações. A escolha do protocolo 1-Wire permite múltiplos sensores em um único barramento, simplificando o cabeamento físico.
+
+#### 2. Camada de Borda e Gateway (Edge Layer)
+Responsável pela digitalização e transmissão inicial dos dados.
+- **Componentes**:
+    - **Pods de Sensores (ESP32 Slave)**: Microcontroladores que leem os sensores e formatam os pacotes de dados.
+    - **Central Gateway (ESP32 Master)**: Atua como concentrador, recebendo dados dos Pods via ESP-NOW (protocolo leve e de baixa latência) e encaminhando para a nuvem.
+- **Protocolo de Saída**: MQTT sobre Wi-Fi.
+- **Função**: Realiza o pré-processamento (edge computing), agregação de dados e garante a conectividade segura com a internet. A separação entre Pods e Gateway aumenta a modularidade e facilita a manutenção.
+
+#### 3. Camada de Backend e Persistência (Cloud Layer)
+O núcleo lógico do sistema, hospedado na nuvem (Render).
+- **Componentes**:
+    - **Broker MQTT (HiveMQ)**: Recebe as mensagens dos dispositivos.
+    - **API Server (Node.js/Express)**: Processa regras de negócio, gerencia alertas e autenticação.
+    - **Banco de Dados (PostgreSQL + Supabase)**: Armazena histórico de telemetria, usuários e configurações.
+- **Protocolo**: MQTTS (seguro) para ingestão e HTTPS para API.
+- **Função**: Garante a integridade dos dados, executa a lógica de alertas críticos e fornece endpoints seguros para o frontend. A utilização de um banco relacional robusto assegura a consistência das transações.
+
+#### 4. Camada de Aplicação (User Layer)
+A interface de interação com os operadores e gestores.
+- **Componentes**: Aplicação Web (React + Vite + Tailwind).
+- **Funcionalidades**: Dashboards em tempo real, gestão de usuários, configuração de alarmes e relatórios históricos.
+- **Protocolo**: HTTPS e WebSocket (para atualizações em tempo real).
+- **Função**: Transforma dados técnicos em informações acionáveis para tomada de decisão, com foco em usabilidade e responsividade.
+
+#### Justificativa de Suporte aos Requisitos
+Esta arquitetura unificada atende diretamente aos requisitos críticos:
+- **Escalabilidade**: A separação em camadas permite escalar o backend independentemente dos dispositivos físicos.
+- **Segurança**: Criptografia ponta a ponta (TLS) desde o Gateway até o Browser.
+- **Interoperabilidade**: Uso de padrões abertos (MQTT, JSON, REST) facilita integrações futuras.
+- **Manutenibilidade**: A estrutura modular permite atualizar o firmware dos dispositivos ou o código do servidor sem interromper todo o sistema.
 
 A revisão deverá incluir comentários sobre cada ponto levantado, mostrando como os ajustes foram realizados, além da descrição da arquitetura revisada.\_
 
 ## 3.4. Resultados
-
-_Nesta seção, detalhe os resultados obtidos com a implementação, de acordo com o disposto nas subseções._
 
 ### 3.4.1. Protótipo Inicial do Projeto usando o Simulador Wokwi
 
@@ -1280,7 +1318,7 @@ A figura apresentada ilustra toda a configuração da simulação na plataforma 
 
 Esta **“Bancada Virtual”** demonstra efetivamente todos os conceitos e funcionalidades que serão implementados no dispositivo físico final.
 
-_FIGURA X - Protótipo no Simulador Wokwi_  
+_FIGURA 9 - Protótipo no Simulador Wokwi_  
 ![Protótipo Wokwi](https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/prototipo-wokwi_iqowdc)  
 <sub>Fonte: autoria própria (grupo: ComIoT), 2025</sub>
 
@@ -1345,7 +1383,7 @@ Por último, para alertas sonoros em situações que requerem atenção do opera
 #### Na imagem abaixo temos um registro de todo o hardware:
 
 <div style="text-align: center;">
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Protótipo Físico</p>
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura 10 - Protótipo Físico</p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/fotoprototipo" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
@@ -1379,25 +1417,25 @@ Após validação com a Comgas na spint review 2, o grupo ComIoT decidiu modular
 Veja abaixo as imagens que representam a solução modularizada:
 
 <div style="text-align: center;">
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Protótipo Central</p>
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura 11 - Protótipo Central</p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/central" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (ComIoT, 2025)</em></p>
 </div>
 
 <div style="text-align: center;">
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Temperatura Ida (Protótipo Secundário)</p>
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura 12 - Temperatura Ida (Protótipo Secundário)</p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/ida" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (ComIoT, 2025)</em></p>
 </div>
 
 <div style="text-align: center;">
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Temperatura Volta (Protótipo Secundário)</p>
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura 13 - Temperatura Volta (Protótipo Secundário)</p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/volta" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (ComIoT, 2025)</em></p>
 </div>
 
 <div style="text-align: center;">
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Vazão (Protótipo Secundário)</p>
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura 14 - Vazão (Protótipo Secundário)</p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/vazao" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (ComIoT, 2025)</em></p>
 </div>
@@ -1557,13 +1595,17 @@ Dessa forma, definimos com clareza os papéis dos usuários (zelador e síndico)
 Antes de ir para o diagrama, é importante entender algumas convenções usadas nos diagramas:
 ![Legenda](https://res.cloudinary.com/ddroasinb/image/upload/v1765199220/legenda.jpg)
 
-- **Actor:** Síndico e Zelador;
-- **PodSensor:** Módulos sensores;
-- **Gateway:** Módulo central com processamento e IHM (interface humano máquina);
-- **MQTT Broker:** Broker da rede Comgás;
-- **Backend e Dashboard:** Servidor Node.js e banco Supabase respectivamente;
+**Actor:** Síndico e Zelador;
+ <br>
+**PodSensor:** Módulos sensores;
+ <br>
+**Gateway:** Módulo central com processamento e IHM (interface humano máquina);
+ <br>
+**MQTT Broker:** Broker da rede Comgás;
+ <br>
+**Backend e Dashboard:** Servidor Node.js e banco Supabase respectivamente;
 
-#### Cenário 1 — Fluxo de Alerta (sucesso)
+### Cenário 1: Fluxo de Alerta (sucesso)
 
 Descrição curta:
 
@@ -1574,19 +1616,19 @@ Descrição curta:
 
 ![Cenario 1)](https://res.cloudinary.com/ddroasinb/image/upload/v1765198920/cenario1.jpg)
 
-- **Pré-condição:** Limite de temperatura configurado, rede/MQTT conectados e Pod gerando leitura acima do limite.
+**Pré-condição:** Limite de temperatura configurado, rede/MQTT conectados e Pod gerando leitura acima do limite.
   <br>
-- **Procedimento:**
+**Procedimento:**
   1. Pod publica telemetria contendo valor acima do limite.
   2. Gateway recebe (assinatura), processa e publica alerta.
   3. Dashboard (backend) mostra pop-up e envia e-mail.
   4. Zelador vai até a IHM e segura botão de mute por 3s.
      <br>
-- **Pós-condição:** Buzzer silenciado (mute flag true), LED vermelho continua aceso e Dashboard registra evento de mute.
+**Pós-condição:** Buzzer silenciado (mute flag true), LED vermelho continua aceso e Dashboard registra evento de mute.
   <br>
-- **Resultado esperado:** Buzzer para ao detectar hold > 3s, LED vermelho fica aceso até o alerta cessar, mensagem MQTT de mute publicada e e-mail enviado ao contato configurado.
+**Resultado esperado:** Buzzer para ao detectar hold > 3s, LED vermelho fica aceso até o alerta cessar, mensagem MQTT de mute publicada e e-mail enviado ao contato configurado.
 
-#### Cenário 2 — Análise de Dados (sucesso)
+### Cenário 2:  Análise de Dados (sucesso)
 
 Descrição curta:
 
@@ -1596,18 +1638,18 @@ Descrição curta:
 
 ![Cenario 2)](https://res.cloudinary.com/ddroasinb/image/upload/v1765199122/cenario2.jpg)
 
-- **Pré-condição:** Dashboard com dados históricos (pelo menos 7 dias). Usuário autenticado.
+**Pré-condição:** Dashboard com dados históricos (pelo menos 7 dias). Usuário autenticado.
   <br>
-- **Procedimento:**
+**Procedimento:**
   1. Síndico acessa seção de relatórios;
   2. Escolhe intervalo;
   3. Clica em gerar PDF.
      <br>
-- **Pós-condição:** PDF gerado e disponível para download.
+**Pós-condição:** PDF gerado e disponível para download.
   <br>
-- **Resultado esperado:** Relatório contém gráfico de energia térmica, resumo de consumo de gás e eventos de alerta, timestamp correto e download concluído sem erro.
+**Resultado esperado:** Relatório contém gráfico de energia térmica, resumo de consumo de gás e eventos de alerta, timestamp correto e download concluído sem erro.
 
-#### Cenário 3 — Falha operacional - fator humano (robustez)
+### Cenário 3: Falha operacional - fator humano (robustez)
 
 Descrição curta:
 
@@ -1616,23 +1658,22 @@ Descrição curta:
 
 ![Cenario 3)](https://res.cloudinary.com/ddroasinb/image/upload/v1765199182/cenario3.jpg)
 
-- **Pré-condição:** Alerta crítico ativo e buzzer previamente silenciado pelo botão de físico.
+**Pré-condição:** Alerta crítico ativo e buzzer previamente silenciado pelo botão de físico.
 
 <br>
 
-- **Procedimento:**
+**Procedimento:**
 
   1. Zelador aciona o botão de mute por 3s, silenciando o buzzer temporariamente.
   2. O gateway inicia um timer com valor definido via configuração MQTT;
   3. O zelador deixa o local sem realizar qualquer ação corretiva, permitindo que a condição crítica permaneça ativa.
      <br>
 
-- **Pós-condição:** Ao término do timeout, caso a condição de alerta ainda esteja ativa, o sistema automaticamente reativa o buzzer e publica um evento de override indicando tentativa de silenciamento indevido.
+**Pós-condição:** Ao término do timeout, caso a condição de alerta ainda esteja ativa, o sistema automaticamente reativa o buzzer e publica um evento de override indicando tentativa de silenciamento indevido.
   <br>
 
-- **Resultado esperado:** Se o alerta persistir, o buzzer volta a tocar e o Dashboard registra o override. Se a condição crítica tiver sido resolvida dentro do período, o sistema permanece silencioso e retorna ao estado normal.
+**Resultado esperado:** Se o alerta persistir, o buzzer volta a tocar e o Dashboard registra o override. Se a condição crítica tiver sido resolvida dentro do período, o sistema permanece silencioso e retorna ao estado normal.
 
----
 
 **Algumas evidências do nosso Dashboard e Protótipo:**
 
@@ -1666,22 +1707,190 @@ Descrição curta:
    <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
-6. Protótipo passou nos casos de teste
-
 #### Conclusões
 
 Dessa forma, a nossa arquitetura central junto dos Pods aumenta a resiliência e facilita a manutenção do sistema, uma vez que os pods podem ser trocáveis sem derrubar o gateway, junto do uso de MQTT e buffering local (SD) que garante continuidade de telemetria mesmo em quedas temporárias de rede.
 
-### 3.4.4. Protótipo Físico do Projeto (online) (sprint 4)
 
-_Aqui você deve registrar diversas situações de uso de seu sistema como um todo, indicando exemplos de ação do usuário e resposta do sistema, apontando como o ambiente deverá estar configurado para receber a ação e produzir a resposta. Estes registros serão utilizados para testar seu sistema, portanto, descreva várias situações, incluindo não apenas casos de sucesso, mas também de falha nos comportamentos do sistema. <br>
-**Desta vez, utilize diagramas de sequência UML para descrever os fluxos de teste do sistema.** <br>
-Siga as nomenclaturas e convenções já utilizadas anteriormente, e não se esqueça dos alinhamentos de negócios e experiência do usuário para pensar em situações representativas. Inclua figuras do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
+### 3.4.5. Protótipo Final do Projeto 
 
-### 3.4.5. Protótipo Final do Projeto (sprint 5)
+##  Introdução
 
-_Registre as situações de uso do sistema revisadas utilizando a modelagem UML para descrever os fluxos de teste. <br>
-Também inclua figuras da versão final do protótipo físico e dashboards, além de descrições dos testes realizados para ilustrar o funcionamento do protótipo._
+Esta seção apresenta a versão final do protótipo do sistema **ThermoFlow**, desenvolvido para o monitoramento de caldeiras a gás. O protótipo foi aprimorado ao longo das sprints, incorporando feedbacks e validações técnicas. Aqui, são documentadas as situações de uso revisadas, fluxos de teste, o protótipo físico final, dashboards e os resultados dos testes realizados.
+
+---
+
+## Situações de Uso Revisadas (UML)
+
+### Atores do Sistema
+
+* **Síndico/Gestor**: Responsável por monitorar o desempenho das caldeiras e tomar decisões baseadas em dados.
+* **Zelador/Técnico**: Responsável pela manutenção e verificação física das caldeiras.
+* **Sistema de Caldeira**: Representa a caldeira e seus sensores integrados.
+* **Plataforma de Monitoramento**: Interface web para visualização de dados em tempo real.
+
+### Casos de Uso
+
+#### UC01 — Monitorar Temperatura e Vazão
+
+* **Objetivo**: Monitorar em tempo real a temperatura e a vazão da água na caldeira.
+* **Ator Principal**: Síndico/Gestor.
+
+**Pré-condições:**
+
+* O sistema está ligado e conectado à rede Wi‑Fi.
+* Sensores devidamente calibrados.
+
+**Fluxo Principal:**
+
+1. O sistema coleta dados dos sensores de temperatura e vazão.
+2. Os dados são processados e exibidos no display local e na plataforma web.
+
+**Fluxos Alternativos:**
+
+* Falha na conexão Wi‑Fi: os dados são armazenados localmente e sincronizados após a reconexão.
+
+**Pós-condições:**
+
+* Dados registrados e disponibilizados para análise.
+
+---
+
+#### UC02 — Gerar Alertas de Anomalias
+
+* **Objetivo**: Notificar o usuário sobre condições anormais de operação.
+* **Ator Principal**: Zelador/Técnico.
+
+**Pré-condições:**
+
+* O sistema está em operação.
+* Limites de temperatura e vazão configurados.
+
+**Fluxo Principal:**
+
+1. O sistema detecta uma leitura fora dos parâmetros definidos.
+2. Um alerta é exibido no display local e uma notificação é enviada via MQTT.
+
+**Fluxos Alternativos:**
+
+* Alerta ignorado: o sistema continua monitorando e atualiza o status.
+
+**Pós-condições:**
+
+* O usuário é notificado e pode tomar as devidas ações.
+
+---
+
+##  Fluxos de Teste Associados aos Casos de Uso
+
+### Teste UC01 — Monitoramento de Temperatura e Vazão
+
+* **Funcionalidade Testada**: Leitura e exibição de dados dos sensores.
+* **Cenário de Teste**: Simulação de variações de temperatura e vazão.
+* **Resultado Esperado**: Dados exibidos corretamente no display e na plataforma web.
+* **Resultado Obtido**: Dados exibidos conforme esperado, com atualização em tempo real.
+
+---
+
+### Teste UC02 — Geração de Alertas
+
+* **Funcionalidade Testada**: Detecção e notificação de anomalias.
+* **Cenário de Teste**: Simulação de temperatura acima do limite configurado.
+* **Resultado Esperado**: Alerta exibido no display e notificação enviada.
+* **Resultado Obtido**: O sistema emitiu o alerta conforme configurado.
+
+---
+
+## Protótipo Físico — Versão Final
+
+O protótipo físico final foi desenvolvido com foco em robustez e usabilidade, incorporando os seguintes componentes principais:
+
+### Visão Geral do Conjunto
+
+* **Imagem 1**: *[Inserir foto do protótipo montado]*
+  **Descrição**: Visão geral mostrando todos os componentes integrados na caixa de proteção, com disposição organizada dos módulos e saída para os cabos dos sensores.
+
+### Interface do Usuário
+
+* **Imagem 2**: *[Inserir foto do display em funcionamento]*
+  **Descrição**: Interface do display TFT mostrando leituras em tempo real de temperatura e vazão, com indicadores de status do sistema.
+
+### Detalhes dos Sensores
+
+* **Imagem 3**: *[Inserir foto dos sensores instalados]*
+  **Descrição**: Instalação dos sensores **DS18B20** (temperatura) e **YF‑S201** (vazão), evidenciando a conexão com a tubulação.
+
+### Estrutura Interna
+
+* **Imagem 4**: *[Inserir foto do interior do gabinete]*
+  **Descrição**: Organização interna do gabinete com ESP32, módulo de energia e conexões.
+
+### Conexões Externas
+
+* **Imagem 5**: *[Inserir foto das conexões externas]*
+  **Descrição**: Conectores de alimentação e interfaces de comunicação integradas à infraestrutura existente.
+
+### Especificações Técnicas
+
+* **Dimensões**: *[Inserir medidas]*
+* **Alimentação**: *[Inserir especificações de energia]*
+* **Grau de Proteção**: *[Ex.: IP65]*
+
+### Melhorias Implementadas
+
+* *[vou Listar melhorias em relação às versões anteriores]*
+* *[vou Mencionar aspectos de usabilidade]*
+* *[vou Destacar inovações implementadas]*
+
+
+### Notas de Manutenção
+
+* *[Informações sobre manutenção preventiva]*
+* *[Frequência recomendada de calibração]*
+* *[Procedimentos de solução de problemas]*
+---
+
+## Dashboards — Versão Final
+
+O dashboard da plataforma web foi desenvolvido para fornecer uma visão abrangente do sistema:
+
+* **Gráficos de Temperatura e Vazão**: Dados em tempo real.
+
+* **Status do Sistema**: Indicação de operação normal ou alertas.
+
+* **Histórico de Dados**: Análise de tendências ao longo do tempo.
+
+* **Imagem**: *Dashboard de Monitoramento*
+  **Descrição**: Interface web com gráficos de temperatura e vazão e status do sistema.
+  **Funcionalidade**: Auxilia no monitoramento do desempenho da caldeira e identificação de problemas.
+
+---
+
+
+
+## Tipos de Testes Realizados
+
+#### Testes Funcionais
+
+* **Ambiente**: Agua quente simulando caldeira em escala reduzida.
+* **Procedimentos**: Verificação da leitura dos sensores, exibição de dados e geração de alertas.
+* **Resultados**: Funcionalidades validadas com sucesso.
+
+#### Testes de Integração
+
+* **Ambiente**: Rede local com acesso à internet.
+* **Procedimentos**: Comunicação entre ESP32, sensores e plataforma web.
+* **Resultados**: Comunicação estável e sincronização adequada dos dados.
+
+### Limitações
+
+* Dependência de conexão Wi‑Fi estável para transmissão em tempo real.
+* Necessidade de calibração periódica dos sensores para maior precisão.
+
+---
+ Conclusão
+
+O protótipo final do **ThermoFlow** atendeu aos requisitos definidos, demonstrando eficácia no monitoramento de caldeiras a gás. Os testes validaram a coleta, processamento e exibição de dados em tempo real. O projeto está pronto para uso e pode ser aprimorado com novos recursos, como integração com automação predial e análises preditivas. 
 
 ### 3.4.6 Testes de Usabilidade
 Os testes de usabilidade foram realizados no dia 2 de dezembro de 2025, no Inteli (Instituto de Tecnologia e Liderança), nas dependências da própria faculdade. O público-alvo foi composto por estudantes do primeiro ano, selecionados para representar usuários com pouca familiaridade prévia com a solução.
@@ -1763,7 +1972,17 @@ A análise consolidada dos testes mostra que a interface do Engenheiro atendeu d
 
 ## <a name="c4"></a>4. Conclusões e Recomendações
 
-_Escreva, de forma resumida, sobre os principais resultados do seu projeto e faça recomendações formais ao seu parceiro de projeto em relação ao uso dessa solução. Você pode aproveitar este espaço para comentar sobre possíveis materiais extras._
+No presente projeto, ThermoFlow, buscou atender de forma consistente aos objetivos apresentados pelo parceiro, validando, em nível funcional e operacional, uma solução de monitoramento inteligente de caldeiras a gás baseada em IoT. A arquitetura composta por sensores, Gateway central e plataforma web demonstrou ser adequada para a coleta, processamento, transmissão e visualização de dados críticos, como temperatura e vazão, garantindo rastreabilidade, confiabilidade e suporte à tomada de decisão.
+
+Os testes evidenciaram a robustez do sistema frente a cenários reais de operação, incluindo fluxos de sucesso e falhas operacionais de origem humana. A implementação de alertas sonoros e visuais, o mecanismo de mute temporário com reativação automática e o registro de eventos no dashboard confirmaram que o protótipo não apenas detecta anomalias, mas também induz comportamentos mais seguros e responsáveis por parte dos usuários. A análise de dados via dashboard, com geração de relatórios em PDF, validou o atendimento às necessidades gerenciais do síndico, alinhando-se ao objetivo de transparência e eficiência energética.
+
+Entretanto, os testes também evidenciaram limitações importantes a serem consideradas em evoluções futuras. Observou-se a dependência de uma conexão Wi-Fi estável para a transmissão de dados em tempo real, o que pode impactar a confiabilidade do sistema em ambientes operacionais mais restritivos. Além disso, os cenários de persistência de alerta indicaram a necessidade de mecanismos mais avançados de escalonamento e priorização de notificações, de modo a reforçar a resposta a condições críticas prolongadas.
+
+Os testes funcionais e de integração do protótipo final demonstraram estabilidade na comunicação via MQTT, correta exibição das informações em tempo real e integridade dos dados mesmo em situações de falha temporária de rede, graças ao armazenamento local e à posterior sincronização. Ainda assim, os resultados reforçam a importância de calibração periódica dos sensores, bem como da adoção de rotinas automatizadas de verificação de consistência dos dados, visando garantir maior precisão e confiabilidade das medições ao longo do tempo.
+
+Como futuras melhorias, recomenda-se ao parceiro a evolução do protótipo para testes em ambiente operacional real, com maior diversidade de cenários térmicos e hidráulicos, além da adoção de redundância de conectividade (por exemplo, LTE ou LoRaWAN) para reduzir a dependência exclusiva de Wi-Fi. Também é sugerida a implementação de análises preditivas baseadas em histórico de dados, alertas inteligentes com priorização de risco e integração com sistemas de automação predial, ampliando o valor estratégico da solução.
+
+Dessa forma, o ThermoFlow se consolida como uma base tecnológica sólida para a digitalização do monitoramento de caldeiras, oferecendo ao parceiro um caminho claro para a evolução do produto rumo a uma solução comercial robusta, segura e orientada por dados.
 
 ## <a name="c5"></a>5. Referências
 
@@ -2088,20 +2307,20 @@ As imagens devem demonstrar claramente todos os componentes e conexões, permiti
 
 
 - **FOTO 1:** <div style="text-align: center;">
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - visão superior da protoboard com resistores e capacitor. </p>
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura 15 - visão superior da protoboard com resistores e capacitor. </p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/fotofisica1" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
  
 - **FOTO 2:** <div style="text-align: center;">
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - detalhe dos resistores de 100 Ω e 39 Ω conectados em série.  </p>
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura 16 - detalhe dos resistores de 100 Ω e 39 Ω conectados em série.  </p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/fotofisica2" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
 
+- **FOTO 3:** <div style="text-align: center;">
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura 17 - visão geral do Arduino ligado à protoboard (5V, GND e pino A0).   </p>
 
-- **FOTO 3:**  <div style="text-align: center;">
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - visão geral do Arduino ligado à protoboard (5V, GND e pino A0).   </p>
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/fotofisica3" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
@@ -2365,8 +2584,8 @@ A coleta foi finalizada após aproximadamente 50 medições, garantindo uma curv
 O gráfico apresentado mostra a evolução da tensão elétrica medida em um capacitor ao longo do tempo, durante o processo de carga. Trata-se de um gráfico de dispersão com a curva exponencial ajustada, onde o eixo X representa o tempo em segundos (s) e o eixo Y representa a tensão em volts (V).
 
 
-**FOTO x:**  <div style="text-align: center;">
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Grafico 1.   </p>
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura 18 - Grafico 1.   </p>
+
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/grafico1" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>
@@ -2394,8 +2613,8 @@ Este gráfico comprova experimentalmente o aumento da tensão em função do tem
 O gráfico apresentado mostra a evolução da tensão elétrica medida em um capacitor ao longo do tempo, comparando os dados experimentais com a curva teórica prevista pelo modelo de carga de um circuito RC. No eixo X está representado o tempo em segundos (s) e no eixo Y a tensão no capacitor em volts (V).
 
 
-**FOTO x:**  <div style="text-align: center;">
-  <p style="font-size: smaller; margin-bottom: 5px;">Figura x - Grafico 2.   </p>
+  <p style="font-size: smaller; margin-bottom: 5px;">Figura 19 - Grafico 2.   </p>
+
   <img src="https://res.cloudinary.com/ddroasinb/image/upload/f_auto,q_auto/grafico2" alt="Descrição da imagem" />
   <p style="font-size: smaller; margin-top: 5px;"><em>Fonte: autoria própria (grupo: ComIoT), 2025</em></p>
 </div>

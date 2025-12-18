@@ -37,7 +37,7 @@ O projeto desenvolvido em parceria com a Comgás tem como objetivo aprimorar o m
 
 Para solucionar essas limitações, o projeto propõe o desenvolvimento de uma plataforma inteligente baseada em IoT, capaz de coletar, centralizar e analisar dados de desempenho das caldeiras. A solução visa otimizar o consumo de gás, reduzir custos operacionais e aumentar a eficiência dos sistemas de aquecimento, além de oferecer dashboards interativos para apoiar a tomada de decisões por gestores e técnicos.
 
-Vídeo de demonstração:
+Vídeo de demonstração: [https://drive.google.com/drive/folders/1Saa-2N7kXlplVcPQ-sO_MtZcOzHpUYyZ?usp=sharing](https://drive.google.com/drive/folders/1Saa-2N7kXlplVcPQ-sO_MtZcOzHpUYyZ?usp=sharing) 
 
 ## 📁 Estrutura de pastas
 
@@ -53,9 +53,63 @@ Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
 
 ## 🔧 Instalação
 
-Acrescentar as informações necessárias sobre pré-requisitos (IDEs, serviços etc.) e instalação básica do projeto, descrevendo as versões utilizadas.
+## Pré-requisitos
 
-Posicione aqui um link para o Manual de Instruções. (Link do Template: https://docs.google.com/document/d/1HqNJ_Ex2HnDIw98rVrJIXhpvu9lmujeO/edit) (Sprint 4)
+Para executar este projeto, você precisará de:
+
+- **Dispositivos IoT**: Módulos sensores e controlador central (conforme especificado no manual)
+- **Conexão de rede**: Rede Wi-Fi 2.4 GHz com sinal estável
+- **Plataforma de dados**: Conta no Supabase para armazenamento
+- **Servidor**: VPS na nuvem para hospedagem do sistema
+- **Ferramentas de desenvolvimento**: Arduino IDE e Node.js para configuração inicial
+
+## Instalação Básica
+
+### 1. Configurar os dispositivos IoT
+
+- Abra os arquivos de firmware na pasta `src/firmware/` e substitua os valores de `WIFI_SSID`, `WIFI_PASSWORD`, `MQTT_BROKER`, `MQTT_PORT`, `MQTT_USER`, `MQTT_PASS` e `CA_CERT` pelas informações da sua rede e servidor MQTT:
+```cpp
+WIFI_SSID = "sua_rede_wifi"
+WIFI_PASSWORD = "sua_senha_wifi"
+MQTT_BROKER = "IP_do_servidor_MQTT"
+MQTT_PORT = 8883
+MQTT_USER = "thermoflow"
+MQTT_PASS = "ThermoFlow@2024!"
+CA_CERT = "certificado_CA"
+```
+
+### 2. Configurar o servidor backend
+
+- Instale as dependências e configure o arquivo `.env`:
+```bash
+cd backend/
+npm install
+```
+
+- Crie o arquivo `.env` com as seguintes variáveis:
+```env
+PORT=3000
+SUPABASE_URL=sua_url_supabase
+SUPABASE_KEY=sua_chave_supabase
+MQTT_BROKER_URL=mqtt://localhost:1883
+```
+
+- Execute as migrações e inicie o servidor:
+```bash
+npm run migrate
+npm run build
+npm start
+```
+
+### 3. Configurar a interface web
+
+- Preparar o dashboard web para visualização dos dados.
+
+## Manual de Instruções Completo
+
+Para instruções detalhadas sobre cada etapa da instalação, incluindo procedimentos de segurança, configurações técnicas e solução de problemas, consulte o **[Manual de Instruções Completo](https://github.com/Inteli-College/2025-2B-T16-IN04-G04/blob/main/document/ThermoFlow%20-%20Manual%20de%20Instru%C3%A7%C3%B5es.docx.pdf)**.
+
+Para mais detalhamento, o manual contém todas as informações necessárias para instalação física, configuração de software e manutenção do sistema.
 
 
 ## 🗃 Histórico de lançamentos
