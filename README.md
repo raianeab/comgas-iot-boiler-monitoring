@@ -37,7 +37,7 @@ O projeto desenvolvido em parceria com a Comgás tem como objetivo aprimorar o m
 
 Para solucionar essas limitações, o projeto propõe o desenvolvimento de uma plataforma inteligente baseada em IoT, capaz de coletar, centralizar e analisar dados de desempenho das caldeiras. A solução visa otimizar o consumo de gás, reduzir custos operacionais e aumentar a eficiência dos sistemas de aquecimento, além de oferecer dashboards interativos para apoiar a tomada de decisões por gestores e técnicos.
 
-Vídeo de demonstração:
+Vídeo de demonstração: [https://drive.google.com/drive/folders/1Saa-2N7kXlplVcPQ-sO_MtZcOzHpUYyZ?usp=sharing](https://drive.google.com/drive/folders/1Saa-2N7kXlplVcPQ-sO_MtZcOzHpUYyZ?usp=sharing) 
 
 ## 📁 Estrutura de pastas
 
