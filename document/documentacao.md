@@ -1972,7 +1972,17 @@ A análise consolidada dos testes mostra que a interface do Engenheiro atendeu d
 
 ## <a name="c4"></a>4. Conclusões e Recomendações
 
-_Escreva, de forma resumida, sobre os principais resultados do seu projeto e faça recomendações formais ao seu parceiro de projeto em relação ao uso dessa solução. Você pode aproveitar este espaço para comentar sobre possíveis materiais extras._
+No presente projeto, ThermoFlow, buscou atender de forma consistente aos objetivos apresentados pelo parceiro, validando, em nível funcional e operacional, uma solução de monitoramento inteligente de caldeiras a gás baseada em IoT. A arquitetura composta por sensores, Gateway central e plataforma web demonstrou ser adequada para a coleta, processamento, transmissão e visualização de dados críticos, como temperatura e vazão, garantindo rastreabilidade, confiabilidade e suporte à tomada de decisão.
+
+Os testes evidenciaram a robustez do sistema frente a cenários reais de operação, incluindo fluxos de sucesso e falhas operacionais de origem humana. A implementação de alertas sonoros e visuais, o mecanismo de mute temporário com reativação automática e o registro de eventos no dashboard confirmaram que o protótipo não apenas detecta anomalias, mas também induz comportamentos mais seguros e responsáveis por parte dos usuários. A análise de dados via dashboard, com geração de relatórios em PDF, validou o atendimento às necessidades gerenciais do síndico, alinhando-se ao objetivo de transparência e eficiência energética.
+
+Entretanto, os testes também evidenciaram limitações importantes a serem consideradas em evoluções futuras. Observou-se a dependência de uma conexão Wi-Fi estável para a transmissão de dados em tempo real, o que pode impactar a confiabilidade do sistema em ambientes operacionais mais restritivos. Além disso, os cenários de persistência de alerta indicaram a necessidade de mecanismos mais avançados de escalonamento e priorização de notificações, de modo a reforçar a resposta a condições críticas prolongadas.
+
+Os testes funcionais e de integração do protótipo final demonstraram estabilidade na comunicação via MQTT, correta exibição das informações em tempo real e integridade dos dados mesmo em situações de falha temporária de rede, graças ao armazenamento local e à posterior sincronização. Ainda assim, os resultados reforçam a importância de calibração periódica dos sensores, bem como da adoção de rotinas automatizadas de verificação de consistência dos dados, visando garantir maior precisão e confiabilidade das medições ao longo do tempo.
+
+Como futuras melhorias, recomenda-se ao parceiro a evolução do protótipo para testes em ambiente operacional real, com maior diversidade de cenários térmicos e hidráulicos, além da adoção de redundância de conectividade (por exemplo, LTE ou LoRaWAN) para reduzir a dependência exclusiva de Wi-Fi. Também é sugerida a implementação de análises preditivas baseadas em histórico de dados, alertas inteligentes com priorização de risco e integração com sistemas de automação predial, ampliando o valor estratégico da solução.
+
+Dessa forma, o ThermoFlow se consolida como uma base tecnológica sólida para a digitalização do monitoramento de caldeiras, oferecendo ao parceiro um caminho claro para a evolução do produto rumo a uma solução comercial robusta, segura e orientada por dados.
 
 ## <a name="c5"></a>5. Referências
 
